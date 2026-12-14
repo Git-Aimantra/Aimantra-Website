@@ -13,4 +13,7 @@ client/.env
 client/.env.local
 
 # Django backend
+<<<<<<< Updated upstream
 # server/
+=======
+>>>>>>> Stashed changes
