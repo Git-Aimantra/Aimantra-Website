@@ -5,6 +5,8 @@ import { Link } from "../../navigation";
 import { Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
+import ScreenSwitcher from "../../ui/ScreenSwitcher";
+import { byId } from "../../data/work";
 import { useCmsCareers, useCmsSite } from "../../data/cms";
 import JobCard from "./JobCard";
 import ApplicationForm from "./ApplicationForm";
@@ -41,7 +43,13 @@ const REASONS = [
     title: "Collaborative Culture",
     text: "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
     proof: "One team designs and engineers every product on this site.",
-    visual: { kind: "browser", url: "cipl.aimantrahrms.com", src: "/work/hrms-desktop.webp", alt: "CIPL HRMS sign-in screen" },
+    visual: {
+      kind: "screens",
+      url: "cipl.aimantrahrms.com",
+      screens: byId.hrms.screens,
+      ratio: byId.hrms.screensRatio,
+      label: "CIPL HRMS screens",
+    },
   },
   {
     id: "growth",
@@ -141,7 +149,7 @@ function Hero({ hasOpenings }) {
             <path className="crx-path__line" d="M40 420 C 120 400, 110 300, 190 290 S 300 250, 320 170 S 430 60, 530 40" stroke="url(#crx-pg)" />
           </svg>
           <div className="crx-hero__desk">
-            <BrowserFrame url="dpr.aimantra.co" src="/work/dpr-project-dashboard.png" alt="" ratio="1485 / 672" eager light />
+            <BrowserFrame url="dpr.aimantra.co" src="/work/dpr-project-dashboard.png" alt="" ratio="1487 / 672" eager light />
           </div>
           <div className="crx-hero__phone">
             <PhoneFrame src="/work/consultai-mobile.webp" alt="" eager />
@@ -217,6 +225,13 @@ function WhySection() {
                 <div className="crx-why__phone">
                   <PhoneFrame src={r.visual.src} alt="" />
                 </div>
+              ) : r.visual.kind === "screens" ? (
+                <ScreenSwitcher
+                  url={r.visual.url}
+                  screens={r.visual.screens}
+                  ratio={r.visual.ratio}
+                  label={r.visual.label}
+                />
               ) : (
                 <BrowserFrame url={r.visual.url} src={r.visual.src} alt="" ratio={r.visual.ratio} light />
               )}

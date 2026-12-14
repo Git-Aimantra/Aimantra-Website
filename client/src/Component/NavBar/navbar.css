@@ -408,7 +408,7 @@ html[data-theme="dark"] .theme-toggle__moon {
   transform: rotate(-45deg);
 }
 
-/* ---------- Progress rule (condensed bar only) ---------- */
+/* ---------- Progress rule (condensed bar; also reused in Work section) ---------- */
 .nav__progress {
   position: absolute;
   left: 0;

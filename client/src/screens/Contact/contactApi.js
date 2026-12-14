@@ -2,9 +2,9 @@ import axios from "axios";
 import { ENDPOINTS } from "../../axios";
 
 /**
- * The existing lead endpoint: POST {REACT_APP_API_BASE_URL}/contact/ (Django,
- * server/api ContactLeadViewSet), or REACT_APP_CONTACT_ENDPOINT when set.
- * Leads are stored as ContactLead rows and appear in /admin and the site admin.
+ * POST {API_BASE_URL}/contact (server/src/routes/public.js), or REACT_APP_CONTACT_ENDPOINT
+ * when set. The API stores the enquiry, emails the team and sends the visitor an
+ * auto-reply; enquiries appear in /admin/enquiries.
  */
 export const CONTACT_ENDPOINT = ENDPOINTS.contact;
 
@@ -47,7 +47,7 @@ export async function submitInquiry(v, { elapsedMs } = {}) {
     email: v.email.trim(),
     company: v.company.trim(),
     message: composeMessage(v),
-    // Spam checks, read by the server (see server/API.md): honeypot + fill time.
+    // Spam checks, read by the server: honeypot + fill time.
     website: v.website || "",
     elapsed_ms: Math.round(elapsedMs || 0),
   };

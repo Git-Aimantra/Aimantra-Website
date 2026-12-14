@@ -1,5 +1,10 @@
 .DS_Store
 
+# Secrets: never commit real environment files (the .env.example templates are kept)
+.env
+.env.*
+!.env.example
+
 # Frontend (client/)
 client/node_modules/
 client/build/
@@ -7,5 +12,15 @@ client/.next/
 client/.env
 client/.env.local
 
-# Django backend
-server/
+# Backend (server/)
+server/node_modules/
+server/.env
+server/uploads/
+# Leftover local SQLite from the removed Django API (safe to delete if present)
+server/db.sqlite3
+server/**/__pycache__/
+*.pyc
+
+# Root tooling
+node_modules/
+.vercel

@@ -1,9 +1,22 @@
 {
   "framework": "create-react-app",
-  "installCommand": "npm install --prefix client",
+  "installCommand": "npm install --prefix client && npm install --prefix server",
   "buildCommand": "npm run build --prefix client",
   "outputDirectory": "client/build",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "server/seed/**"
+    }
+  },
   "rewrites": [
-    { "source": "/((?!static/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!api/|static/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

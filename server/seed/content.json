@@ -1,0 +1,824 @@
+{
+  "generatedAt": "2026-12-14T05:12:43.053Z",
+  "sections": {
+    "site": {
+      "name": "AI Mantra",
+      "tagline": "Unleashing innovation, beyond imagination.",
+      "email": "info@aimantrahrms.com",
+      "phone": "+91 98765 43210",
+      "address": "Gurugram, Haryana, India",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
+      "hours": "9am – 6pm IST",
+      "social": {
+        "linkedin": "",
+        "twitter": "",
+        "instagram": "",
+        "facebook": ""
+      }
+    },
+    "hero": {
+      "liveLabel": "Live in production",
+      "film": {
+        "webm": "",
+        "mp4": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmSmall": "",
+        "mp4Small": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "posterAvif": "/media/spark-hero-poster.avif",
+        "poster": "/media/spark-hero-poster.webp",
+        "posterJpg": "/media/spark-hero-poster.jpg",
+        "posterSmall": "/media/spark-hero-poster-960.webp",
+        "posterSmallJpg": "/media/spark-hero-poster-960.jpg"
+      }
+    },
+    "statement": {
+      "eyebrow": "Approach",
+      "phrases": [
+        {
+          "t": "Most software asks a business to change how it works. We do it",
+          "c": "",
+          "glue": false
+        },
+        {
+          "t": "the other way round:",
+          "c": "em",
+          "glue": true
+        },
+        {
+          "t": "we learn how the work actually happens,",
+          "c": "",
+          "glue": false
+        },
+        {
+          "t": "the people, the paperwork, the decisions,",
+          "c": "",
+          "glue": false
+        },
+        {
+          "t": "and build the software",
+          "c": "",
+          "glue": false
+        },
+        {
+          "t": "around it.",
+          "c": "em",
+          "glue": true
+        }
+      ],
+      "subheading": "How we work",
+      "pillars": [
+        {
+          "title": "We understand the problem.",
+          "text": "Conversations with the people closest to the work come before any screen. The brief is where we start; how the job really gets done is the specification."
+        },
+        {
+          "title": "We build it properly.",
+          "text": "Websites, web and mobile apps and custom systems, engineered to be maintained and extended, not just demoed."
+        },
+        {
+          "title": "We help you move forward.",
+          "text": "Launch is the beginning: onboarding, support and improvements guided by how people actually use the product."
+        }
+      ]
+    },
+    "servicesOverview": {
+      "eyebrow": "What we do",
+      "title": "Four services. One team accountable for all of it.",
+      "aside": "Strategy, design, engineering and support stay under one roof, so nothing gets lost between the website, the app and the systems behind them.",
+      "cards": [
+        {
+          "id": "sv-web",
+          "key": "web",
+          "num": "01",
+          "title": "Website Development",
+          "card": "Brand, product and landing sites that are fast, search-friendly and easy for your team to keep current.",
+          "tags": [
+            "Brand sites",
+            "Landing pages",
+            "SEO foundations"
+          ]
+        },
+        {
+          "id": "sv-apps",
+          "key": "apps",
+          "num": "02",
+          "title": "Web Application Development",
+          "card": "Browser platforms with accounts, roles, workflows and dashboards, designed around how decisions are made.",
+          "tags": [
+            "Role-based portals",
+            "Dashboards",
+            "APIs"
+          ]
+        },
+        {
+          "id": "sv-mobile",
+          "key": "mobile",
+          "num": "03",
+          "title": "Mobile App Development",
+          "card": "Android and iOS experiences designed for thumbs, short sessions and uneven networks.",
+          "tags": [
+            "Android & iOS",
+            "Flutter",
+            "React Native"
+          ]
+        },
+        {
+          "id": "sv-software",
+          "key": "software",
+          "num": "04",
+          "title": "Custom Software Development",
+          "card": "HR, operations, reporting and internal tools shaped around how your team already works.",
+          "tags": [
+            "HR & payroll",
+            "Bid pipelines",
+            "Reporting"
+          ]
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Four ways we move a business forward.",
+      "aside": "Each one is something we already run in production. Choose a service to see where it lives.",
+      "items": [
+        {
+          "id": "sv-web",
+          "num": "01",
+          "title": "Website Development",
+          "line": "Websites that explain you in seconds, then ask for the next step.",
+          "text": "Fast, search-friendly, mobile-first websites with a clear story and a clear next step. Built on modern frameworks so your team can keep the content current after launch.",
+          "points": [
+            "Company and brand websites",
+            "Product and landing pages",
+            "Content you can update yourself",
+            "Performance and SEO foundations"
+          ],
+          "proof": "ayurmuni",
+          "image": "/work/ayurmuni-desktop.webp",
+          "url": "ayurmuni.com",
+          "previewImage": "/media/responsive-web-design.webp",
+          "previewAlt": "Illustration of a responsive website shown on a desktop monitor, laptop, tablet and phone"
+        },
+        {
+          "id": "sv-apps",
+          "num": "02",
+          "title": "Web Application Development",
+          "line": "The platforms your team and customers sign into every day.",
+          "text": "Browser products with accounts, roles, workflows and dashboards. The data model and the screens are designed together, so the system matches how decisions are actually made.",
+          "points": [
+            "Role-based portals",
+            "Dashboards and reporting",
+            "Workflows and approvals",
+            "APIs and integrations"
+          ],
+          "proof": "consultai",
+          "image": "/work/consultai-desktop.webp",
+          "url": "civilmantra.consult-ai.in",
+          "previewImage": "/media/web-app-dashboard.webp",
+          "previewAlt": "Illustration of a web application dashboard with charts, a workflow diagram and connected tools"
+        },
+        {
+          "id": "sv-mobile",
+          "num": "03",
+          "title": "Mobile App Development",
+          "line": "Your service, sized for a hand and a moving connection.",
+          "text": "Android and iOS experiences designed for thumbs, short sessions and uneven networks. Native or cross-platform (Flutter, React Native), chosen for the product rather than the trend.",
+          "points": [
+            "Customer-facing apps",
+            "Field and employee apps",
+            "Booking and consultation flows",
+            "Notifications and offline support"
+          ],
+          "proof": "ayurmuni",
+          "image": "/work/ayurmuni-mobile.webp",
+          "phone": true,
+          "previewImage": "/media/mobile-app-ecosystem.webp",
+          "previewAlt": "Illustration of a mobile app on a smartphone surrounded by connected feature icons"
+        },
+        {
+          "id": "sv-software",
+          "num": "04",
+          "title": "Custom Software Development",
+          "line": "When nothing off the shelf fits, we build the thing that does.",
+          "text": "HR, operations, reporting and internal tools shaped around how your team already works. Secure by default, with access controls and audit trails where the work needs them.",
+          "points": [
+            "HR, attendance and payroll",
+            "Bid and pipeline management",
+            "Project and progress reporting",
+            "Data migration and integration"
+          ],
+          "proof": "bd",
+          "image": "/work/bd-desktop.webp",
+          "url": "businessdevelopment.aimantra.co",
+          "previewImage": "/media/connected-ai-core.webp",
+          "previewAlt": "Illustration of an AI core connected to code, analytics, cloud and automation modules"
+        }
+      ]
+    },
+    "industries": {
+      "eyebrow": "Industries",
+      "titleLead": "Industries",
+      "titleAccent": "We Serve",
+      "intro": "Deep domain experience in sectors where software has to work on project sites, in clinics and across large teams.",
+      "cards": [
+        {
+          "id": "health",
+          "icon": "health",
+          "title": "Healthcare & Wellness",
+          "text": "An integrated Ayurvedic marketplace, teleconsultation and personalised care plans.",
+          "chips": [
+            "Live: AyurMuni"
+          ],
+          "placeholder": false,
+          "wide": false
+        },
+        {
+          "id": "infra",
+          "icon": "infra",
+          "title": "Infrastructure & Civil Engineering",
+          "text": "Tender intelligence, bid management and project reporting for railways, highways and ropeways.",
+          "chips": [
+            "Consult AI",
+            "BD Portal",
+            "DPR Portal"
+          ],
+          "placeholder": false,
+          "wide": false
+        },
+        {
+          "id": "hr",
+          "icon": "hr",
+          "title": "HR & Workforce",
+          "text": "Attendance, leave, payroll and employee records for growing teams.",
+          "chips": [
+            "Live: CIPL HRMS"
+          ],
+          "placeholder": false,
+          "wide": false
+        },
+        {
+          "id": "sme",
+          "icon": "sme",
+          "title": "Growing Businesses & SMEs",
+          "text": "Websites, apps and custom tools that grow with you.",
+          "chips": [
+            "[Add an example]"
+          ],
+          "placeholder": true,
+          "wide": true
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "From first conversation to working software.",
+      "aside": "Five steps, each with something you can see and sign off before we move on.",
+      "steps": [
+        {
+          "id": "understand",
+          "num": "01",
+          "title": "Understand",
+          "verb": "We listen first.",
+          "text": "Requirement map, scope and priorities, estimate and timeline.",
+          "outputs": []
+        },
+        {
+          "id": "design",
+          "num": "02",
+          "title": "Design",
+          "verb": "Flows first, then screens.",
+          "text": "User flows, wireframes and a clickable prototype.",
+          "outputs": []
+        },
+        {
+          "id": "develop",
+          "num": "03",
+          "title": "Develop",
+          "verb": "Short, visible cycles.",
+          "text": "Regular demos on a staging site, with clean, documented code.",
+          "outputs": []
+        },
+        {
+          "id": "test",
+          "num": "04",
+          "title": "Test",
+          "verb": "Proven before it's public.",
+          "text": "QA across devices,testing, performance and security checks.",
+          "outputs": []
+        },
+        {
+          "id": "deliver",
+          "num": "05",
+          "title": "Deliver",
+          "verb": "Launch is the beginning.",
+          "text": "Handover, team training and improvements based on real use.",
+          "outputs": []
+        }
+      ]
+    },
+    "founder": {
+      "eyebrow": "Founder",
+      "emphasis": "designed with care",
+      "name": "Susheel Bhardwaj",
+      "role": "Founder & CMD  ",
+      "image": "/leadership/ceo.jpg",
+      "quote": "“Intelligent platforms, automation systems and scalable products, designed with care and built to scale.”",
+      "body": "From Gurugram, AiMantra helps startups and enterprises turn ambitious ideas into products that ship: HRMS, analytics platforms and AI-powered enterprise tools built for real use, not demos."
+    },
+    "difference": {
+      "eyebrow": "Advantage",
+      "title": "Why Choose AiMantra",
+      "items": [
+        {
+          "id": "process",
+          "topic": "The brief",
+          "market": "Template software that asks your team to change how the work gets done.",
+          "ours": "We learn the people, paperwork and decisions first, then build around that reality."
+        },
+        {
+          "id": "demo",
+          "topic": "What you see",
+          "market": "Polished demos and feature lists that struggle once real users arrive.",
+          "ours": "Live products you can sign into — built to be maintained, extended and lived with."
+        },
+        {
+          "id": "tech",
+          "topic": "Technology",
+          "market": "A fashionable stack sold as innovation, whether or not it fits the job.",
+          "ours": "React, AI and cloud only where they remove a real task — never as decoration."
+        },
+        {
+          "id": "after",
+          "topic": "After launch",
+          "market": "Handover, then silence — until the next change request invoice.",
+          "ours": "Launch is the beginning: onboarding, support and improvements guided by real use."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "titleLines": [
+        "Frequently",
+        "Asked"
+      ],
+      "titleAccent": "Questions",
+      "items": [
+        {
+          "q": "How much does a website or app cost?",
+          "a": "It depends on the problem, the surfaces involved and how much of the work is new versus rebuilding what you already have. After we understand the brief, you get a free proposal with a clear scope, approach and fixed quote — before any build starts."
+        },
+        {
+          "q": "How long does a project take?",
+          "a": "A focused website is usually measured in weeks; web applications, mobile apps and custom systems take longer because of roles, data and integrations. You see working software on a staging environment in short cycles, so the timeline stays visible and adjustable."
+        },
+        {
+          "q": "Who owns the code?",
+          "a": "You do. The product, source code and related intellectual property for the work we deliver transfer to you on final payment, so your team can maintain and extend it without depending on us."
+        },
+        {
+          "q": "Do you provide support after launch?",
+          "a": "Yes. Launch is the beginning: we handle deployment and handover, train the people who will use the product, and stay on for support and improvements guided by how it is actually used."
+        },
+        {
+          "q": "Do you sign an NDA?",
+          "a": "Yes. We are happy to sign a mutual NDA before you share sensitive process details, documents or product plans."
+        },
+        {
+          "q": "Do you work with clients outside Gurugram?",
+          "a": "Yes. Our studio is in Gurugram, and we work with teams across India and abroad — online by default, and in person when the project needs it."
+        }
+      ]
+    },
+    "projects": {
+      "items": [
+        {
+          "id": "ayurmuni",
+          "name": "AyurMuni",
+          "sector": "Healthcare & wellness",
+          "type": "Consumer platform · Web + mobile",
+          "year": "Live",
+          "summary": "An Ayurveda platform where people consult verified MD Ayurveda doctors online, understand their Prakriti, and follow personalised diet, yoga and care plans.",
+          "built": [
+            "Online doctor consultations",
+            "Prakriti (body-type) assessment",
+            "Health-concern discovery",
+            "Care-plan packages",
+            "Diet and yoga programmes",
+            "Medicines and products catalogue"
+          ],
+          "services": [
+            "Website",
+            "Web application",
+            "Mobile experience"
+          ],
+          "url": "https://www.ayurmuni.com/",
+          "host": "ayurmuni.com",
+          "desktop": "/work/ayurmuni-desktop.webp",
+          "mobile": "/work/ayurmuni-mobile.webp",
+          "reel": "/work/reel-ayurmuni.mp4",
+          "poster": "/work/reel-ayurmuni.webp",
+          "alt": "AyurMuni home page: personalised Ayurvedic care with MD Ayurveda doctors",
+          "mobileAlt": "AyurMuni on a phone: consultations and health concerns"
+        },
+        {
+          "id": "consultai",
+          "name": "Consult AI",
+          "sector": "Infrastructure & civil engineering",
+          "type": "AI platform · Web application",
+          "year": "Live",
+          "summary": "A tender-intelligence workspace for infrastructure contractors and consultants. It surfaces relevant civil tenders, extracts RFP criteria and supports bid or no-bid decisions, with engineers reviewing what the AI extracts.",
+          "built": [
+            "Tender discovery and filtering",
+            "Instant RFP criteria extraction",
+            "Bid documentation and costing",
+            "Value-engineering requests",
+            "Bid analytics and insights"
+          ],
+          "services": [
+            "Web application",
+            "Applied AI"
+          ],
+          "note": "A CivilMantra product",
+          "url": "https://civilmantra.consult-ai.in/",
+          "host": "civilmantra.consult-ai.in",
+          "desktop": "/work/consultai-desktop.webp",
+          "mobile": "/work/consultai-mobile.webp",
+          "reel": "/work/reel-consultai.mp4",
+          "poster": "/work/reel-consultai.webp",
+          "workflow": "/about/consultai-workflow.webp",
+          "alt": "Consult AI landing page: find, evaluate and win the right civil tenders",
+          "mobileAlt": "Consult AI on a phone"
+        },
+        {
+          "id": "hrms",
+          "name": "CIPL HRMS",
+          "short": "CIPL HRMS",
+          "sector": "HR & workforce",
+          "type": "Enterprise portal · Custom software",
+          "year": "Live",
+          "summary": "Employee records, attendance, leave and payroll workflows in one secure system for the CIPL team.",
+          "built": [
+            "Employee records",
+            "Attendance",
+            "Leave workflows",
+            "Payroll workflows",
+            "Role-based access"
+          ],
+          "services": [
+            "Custom software",
+            "Web application"
+          ],
+          "url": "https://cipl.aimantrahrms.com/",
+          "host": "cipl.aimantrahrms.com",
+          "caseStudy": "/projects/hrms",
+          "desktop": "/work/hrms-dashboard.png",
+          "mobile": "/work/hrms-mobile.webp",
+          "screensRatio": "1460 / 672",
+          "screens": [
+            {
+              "src": "/work/hrms-dashboard.png",
+              "alt": "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
+              "ratio": "1460 / 672",
+              "label": "Dashboard"
+            },
+            {
+              "src": "/work/hrms-attendance.png",
+              "alt": "CIPL HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
+              "ratio": "1501 / 672",
+              "label": "Attendance"
+            },
+            {
+              "src": "/work/hrms-tickets.png",
+              "alt": "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
+              "ratio": "1489 / 672",
+              "label": "Tickets"
+            }
+          ],
+          "alt": "CIPL HRMS dashboard with attendance calendar and performance scores",
+          "mobileAlt": "CIPL HRMS sign-in on a phone"
+        },
+        {
+          "id": "bd",
+          "name": "Business Development Portal",
+          "short": "BD Portal",
+          "sector": "Business development & bidding",
+          "type": "Enterprise portal · Custom software",
+          "year": "Live",
+          "summary": "A tender-management workspace. Search Tender gathers central, state and other portal links such as eProcure, Defence and IREPS, with last-opened tracking. The Tender Dashboard follows the pipeline from New Tenders to Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type views, a trend chart and an EMD tracker.",
+          "built": [
+            "Last-opened tender tracking",
+            "Pipeline from New Tenders to Financial",
+            "Conversion stats and trend chart",
+            "Sector and tender-type distribution",
+            "EMD tracker"
+          ],
+          "services": [
+            "Custom software",
+            "Web application"
+          ],
+          "url": "https://businessdevelopment.aimantra.co/",
+          "host": "businessdevelopment.aimantra.co",
+          "desktop": "/work/bd-tender-dashboard.png",
+          "mobile": "/work/bd-mobile.webp",
+          "reel": "/work/reel-bd.mp4",
+          "poster": "/work/reel-bd.webp",
+          "reelRate": 0.65,
+          "reelRatio": "1355 / 586",
+          "screensRatio": "1355 / 586",
+          "screens": [
+            {
+              "src": "/work/bd-tender-dashboard.png",
+              "alt": "Tender Dashboard: pipeline from New Tenders through Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type distribution, a trend chart and an EMD tracker",
+              "ratio": "1355 / 586",
+              "label": "Tender Dashboard"
+            },
+            {
+              "src": "/work/bd-search-tender.png",
+              "alt": "Search Tender page: central, state and other tender portal links including eProcure, Defence and IREPS, with last-opened tracking",
+              "ratio": "1358 / 512",
+              "label": "Search Tender"
+            }
+          ],
+          "alt": "Business Development Portal Tender Dashboard, recorded from the live site",
+          "mobileAlt": "Business Development Portal sign-in on a phone",
+          "caption": "Recorded from the live Business Development Portal Tender Dashboard."
+        },
+        {
+          "id": "dpr",
+          "name": "DPR Portal",
+          "short": "DPR Portal",
+          "sector": "Project reporting",
+          "type": "Enterprise portal · Custom software",
+          "year": "Live",
+          "summary": "A project-reporting portal for infrastructure work across railways, highways and ropeways. A dashboard tracks project status, budget and payments, Railways Project Details lists each project with its LOA date, completion, cost and length, and a Letters Register keeps DPR correspondence with letter numbers, revisions and recipients.",
+          "built": [
+            "Dashboard with project status, budget and payments",
+            "Overall portfolio progress",
+            "Status distribution and sector budget split",
+            "Railways project details and section details",
+            "Letters register with filters"
+          ],
+          "services": [
+            "Custom software",
+            "Web application"
+          ],
+          "url": "https://www.dpr.aimantra.co/",
+          "host": "dpr.aimantra.co",
+          "desktop": "/work/dpr-project-dashboard.png",
+          "screensRatio": "1485 / 672",
+          "screens": [
+            {
+              "src": "/work/dpr-project-dashboard.png",
+              "alt": "DPR Portal dashboard: totals for projects, completed, in progress and not started, total budget and amount to be billed, a payment summary of claimed, received, deductions and balances, overall portfolio progress, status distribution, sector budget split across highway, railway and ropeway, and a project timeline",
+              "ratio": "1485 / 672",
+              "label": "Dashboard"
+            },
+            {
+              "src": "/work/dpr-railways-project-details.png",
+              "alt": "Railways Project Details: a table of railway projects with code, short name, project, LOA date, completion, cost in lakhs, length, sector and department, with filters for project, work type, company and date",
+              "ratio": "1513 / 672",
+              "label": "Railways Project Details",
+              "tab": "Railways Projects"
+            },
+            {
+              "src": "/work/dpr-letters-register.png",
+              "alt": "Letters Register: DPR correspondence listed by project, section or workstage, letter number, date, revision, submitted to and description, with filters for project, section, status and date",
+              "ratio": "1485 / 672",
+              "label": "Letters Register"
+            }
+          ],
+          "alt": "DPR Portal dashboard showing project status, budget and payments"
+        }
+      ],
+      "concepts": [
+        {
+          "id": "ecommerce",
+          "name": "E-commerce storefront",
+          "text": "Browsing a catalogue, reviewing a cart and walking through checkout.",
+          "image": "/projects/ecommerce.svg"
+        },
+        {
+          "id": "healthcare",
+          "name": "Healthcare management",
+          "text": "Appointments, patient records and day-to-day clinical coordination.",
+          "image": "/projects/healthcare.svg"
+        },
+        {
+          "id": "business-app",
+          "name": "Custom business application",
+          "text": "Requests, approvals and everyday operations in one place.",
+          "image": "/projects/business.svg"
+        }
+      ]
+    },
+    "careers": {
+      "openings": [],
+      "positionOptions": [
+        "Frontend development",
+        "Backend development",
+        "Full-stack development",
+        "Mobile app development",
+        "UI/UX design",
+        "Applied AI / data",
+        "Quality assurance",
+        "Project / product management",
+        "Internship",
+        "Other"
+      ],
+      "experienceOptions": [
+        "Student / fresher",
+        "Less than 1 year",
+        "1–3 years",
+        "3–5 years",
+        "5–8 years",
+        "8+ years"
+      ]
+    },
+    "contact": {
+      "formServices": [
+        "Website Development",
+        "Web Application Development",
+        "Mobile App Development",
+        "Custom Software Development",
+        "Other"
+      ],
+      "budgets": [
+        "Not sure yet",
+        "Under ₹5 lakh",
+        "₹5–15 lakh",
+        "₹15–40 lakh",
+        "Above ₹40 lakh"
+      ],
+      "timelines": [
+        "As soon as possible",
+        "Within 1 month",
+        "1–3 months",
+        "3–6 months",
+        "Flexible"
+      ],
+      "startPoints": [
+        {
+          "key": "idea",
+          "label": "An idea",
+          "line": "“We want to build something new, but we don’t have a plan yet.”",
+          "bring": "Who it’s for and the problem it solves. Sketches help, but aren’t needed."
+        },
+        {
+          "key": "challenge",
+          "label": "A business challenge",
+          "line": "“Something in the way we work is slowing us down.”",
+          "bring": "How the work runs today, and where it gets stuck."
+        },
+        {
+          "key": "requirement",
+          "label": "A technical requirement",
+          "line": "“We know exactly what we need built.”",
+          "bring": "Your requirements, any existing systems and the timeline you’re working to."
+        }
+      ],
+      "nextSteps": [
+        {
+          "title": "Your inquiry reaches our team",
+          "text": "The form sends your details straight to AiMantra."
+        },
+        {
+          "title": "We get in touch",
+          "text": "We reply by email or phone to understand what you need."
+        },
+        {
+          "title": "We shape a plan together",
+          "text": "If it’s a fit, we suggest an approach, the steps and an estimate."
+        }
+      ]
+    },
+    "footer": {
+      "groups": [
+        {
+          "label": "Company",
+          "links": [
+            { "label": "About", "to": "/about" },
+            { "label": "Services", "to": "/services" },
+            { "label": "Projects", "to": "/projects" },
+            { "label": "Career", "to": "/career" },
+            { "label": "Contact", "to": "/contact" }
+          ]
+        },
+        {
+          "label": "Services",
+          "links": [
+            { "label": "Website Development", "to": "/services#sv-web" },
+            { "label": "Web Applications", "to": "/services#sv-apps" },
+            { "label": "Mobile Apps", "to": "/services#sv-mobile" },
+            { "label": "Custom Software", "to": "/services#sv-software" }
+          ]
+        },
+        {
+          "label": "Work",
+          "links": [
+            { "label": "AyurMuni", "to": "/projects/ayurmuni" },
+            { "label": "Consult AI", "to": "/projects/consultai" },
+            { "label": "CIPL HRMS", "to": "/projects/hrms" },
+            { "label": "BD Portal", "to": "/projects/bd" },
+            { "label": "DPR Portal", "to": "/projects/dpr" }
+          ]
+        }
+      ],
+      "legal": [
+        { "label": "Privacy", "to": "/privacy" },
+        { "label": "Terms", "to": "/terms" },
+        { "label": "Cookies", "to": "/cookies" }
+      ],
+      "ctaTitle": "Start a project",
+      "ctaText": "Bring us the problem. We'll bring the software.",
+      "ctaButton": "Get a free proposal",
+      "studioLine": "Software studio in Gurugram — websites, apps and custom systems that ship."
+    },
+    "principles": {
+      "items": [
+        {
+          "num": "01",
+          "title": "Problem before pixels.",
+          "text": "We don't open a design tool until we can explain your problem in your own words. The conversation with the people doing the work is the real specification."
+        },
+        {
+          "num": "02",
+          "title": "Simple is engineered.",
+          "text": "Clean interfaces take more work, not less. We remove steps, not capability, so the software feels obvious from the first day someone signs in."
+        },
+        {
+          "num": "03",
+          "title": "Technology earns its place.",
+          "text": "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration."
+        },
+        {
+          "num": "04",
+          "title": "Built to be lived with.",
+          "text": "Readable code, sensible architecture and tested releases, because the real life of a product starts the day after launch."
+        }
+      ]
+    },
+    "strengths": {
+      "items": [
+        {
+          "title": "Quality-focused development",
+          "text": "Code that is reviewed, tested and structured to be maintained, not just to survive a demo.",
+          "proof": "Our internal portals ship with role-based access."
+        },
+        {
+          "title": "Modern technology, chosen for the problem",
+          "text": "React, Node.js, Python, Flutter, cloud and applied AI, picked for the job rather than the trend.",
+          "proof": "Consult AI uses AI to extract eligibility criteria from tender documents."
+        },
+        {
+          "title": "Creative problem-solving",
+          "text": "When a process doesn't fit a template, we design software that fits the process.",
+          "proof": "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment."
+        },
+        {
+          "title": "Business-oriented thinking",
+          "text": "We judge our work by hours saved, decisions made faster and customers served better.",
+          "proof": "The BD Portal mirrors the real bid lifecycle: Discover, Evaluate, Prepare, Submit."
+        }
+      ]
+    },
+    "industryEvidence": {
+      "items": [
+        {
+          "id": "health",
+          "name": "Healthcare & wellness",
+          "text": "Online consultations, Prakriti assessments and care plans for an Ayurveda platform.",
+          "evidence": "AyurMuni",
+          "projectId": "ayurmuni",
+          "image": "/work/ayurmuni-mobile.webp",
+          "position": "center 18%"
+        },
+        {
+          "id": "infra",
+          "name": "Infrastructure & civil engineering",
+          "text": "Tender intelligence for contractors and consultants, and daily project reporting.",
+          "evidence": "Consult AI · DPR Portal",
+          "projectId": "consultai",
+          "image": "/work/consultai-mobile.webp",
+          "position": "center 10%"
+        },
+        {
+          "id": "hr",
+          "name": "HR & workforce",
+          "text": "Employee records, attendance, leave and payroll for an enterprise team.",
+          "evidence": "CIPL HRMS",
+          "projectId": "hrms",
+          "image": "/work/hrms-mobile.webp",
+          "position": "center 30%"
+        },
+        {
+          "id": "bd",
+          "name": "Business development & bidding",
+          "text": "Every bid tracked from tender notice to final submission.",
+          "evidence": "BD Portal",
+          "projectId": "bd",
+          "image": "/work/bd-mobile.webp",
+          "position": "center 0%"
+        }
+      ]
+    }
+  }
+}

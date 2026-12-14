@@ -121,11 +121,37 @@ const DEFS = [
     solution:
       "A custom HR system for the CIPL team, covering employee records, attendance, leave workflows and payroll workflows behind role-based access.",
     stack: ["React", "Recharts", "jsPDF"],
-    hero: { src: "/work/hrms-desktop.webp", w: 1600, h: 1000 },
+    hero: { src: "/work/hrms-dashboard.png", w: 1460, h: 672 },
     phone: { src: "/work/hrms-mobile.webp", alt: byId.hrms.mobileAlt },
-    gallery: [{ src: "/work/hrms-desktop.webp", w: 1600, h: 1000, label: "Sign in", alt: byId.hrms.alt }],
-    privateNote: "The portal is for CIPL staff, so only its sign-in screen is public. Internal screens are not shown here.",
-    sources: { repo: "work.js summary, built, services", live: "cipl.aimantrahrms.com sign-in page and public front-end code" },
+    screens: [
+      {
+        src: "/work/hrms-dashboard.png",
+        w: 1460,
+        h: 672,
+        label: "Dashboard",
+        alt: byId.hrms.screens[0].alt,
+      },
+      {
+        src: "/work/hrms-attendance.png",
+        w: 1501,
+        h: 672,
+        label: "Attendance",
+        alt: byId.hrms.screens[1].alt,
+      },
+      {
+        src: "/work/hrms-tickets.png",
+        w: 1489,
+        h: 672,
+        label: "Tickets",
+        alt: byId.hrms.screens[2].alt,
+      },
+    ],
+    gallery: [
+      { src: "/work/hrms-dashboard.png", w: 1460, h: 672, label: "Dashboard", alt: byId.hrms.screens[0].alt },
+      { src: "/work/hrms-attendance.png", w: 1501, h: 672, label: "Attendance", alt: byId.hrms.screens[1].alt },
+      { src: "/work/hrms-tickets.png", w: 1489, h: 672, label: "Tickets", alt: byId.hrms.screens[2].alt },
+    ],
+    sources: { repo: "work.js summary, built, services, screens", live: "CIPL HRMS product screens (dashboard, attendance, tickets)" },
   },
   {
     id: "dpr",
@@ -134,19 +160,19 @@ const DEFS = [
     industry: "Enterprise · Project reporting",
     industryKey: "enterprise",
     tagline: "Project reporting for railways, highways and ropeways.",
-    card: "A dashboard tracks project status, budget and payments. Railways Project Details lists every project, and a Letters Register keeps DPR correspondence in order.",
+    card: "A dashboard tracks project status, budget and payments. Project Details opens each section with billing progress, and an EOT Timeline records extensions of time.",
     challenge:
-      "Each project in a railway, highway and ropeway portfolio carries its own status, budget, payments and formal correspondence, and the portfolio still has to be reported as a whole.",
+      "Each project in a railway, highway and ropeway portfolio carries its own status, budget, payments and schedule, and the portfolio still has to be reported as a whole.",
     approach:
-      "Start with the whole portfolio, then go deeper. The dashboard opens on totals and payments, each project has its own details, and correspondence sits in a register of its own.",
+      "Start with the whole portfolio, then go deeper. The dashboard opens on totals and payments, each project has its own details and billing progress, and extensions of time sit on an EOT Timeline.",
     solution:
-      "A dashboard with projects completed, in progress and not started, total budget and amount to be billed, a payment summary, overall progress, status distribution and a sector budget split. Railways Project Details lists each project with its LOA date, completion, cost and length, and a Letters Register keeps DPR letters with numbers, revisions and recipients.",
+      "A dashboard with projects completed, in progress and not started, total budget and amount to be billed, a payment summary, overall progress, status distribution and a sector budget split. Project Details shows section cost, LOA date, billing progress and balances. An EOT Timeline records extensions against the scheduled completion.",
     stack: ["React"],
-    hero: { src: c("dpr-dashboard.webp"), w: 1485, h: 672 },
+    hero: { src: c("dpr-dashboard.png"), w: 1487, h: 672 },
     screens: [
-      { src: c("dpr-dashboard.webp"), w: 1485, h: 672, label: "Dashboard", alt: byId.dpr.screens[0].alt },
-      { src: c("dpr-railways.webp"), w: 1513, h: 672, label: "Railways Projects", alt: byId.dpr.screens[1].alt },
-      { src: c("dpr-letters.webp"), w: 1485, h: 672, label: "Letters Register", alt: byId.dpr.screens[2].alt },
+      { src: c("dpr-dashboard.png"), w: 1487, h: 672, label: "Dashboard", alt: byId.dpr.screens[0].alt },
+      { src: c("dpr-railways.png"), w: 1600, h: 632, label: "Project Details", alt: byId.dpr.screens[1].alt },
+      { src: c("dpr-letters.png"), w: 1496, h: 672, label: "EOT Timeline", alt: byId.dpr.screens[2].alt },
     ],
     extra: { src: "/work/dpr-signin.webp", w: 750, h: 670, label: "Sign in", alt: "DPR Portal sign-in screen" },
     sources: {

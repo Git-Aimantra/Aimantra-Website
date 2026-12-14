@@ -216,18 +216,11 @@ html[data-theme="dark"] .svx-hero__em {
 }
 .svx-hero__phone {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: clamp(104px, 20%, 156px);
+  right: 2%;
+  bottom: 2%;
+  width: clamp(112px, 24%, 168px);
   z-index: 2;
   transition: transform var(--dur-4) var(--ease-emph);
-}
-.svx-hero__phone .phone {
-  --phone-radius: 26px;
-  padding: 6px;
-}
-.svx-hero__stage:hover .svx-hero__phone {
-  transform: translateY(-6px);
 }
 .svx-tag {
   position: absolute;
@@ -294,7 +287,7 @@ html[data-theme="dark"] .svx-tag {
 /* ---------- B. Overview cards ---------- */
 .svx-overview {
   background: var(--paper);
-  /* Moved to the homepage, outside main.svx: keep the fixed-nav offset for /#services. */
+  /* Homepage anchor: keep the fixed-nav offset for /#services. */
   scroll-margin-top: calc(var(--nav-h) - 8px);
 }
 .svx-cards {
@@ -963,8 +956,8 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 }
 .svx-mobile__slot .phone {
   width: 100%;
-  --phone-radius: 30px;
-  padding: 7px;
+  --phone-radius: clamp(22px, 2.6vw, 30px);
+  --phone-pad: 6px;
 }
 .svx-mobile__slot--0 {
   z-index: 1;

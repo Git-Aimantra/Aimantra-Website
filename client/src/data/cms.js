@@ -1,177 +1,72 @@
 /**
- * Live CMS loaders with static fallbacks from work.js / company.js / config.js.
+ * CMS hooks used across the site. They all read the one content store
+ * (GET /api/content), falling back to the bundled defaults when the API is down.
  */
-import { useEffect, useState } from "react";
-import {
-  fetchCareers,
-  fetchContentBlock,
-  fetchProjects,
-  fetchServices,
-  fetchSiteSettings,
-} from "../axios";
-import { SITE as STATIC_SITE, SOCIAL as STATIC_SOCIAL } from "../config";
-import { OPENINGS as STATIC_OPENINGS, mapCareerFromApi } from "./careers";
-import {
-  CEO as STATIC_CEO,
-  DIFFERENCE as STATIC_DIFFERENCE,
-  INDUSTRIES as STATIC_INDUSTRIES,
-  PRINCIPLES as STATIC_PRINCIPLES,
-  PROCESS as STATIC_PROCESS,
-  SERVICES as STATIC_SERVICES,
-  STRENGTHS as STATIC_STRENGTHS,
-  TAGLINE as STATIC_TAGLINE,
-} from "./company";
-import { PROJECTS as STATIC_PROJECTS, byId as STATIC_BY_ID } from "./work";
+import { DEFAULT_SECTIONS, useContent, useSection } from "./content";
+import { byId as STATIC_BY_ID } from "./work";
+
+const list = (v, fallback = []) => (Array.isArray(v) ? v : fallback);
 
 export function useCmsProjects() {
-  const [data, setData] = useState(STATIC_PROJECTS);
-  const [fromApi, setFromApi] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchProjects()
-      .then((rows) => {
-        if (cancelled || !rows?.length) return;
-        setData(rows);
-        setFromApi(true);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return { data, fromApi };
+  const { sections, fromApi } = useContent();
+  return { data: list(sections.projects?.items, DEFAULT_SECTIONS.projects.items), fromApi };
 }
 
 export function useCmsProjectMap() {
   const { data: projects, fromApi } = useCmsProjects();
-  const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  const byId = Object.fromEntries(projects.filter(Boolean).map((p) => [p.id, p]));
   return { projects, byId: fromApi ? byId : { ...STATIC_BY_ID, ...byId }, fromApi };
 }
 
 export function useCmsServices() {
-  const [data, setData] = useState(STATIC_SERVICES);
-  const [fromApi, setFromApi] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchServices()
-      .then((rows) => {
-        if (cancelled || !rows?.length) return;
-        setData(rows);
-        setFromApi(true);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return { data, fromApi };
+  const { sections, fromApi } = useContent();
+  return { data: list(sections.services?.items, DEFAULT_SECTIONS.services.items), fromApi };
 }
 
-/** Active careers for the public /career page (Admin → Careers). */
+/** Open roles for the public /career page (Admin -> Content -> Careers). */
 export function useCmsCareers() {
-  const [data, setData] = useState(STATIC_OPENINGS);
-  const [fromApi, setFromApi] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchCareers()
-      .then((rows) => {
-        if (cancelled) return;
-        if (Array.isArray(rows)) {
-          setData(rows.map(mapCareerFromApi).filter(Boolean));
-          setFromApi(true);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return { data, fromApi, loading };
+  const { sections, fromApi, settled } = useContent();
+  return { data: list(sections.careers?.openings), fromApi, loading: !settled };
 }
 
 export function useCmsSite() {
-  const [site, setSite] = useState({
-    ...STATIC_SITE,
-    tagline: STATIC_TAGLINE,
-    social: STATIC_SOCIAL,
-    ceo: STATIC_CEO,
-  });
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchSiteSettings()
-      .then((s) => {
-        if (cancelled || !s) return;
-        setSite({
-          name: STATIC_SITE.name,
-          email: s.email || STATIC_SITE.email,
-          phone: s.phone || STATIC_SITE.phone,
-          phoneHref: (s.phone || STATIC_SITE.phoneHref || "").replace(/[^+\d]/g, ""),
-          address: s.address || STATIC_SITE.address,
-          mapsUrl: s.maps_url || STATIC_SITE.mapsUrl,
-          tagline: s.tagline || STATIC_TAGLINE,
-          social: {
-            facebook: s.facebook_url || STATIC_SOCIAL.facebook,
-            twitter: s.twitter_url || STATIC_SOCIAL.twitter,
-            linkedin: s.linkedin_url || STATIC_SOCIAL.linkedin,
-            instagram: s.instagram_url || STATIC_SOCIAL.instagram,
-          },
-          ceo: {
-            name: s.ceo_name || STATIC_CEO.name,
-            role: s.ceo_role || STATIC_CEO.role,
-            image: s.ceo_image || STATIC_CEO.image,
-            quote: s.ceo_quote || STATIC_CEO.quote,
-            body: s.ceo_body || STATIC_CEO.body,
-          },
-        });
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return site;
+  const site = useSection("site");
+  const founder = useSection("founder");
+  const phone = site.phone || "";
+  return {
+    name: site.name,
+    email: site.email,
+    phone,
+    phoneHref: phone.replace(/[^+\d]/g, ""),
+    address: site.address,
+    mapsUrl: site.mapsUrl,
+    hours: site.hours,
+    tagline: site.tagline,
+    social: { ...DEFAULT_SECTIONS.site.social, ...(site.social || {}) },
+    ceo: {
+      name: founder.name,
+      role: founder.role,
+      image: founder.image,
+      quote: founder.quote,
+      body: founder.body,
+    },
+  };
 }
 
-const BLOCK_FALLBACKS = {
-  industries: STATIC_INDUSTRIES,
-  process: STATIC_PROCESS,
-  principles: STATIC_PRINCIPLES,
-  strengths: STATIC_STRENGTHS,
-  difference: STATIC_DIFFERENCE,
+/* Block key -> the list inside its section. */
+const BLOCKS = {
+  process: ["process", "steps"],
+  difference: ["difference", "items"],
+  principles: ["principles", "items"],
+  strengths: ["strengths", "items"],
+  industries: ["industryEvidence", "items"],
 };
 
 export function useCmsBlock(key) {
-  const fallback = BLOCK_FALLBACKS[key] || [];
-  const [data, setData] = useState(fallback);
-  const [fromApi, setFromApi] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchContentBlock(key)
-      .then((block) => {
-        if (cancelled) return;
-        if (Array.isArray(block?.payload) && block.payload.length) {
-          setData(block.payload);
-          setFromApi(true);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [key]);
-
-  return { data, fromApi };
+  const { sections, fromApi } = useContent();
+  const [section, field] = BLOCKS[key] || [key, "items"];
+  const fallback = DEFAULT_SECTIONS[section]?.[field] || [];
+  return { data: list(sections[section]?.[field], fallback), fromApi };
 }
+
+export { useSection };

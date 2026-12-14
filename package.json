@@ -1,16 +1,22 @@
 {
   "name": "aimantra-website",
   "private": true,
-  "description": "AiMantra website monorepo — client (React) + server (Django REST)",
+  "description": "AiMantra website monorepo — client (React) + server (Express API, PostgreSQL, superadmin CMS)",
   "scripts": {
+    "dev": "node scripts/dev.js",
     "client": "npm --prefix client start",
     "client:build": "npm --prefix client run build",
     "client:test": "npm --prefix client test",
+    "server": "npm --prefix server run dev",
     "build": "npm --prefix client run build",
     "vercel-build": "npm --prefix client run build",
-    "postinstall": "npm install --prefix client",
-    "server": "python server/manage.py runserver 8000",
-    "server:migrate": "python server/manage.py migrate",
-    "server:seed": "python server/manage.py seed_careers && python server/manage.py seed_cms"
+    "postinstall": "npm install --prefix client && npm install --prefix server",
+    "db:generate": "npm --prefix server run db:generate",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:seed": "npm --prefix server run db:seed",
+    "db:seed:reset": "npm --prefix server run db:seed:reset",
+    "create-superadmin": "npm --prefix server run create-superadmin",
+    "content:export": "npm --prefix server run content:export",
+    "smoke": "npm --prefix server run smoke"
   }
 }
