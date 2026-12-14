@@ -1,50 +1,61 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { prefersReducedMotion } from "../../ui/observe";
 import { useCmsBlock, useSection } from "../../data/cms";
 
-/** Five steps on a rail that fills as the visitor reads down the section. */
+/** Interactive delivery process — index rail + focused step stage. */
 export default function Process({ index = "05", title: titleProp }) {
-  const ref = useRef(null);
+  const uid = useId();
+  const stage = useRef(null);
+  const tabs = useRef([]);
   const { data: PROCESS } = useCmsBlock("process");
   const head = useSection("process");
   const title = titleProp || head.title;
+  const steps = PROCESS?.length ? PROCESS : [];
+  const [active, setActive] = useState(0);
+  const [entered, setEntered] = useState(false);
+  const step = steps[active] || steps[0];
+  const progress = steps.length > 1 ? active / (steps.length - 1) : 1;
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const steps = Array.from(el.querySelectorAll(".proc__step"));
-    if (prefersReducedMotion()) {
-      el.style.setProperty("--fill", "1");
-      steps.forEach((s) => s.classList.add("is-on"));
+    const el = stage.current;
+    if (!el || prefersReducedMotion()) {
+      setEntered(true);
       return undefined;
     }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height * 0.9)));
-      el.style.setProperty("--fill", p.toFixed(3));
-      steps.forEach((s, i) => s.classList.toggle("is-on", p >= i / steps.length + 0.02));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setEntered(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.22 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
+  const onKey = (e) => {
+    if (!steps.length) return;
+    let next = active;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (active + 1) % steps.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (active - 1 + steps.length) % steps.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = steps.length - 1;
+    else return;
+    e.preventDefault();
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
+
+  if (!step) return null;
+
   return (
-    <section id="process" className="section proc" aria-labelledby="process-title">
+    <section id="process" className={`section proc${entered ? " is-in" : ""}`} aria-labelledby="process-title">
       <div className="proc__atmosphere" aria-hidden="true" />
+      <div className="proc__glow" aria-hidden="true" />
       <div className="wrap">
         <header className="shead proc__head">
           <Reveal className="shead__label">
@@ -60,28 +71,96 @@ export default function Process({ index = "05", title: titleProp }) {
           </Reveal>
         </header>
 
-        <ol className="proc__rail" ref={ref}>
-          <span className="proc__line" aria-hidden="true">
-            <span />
-          </span>
-          {PROCESS.map((s) => (
-            <li key={s.id} className="proc__step">
-              <span className="proc__node" aria-hidden="true">
-                <span className="proc__num">{s.num}</span>
-              </span>
-              <div className="proc__body">
-                <h3 className="proc__title">{s.title}</h3>
-                <p className="proc__verb">{s.verb}</p>
-                <p className="proc__text">{s.text}</p>
-                <ul className="proc__out" aria-label={`${s.title} outputs`}>
-                  {(s.outputs || []).map((o) => (
+        <div
+          className="proc__stage"
+          ref={stage}
+          style={{ "--p": progress, "--i": active }}
+        >
+          <div
+            className="proc__index"
+            role="tablist"
+            aria-label="Delivery process"
+            aria-orientation="vertical"
+            onKeyDown={onKey}
+          >
+            <span className="proc__track" aria-hidden="true">
+              <span />
+            </span>
+            {steps.map((s, i) => {
+              const on = i === active;
+              const done = i < active;
+              return (
+                <button
+                  key={s.id}
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${uid}-t${i}`}
+                  aria-selected={on}
+                  aria-controls={`${uid}-panel`}
+                  tabIndex={on ? 0 : -1}
+                  className={`proc__tab${on ? " is-active" : ""}${done ? " is-done" : ""}`}
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => {
+                    if (
+                      !prefersReducedMotion() &&
+                      window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
+                    ) {
+                      setActive(i);
+                    }
+                  }}
+                >
+                  <span className="proc__dot" aria-hidden="true">
+                    {s.num || String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="proc__tab-copy">
+                    <span className="proc__tab-title">{s.title}</span>
+                    <span className="proc__tab-verb">{s.verb}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className="proc__panel"
+            role="tabpanel"
+            id={`${uid}-panel`}
+            aria-labelledby={`${uid}-t${active}`}
+            key={step.id}
+          >
+            <span className="proc__watermark" aria-hidden="true">
+              {step.num || String(active + 1).padStart(2, "0")}
+            </span>
+            <div className="proc__panel-inner">
+              <p className="proc__kicker">
+                Step {step.num || String(active + 1).padStart(2, "0")}
+                <span aria-hidden="true"> · </span>
+                {steps.length} total
+              </p>
+              <h3 className="proc__title">{step.title}</h3>
+              <p className="proc__verb">{step.verb}</p>
+              <p className="proc__text">{step.text}</p>
+              {(step.outputs || []).length > 0 && (
+                <ul className="proc__out" aria-label={`${step.title} outputs`}>
+                  {step.outputs.map((o) => (
                     <li key={o}>{o}</li>
                   ))}
                 </ul>
+              )}
+              <div className="proc__meta" aria-hidden="true">
+                <span className="proc__meta-bar">
+                  <span style={{ width: `${((active + 1) / steps.length) * 100}%` }} />
+                </span>
+                <span className="proc__meta-count">
+                  {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+                </span>
               </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

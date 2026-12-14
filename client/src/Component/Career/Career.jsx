@@ -10,7 +10,6 @@ import { byId } from "../../data/work";
 import { useCmsCareers, useCmsSite } from "../../data/cms";
 import JobCard from "./JobCard";
 import ApplicationForm from "./ApplicationForm";
-import ServicesOverview from "../../screens/Services/ServicesOverview";
 import "./career.css";
 
 const DESCRIPTION =
@@ -87,7 +86,6 @@ export default function Career() {
     <main id="main" className="crx">
       <Hero hasOpenings={hasOpenings} />
       <WhySection />
-      <ServicesOverview />
       <LifeSection />
       <Openings openings={openings} loading={loading} hasOpenings={hasOpenings} onApply={applyFor} />
       <ApplySection formRef={formRef} openings={openings} />
@@ -257,7 +255,7 @@ function LifeSection() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="03">Life at AiMantra</Eyebrow>
+            <Eyebrow index="02">Life at AiMantra</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-life-title" className="t-h2">
@@ -352,7 +350,7 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="04">Opportunities</Eyebrow>
+            <Eyebrow index="03">Opportunities</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-open-title" className="t-h2">
@@ -425,7 +423,7 @@ function ApplySection({ formRef, openings }) {
       <div className="wrap crx-apply__grid">
         <div className="crx-apply__side">
           <Reveal>
-            <Eyebrow index="05">General application</Eyebrow>
+            <Eyebrow index="04">General application</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
             <h2 id="crx-apply-title" className="t-h2">

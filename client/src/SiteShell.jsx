@@ -10,6 +10,7 @@ import { ThemeProvider } from "./theme/ThemeContext";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
+const ServicesPage = lazy(() => import("./screens/Services/ServicesPage"));
 const ProjectsPage = lazy(() => import("./screens/Projects/ProjectsPage"));
 const ProjectDetail = lazy(() => import("./screens/Projects/ProjectDetail"));
 const Career       = lazy(() => import("./Component/Career/Career"));
@@ -76,7 +77,7 @@ function Shell() {
           <Routes>
             <Route path="/"             element={<Landing />} />
             <Route path="/about"        element={<AboutPage />} />
-            <Route path="/services"     element={<Navigate to="/career#services" replace />} />
+            <Route path="/services"     element={<ServicesPage />} />
             <Route path="/projects"     element={<ProjectsPage />} />
             <Route path="/projects/hrms" element={<ProjectDetail id="hrms" />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />

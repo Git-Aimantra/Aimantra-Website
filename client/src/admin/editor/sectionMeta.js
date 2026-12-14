@@ -17,17 +17,27 @@ const META = {
   site: {
     label: "Site & contact details",
     group: "Site-wide",
-    description: "Company name, tagline, email, phone, address, office hours and social links (footer, contact page, founder).",
+    description:
+      "Email, phone and address shown as chips in the footer (and used on the contact page). Also company name, tagline, hours and social links.",
+    notes:
+      "Edit Email, Phone and Address here — they are not under Footer. Leave a field empty to hide that chip on the site.",
     fields: {
-      mapsUrl: { label: "Google Maps link", type: "url" },
-      email: { type: "email" },
+      name: { label: "Company name" },
+      tagline: { label: "Tagline" },
+      email: { label: "Email (footer chip)", type: "email" },
+      phone: { label: "Phone (footer chip)", hint: "Shown as-is; use a format like +91 98765 43210." },
+      address: { label: "Address (footer chip)" },
+      mapsUrl: { label: "Google Maps link", type: "url", hint: "Makes the address chip open Maps." },
+      hours: { label: "Office hours" },
       "social.*": { type: "url", hint: "Full https:// link. Leave empty to hide the icon." },
     },
   },
   footer: {
     label: "Footer",
     group: "Site-wide",
-    description: "Footer link groups, legal links and the 'Start a project' call to action.",
+    description:
+      "Footer link groups, legal links and the 'Start a project' call to action. Email, phone and address chips are edited under Site & contact details.",
+    notes: "To change the email / phone / location chips, open Content → Site & contact details.",
     fields: { "groups[].links[].to": { label: "Link (path such as /about or /#services)" }, "legal[].to": { label: "Link" } },
     templates: { "groups[].links": { label: "", to: "/" }, legal: { label: "", to: "/" } },
   },
@@ -53,7 +63,7 @@ const META = {
   servicesOverview: {
     label: "What we do (service cards)",
     group: "Projects & careers",
-    description: "Heading and the four service cards on the Career page (/career#services).",
+    description: "Heading and the four service cards on the homepage (#services).",
     fields: {
       "cards[].key": { label: "Illustration", type: "select", options: [["web", "Website"], ["apps", "Web application"], ["mobile", "Mobile app"], ["software", "Custom software"]] },
       "cards[].card": { label: "Card text", type: "textarea" },

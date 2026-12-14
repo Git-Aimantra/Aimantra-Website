@@ -7,9 +7,9 @@ import "./services.css";
 
 /*
  * "Four services. One team accountable for all of it." overview cards.
- * Lives on the Careers page; /career#services and /services redirect here.
+ * Lives on the homepage as section 03; cards deep-link to /services#sv-*.
  */
-export default function ServicesOverview({ index = "02" }) {
+export default function ServicesOverview({ index = "03" }) {
   const content = useSection("servicesOverview");
   const cards = content.cards || [];
   return (
@@ -32,7 +32,7 @@ export default function ServicesOverview({ index = "02" }) {
         <ul className="svx-cards">
           {cards.map((s, i) => (
             <Reveal as="li" key={s.id} delay={i} className="svx-card-wrap">
-              <Link className="svx-card" to="/#services-explorer" data-k={s.key} aria-labelledby={`${s.id}-card`}>
+              <Link className="svx-card" to={`/services#${s.id}`} data-k={s.key} aria-labelledby={`${s.id}-card`}>
                 <span className="svx-card__top">
                   <span className="svx-card__num">{s.num}</span>
                   <span className="svx-card__go" aria-hidden="true">

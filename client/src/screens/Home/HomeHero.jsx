@@ -35,21 +35,37 @@ function HeroReel() {
     }
     const v = video.current;
     if (!v) return undefined;
+    let visible = true;
+    const tryPlay = () => {
+      if (!visible || document.hidden) return;
+      v.muted = true;
+      const q = v.play?.();
+      if (q && q.catch) q.catch(() => {});
+    };
     const onEnded = () => setClip((i) => (i + 1) % REEL_PLAYLIST.length);
+    const onPause = () => {
+      if (!visible || document.hidden) return;
+      window.setTimeout(tryPlay, 40);
+    };
     v.addEventListener("ended", onEnded);
-    const p = v.play?.();
-    if (p && p.catch) p.catch(() => {});
+    v.addEventListener("pause", onPause);
+    v.addEventListener("canplay", tryPlay);
+    tryPlay();
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        const q = v.play?.();
-        if (q && q.catch) q.catch(() => {});
-      } else if (!v.paused) {
-        v.pause();
-      }
-    });
+      visible = !!e.isIntersecting;
+      if (visible) tryPlay();
+      else if (!v.paused) v.pause();
+    }, { rootMargin: "280px 0px", threshold: 0.01 });
     io.observe(v);
+    const onVis = () => {
+      if (!document.hidden) tryPlay();
+    };
+    document.addEventListener("visibilitychange", onVis);
     return () => {
       v.removeEventListener("ended", onEnded);
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("canplay", tryPlay);
+      document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
     };
   }, [active.src, active.holdMs, clip]);
@@ -78,6 +94,7 @@ function HeroReel() {
             playsInline
             autoPlay
             preload="auto"
+            loop={REEL_PLAYLIST.length < 2}
             aria-label="Showreel recorded from the live AyurMuni and Consult AI websites"
           />
         )}

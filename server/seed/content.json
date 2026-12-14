@@ -19,10 +19,10 @@
     "hero": {
       "liveLabel": "Live in production",
       "film": {
-        "webm": "/media/spark-hero-1080.webm",
-        "mp4": "/media/spark-hero-1080.mp4",
-        "webmSmall": "/media/spark-hero-720.webm",
-        "mp4Small": "/media/spark-hero-720.mp4",
+        "webm": "",
+        "mp4": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmSmall": "",
+        "mp4Small": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
         "posterAvif": "/media/spark-hero-poster.avif",
         "poster": "/media/spark-hero-poster.webp",
         "posterJpg": "/media/spark-hero-poster.jpg",
@@ -695,92 +695,42 @@
         {
           "label": "Company",
           "links": [
-            {
-              "label": "About Us",
-              "to": "/about"
-            },
-            {
-              "label": "Services",
-              "to": "/career#services"
-            },
-            {
-              "label": "Projects",
-              "to": "/projects"
-            },
-            {
-              "label": "Career",
-              "to": "/career"
-            },
-            {
-              "label": "Contact",
-              "to": "/contact"
-            }
+            { "label": "About", "to": "/about" },
+            { "label": "Services", "to": "/services" },
+            { "label": "Projects", "to": "/projects" },
+            { "label": "Career", "to": "/career" },
+            { "label": "Contact", "to": "/contact" }
           ]
         },
         {
           "label": "Services",
           "links": [
-            {
-              "label": "Website Development",
-              "to": "/career#services"
-            },
-            {
-              "label": "Web Applications",
-              "to": "/career#services"
-            },
-            {
-              "label": "Mobile Apps",
-              "to": "/career#services"
-            },
-            {
-              "label": "Custom Software",
-              "to": "/career#services"
-            }
+            { "label": "Website Development", "to": "/services#sv-web" },
+            { "label": "Web Applications", "to": "/services#sv-apps" },
+            { "label": "Mobile Apps", "to": "/services#sv-mobile" },
+            { "label": "Custom Software", "to": "/services#sv-software" }
           ]
         },
         {
           "label": "Work",
           "links": [
-            {
-              "label": "AyurMuni",
-              "to": "/projects#ayurmuni"
-            },
-            {
-              "label": "Consult AI",
-              "to": "/projects#consultai"
-            },
-            {
-              "label": "CIPL HRMS",
-              "to": "/projects/hrms"
-            },
-            {
-              "label": "BD Portal",
-              "to": "/projects#bd"
-            },
-            {
-              "label": "DPR Portal",
-              "to": "/projects#dpr"
-            }
+            { "label": "AyurMuni", "to": "/projects/ayurmuni" },
+            { "label": "Consult AI", "to": "/projects/consultai" },
+            { "label": "CIPL HRMS", "to": "/projects/hrms" },
+            { "label": "BD Portal", "to": "/projects/bd" },
+            { "label": "DPR Portal", "to": "/projects/dpr" }
           ]
         }
       ],
       "legal": [
-        {
-          "label": "Privacy Policy",
-          "to": "/privacy"
-        },
-        {
-          "label": "Terms of Service",
-          "to": "/terms"
-        },
-        {
-          "label": "Cookie Policy",
-          "to": "/cookies"
-        }
+        { "label": "Privacy", "to": "/privacy" },
+        { "label": "Terms", "to": "/terms" },
+        { "label": "Cookies", "to": "/cookies" }
       ],
       "ctaTitle": "Start a project",
       "ctaText": "Bring us the problem. We'll bring the software.",
-      "ctaButton": "Get a free proposal"
+      "ctaButton": "Get a free proposal",
+      "studioLine": "Software studio in Gurugram — websites, apps and custom systems that ship."
     },
     "principles": {
       "items": [

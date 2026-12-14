@@ -43,7 +43,7 @@ function Visual({ s, byId }) {
         url={s.url}
         src={art.src}
         srcSet={hasSmall(art.src) ? `${pub(small(art.src))} 640w, ${pub(art.src)} 1200w` : undefined}
-        sizes={hasSmall(art.src) ? "(max-width: 960px) calc(100vw - 48px), 56vw" : undefined}
+        sizes={hasSmall(art.src) ? "(max-width: 960px) min(360px, calc(100vw - 48px)), 440px" : undefined}
         alt={art.alt}
         className="svx__art"
       />

@@ -158,9 +158,9 @@ html[data-theme="dark"] .pj-hero {
 }
 .pj-stage__phone {
   position: absolute;
-  right: 0;
-  bottom: -8%;
-  width: clamp(120px, 17%, 220px);
+  right: 1%;
+  bottom: -2%;
+  width: clamp(120px, 24%, 196px);
 }
 .pj-live {
   position: relative;
@@ -273,10 +273,9 @@ html[data-theme="dark"] .pj-hero {
 }
 .pj-split__phone {
   position: absolute;
-  right: -4%;
-  bottom: -10%;
-  width: clamp(104px, 24%, 180px);
-  z-index: 2;
+  right: 0;
+  bottom: -2%;
+  width: clamp(112px, 28%, 176px);
 }
 .pj-split__side {
   display: grid;
@@ -344,13 +343,17 @@ html[data-theme="dark"] .pj-hero {
 }
 .pj-portal__phone {
   position: absolute;
-  left: -6%;
-  bottom: -6%;
-  width: clamp(96px, 20%, 170px);
+  left: -2%;
+  bottom: -2%;
+  width: clamp(108px, 26%, 168px);
 }
 .is-flip .pj-portal__phone {
   left: auto;
-  right: -4%;
+  right: 0;
+}
+.is-flip .pj-portal__phone .phone {
+  transform: rotate(6deg);
+  transform-origin: 40% 100%;
 }
 .pj-portal__caption {
   margin-top: 28px;
