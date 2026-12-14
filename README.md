@@ -95,7 +95,7 @@ All server variables are documented in [server/.env.example](server/.env.example
 | `STORAGE_DRIVER` and its keys | `local` | `supabase` or `cloudinary` |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | Only to create the account | Not needed |
 
-The React app needs no variables: it calls `/api` on the same domain. If an old `REACT_APP_API_BASE_URL` or `REACT_APP_CONTACT_ENDPOINT` (Django URLs) is still set on Vercel, delete it.
+The React app needs no variables: it calls `/api` on the same domain. If an old `REACT_APP_API_BASE_URL` or `REACT_APP_CONTACT_ENDPOINT` pointing at a removed `/mantra` backend is still set on Vercel, delete it.
 
 ## Deploying on Vercel
 

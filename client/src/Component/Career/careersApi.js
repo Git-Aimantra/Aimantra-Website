@@ -1,8 +1,8 @@
 import axios from "axios";
-import { API_BASE_URL } from "../../axios";
+import { ENDPOINTS } from "../../axios";
 
-/** POST /mantra/careers/apply/ (see server/API.md). Override with REACT_APP_CAREERS_ENDPOINT. */
-export const CAREERS_ENDPOINT = process.env.REACT_APP_CAREERS_ENDPOINT || `${API_BASE_URL}/careers/apply/`;
+/** POST /api/careers/apply (server/src/routes/public.js). Override with REACT_APP_CAREERS_ENDPOINT. */
+export const CAREERS_ENDPOINT = ENDPOINTS.careersApply;
 
 export class CareerApplyError extends Error {
   constructor(kind, message, fields = {}) {

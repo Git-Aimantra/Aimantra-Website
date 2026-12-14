@@ -145,7 +145,7 @@ const META = {
       "openings[].type": { label: "Type (e.g. Full-time · Hybrid)" },
     },
     templates: {
-      openings: { id: "", title: "", department: "", experience: "", type: "", location: "", salary: "", description: "" },
+      openings: { id: "", title: "", department: "", experience: "", type: "", location: "", description: "" },
     },
   },
   contact: {

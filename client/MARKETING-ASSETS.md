@@ -234,7 +234,7 @@ Media alone is not enough. Admin / data also need:
 | project page chapters | Challenge / approach / solution (Projects detail) — factual only |
 
 **Admin → Projects** edits: desktop, mobile, reel, poster, alt, mobileAlt + text fields.  
-Multi-screen arrays (`screens`), workflow, and ratios may need Django admin / engineering for full fidelity.
+Multi-screen arrays (`screens`), workflow, and ratios may need Admin → Content → Projects / engineering for full fidelity.
 
 ---
 

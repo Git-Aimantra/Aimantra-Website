@@ -1,7 +1,6 @@
 /**
  * CMS hooks used across the site. They all read the one content store
- * (data/content.js: GET /api/content, falling back to the bundled data files).
- * The hook names and return shapes are unchanged from the earlier Django version.
+ * (GET /api/content), falling back to the bundled defaults when the API is down.
  */
 import { DEFAULT_SECTIONS, useContent, useSection } from "./content";
 import { byId as STATIC_BY_ID } from "./work";
