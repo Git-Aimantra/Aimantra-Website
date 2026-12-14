@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
+import { useSection } from "../../data/content";
+import { HERO } from "../../data/sections";
 
 /**
  * Full-bleed cinematic background for the home hero.
@@ -14,17 +16,8 @@ import { prefersReducedMotion } from "../../ui/observe";
  * - The film fades in from the poster once it can play, and pauses when it is
  *   off-screen or the tab is hidden.
  */
-const FILM = {
-  webm: "/media/spark-hero-1080.webm",
-  mp4: "/media/spark-hero-1080.mp4",
-  webmSmall: "/media/spark-hero-720.webm",
-  mp4Small: "/media/spark-hero-720.mp4",
-  posterAvif: "/media/spark-hero-poster.avif",
-  poster: "/media/spark-hero-poster.webp",
-  posterJpg: "/media/spark-hero-poster.jpg",
-  posterSmall: "/media/spark-hero-poster-960.webp",
-  posterSmallJpg: "/media/spark-hero-poster-960.jpg",
-};
+/* Film sources and posters: Admin -> Content -> Hero (defaults in data/sections.js). */
+const FALLBACK_FILM = HERO.film;
 
 // const FILM = {
 //   webm: "",
@@ -39,21 +32,20 @@ const FILM = {
 // };
 
 
-const HAS_POSTER = Boolean(
-  FILM.posterAvif || FILM.poster || FILM.posterJpg || FILM.posterSmall || FILM.posterSmallJpg
-);
+const hasPoster = (film) =>
+  Boolean(film.posterAvif || film.poster || film.posterJpg || film.posterSmall || film.posterSmallJpg);
 
 function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
 }
 
-function wantsStill() {
+function wantsStill(film) {
   if (typeof window === "undefined") return false;
   if (prefersReducedMotion()) return true;
   const c = connection();
   if (c?.saveData) return true;
   if (/(^|-)(2g|3g)$/.test(c?.effectiveType || "")) return true;
-  if (HAS_POSTER && !window.matchMedia?.("(min-width: 768px)").matches) return true;
+  if (hasPoster(film) && !window.matchMedia?.("(min-width: 768px)").matches) return true;
   return false;
 }
 
@@ -64,8 +56,9 @@ function wantsSmall() {
 }
 
 export default function HeroFilm() {
+  const FILM = { ...FALLBACK_FILM, ...(useSection("hero").film || {}) };
   const video = useRef(null);
-  const [still] = useState(wantsStill);
+  const [still] = useState(() => wantsStill(FILM));
   const [small] = useState(wantsSmall);
   const [ready, setReady] = useState(false);
 
@@ -131,7 +124,7 @@ export default function HeroFilm() {
   return (
     <div className="film" aria-hidden="true">
       <div className="film__media">
-        {HAS_POSTER && (
+        {hasPoster(FILM) && (
           <picture>
             {FILM.posterSmall && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmall)} type="image/webp" />}
             {FILM.posterSmallJpg && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmallJpg)} type="image/jpeg" />}

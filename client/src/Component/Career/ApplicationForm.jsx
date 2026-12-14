@@ -1,7 +1,8 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import { SITE } from "../../config";
 import { Arrow } from "../../ui/kit";
-import { EXPERIENCE_OPTIONS, POSITION_OPTIONS } from "../../data/careers";
+import { EXPERIENCE_OPTIONS as DEFAULT_EXPERIENCE, POSITION_OPTIONS as DEFAULT_POSITIONS } from "../../data/careers";
+import { useSection } from "../../data/content";
 import { RESUME_EXTENSIONS, RESUME_MAX_BYTES, submitCareerApplication } from "./careersApi";
 
 const EMPTY = {
@@ -111,6 +112,9 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
   const alertRef = useRef(null);
   const successRef = useRef(null);
 
+  const careers = useSection("careers");
+  const POSITION_OPTIONS = careers.positionOptions || DEFAULT_POSITIONS;
+  const EXPERIENCE_OPTIONS = careers.experienceOptions || DEFAULT_EXPERIENCE;
   const allPositions = [...positions.filter((p) => !POSITION_OPTIONS.includes(p)), ...POSITION_OPTIONS];
 
   useImperativeHandle(ref, () => ({

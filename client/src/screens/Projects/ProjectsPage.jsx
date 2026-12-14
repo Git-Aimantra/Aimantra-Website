@@ -264,9 +264,18 @@ function CompactCase({ p, n }) {
           </Reveal>
           <div className="pjx-compact__media">
             <Reveal mask className="pjx-compact__desk">
-              <MediaLink p={p} className="zoom">
-                <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
-              </MediaLink>
+              {p.screens?.length ? (
+                <ScreenSwitcher
+                  url={p.host}
+                  screens={p.screens}
+                  ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+                  label={`${p.name} screens`}
+                />
+              ) : (
+                <MediaLink p={p} className="zoom">
+                  <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
+                </MediaLink>
+              )}
             </Reveal>
             {p.phone && (
               <Reveal delay={2} className="pjx-compact__phone">

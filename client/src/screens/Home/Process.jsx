@@ -2,12 +2,14 @@ import { useEffect, useRef } from "react";
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { prefersReducedMotion } from "../../ui/observe";
-import { useCmsBlock } from "../../data/cms";
+import { useCmsBlock, useSection } from "../../data/cms";
 
 /** Five steps on a rail that fills as the visitor reads down the section. */
-export default function Process({ index = "05", title = "From first conversation to working software." }) {
+export default function Process({ index = "05", title: titleProp }) {
   const ref = useRef(null);
   const { data: PROCESS } = useCmsBlock("process");
+  const head = useSection("process");
+  const title = titleProp || head.title;
 
   useEffect(() => {
     const el = ref.current;
@@ -46,7 +48,7 @@ export default function Process({ index = "05", title = "From first conversation
       <div className="wrap">
         <header className="shead proc__head">
           <Reveal className="shead__label">
-            <Eyebrow index={index}>Process</Eyebrow>
+            <Eyebrow index={index}>{head.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="process-title" className="t-h2 proc__headline">
@@ -54,7 +56,7 @@ export default function Process({ index = "05", title = "From first conversation
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>Five steps, each with something you can see and sign off before we move on.</p>
+            <p>{head.aside}</p>
           </Reveal>
         </header>
 

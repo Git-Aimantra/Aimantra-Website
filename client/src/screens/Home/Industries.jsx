@@ -1,6 +1,7 @@
 import Reveal from "../../ui/Reveal";
+import { useSection } from "../../data/content";
 
-/* Homepage "05 / Industries" section, matching the homepage redesign mock-up. */
+/* Homepage "04 / Industries" section, matching the homepage redesign mock-up. */
 const ICONS = {
   health: (
     <>
@@ -25,36 +26,11 @@ const ICONS = {
   sme: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
 };
 
-const CARDS = [
-  {
-    id: "health",
-    title: "Healthcare & Wellness",
-    text: "An integrated Ayurvedic marketplace, teleconsultation and personalised care plans.",
-    chips: ["Live: AyurMuni"],
-  },
-  {
-    id: "infra",
-    title: "Infrastructure & Civil Engineering",
-    text: "Tender intelligence, bid management and project reporting for railways, highways and ropeways.",
-    chips: ["Consult AI", "BD Portal", "DPR Portal"],
-  },
-  {
-    id: "hr",
-    title: "HR & Workforce",
-    text: "Attendance, leave, payroll and employee records for growing teams.",
-    chips: ["Live: CIPL HRMS"],
-  },
-  {
-    id: "sme",
-    title: "Growing Businesses & SMEs",
-    text: "Websites, apps and custom tools that grow with you.",
-    chips: ["[Add an example]"],
-    placeholder: true,
-    wide: true,
-  },
-];
+/* Heading, intro and cards: Admin -> Content -> Industries (defaults in data/sections.js). */
 
-export default function Industries({ index = "05" }) {
+export default function Industries({ index = "04" }) {
+  const content = useSection("industries");
+  const CARDS = content.cards || [];
   return (
     <section id="industries" className="section indw" aria-labelledby="industries-title">
       <div className="wrap">
@@ -64,13 +40,13 @@ export default function Industries({ index = "05" }) {
           <span className="indw__slash" aria-hidden="true">
             /
           </span>
-          <span>Industries</span>
+          <span>{content.eyebrow}</span>
         </Reveal>
         <Reveal delay={1} as="h2" id="industries-title" className="t-h2 indw__title">
-          Industries <span className="indw__accent">We Serve</span>
+          {content.titleLead} <span className="indw__accent">{content.titleAccent}</span>
         </Reveal>
         <Reveal delay={2} as="p" className="indw__intro">
-          Deep domain experience in sectors where software has to work on project sites, in clinics and across large teams.
+          {content.intro}
         </Reveal>
 
         <ul className="indw__grid">
@@ -88,7 +64,7 @@ export default function Industries({ index = "05" }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                {ICONS[card.id]}
+                {ICONS[card.icon] || ICONS[card.id] || ICONS.sme}
               </svg>
               <h3 className="indw__name">{card.title}</h3>
               <p className="indw__text">{card.text}</p>

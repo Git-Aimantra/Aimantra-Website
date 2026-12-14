@@ -1,0 +1,93 @@
+/**
+ * Site content store. One request (GET {API}/content, cached at the edge) fills
+ * every section; until it answers, or if it never does, the site renders the
+ * bundled defaults (data/defaults.js), so it never breaks. The last good response
+ * is kept in localStorage so repeat visits paint CMS content straight away.
+ */
+import { useSyncExternalStore } from "react";
+import axios from "axios";
+import { API_BASE_URL } from "../axios";
+import { DEFAULT_SECTIONS } from "./defaults";
+
+const CACHE_KEY = "am_content_v1";
+const IS_TEST = process.env.NODE_ENV === "test";
+
+function isObj(v) {
+  return v && typeof v === "object" && !Array.isArray(v);
+}
+
+/** Section-level merge: CMS fields win, fields the CMS doesn't have fall back to the defaults. */
+function merge(api) {
+  const out = { ...DEFAULT_SECTIONS };
+  if (!isObj(api)) return out;
+  Object.keys(DEFAULT_SECTIONS).forEach((k) => {
+    if (isObj(api[k])) out[k] = { ...DEFAULT_SECTIONS[k], ...api[k] };
+  });
+  return out;
+}
+
+function readCache() {
+  if (IS_TEST || typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+const cached = readCache();
+let snapshot = {
+  sections: cached ? merge(cached) : DEFAULT_SECTIONS,
+  fromApi: Boolean(cached),
+  settled: IS_TEST,
+};
+const listeners = new Set();
+let started = false;
+
+function emit(next) {
+  snapshot = next;
+  listeners.forEach((l) => l());
+}
+
+export function loadContent() {
+  if (started || IS_TEST || typeof window === "undefined") return;
+  started = true;
+  axios
+    .get(API_BASE_URL + "/content", { timeout: 8000, headers: { Accept: "application/json" } })
+    .then(({ data }) => {
+      const sections = data && data.sections;
+      if (isObj(sections) && Object.keys(sections).length) {
+        emit({ sections: merge(sections), fromApi: true, settled: true });
+        try {
+          window.localStorage.setItem(CACHE_KEY, JSON.stringify(sections));
+        } catch {
+          /* storage full or unavailable */
+        }
+      } else {
+        emit({ ...snapshot, settled: true });
+      }
+    })
+    .catch(() => emit({ ...snapshot, settled: true }));
+}
+
+function subscribe(listener) {
+  listeners.add(listener);
+  loadContent();
+  return () => listeners.delete(listener);
+}
+
+const getSnapshot = () => snapshot;
+
+/** { sections, fromApi, settled } */
+export function useContent() {
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/** One section's content (always an object; defaults fill any gap). */
+export function useSection(key) {
+  const { sections } = useContent();
+  return sections[key] || DEFAULT_SECTIONS[key] || {};
+}
+
+export { DEFAULT_SECTIONS };

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
 import { BrowserFrame, pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
-import { useCmsProjectMap } from "../../data/cms";
+import { useCmsProjectMap, useSection } from "../../data/cms";
 import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
@@ -88,6 +88,7 @@ function HeroReel() {
 
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
+  const heroContent = useSection("hero");
   const stage = useRef(null);
   const hero = useRef(null);
 
@@ -132,7 +133,7 @@ export default function HomeHero() {
         <div className="hero__foot hero-in" style={{ "--i": 6 }}>
           <div className="wrap hero__foot-in">
             <p className="hero__foot-label">
-              <span className="chip chip--live">Live in production</span>
+              <span className="chip chip--live">{heroContent.liveLabel}</span>
             </p>
             <ul className="hero__proof">
               {PROJECTS.map((p) => (

@@ -279,7 +279,7 @@ function WorkIndex() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="04">Proof, not promises</Eyebrow>
+            <Eyebrow index="02">Proof, not promises</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="ab-index-title" className="t-h2">

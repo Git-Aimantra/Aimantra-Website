@@ -1,51 +1,18 @@
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Link } from "../../navigation";
-import { useCmsSite } from "../../data/cms";
+import { useCmsSite, useSection } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
 import "./footer.css";
 
-const GROUPS = [
-  {
-    label: "Company",
-    links: [
-      { label: "About Us", to: "/about" },
-      { label: "Services", to: "/#services" },
-      { label: "Projects", to: "/projects" },
-      { label: "Career", to: "/career" },
-      { label: "Contact", to: "/contact" },
-    ],
-  },
-  {
-    label: "Services",
-    links: [
-      { label: "Website Development", to: "/#services" },
-      { label: "Web Applications", to: "/#services" },
-      { label: "Mobile Apps", to: "/#services" },
-      { label: "Custom Software", to: "/#services" },
-    ],
-  },
-  {
-    label: "Work",
-    links: [
-      { label: "AyurMuni", to: "/projects#ayurmuni" },
-      { label: "Consult AI", to: "/projects#consultai" },
-      { label: "CIPL HRMS", to: "/projects/hrms" },
-      { label: "BD Portal", to: "/projects#bd" },
-      { label: "DPR Portal", to: "/projects#dpr" },
-    ],
-  },
-];
-
-const LEGAL = [
-  { label: "Privacy Policy", to: "/privacy" },
-  { label: "Terms of Service", to: "/terms" },
-  { label: "Cookie Policy", to: "/cookies" },
-];
+/* Link groups, legal links and the call to action: Admin -> Content -> Footer (defaults in data/sections.js). */
 
 const pub = process.env.PUBLIC_URL || "";
 
 export default function Footer() {
   const site = useCmsSite();
+  const content = useSection("footer");
+  const GROUPS = content.groups || [];
+  const LEGAL = content.legal || [];
   const SOCIAL = site.social || {};
   const SOCIALS = [
     { Icon: Linkedin, href: SOCIAL.linkedin, label: "LinkedIn" },
@@ -74,8 +41,8 @@ export default function Footer() {
             <nav key={group.label} aria-label={group.label}>
               <h2 className="footer__h">{group.label}</h2>
               <ul>
-                {group.links.map((l) => (
-                  <li key={l.label}>
+                {(group.links || []).map((l) => (
+                  <li key={l.label + l.to}>
                     <Link className="ulink" to={l.to}>{l.label}</Link>
                   </li>
                 ))}
@@ -83,10 +50,10 @@ export default function Footer() {
             </nav>
           ))}
           <div className="footer__cta">
-            <h2 className="footer__h">Start a project</h2>
-            <p>Bring us the problem. We'll bring the software.</p>
+            <h2 className="footer__h">{content.ctaTitle}</h2>
+            <p>{content.ctaText}</p>
             <Link className="btn btn--sm" to="/contact">
-              Get a free proposal <Arrow size={15} />
+              {content.ctaButton} <Arrow size={15} />
             </Link>
           </div>
         </div>

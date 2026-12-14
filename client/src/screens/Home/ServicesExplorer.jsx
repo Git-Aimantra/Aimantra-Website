@@ -3,7 +3,7 @@ import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
-import { useCmsProjectMap, useCmsServices } from "../../data/cms";
+import { useCmsProjectMap, useCmsServices, useSection } from "../../data/cms";
 
 /*
  * Illustration shown in the browser-frame preview for each service
@@ -29,19 +29,21 @@ const PREVIEW_ART = {
 };
 
 const small = (src) => src.replace(/\.webp$/, "-640.webp");
+/* The built-in illustrations ship with a -640 copy; uploaded images don't. */
+const hasSmall = (src) => Object.values(PREVIEW_ART).some((a) => a.src === src);
 
 function Visual({ s, byId }) {
   const proof = byId[s.proof];
   const proofName = proof?.name || s.title;
-  const art = PREVIEW_ART[s.id];
+  const art = s.previewImage ? { src: s.previewImage, alt: s.previewAlt || s.title } : PREVIEW_ART[s.id];
   if (art) {
     // Keep the browser frame and the URL bar exactly as before; only the picture changes.
     return (
       <BrowserFrame
         url={s.url}
         src={art.src}
-        srcSet={`${pub(small(art.src))} 640w, ${pub(art.src)} 1200w`}
-        sizes="(max-width: 960px) calc(100vw - 48px), 56vw"
+        srcSet={hasSmall(art.src) ? `${pub(small(art.src))} 640w, ${pub(art.src)} 1200w` : undefined}
+        sizes={hasSmall(art.src) ? "(max-width: 960px) calc(100vw - 48px), 56vw" : undefined}
         alt={art.alt}
         className="svx__art"
       />
@@ -63,6 +65,7 @@ function Visual({ s, byId }) {
 export default function ServicesExplorer({ index = "03", headingId = "services-title" }) {
   const { data: SERVICES } = useCmsServices();
   const { byId } = useCmsProjectMap();
+  const head = useSection("services");
   const [active, setActive] = useState(0);
   const listRef = useRef(null);
   const previewRef = useRef(null);
@@ -101,15 +104,15 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
       <div className="wrap svx__wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index={index}>Services</Eyebrow>
+            <Eyebrow index={index}>{head.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id={headingId} className="t-h2">
-              Four ways we move a business forward.
+              {head.title}
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>Each one is something we already run in production. Choose a service to see where it lives.</p>
+            <p>{head.aside}</p>
           </Reveal>
         </header>
 

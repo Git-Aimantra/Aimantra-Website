@@ -65,10 +65,28 @@ function Spread({ p, index, reverse = false }) {
 function Portal({ p, i }) {
   /* Keep card copy short so three sit cleanly in one row. */
   const blurb = (p.summary || "").split(/(?<=\.)\s/)[0] || p.summary;
+  const screens = p.screens;
   return (
     <article className="portal" aria-labelledby={`portal-${p.id}`}>
       <Reveal mask delay={i} className="portal__media zoom">
-        <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light position={p.cropped ? "center" : "top center"} />
+        {screens?.length ? (
+          <ScreenSwitcher
+            url={p.host}
+            screens={screens}
+            ratio={p.screensRatio || "2.2 / 1"}
+            label={`${p.name} screens`}
+          />
+        ) : (
+          <BrowserFrame
+            url={p.host}
+            src={p.desktop}
+            alt={p.alt}
+            light
+            position="top center"
+            /* Shared wide frame so the three cards align; contain keeps dashboards uncropped. */
+            ratio="2.2 / 1"
+          />
+        )}
       </Reveal>
       <Reveal delay={i + 1} className="portal__body">
         <p className="portal__kind">{p.sector}</p>

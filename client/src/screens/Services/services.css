@@ -294,7 +294,7 @@ html[data-theme="dark"] .svx-tag {
 /* ---------- B. Overview cards ---------- */
 .svx-overview {
   background: var(--paper);
-  /* Moved to the homepage, outside main.svx: keep the fixed-nav offset for /#services. */
+  /* On Careers: keep the fixed-nav offset for /career#services. */
   scroll-margin-top: calc(var(--nav-h) - 8px);
 }
 .svx-cards {

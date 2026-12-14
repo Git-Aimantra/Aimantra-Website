@@ -1,37 +1,16 @@
 import { useState } from "react";
 import Reveal from "../../ui/Reveal";
+import { useSection } from "../../data/content";
 
-/* Homepage "09 / FAQ" section, last on the homepage. Text from the homepage redesign mock-up. */
-const FAQS = [
-  {
-    q: "How much does a website or app cost?",
-    a: "It depends on scope. [Websites typically start at ₹X and apps at ₹X.] You get a fixed quote in your free proposal.",
-  },
-  {
-    q: "How long does a project take?",
-    a: "[A typical website takes X to Y weeks, and a web or mobile app X to Y months.] You see working software at every stage.",
-  },
-  {
-    q: "Who owns the code?",
-    a: "[You do. Full source code and IP transfer to you on final payment.]",
-  },
-  {
-    q: "Do you provide support after launch?",
-    a: "Yes. Onboarding, support and improvements are part of every engagement. [Add support plan terms.]",
-  },
-  {
-    q: "Do you sign an NDA?",
-    a: "[Yes, before we discuss any project details.]",
-  },
-  {
-    q: "Do you work with clients outside Gurugram?",
-    a: "[Yes, with clients across India and abroad, online and in person.]",
-  },
-];
+/* Homepage "08 / FAQ" section, last on the homepage. */
+/* Heading and questions: Admin -> Content -> FAQ (defaults in data/sections.js). */
 
-export default function Faq({ index = "09" }) {
+export default function Faq({ index = "08" }) {
   // Only one item open at a time; the first is open by default. null = all closed.
   const [open, setOpen] = useState(0);
+  const content = useSection("faq");
+  const FAQS = content.items || [];
+  const lines = content.titleLines || [];
 
   return (
     <section id="faq" className="section faqh" aria-labelledby="faq-title">
@@ -41,14 +20,16 @@ export default function Faq({ index = "09" }) {
             <span className="faqh__rule" aria-hidden="true" />
             <b>{index}</b>
             <span aria-hidden="true">/</span>
-            <span>FAQ</span>
+            <span>{content.eyebrow}</span>
           </Reveal>
           <Reveal delay={1} as="h2" id="faq-title" className="t-h2 faqh__title">
-            Frequently
-            <br />
-            Asked
-            <br />
-            <span className="faqh__accent">Questions</span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {line}
+                <br />
+              </span>
+            ))}
+            <span className="faqh__accent">{content.titleAccent}</span>
           </Reveal>
         </div>
 
