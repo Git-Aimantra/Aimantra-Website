@@ -15,7 +15,7 @@ Hand assets to engineering (or place them under `client/public/` and update path
 | **Factual alt text** | Describe what is on screen (“Tender Dashboard with pipeline stages”), not marketing slogans. |
 | **WebP preferred for stills** | Use `.webp` for product screens; PNG only when the capture needs crisp UI chrome (BD/DPR ultrawide). |
 | **MP4 for product reels** | Site players use `video/mp4` (muted, looping). Always ship a matching poster image. |
-| **Private portals stay private** | CIPL HRMS: public sign-in only. Do not publish internal employee screens. |
+| **Private portals stay private** | Prefer approved product screens only. CIPL HRMS now uses approved dashboard / attendance / tickets captures (not raw employee PII). |
 
 ### How frames crop on the site
 
@@ -123,10 +123,12 @@ Workflow steps shown on site: Discover tenders → Examine specifications → Ev
 
 | Asset | Path | Spec / notes |
 |-------|------|--------------|
-| Desktop | `/work/hrms-desktop.webp` | Public **sign-in only** ~1600×1000 |
+| Dashboard (desktop) | `/work/hrms-dashboard.png` | ~1460×672 — attendance calendar + performance |
+| Attendance | `/work/hrms-attendance.png` | ~1501×672 — My Attendance history |
+| Tickets | `/work/hrms-tickets.png` | ~1489×672 — Raise a Ticket Request |
 | Mobile | `/work/hrms-mobile.webp` | Sign-in on phone |
-| Reel | — | Not used (privacy) |
-| Note | — | project page states internal screens are not shown |
+| Ratio | `1460 / 672` | Shared frame for screen switcher |
+| Reel | — | Not used |
 
 ### 6.4 Business Development Portal
 
@@ -232,7 +234,7 @@ Media alone is not enough. Admin / data also need:
 | project page chapters | Challenge / approach / solution (Projects detail) — factual only |
 
 **Admin → Projects** edits: desktop, mobile, reel, poster, alt, mobileAlt + text fields.  
-Multi-screen arrays (`screens`), workflow, and ratios may need Django admin / engineering for full fidelity.
+Multi-screen arrays (`screens`), workflow, and ratios may need Admin → Content → Projects / engineering for full fidelity.
 
 ---
 

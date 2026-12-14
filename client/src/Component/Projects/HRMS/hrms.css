@@ -30,13 +30,13 @@
 .hr-stage {
   position: relative;
   margin-top: clamp(36px, 4.55vw, 68px);
-  padding: 0 clamp(0px, 8vw, 140px);
+  padding: 0 clamp(0px, 6vw, 100px) clamp(12px, 2vw, 28px);
 }
 .hr-stage__phone {
   position: absolute;
-  right: clamp(0px, 3vw, 48px);
-  bottom: -10%;
-  width: clamp(110px, 15%, 200px);
+  right: clamp(4px, 2.5vw, 40px);
+  bottom: -4%;
+  width: clamp(128px, 22%, 196px);
 }
 .hr-facts {
   padding-block: clamp(31px, 3.25vw, 47px);
@@ -136,12 +136,12 @@
 }
 @media (max-width: 600px) {
   .hr-stage {
-    padding: 0 0 14%;
+    padding: 0 0 16%;
   }
   .hr-stage__phone {
-    width: 30%;
-    bottom: 0;
-    right: 4%;
+    width: clamp(108px, 34%, 150px);
+    bottom: 2%;
+    right: 3%;
   }
   .hr-story__cols,
   .hr-mod__grid {

@@ -9,12 +9,14 @@ function saveData() {
 
 /**
  * Muted, looping product footage. Loads nothing until it is near the viewport,
- * plays only while visible, and falls back to its poster for reduced motion
- * or data-saver visitors.
+ * plays while visible (and resumes if the browser pauses it), and falls back
+ * to its poster for reduced motion or data-saver visitors.
  */
 export function AutoVideo({ src, poster, alt, className = "", eager = false, rate = 1 }) {
   const ref = useRef(null);
+  const inViewRef = useRef(!!eager);
   const [armed, setArmed] = useState(eager);
+  const [inView, setInView] = useState(!!eager);
   const [still, setStill] = useState(false);
   const speed = typeof rate === "number" && rate > 0 ? rate : 1;
 
@@ -25,33 +27,92 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
     }
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        const visible = !!entry.isIntersecting;
+        inViewRef.current = visible;
+        setInView(visible);
+        if (visible) {
           setArmed(true);
+          el.muted = true;
+          el.defaultMuted = true;
+          const p = el.play?.();
+          if (p && p.catch) p.catch(() => {});
         } else if (!el.paused) {
           el.pause();
         }
       },
-      { rootMargin: "200px 0px", threshold: 0.01 }
+      { rootMargin: "280px 0px", threshold: 0.01 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  /* Play only after the <source> is mounted (armed), otherwise play() no-ops. */
+  /* Keep the clip running while it is meant to be on screen. */
   useEffect(() => {
     const el = ref.current;
     if (!el || still || !armed) return undefined;
+
+    el.muted = true;
+    el.defaultMuted = true;
     el.playbackRate = speed;
+    if (el.networkState === 0) el.load?.();
+
     const tryPlay = () => {
+      if (!inViewRef.current || document.hidden) return;
+      el.muted = true;
+      if (el.ended) {
+        try {
+          el.currentTime = 0;
+        } catch {
+          /* ignore seek errors on unloaded media */
+        }
+      }
       const p = el.play?.();
       if (p && p.catch) p.catch(() => {});
     };
-    tryPlay();
+
+    if (inView) tryPlay();
+
+    const onEnded = () => {
+      if (!inViewRef.current) return;
+      try {
+        el.currentTime = 0;
+      } catch {
+        /* ignore */
+      }
+      tryPlay();
+    };
+
+    /* Some browsers pause muted videos after tab switches or IO glitches. */
+    const onPause = () => {
+      if (!inViewRef.current || document.hidden) return;
+      window.setTimeout(tryPlay, 40);
+    };
+
+    const onVis = () => {
+      if (!document.hidden) tryPlay();
+    };
+
     el.addEventListener("loadeddata", tryPlay);
-    return () => el.removeEventListener("loadeddata", tryPlay);
-  }, [speed, armed, still, src]);
+    el.addEventListener("canplay", tryPlay);
+    el.addEventListener("ended", onEnded);
+    el.addEventListener("pause", onPause);
+    el.addEventListener("stalled", tryPlay);
+    el.addEventListener("suspend", tryPlay);
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      el.removeEventListener("loadeddata", tryPlay);
+      el.removeEventListener("canplay", tryPlay);
+      el.removeEventListener("ended", onEnded);
+      el.removeEventListener("pause", onPause);
+      el.removeEventListener("stalled", tryPlay);
+      el.removeEventListener("suspend", tryPlay);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [speed, armed, still, src, inView]);
 
   if (still) {
     return <img src={pub(poster)} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" />;
@@ -62,20 +123,20 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       ref={ref}
       className={className}
       poster={pub(poster)}
-      // muted
+      muted
       loop
       playsInline
-      autoPlay={eager}
+      autoPlay={eager || inView}
       preload={armed ? "auto" : "none"}
       aria-label={alt}
     >
-      {armed && <source src={pub(src)} type="video/mp4" />}
+      {armed && src && <source src={pub(src)} type="video/mp4" />}
     </video>
   );
 }
 
 /** Browser chrome around a real product screen (image or footage). */
-export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate }) {
+export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate, srcSet, sizes }) {
   return (
     <figure className={`frame ${light ? "frame--light" : ""} ${className}`.trim()} style={{ margin: 0 }}>
       <div className="frame__bar" aria-hidden="true">
@@ -97,6 +158,8 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
         ) : (
           <img
             src={pub(src)}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
             alt={alt}
             loading={eager ? "eager" : "lazy"}
             decoding="async"

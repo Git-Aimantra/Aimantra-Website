@@ -4,8 +4,14 @@ import { useCmsSite } from "../../data/cms";
 import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import ContactForm from "./ContactForm";
-import { HOURS, NEXT_STEPS, SOCIAL_LABELS, START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { HOURS, NEXT_STEPS as DEFAULT_NEXT_STEPS, SOCIAL_LABELS, START_POINTS as DEFAULT_START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { useSection } from "../../data/content";
 import "./contact.css";
+
+function useContactContent() {
+  const c = useSection("contact");
+  return { START_POINTS: c.startPoints || DEFAULT_START_POINTS, NEXT_STEPS: c.nextSteps || DEFAULT_NEXT_STEPS };
+}
 
 const DESCRIPTION =
   "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.";
@@ -80,6 +86,7 @@ function Hero({ site, phone }) {
 
 /** Illustrative thread: the three ways people start, and our reply. Decorative only. */
 function Conversation() {
+  const { START_POINTS } = useContactContent();
   return (
     <div className="ctx-chat enter" style={{ "--e": 2 }} aria-hidden="true">
       <div className="ctx-chat__bar">
@@ -163,7 +170,7 @@ function ContactRail({ site, phone }) {
         <li>
           <Clock size={18} aria-hidden="true" />
           <span className="ctx-rail__label">Hours</span>
-          <span className="ctx-rail__value">{HOURS}</span>
+          <span className="ctx-rail__value">{site.hours || HOURS}</span>
         </li>
         {socials.length > 0 && (
           <li>
@@ -188,6 +195,7 @@ function ContactRail({ site, phone }) {
 
 /* ---------- Form ---------- */
 function Inquiry({ site, prefill }) {
+  const { NEXT_STEPS } = useContactContent();
   return (
     <section className="section ctx-inq" id="inquiry" aria-labelledby="ctx-inq-title" tabIndex={-1}>
       <div className="wrap ctx-inq__grid">
@@ -230,6 +238,7 @@ function Inquiry({ site, prefill }) {
 
 /* ---------- Not sure where to start ---------- */
 function StartAnywhere() {
+  const { START_POINTS } = useContactContent();
   return (
     <section className="section ctx-start" aria-labelledby="ctx-start-title">
       <div className="wrap ctx-start__grid">
@@ -410,7 +419,7 @@ function Location({ site }) {
             {site.address}
           </Reveal>
           <Reveal delay={2} as="p" className="ctx-loc__hours">
-            <Clock size={16} aria-hidden="true" /> {HOURS}
+            <Clock size={16} aria-hidden="true" /> {site.hours || HOURS}
           </Reveal>
           <Reveal delay={3} className="ctx-loc__links">
             {site.mapsUrl && <TextLink href={site.mapsUrl}>Open in Google Maps</TextLink>}

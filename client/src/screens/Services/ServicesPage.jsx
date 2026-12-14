@@ -6,7 +6,7 @@ import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { byId } from "../../data/work";
 import { SERVICE_DETAILS, STEPS, PILLARS, TECH_GROUPS } from "./serviceContent";
-import ServiceArt, { LineIcon } from "./ServiceArt";
+import { LineIcon } from "./ServiceArt";
 import "../Home/home.css";
 import "./services.css";
 
@@ -20,7 +20,6 @@ export default function ServicesPage() {
   return (
     <main id="main" className="svx">
       <Hero />
-      <Overview />
       <WebDive s={WEB} />
       <AppsDive s={APPS} />
       <MobileDive s={MOBILE} />
@@ -121,63 +120,6 @@ function HeroBackdrop() {
         <path className="svx-draw svx-draw--2" d="M-40 540 C 300 470, 520 620, 820 500 S 1220 360, 1500 420" stroke="url(#svx-lg)" />
       </svg>
     </div>
-  );
-}
-
-/* ---------- B. Overview ---------- */
-function Overview() {
-  return (
-    <section id="svx-overview" className="section svx-overview" aria-labelledby="svx-ov-title">
-      <div className="wrap">
-        <header className="shead">
-          <Reveal className="shead__label">
-            <Eyebrow index="01">What we do</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} className="shead__title">
-            <h2 id="svx-ov-title" className="t-h2">
-              Four services. One team accountable for all of it.
-            </h2>
-          </Reveal>
-          <Reveal delay={2} className="shead__aside">
-            <p>
-              Strategy, design, engineering and support stay under one roof, so nothing gets lost between the website,
-              the app and the systems behind them.
-            </p>
-          </Reveal>
-        </header>
-
-        <ul className="svx-cards">
-          {SERVICE_DETAILS.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i} className="svx-card-wrap">
-              <a className="svx-card" href={`#${s.id}`} data-k={s.key} aria-labelledby={`${s.id}-card`}>
-                <span className="svx-card__top">
-                  <span className="svx-card__num">{s.num}</span>
-                  <span className="svx-card__go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="14" height="14">
-                      <path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </span>
-                <span className="svx-card__art">
-                  <ServiceArt kind={s.key} />
-                </span>
-                <span className="svx-card__body">
-                  <h3 id={`${s.id}-card`} className="svx-card__title">
-                    {s.title}
-                  </h3>
-                  <span className="svx-card__text">{s.card}</span>
-                </span>
-                <span className="svx-card__tags">
-                  {s.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
   );
 }
 

@@ -138,8 +138,8 @@
   --max: 1280px;
   --gutter: clamp(20px, 4.2vw, 56px);
   /* Flush full-width bar: height equals the bar, no 12px offset. */
-  --nav-h: 92px;
-  --nav-bar: 92px;
+  --nav-h: 68px;
+  --nav-bar: 68px;
   --nav-logo: 32px;
   --space-1: 4px;
   --space-2: 8px;
@@ -183,8 +183,8 @@
 
 @media (max-width: 640px) {
   :root {
-    --nav-h: 76px;
-    --nav-bar: 76px;
+    --nav-h: 62px;
+    --nav-bar: 62px;
     --nav-logo: 28px;
   }
 }

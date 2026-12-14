@@ -1,19 +1,13 @@
 /**
  * @jest-environment jsdom
  */
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import axios from "axios";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import Landing from "./Component/Landing/Landing";
-import AboutPage from "./screens/About/AboutPage";
-import ServicesPage from "./screens/Services/ServicesPage";
-import Projects from "./Component/Projects/Projects";
-import Career from "./Component/Career/Career";
-import Contact from "./Component/Contact/Contact";
-import AdminLogin from "./screens/AdminLogin";
-import AdminDashboard from "./screens/admin/AdminDashboard";
-import Legal from "./screens/Legal";
-import HRMS from "./Component/Projects/HRMS/hrms";
+import ContactPage from "./screens/Contact/ContactPage";
+import AdminApp from "./admin/AdminApp";
+import { adminApi } from "./admin/adminApi";
 import { ThemeProvider } from "./theme/ThemeContext";
 
 function renderAt(pathname) {
@@ -21,69 +15,77 @@ function renderAt(pathname) {
     <ThemeProvider>
       <MemoryRouter initialEntries={[pathname]}>
         <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/hrms" element={<HRMS />} />
-          <Route path="/career" element={<Career />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Legal kind="privacy" />} />
-          <Route path="/terms" element={<Legal kind="terms" />} />
-          <Route path="/cookies" element={<Legal kind="cookies" />} />
-          <Route path="/admin-login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin/*" element={<AdminApp />} />
         </Routes>
       </MemoryRouter>
     </ThemeProvider>
   );
 }
 
+const unauthorized = { response: { status: 401, data: { detail: "Not signed in." } } };
+
 beforeEach(() => {
   localStorage.clear();
   jest.restoreAllMocks();
 });
 
-describe("admin gate", () => {
-  test("wrong credentials show an inline error and do not log in", async () => {
-    const axiosModule = require("./axios");
-    jest.spyOn(axiosModule, "login").mockRejectedValue({
-      response: { data: { detail: "Invalid credentials." } },
-    });
+describe("admin panel", () => {
+  test("wrong credentials show an inline error and stay on the login page", async () => {
+    jest.spyOn(adminApi, "me").mockRejectedValue(unauthorized);
+    const login = jest
+      .spyOn(adminApi, "login")
+      .mockRejectedValue({ response: { status: 401, data: { detail: "Invalid email or password." } } });
 
-    renderAt("/admin-login");
-    await userEvent.type(screen.getByLabelText(/username/i), "admin");
-    await userEvent.type(screen.getByLabelText(/^password$/i), "wrong");
-    await userEvent.click(screen.getByRole("button", { name: /login/i }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/invalid/i);
-    expect(localStorage.getItem("aimantra_admin_token")).toBeNull();
+    renderAt("/admin/login");
+    await userEvent.type(await screen.findByLabelText(/^email$/i), "admin@example.com");
+    await userEvent.type(screen.getByLabelText(/^password$/i), "wrong-password");
+    await userEvent.click(screen.getByRole("button", { name: /log in/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/invalid email or password/i);
+    expect(login).toHaveBeenCalledWith("admin@example.com", "wrong-password");
+    expect(screen.getByRole("heading", { name: /admin login/i })).toBeInTheDocument();
   });
 
-  test("dashboard redirects visitors who are not logged in", async () => {
+  test("the dashboard sends visitors who are not signed in to the login page", async () => {
+    jest.spyOn(adminApi, "me").mockRejectedValue(unauthorized);
+    const dashboard = jest.spyOn(adminApi, "dashboard");
+
     renderAt("/admin");
-    expect(await screen.findByText(/admin login/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /admin login/i })).toBeInTheDocument();
+    expect(dashboard).not.toHaveBeenCalled();
   });
 });
 
 describe("contact form", () => {
-  test("submits through sendLead and shows the success state", async () => {
-    const axiosModule = require("./axios");
-    const spy = jest.spyOn(axiosModule, "sendLead").mockResolvedValue({ mode: "api" });
+  test("posts the enquiry to the API and shows the thank-you state", async () => {
+    const post = jest.spyOn(axios, "post").mockResolvedValue({ status: 201, data: { ok: true, id: 42 } });
+    // The form ignores submissions made faster than a person could type them.
+    const realNow = Date.now.bind(Date);
+    let skew = 0;
+    jest.spyOn(Date, "now").mockImplementation(() => realNow() + skew);
 
     renderAt("/contact");
+    const form = (await screen.findByRole("button", { name: /send/i })).closest("form");
+    const f = within(form);
+    await userEvent.type(f.getByLabelText(/full name/i), "Test User");
+    await userEvent.type(f.getByLabelText(/work email/i), "test@example.com");
+    await userEvent.type(f.getByLabelText(/phone number/i), "+91 98765 43210");
+    const service = f.getByLabelText(/service interested in/i);
+    const firstService = within(service).getAllByRole("option")[1].value;
+    await userEvent.selectOptions(service, firstService);
+    await userEvent.type(f.getByLabelText(/tell us about your project/i), "We need an HRMS for 200 people.");
+    skew = 10000;
+    await userEvent.click(f.getByRole("button", { name: /send/i }));
 
-    await userEvent.type(screen.getByPlaceholderText("Jane Smith"), "Test User");
-    await userEvent.type(screen.getByPlaceholderText("jane@company.com"), "test@example.com");
-    await userEvent.type(
-      screen.getByPlaceholderText(/tell us about your project/i),
-      "We need an HRMS."
+    expect(await screen.findByRole("heading", { name: /thank you, test/i })).toBeInTheDocument();
+    expect(post).toHaveBeenCalledTimes(1);
+    const [url, payload] = post.mock.calls[0];
+    expect(url).toBe("/api/contact");
+    expect(payload).toEqual(
+      expect.objectContaining({ type: "contact", name: "Test User", email: "test@example.com", website: "" })
     );
-    await userEvent.click(screen.getByRole("button", { name: /send message/i }));
-
-    expect(await screen.findByText(/message received|thank you/i)).toBeInTheDocument();
-    expect(spy).toHaveBeenCalledWith(
-      "contact",
-      expect.objectContaining({ name: "Test User", email: "test@example.com" })
-    );
+    expect(payload.message).toContain("Phone: +91 98765 43210");
+    expect(payload.message).toContain("Service: " + firstService);
   });
 });

@@ -1,11 +1,11 @@
 /**
- * Careers page data.
+ * Careers page fallbacks and form options.
  *
- * Live openings come from GET /mantra/career/ (admin portal). OPENINGS is only
- * a static fallback when the API is unreachable. Leave it empty in normal use:
- * the Careers page then shows "no current openings" until the API returns roles.
+ * Live openings come from the CMS (Admin → Content → Careers) via GET /api/content.
+ * OPENINGS is only a static fallback when the API is unreachable. Leave it empty
+ * in normal use: the Careers page then shows "no current openings" until content loads.
  *
- * Shape used by JobCard (mapped from the API in mapCareerFromApi):
+ * Opening shape used by JobCard:
  *
  *   {
  *     id: "frontend-engineer",
@@ -14,29 +14,10 @@
  *     experience: "2–4 years",
  *     type: "Full-time · Hybrid",
  *     location: "Gurugram (on-site)",
- *     salary: "₹12L - ₹20L PA",
  *     description: "One or two sentences about the work.",
  *   },
  */
 export const OPENINGS = [];
-
-/** Map a Django Career row to the JobCard / apply-form shape. */
-export function mapCareerFromApi(row) {
-  if (!row) return null;
-  const modes = Array.isArray(row.work_mode) ? row.work_mode.filter(Boolean) : [];
-  const typeParts = [row.employment_type, ...modes].filter(Boolean);
-  return {
-    id: String(row.id),
-    title: row.designation || "Open role",
-    department: row.department || "",
-    experience: row.experience_required || "",
-    type: typeParts.join(" · "),
-    location: row.location || "",
-    salary: row.salary || "",
-    description: row.description || "",
-    vacancies: row.vacancies,
-  };
-}
 
 /** Choices for "Position of interest" in the general application. */
 export const POSITION_OPTIONS = [
