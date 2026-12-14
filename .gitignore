@@ -13,11 +13,11 @@ client/.env
 client/.env.local
 
 # Backend (server/)
-server/node_modules/
-server/.env
-server/uploads/
-# Old Django database file (no longer used)
-server/db.sqlite3
+# server/node_modules/
+# server/.env
+# server/uploads/
+# # Old Django database file (no longer used)
+# server/db.sqlite3
 
 # Root tooling
 node_modules/
