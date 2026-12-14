@@ -2,12 +2,15 @@
 
 import { useRef, useState } from "react";
 import { Link } from "../../navigation";
-import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import { Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
+import ScreenSwitcher from "../../ui/ScreenSwitcher";
+import { byId } from "../../data/work";
 import { useCmsCareers, useCmsSite } from "../../data/cms";
 import JobCard from "./JobCard";
 import ApplicationForm from "./ApplicationForm";
+import ServicesOverview from "../../screens/Services/ServicesOverview";
 import "./career.css";
 
 const DESCRIPTION =
@@ -41,7 +44,13 @@ const REASONS = [
     title: "Collaborative Culture",
     text: "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
     proof: "One team designs and engineers every product on this site.",
-    visual: { kind: "browser", url: "cipl.aimantrahrms.com", src: "/work/hrms-desktop.webp", alt: "CIPL HRMS sign-in screen" },
+    visual: {
+      kind: "screens",
+      url: "cipl.aimantrahrms.com",
+      screens: byId.hrms.screens,
+      ratio: byId.hrms.screensRatio,
+      label: "CIPL HRMS screens",
+    },
   },
   {
     id: "growth",
@@ -78,10 +87,10 @@ export default function Career() {
     <main id="main" className="crx">
       <Hero hasOpenings={hasOpenings} />
       <WhySection />
+      <ServicesOverview />
       <LifeSection />
       <Openings openings={openings} loading={loading} hasOpenings={hasOpenings} onApply={applyFor} />
       <ApplySection formRef={formRef} openings={openings} />
-      <ClosingCta />
     </main>
   );
 }
@@ -142,7 +151,7 @@ function Hero({ hasOpenings }) {
             <path className="crx-path__line" d="M40 420 C 120 400, 110 300, 190 290 S 300 250, 320 170 S 430 60, 530 40" stroke="url(#crx-pg)" />
           </svg>
           <div className="crx-hero__desk">
-            <BrowserFrame url="dpr.aimantra.co" src="/work/dpr-project-dashboard.png" alt="" ratio="1485 / 672" eager light />
+            <BrowserFrame url="dpr.aimantra.co" src="/work/dpr-project-dashboard.png" alt="" ratio="1487 / 672" eager light />
           </div>
           <div className="crx-hero__phone">
             <PhoneFrame src="/work/consultai-mobile.webp" alt="" eager />
@@ -218,6 +227,13 @@ function WhySection() {
                 <div className="crx-why__phone">
                   <PhoneFrame src={r.visual.src} alt="" />
                 </div>
+              ) : r.visual.kind === "screens" ? (
+                <ScreenSwitcher
+                  url={r.visual.url}
+                  screens={r.visual.screens}
+                  ratio={r.visual.ratio}
+                  label={r.visual.label}
+                />
               ) : (
                 <BrowserFrame url={r.visual.url} src={r.visual.src} alt="" ratio={r.visual.ratio} light />
               )}
@@ -241,7 +257,7 @@ function LifeSection() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="02">Life at AiMantra</Eyebrow>
+            <Eyebrow index="03">Life at AiMantra</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-life-title" className="t-h2">
@@ -336,7 +352,7 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="03">Opportunities</Eyebrow>
+            <Eyebrow index="04">Opportunities</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-open-title" className="t-h2">
@@ -409,7 +425,7 @@ function ApplySection({ formRef, openings }) {
       <div className="wrap crx-apply__grid">
         <div className="crx-apply__side">
           <Reveal>
-            <Eyebrow index="04">General application</Eyebrow>
+            <Eyebrow index="05">General application</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
             <h2 id="crx-apply-title" className="t-h2">
@@ -436,34 +452,6 @@ function ApplySection({ formRef, openings }) {
         </div>
         <Reveal delay={1} className="crx-apply__card">
           <ApplicationForm ref={formRef} positions={openings.map((j) => j.title)} />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 6. Closing CTA ---------- */
-function ClosingCta() {
-  return (
-    <section className="section crx-close" aria-labelledby="crx-close-title">
-      <div className="wrap">
-        <Reveal className="crx-close__panel">
-          <div className="crx-close__lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <Eyebrow>Your next chapter</Eyebrow>
-          <h2 id="crx-close-title" className="crx-close__title">
-            Your Next Chapter <span>Starts Here.</span>
-          </h2>
-          <p>Have a question about working with us, or want to introduce yourself first? We'd be glad to hear from you.</p>
-          <div className="crx-close__ctas">
-            <ButtonLink to="/contact">Connect With AiMantra</ButtonLink>
-            <a className="btn btn--ghost" href="#apply">
-              Apply now
-            </a>
-          </div>
         </Reveal>
       </div>
     </section>

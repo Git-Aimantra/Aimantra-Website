@@ -73,7 +73,7 @@ export const SERVICE_DETAILS = [
       "Map the roles and the decisions, model the data, prototype the key screens, then ship in short, visible cycles on a staging environment you can click through.",
     steps: ["Map roles", "Model data", "Prototype screens", "Ship in cycles"],
     tech: ["React", "Node.js", "Python", "APIs & integrations", "Applied AI", "Cloud"],
-    proof: { id: "dpr", label: "DPR Portal", text: "Project status, budget and payments, project details and a letters register for railways, highways and ropeways." },
+    proof: { id: "dpr", label: "DPR Portal", text: "Project status, budget and payments, project details and an EOT Timeline for railways, highways and ropeways." },
   },
   {
     id: "sv-mobile",

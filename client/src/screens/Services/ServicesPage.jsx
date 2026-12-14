@@ -6,7 +6,7 @@ import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { byId } from "../../data/work";
 import { SERVICE_DETAILS, STEPS, PILLARS, TECH_GROUPS } from "./serviceContent";
-import ServiceArt, { LineIcon } from "./ServiceArt";
+import { LineIcon } from "./ServiceArt";
 import "../Home/home.css";
 import "./services.css";
 
@@ -20,7 +20,6 @@ export default function ServicesPage() {
   return (
     <main id="main" className="svx">
       <Hero />
-      <Overview />
       <WebDive s={WEB} />
       <AppsDive s={APPS} />
       <MobileDive s={MOBILE} />
@@ -28,7 +27,6 @@ export default function ServicesPage() {
       <ProcessSection />
       <WhySection />
       <TechSection />
-      <ClosingCta />
     </main>
   );
 }
@@ -125,63 +123,6 @@ function HeroBackdrop() {
   );
 }
 
-/* ---------- B. Overview ---------- */
-function Overview() {
-  return (
-    <section id="svx-overview" className="section svx-overview" aria-labelledby="svx-ov-title">
-      <div className="wrap">
-        <header className="shead">
-          <Reveal className="shead__label">
-            <Eyebrow index="01">What we do</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} className="shead__title">
-            <h2 id="svx-ov-title" className="t-h2">
-              Four services. One team accountable for all of it.
-            </h2>
-          </Reveal>
-          <Reveal delay={2} className="shead__aside">
-            <p>
-              Strategy, design, engineering and support stay under one roof, so nothing gets lost between the website,
-              the app and the systems behind them.
-            </p>
-          </Reveal>
-        </header>
-
-        <ul className="svx-cards">
-          {SERVICE_DETAILS.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i} className="svx-card-wrap">
-              <a className="svx-card" href={`#${s.id}`} data-k={s.key} aria-labelledby={`${s.id}-card`}>
-                <span className="svx-card__top">
-                  <span className="svx-card__num">{s.num}</span>
-                  <span className="svx-card__go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="14" height="14">
-                      <path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </span>
-                <span className="svx-card__art">
-                  <ServiceArt kind={s.key} />
-                </span>
-                <span className="svx-card__body">
-                  <h3 id={`${s.id}-card`} className="svx-card__title">
-                    {s.title}
-                  </h3>
-                  <span className="svx-card__text">{s.card}</span>
-                </span>
-                <span className="svx-card__tags">
-                  {s.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- C. Deep dives ---------- */
 function DiveHead({ s, index, align }) {
   return (
@@ -262,39 +203,31 @@ function WebDive({ s }) {
         </div>
 
         <div className="svx-shift">
-          <Reveal className="svx-shift__head">
-            <h3 className="svx-mini">Problems we solve</h3>
-            <span className="svx-shift__legend" aria-hidden="true">
-              <span className="svx-shift__leg svx-shift__leg--before">Before</span>
-              <span className="svx-shift__rail" />
-              <span className="svx-shift__leg svx-shift__leg--after">With AiMantra</span>
-            </span>
+          <Reveal className="svx-shift__intro">
+            <Eyebrow>Problems we solve</Eyebrow>
+            <h3 className="svx-shift__title">From friction to a site that works.</h3>
           </Reveal>
-          <div className="svx-shift__body">
-            {s.problems.map((r, i) => (
-              <Reveal key={r.before} delay={i} className="svx-shift__row row-fx">
-                <span className="svx-shift__idx" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="svx-shift__before">
-                  <span>{r.before}</span>
-                </p>
-                <span className="svx-shift__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 48 14" width="48" height="14">
-                    <path
-                      className="svx-shift__draw"
-                      d="M1 7h40M36 2.5l6.5 4.5L36 11.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <p className="svx-shift__after">{r.after}</p>
-              </Reveal>
-            ))}
+          <div className="svx-shift__compare" role="table" aria-label="Before versus with AiMantra">
+            <Reveal className="svx-shift__cols" role="row">
+              <span className="svx-shift__leg" aria-hidden="true" />
+              <span className="svx-shift__leg svx-shift__leg--before">Before</span>
+              <span className="svx-shift__leg svx-shift__leg--after">With AiMantra</span>
+            </Reveal>
+            <ul className="svx-shift__body">
+              {s.problems.map((r, i) => (
+                <Reveal as="li" key={r.before} delay={i} className="svx-shift__row row-fx" role="row">
+                  <span className="svx-shift__idx" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="svx-shift__before" role="cell">
+                    <span>{r.before}</span>
+                  </p>
+                  <p className="svx-shift__after" role="cell">
+                    {r.after}
+                  </p>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -667,40 +600,6 @@ function TechSection() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- G. Closing CTA ---------- */
-function ClosingCta() {
-  return (
-    <section className="section svx-close" aria-labelledby="svx-close-title">
-      <div className="wrap">
-        <Reveal className="svx-close__panel tone-deep" data-tone="dark">
-          <svg className="svx-close__art" viewBox="0 0 600 300" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
-            <circle cx="470" cy="150" r="220" />
-            <circle cx="470" cy="150" r="160" />
-            <circle cx="470" cy="150" r="100" />
-            <circle cx="470" cy="150" r="40" />
-          </svg>
-          <div className="svx-close__copy">
-            <Eyebrow>Start a project</Eyebrow>
-            <h2 id="svx-close-title" className="svx-close__title">
-              Tell us how the work happens today. <span>We'll show you what it could look like.</span>
-            </h2>
-            <p>
-              Share the problem, the people involved and where it hurts. We'll come back with questions, a suggested
-              approach and a free proposal.
-            </p>
-          </div>
-          <div className="svx-close__actions">
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
-            <Link className="btn btn--ghost" to="/projects">
-              See our work
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

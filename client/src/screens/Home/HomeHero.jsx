@@ -2,17 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
 import { BrowserFrame, pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
-import { useCmsProjectMap } from "../../data/cms";
+import { useCmsProjectMap, useSection } from "../../data/cms";
 import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
 /**
- * Homepage product stage playlist.
- * AyurMuni uses the clean desktop still (the mp4 recording captured an open sign-in sheet).
- * Consult AI keeps its live-site reel.
+ * Homepage product stage playlist — live-site reels from AyurMuni and Consult AI.
  */
 const REEL_PLAYLIST = [
-  { id: "ayurmuni", src: null, poster: "/work/ayurmuni-desktop.webp", holdMs: 5200 },
+  { id: "ayurmuni", src: "/work/reel-ayurmuni.mp4", poster: "/work/reel-ayurmuni.webp" },
   { id: "consultai", src: "/work/reel-consultai.mp4", poster: "/work/reel-consultai.webp" },
 ];
 
@@ -90,6 +88,7 @@ function HeroReel() {
 
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
+  const heroContent = useSection("hero");
   const stage = useRef(null);
   const hero = useRef(null);
 
@@ -129,38 +128,12 @@ export default function HomeHero() {
       <section className="hero tone-night" data-tone="dark" aria-labelledby="hero-title" ref={hero}>
         <HeroFilm />
 
-        <div className="wrap hero__inner">
-          <div className="hero__kicker hero-in" style={{ "--i": 0 }}>
-            <Eyebrow>Software development studio · Gurugram</Eyebrow>
-          </div>
-          <h1 id="hero-title" className="t-hero hero__title">
-            <span className="hero__line">
-              <span style={{ "--i": 1 }}>Software shaped around</span>
-            </span>{" "}
-            <span className="hero__line">
-              <span style={{ "--i": 2 }} className="hero__soft">
-                the way your business works.
-              </span>
-            </span>
-          </h1>
-          <div className="hero__row hero-in" style={{ "--i": 4 }}>
-            <p className="hero__lead">
-              Websites, web and mobile apps and custom software, designed and engineered by one team. Our work already
-              runs AyurMuni, Consult AI and the enterprise portals teams sign into every day.
-            </p>
-            <div className="hero__ctas">
-              <ButtonLink to="/contact">Get a free proposal</ButtonLink>
-              <a className="btn btn--ghost" href="#work">
-                See the work
-              </a>
-            </div>
-          </div>
-        </div>
+       
 
         <div className="hero__foot hero-in" style={{ "--i": 6 }}>
           <div className="wrap hero__foot-in">
             <p className="hero__foot-label">
-              <span className="chip chip--live">Live in production</span>
+              <span className="chip chip--live">{heroContent.liveLabel}</span>
             </p>
             <ul className="hero__proof">
               {PROJECTS.map((p) => (
@@ -176,25 +149,7 @@ export default function HomeHero() {
         </div>
       </section>
 
-      <section id="showreel" className="reelsec" aria-label="Showreel recorded from our live products">
-        <div className="wrap reelsec__head">
-          <p className="reelsec__label">
-            <span>Showreel</span> Recorded from the live sites, not mock-ups.
-          </p>
-          <TextLink to="/projects">All projects</TextLink>
-        </div>
-        <div className="wrap hero__stagewrap">
-          <div className="hero__stage" ref={stage}>
-            <div className="hero__rig">
-              <div className="hero__main">
-                <HeroReel />
-              </div>
-              <div className="hero__aside">
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
     </>
   );
 }

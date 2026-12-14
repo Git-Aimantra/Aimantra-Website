@@ -4,8 +4,14 @@ import { useCmsSite } from "../../data/cms";
 import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import ContactForm from "./ContactForm";
-import { HOURS, NEXT_STEPS, SOCIAL_LABELS, START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { HOURS, NEXT_STEPS as DEFAULT_NEXT_STEPS, SOCIAL_LABELS, START_POINTS as DEFAULT_START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { useSection } from "../../data/content";
 import "./contact.css";
+
+function useContactContent() {
+  const c = useSection("contact");
+  return { START_POINTS: c.startPoints || DEFAULT_START_POINTS, NEXT_STEPS: c.nextSteps || DEFAULT_NEXT_STEPS };
+}
 
 const DESCRIPTION =
   "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.";
@@ -28,7 +34,6 @@ export default function ContactPage() {
       <StartAnywhere />
       <Topics onDiscuss={discuss} />
       <Location site={site} />
-      <FinalCta site={site} />
     </main>
   );
 }
@@ -81,6 +86,7 @@ function Hero({ site, phone }) {
 
 /** Illustrative thread: the three ways people start, and our reply. Decorative only. */
 function Conversation() {
+  const { START_POINTS } = useContactContent();
   return (
     <div className="ctx-chat enter" style={{ "--e": 2 }} aria-hidden="true">
       <div className="ctx-chat__bar">
@@ -164,7 +170,7 @@ function ContactRail({ site, phone }) {
         <li>
           <Clock size={18} aria-hidden="true" />
           <span className="ctx-rail__label">Hours</span>
-          <span className="ctx-rail__value">{HOURS}</span>
+          <span className="ctx-rail__value">{site.hours || HOURS}</span>
         </li>
         {socials.length > 0 && (
           <li>
@@ -189,6 +195,7 @@ function ContactRail({ site, phone }) {
 
 /* ---------- Form ---------- */
 function Inquiry({ site, prefill }) {
+  const { NEXT_STEPS } = useContactContent();
   return (
     <section className="section ctx-inq" id="inquiry" aria-labelledby="ctx-inq-title" tabIndex={-1}>
       <div className="wrap ctx-inq__grid">
@@ -231,6 +238,7 @@ function Inquiry({ site, prefill }) {
 
 /* ---------- Not sure where to start ---------- */
 function StartAnywhere() {
+  const { START_POINTS } = useContactContent();
   return (
     <section className="section ctx-start" aria-labelledby="ctx-start-title">
       <div className="wrap ctx-start__grid">
@@ -411,45 +419,13 @@ function Location({ site }) {
             {site.address}
           </Reveal>
           <Reveal delay={2} as="p" className="ctx-loc__hours">
-            <Clock size={16} aria-hidden="true" /> {HOURS}
+            <Clock size={16} aria-hidden="true" /> {site.hours || HOURS}
           </Reveal>
           <Reveal delay={3} className="ctx-loc__links">
             {site.mapsUrl && <TextLink href={site.mapsUrl}>Open in Google Maps</TextLink>}
             <p className="ctx-loc__note">The map loads from Google only when you ask for it.</p>
           </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Closing CTA ---------- */
-function FinalCta({ site }) {
-  return (
-    <section className="section ctx-cta" aria-labelledby="ctx-cta-title">
-      <div className="wrap">
-        <Reveal className="ctx-cta__panel tone-deep" data-tone="dark">
-          <svg className="ctx-cta__art" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <path d="M-20 320 C 240 320, 330 130, 600 130 S 960 290, 1220 100" />
-            <path className="ctx-cta__line--2" d="M-20 360 C 280 350, 380 200, 620 200 S 960 350, 1220 170" />
-          </svg>
-          <Eyebrow>Let&rsquo;s talk</Eyebrow>
-          <h2 id="ctx-cta-title" className="ctx-cta__title">
-            Your Next Big Idea Deserves <em>the Right Team.</em>
-          </h2>
-          <p className="ctx-cta__copy">Tell us what you&rsquo;re planning, and we&rsquo;ll take it from there.</p>
-          <div className="ctx-cta__actions">
-            <a className="btn" href="#inquiry" onClick={goToForm}>
-              Let&rsquo;s Talk
-              <Arrow />
-            </a>
-            {site.email && (
-              <a className="btn btn--ghost" href={`mailto:${site.email}`}>
-                Email {site.email}
-              </a>
-            )}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

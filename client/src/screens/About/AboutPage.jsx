@@ -176,71 +176,71 @@ function Story() {
   );
 }
 
-function Principles() {
-  const { data: PRINCIPLES } = useCmsBlock("principles");
-  return (
-    <section className="section ab-princ tone-night grain" data-tone="dark" aria-labelledby="ab-princ-title">
-      <div className="wrap">
-        <header className="shead">
-          <Reveal className="shead__label">
-            <Eyebrow index="02">What we believe</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} className="shead__title">
-            <h2 id="ab-princ-title" className="t-h2">
-              Four beliefs behind every line of code.
-            </h2>
-          </Reveal>
-        </header>
-        <ol className="ab-princ__grid">
-          {PRINCIPLES.map((p, i) => (
-            <Reveal as="li" key={p.num || i} delay={i % 2} className="ab-princ__item">
-              <span className="ab-princ__num">{p.num}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+// function Principles() {
+//   const { data: PRINCIPLES } = useCmsBlock("principles");
+//   return (
+//     <section className="section ab-princ tone-night grain" data-tone="dark" aria-labelledby="ab-princ-title">
+//       <div className="wrap">
+//         <header className="shead">
+//           <Reveal className="shead__label">
+//             <Eyebrow index="02">What we believe</Eyebrow>
+//           </Reveal>
+//           <Reveal delay={1} className="shead__title">
+//             <h2 id="ab-princ-title" className="t-h2">
+//               Four beliefs behind every line of code.
+//             </h2>
+//           </Reveal>
+//         </header>
+//         <ol className="ab-princ__grid">
+//           {PRINCIPLES.map((p, i) => (
+//             <Reveal as="li" key={p.num || i} delay={i} className="ab-princ__item">
+//               <span className="ab-princ__num">{p.num}</span>
+//               <h3>{p.title}</h3>
+//               <p>{p.text}</p>
+//             </Reveal>
+//           ))}
+//         </ol>
+//       </div>
+//     </section>
+//   );
+// }
 
-function WhatWeDo() {
-  const { data: SERVICES } = useCmsServices();
-  return (
-    <section className="section ab-do" aria-labelledby="ab-do-title">
-      <div className="wrap">
-        <header className="shead">
-          <Reveal className="shead__label">
-            <Eyebrow index="03">What we do</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} className="shead__title">
-            <h2 id="ab-do-title" className="t-h2">
-              Four services, one method.
-            </h2>
-          </Reveal>
-          <Reveal delay={2} className="shead__aside">
-            <TextLink to="/services">All services</TextLink>
-          </Reveal>
-        </header>
-        <ul className="ab-do__list">
-          {SERVICES.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i}>
-              <Link to={`/services#${s.id}`} className="ab-do__row row-fx">
-                <span className="ab-do__num">{s.num}</span>
-                <span className="ab-do__title">{s.title}</span>
-                <span className="ab-do__line">{s.line}</span>
-                <span className="ab-do__go" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+// function WhatWeDo() {
+//   const { data: SERVICES } = useCmsServices();
+//   return (
+//     <section className="section ab-do" aria-labelledby="ab-do-title">
+//       <div className="wrap">
+//         <header className="shead">
+//           <Reveal className="shead__label">
+//             <Eyebrow index="03">What we do</Eyebrow>
+//           </Reveal>
+//           <Reveal delay={1} className="shead__title">
+//             <h2 id="ab-do-title" className="t-h2">
+//               Four services, one method.
+//             </h2>
+//           </Reveal>
+//           <Reveal delay={2} className="shead__aside">
+//             <TextLink to="/services">All services</TextLink>
+//           </Reveal>
+//         </header>
+//         <ul className="ab-do__list">
+//           {SERVICES.map((s, i) => (
+//             <Reveal as="li" key={s.id} delay={i}>
+//               <Link to={`/services#${s.id}`} className="ab-do__row row-fx">
+//                 <span className="ab-do__num">{s.num}</span>
+//                 <span className="ab-do__title">{s.title}</span>
+//                 <span className="ab-do__line">{s.line}</span>
+//                 <span className="ab-do__go" aria-hidden="true">
+//                   <Arrow />
+//                 </span>
+//               </Link>
+//             </Reveal>
+//           ))}
+//         </ul>
+//       </div>
+//     </section>
+//   );
+// }
 
 /** Project index; hovering a row shows its real screen beside the list (desktop). */
 function WorkIndex() {
@@ -257,7 +257,10 @@ function WorkIndex() {
     let y = 0;
     const onMove = (e) => {
       const r = el.getBoundingClientRect();
-      y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+      // Keep the preview fully inside the wrap so Process below cannot clip it.
+      const max = Math.max(0, el.offsetHeight - pv.offsetHeight);
+      const raw = e.clientY - r.top - pv.offsetHeight * 0.35;
+      y = Math.min(Math.max(raw, 0), max);
       if (!frame)
         frame = requestAnimationFrame(() => {
           frame = 0;
@@ -276,7 +279,7 @@ function WorkIndex() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="04">Proof, not promises</Eyebrow>
+            <Eyebrow index="02">Proof, not promises</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="ab-index-title" className="t-h2">
@@ -314,37 +317,37 @@ function WorkIndex() {
   );
 }
 
-function Strengths() {
-  const { data: STRENGTHS } = useCmsBlock("strengths");
-  return (
-    <section className="section ab-why" aria-labelledby="ab-why-title">
-      <div className="wrap">
-        <header className="shead">
-          <Reveal className="shead__label">
-            <Eyebrow index="06">Why AiMantra</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} className="shead__title">
-            <h2 id="ab-why-title" className="t-h2">
-              What you can count on.
-            </h2>
-          </Reveal>
-        </header>
-        <ul className="ab-why__grid">
-          {STRENGTHS.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i} className="ab-why__item">
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <p className="ab-why__proof">
-                <span>In practice</span>
-                {s.proof}
-              </p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+// function Strengths() {
+//   const { data: STRENGTHS } = useCmsBlock("strengths");
+//   return (
+//     <section className="section ab-why" aria-labelledby="ab-why-title">
+//       <div className="wrap">
+//         <header className="shead">
+//           <Reveal className="shead__label">
+//             <Eyebrow index="06">Why AiMantra</Eyebrow>
+//           </Reveal>
+//           <Reveal delay={1} className="shead__title">
+//             <h2 id="ab-why-title" className="t-h2">
+//               What you can count on.
+//             </h2>
+//           </Reveal>
+//         </header>
+//         <ul className="ab-why__grid">
+//           {STRENGTHS.map((s, i) => (
+//             <Reveal as="li" key={s.title} delay={i} className="ab-why__item">
+//               <h3>{s.title}</h3>
+//               <p>{s.text}</p>
+//               <p className="ab-why__proof">
+//                 <span>In practice</span>
+//                 {s.proof}
+//               </p>
+//             </Reveal>
+//           ))}
+//         </ul>
+//       </div>
+//     </section>
+//   );
+// }
 
 export default function AboutPage() {
   usePageMeta("About", DESCRIPTION);
@@ -352,12 +355,12 @@ export default function AboutPage() {
     <main id="main" className="about">
       <Hero />
       <Story />
-      <Principles />
-      <WhatWeDo />
+      {/* <Principles /> */}
+      {/* <WhatWeDo /> */}
       <WorkIndex />
-      <Process index="05" title="How a project moves from conversation to launch." />
-      <Strengths />
-      <Leadership index="07" link={false} />
+      {/* <Process index="05" title="How a project moves from conversation to launch." /> */}
+      {/* <Strengths /> */}
+      {/* <Leadership index="07" link={false} /> */}
     </main>
   );
 }

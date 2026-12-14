@@ -2,16 +2,18 @@ import axios from "axios";
 import { SITE } from "./config";
 import { clearAuth, getToken, setAuth } from "./utils/auth";
 
+// The Express API (server/) is served from /api on the same origin: by Vercel in
+// production and through src/setupProxy.js in development.
 export const API_BASE_URL = (
   process.env.REACT_APP_API_BASE_URL ||
-  "http://127.0.0.1:8000/mantra"
+  "/api"
 ).replace(/\/+$/, "");
 
 export const ENDPOINTS = {
   health: `${API_BASE_URL}/health/`,
   career: `${API_BASE_URL}/career/`,
   jobApplication: `${API_BASE_URL}/jobapplication/`,
-  contact: process.env.REACT_APP_CONTACT_ENDPOINT || `${API_BASE_URL}/contact/`,
+  contact: process.env.REACT_APP_CONTACT_ENDPOINT || `${API_BASE_URL}/contact`,
   newsletter: process.env.REACT_APP_NEWSLETTER_ENDPOINT || `${API_BASE_URL}/contact/`,
   projects: `${API_BASE_URL}/projects/`,
   services: `${API_BASE_URL}/services/`,

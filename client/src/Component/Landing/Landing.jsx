@@ -2,9 +2,11 @@ import HomeHero from "../../screens/Home/HomeHero";
 import Statement from "../../screens/Home/Statement";
 import Work from "../../screens/Home/Work";
 import ServicesExplorer from "../../screens/Home/ServicesExplorer";
+import Industries from "../../screens/Home/Industries";
 import Process from "../../screens/Home/Process";
 import Leadership from "../../screens/Home/Leadership";
 import Capabilities from "../../screens/Home/Capabilities";
+import Faq from "../../screens/Home/Faq";
 import { usePageMeta } from "../../ui/kit";
 import "../../screens/Home/home.css";
 
@@ -18,10 +20,12 @@ export default function Landing() {
       <HomeHero />
       <Statement />
       <Work />
-      <ServicesExplorer />
-      <Process />
-      <Leadership />
-      <Capabilities />
+      <ServicesExplorer index="03" />
+      <Industries index="04" />
+      <Process index="05" />
+      <Leadership index="06" />
+      <Capabilities index="07" />
+      <Faq index="08" />
     </main>
   );
 }

@@ -10,8 +10,9 @@
 /* ---------- 1. Hero ---------- */
 .crx-hero {
   position: relative;
-  overflow: hidden;
-  padding-bottom: clamp(40px, 5vw, 76px);
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-bottom: clamp(48px, 6vw, 88px);
   background:
     radial-gradient(55% 70% at 85% 15%, rgb(var(--blue-rgb) / 0.1), transparent 70%),
     radial-gradient(40% 55% at 0% 95%, rgb(var(--crimson-rgb) / 0.07), transparent 70%),
@@ -152,15 +153,83 @@ html[data-theme="dark"] .crx-hero__em {
 }
 .crx-hero__phone {
   position: absolute;
-  left: 4%;
-  bottom: 0;
-  width: 22%;
-  z-index: 1;
+  left: 3%;
+  bottom: 2%;
+  width: 21%;
+  z-index: 2;
   transition: transform var(--dur-4) var(--ease-emph);
 }
+/* Quieter titanium frame: thinner bezel, soft shadow — premium on paper, not heavy black. */
 .crx-hero__phone .phone {
-  --phone-radius: 24px;
-  padding: 6px;
+  --phone-radius: 28px;
+  padding: 5px;
+  background:
+    linear-gradient(155deg, #e8eaef 0%, #c5cad3 28%, #9aa1ad 58%, #dfe2e8 100%);
+  box-shadow:
+    0 18px 36px -22px rgb(var(--deep-rgb) / 0.28),
+    0 6px 14px -10px rgb(var(--deep-rgb) / 0.16),
+    inset 0 1px 0 rgb(var(--white-rgb) / 0.85),
+    inset 0 -1px 0 rgb(var(--deep-rgb) / 0.08),
+    inset 0 0 0 1px rgb(var(--deep-rgb) / 0.1);
+}
+.crx-hero__phone .phone__bezel {
+  inset: 1px;
+  border-radius: calc(var(--phone-radius) - 1px);
+  background: linear-gradient(165deg, rgb(var(--white-rgb) / 0.45), transparent 42%, rgb(var(--deep-rgb) / 0.04));
+  box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / 0.35);
+}
+.crx-hero__phone .phone__btn {
+  width: 2px;
+  background: linear-gradient(180deg, #b8bec8, #8b929e);
+  box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / 0.35);
+}
+.crx-hero__phone .phone__screen {
+  border-radius: calc(var(--phone-radius) - 5px);
+}
+.crx-hero__phone .phone__screen::after {
+  box-shadow: inset 0 0 0 1px rgb(var(--deep-rgb) / 0.06);
+}
+.crx-hero__phone .phone__island {
+  top: 11px;
+  width: 26%;
+  height: 12px;
+  background: #1a1d24;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--white-rgb) / 0.06),
+    0 1px 1px rgb(var(--deep-rgb) / 0.18);
+}
+.crx-hero__phone .phone__island::before {
+  right: 7px;
+  width: 5px;
+  height: 5px;
+}
+.crx-hero__phone .phone__island::after {
+  right: 15px;
+  width: 3.5px;
+  height: 3.5px;
+}
+.crx-hero__phone .phone__home {
+  bottom: 10px;
+  width: 28%;
+  height: 2.5px;
+  background: rgb(var(--deep-rgb) / 0.14);
+}
+.crx-hero__phone .phone__sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(var(--white-rgb) / 0.18) 50%,
+    transparent 62%
+  );
+}
+html[data-theme="dark"] .crx-hero__phone .phone {
+  background:
+    linear-gradient(155deg, #4a5160 0%, #2c323e 35%, #1a1f28 70%, #323844 100%);
+  box-shadow:
+    0 18px 36px -22px rgb(0 0 0 / 0.45),
+    0 6px 14px -10px rgb(0 0 0 / 0.3),
+    inset 0 1px 0 rgb(var(--white-rgb) / 0.16),
+    inset 0 0 0 1px rgb(var(--white-rgb) / 0.08);
 }
 .crx-hero__stage:hover .crx-hero__desk {
   transform: translateY(-4px);
@@ -1092,92 +1161,6 @@ html[data-theme="dark"] .crx-err {
   font-weight: 600;
 }
 
-/* ---------- 6. Closing CTA (light, not another navy band) ---------- */
-.crx-close {
-  background: var(--paper-2);
-  padding-top: 0;
-}
-.crx-close__panel {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: clamp(40px, 6vw, 88px) clamp(22px, 4vw, 64px);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background:
-    radial-gradient(60% 80% at 50% 0%, rgb(var(--blue-rgb) / 0.14), transparent 70%),
-    radial-gradient(40% 60% at 100% 100%, rgb(var(--crimson-rgb) / 0.08), transparent 70%),
-    var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
-  isolation: isolate;
-}
-.crx-close__panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: var(--grad-signature);
-}
-.crx-close__lines {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.crx-close__lines span {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 160%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgb(var(--blue-rgb) / 0.12);
-  transform: translate(-50%, -38%);
-}
-.crx-close__lines span:nth-child(2) {
-  width: 120%;
-  border-color: rgb(var(--blue-rgb) / 0.1);
-}
-.crx-close__lines span:nth-child(3) {
-  width: 80%;
-  border-color: rgb(var(--crimson-rgb) / 0.1);
-}
-.crx-close__title {
-  margin: 0;
-  font-size: var(--fs-h1);
-  line-height: 1.1;
-  letter-spacing: var(--ls-display);
-  font-weight: 600;
-  color: var(--ink);
-}
-.crx-close__title span {
-  background: linear-gradient(90deg, var(--crimson-500), var(--blue-500) 60%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-html[data-theme="dark"] .crx-close__title span {
-  background-image: linear-gradient(90deg, var(--crimson-300), var(--blue-300) 60%);
-}
-.crx-close__panel > p {
-  margin: 0;
-  max-width: 34em;
-  color: var(--muted);
-  line-height: 1.7;
-}
-.crx-close__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .crx-tile--build {
@@ -1271,8 +1254,7 @@ html[data-theme="dark"] .crx-close__title span {
     grid-row: auto;
   }
   .crx-job__cta .btn,
-  .crx-form__submit,
-  .crx-close__ctas .btn {
+  .crx-form__submit {
     width: 100%;
   }
   .crx-node {

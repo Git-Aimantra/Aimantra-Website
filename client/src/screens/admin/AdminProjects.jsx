@@ -144,8 +144,8 @@ export default function AdminProjects() {
           {["short", "sector", "type", "year", "url", "host", "caseStudy", "desktop", "mobile", "reel", "poster", "alt", "mobileAlt", "note"].map(
             (name) => (
               <label className="field" key={name}>
-                <span className="field__label">{name}</span>
-                <input className="input" name={name} value={form[name]} onChange={onChange} />
+                <span className="field__label">{name === "caseStudy" ? "projectPage" : name}</span>
+                <input className="input" name={name} value={form[name]} onChange={onChange} placeholder={name === "caseStudy" ? "/projects/…" : undefined} />
               </label>
             )
           )}

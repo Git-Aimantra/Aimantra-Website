@@ -30,7 +30,7 @@ const PAGES = {
     title: "Cookie Policy",
     sections: [
       ["What are cookies", "Cookies and similar technologies are small files stored on your device that help a website remember your preferences and understand how it is used."],
-      ["How we use them", "This website uses only essential storage (for example to remember an admin session) and does not use advertising cookies. If analytics are added in future, this policy will be updated."],
+      ["How we use them", "This website uses essential storage (for example to remember theme or an admin session) and Google Tag Manager / analytics cookies to understand how the site is used (pages visited, approximate location, and referral source). We do not use advertising cookies to sell ads."],
       ["Managing cookies", "You can clear or block cookies at any time through your browser settings."],
       ["Contact", `Questions? Email ${SITE.email}.`],
     ],

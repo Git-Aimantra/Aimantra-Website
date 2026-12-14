@@ -5,7 +5,7 @@ import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { INDUSTRIES, useCases } from "./projectContent";
-import { BuiltReveal, Chips, Img, ProjectsCta, useLightbox, useScrollVar } from "./parts";
+import { BuiltReveal, Chips, Img, useLightbox, useScrollVar } from "./parts";
 import "../Home/home.css";
 import "./projects.css";
 
@@ -40,7 +40,6 @@ export default function ProjectsPage() {
         })}
       </section>
       <Industries caseById={caseById} />
-      <ProjectsCta />
     </main>
   );
 }
@@ -157,7 +156,7 @@ function CaseText({ p, n, titleId, dark = false }) {
   );
 }
 
-/** Screenshot that is itself a link to the case study, with a hover/focus "View project" reveal. */
+/** Screenshot that is itself a link to the project page, with a hover/focus "View project" reveal. */
 function MediaLink({ p, children, className = "" }) {
   return (
     <Link to={`/projects/${p.id}`} className={`pjx-medialink ${className}`.trim()} aria-label={`View the ${p.name} project`}>
@@ -265,9 +264,18 @@ function CompactCase({ p, n }) {
           </Reveal>
           <div className="pjx-compact__media">
             <Reveal mask className="pjx-compact__desk">
-              <MediaLink p={p} className="zoom">
-                <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
-              </MediaLink>
+              {p.screens?.length ? (
+                <ScreenSwitcher
+                  url={p.host}
+                  screens={p.screens}
+                  ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+                  label={`${p.name} screens`}
+                />
+              ) : (
+                <MediaLink p={p} className="zoom">
+                  <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
+                </MediaLink>
+              )}
             </Reveal>
             {p.phone && (
               <Reveal delay={2} className="pjx-compact__phone">

@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ButtonLink, Eyebrow } from "../../ui/kit";
-import Reveal from "../../ui/Reveal";
 import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 
@@ -163,31 +161,4 @@ export function useLightbox(items) {
     </dialog>
   );
   return { open, node };
-}
-
-/** Closing call to action shared by the Projects page and every case study. */
-export function ProjectsCta() {
-  return (
-    <section className="section pjx-cta" aria-labelledby="pjx-cta-title">
-      <div className="wrap">
-        <Reveal className="pjx-cta__panel tone-deep" data-tone="dark">
-          <svg className="pjx-cta__art" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <path className="pjx-cta__line" d="M-20 330 C 220 330, 300 120, 600 120 S 980 300, 1220 90" />
-            <path className="pjx-cta__line pjx-cta__line--2" d="M-20 370 C 260 360, 360 190, 620 190 S 960 360, 1220 160" />
-            <circle cx="1040" cy="214" r="4" />
-          </svg>
-          <Eyebrow>Your project</Eyebrow>
-          <h2 id="pjx-cta-title" className="pjx-cta__title">
-            Have an Idea <em>Worth Building?</em>
-          </h2>
-          <p className="pjx-cta__copy">
-            Let's turn your next big idea into a digital experience that moves your business forward.
-          </p>
-          <div className="pjx-cta__actions">
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
 }

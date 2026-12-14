@@ -29,9 +29,6 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       ([entry]) => {
         if (entry.isIntersecting) {
           setArmed(true);
-          el.playbackRate = speed;
-          const p = el.play?.();
-          if (p && p.catch) p.catch(() => {});
         } else if (!el.paused) {
           el.pause();
         }
@@ -40,12 +37,29 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [speed]);
+  }, []);
 
+  /* Play only after the <source> is mounted (armed), otherwise play() no-ops. */
   useEffect(() => {
     const el = ref.current;
-    if (el) el.playbackRate = speed;
-  }, [speed, armed]);
+    if (!el || still || !armed) return undefined;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.playbackRate = speed;
+    if (el.networkState === 0) el.load?.();
+    const tryPlay = () => {
+      el.muted = true;
+      const p = el.play?.();
+      if (p && p.catch) p.catch(() => {});
+    };
+    tryPlay();
+    el.addEventListener("loadeddata", tryPlay);
+    el.addEventListener("canplay", tryPlay);
+    return () => {
+      el.removeEventListener("loadeddata", tryPlay);
+      el.removeEventListener("canplay", tryPlay);
+    };
+  }, [speed, armed, still, src]);
 
   if (still) {
     return <img src={pub(poster)} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" />;
@@ -63,13 +77,13 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       preload={armed ? "auto" : "none"}
       aria-label={alt}
     >
-      {armed && <source src={pub(src)} type="video/mp4" />}
+      {armed && src && <source src={pub(src)} type="video/mp4" />}
     </video>
   );
 }
 
 /** Browser chrome around a real product screen (image or footage). */
-export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate }) {
+export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate, srcSet, sizes }) {
   return (
     <figure className={`frame ${light ? "frame--light" : ""} ${className}`.trim()} style={{ margin: 0 }}>
       <div className="frame__bar" aria-hidden="true">
@@ -91,6 +105,8 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
         ) : (
           <img
             src={pub(src)}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
             alt={alt}
             loading={eager ? "eager" : "lazy"}
             decoding="async"

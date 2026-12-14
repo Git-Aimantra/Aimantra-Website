@@ -18,7 +18,7 @@ const MODULES = [
 
 export default function HRMSPage() {
   usePageMeta(
-    "CIPL HRMS case study",
+    "CIPL HRMS",
     "CIPL HRMS by AiMantra: employee records, attendance, leave and payroll workflows in one secure, role-based system."
   );
   return (
@@ -37,7 +37,7 @@ export default function HRMSPage() {
           <div className="hr-hero__grid">
             <div>
               <Reveal delay={1}>
-                <Eyebrow>Case study · {P.sector}</Eyebrow>
+                <Eyebrow>{P.sector}</Eyebrow>
               </Reveal>
               <Reveal delay={2}>
                 <h1 id="hr-title" className="t-h1 hr-hero__title">

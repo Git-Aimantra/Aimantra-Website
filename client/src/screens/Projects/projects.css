@@ -22,8 +22,7 @@
   color: var(--ink);
 }
 .pjx-h2 em,
-.pjx-hero__title em,
-.pjx-cta__title em {
+.pjx-hero__title em {
   font-family: var(--font-sans);
   font-style: italic;
   font-weight: 500;
@@ -483,7 +482,7 @@ html[data-theme="dark"] .pjx-hero__title em {
   background: var(--grad-signature);
 }
 
-/* Screenshot that links to the case study */
+/* Screenshot that links to the project page */
 .pjx-medialink {
   position: relative;
   display: block;
@@ -865,80 +864,6 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   transform: translate3d(0, -50%, 0) rotate(-2deg) scale(1);
 }
 
-/* ---------- Closing CTA ---------- */
-.pjx-cta {
-  background: var(--paper);
-  padding-top: 0;
-}
-.pjx-cta__panel {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: clamp(44px, 6vw, 92px) clamp(24px, 5vw, 80px);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background:
-    radial-gradient(55% 90% at 100% 0%, rgb(var(--blue-rgb) / 0.42), transparent 70%),
-    radial-gradient(45% 70% at 0% 100%, rgb(var(--crimson-rgb) / 0.26), transparent 70%),
-    var(--st-1);
-  box-shadow: var(--shadow-lift);
-}
-.pjx-cta__art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.pjx-cta__art path {
-  fill: none;
-  stroke: rgb(var(--white-rgb) / 0.16);
-  stroke-width: 1.2;
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-}
-.pjx-cta__art circle {
-  fill: var(--blue-300);
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-out) 1.6s;
-}
-.pjx-cta__panel.is-in .pjx-cta__art path {
-  animation: pjx-draw 2.6s var(--ease-emph) 0.3s forwards;
-}
-.pjx-cta__panel.is-in .pjx-cta__line--2 {
-  animation-delay: 0.6s;
-}
-.pjx-cta__panel.is-in .pjx-cta__art circle {
-  opacity: 0.8;
-}
-.pjx-cta__title {
-  margin: 0;
-  max-width: 18em;
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: var(--ls-heading);
-  color: #fff;
-}
-.pjx-cta__title em {
-  font-size: 1.1em;
-  color: var(--blue-200);
-}
-.pjx-cta__copy {
-  margin: 0;
-  max-width: 34em;
-  font-size: var(--fs-lead);
-  line-height: 1.6;
-  color: var(--night-ink-2);
-}
-.pjx-cta__actions {
-  margin-top: 8px;
-}
-
 /* ---------- Lightbox ---------- */
 .pjx-lightbox {
   width: 100%;
@@ -1010,7 +935,7 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
 }
 
 /* ==========================================================================
-   Case study pages
+   Project detail pages
    ========================================================================== */
 .pjd-hero {
   padding-bottom: clamp(44px, 5vw, 80px);
@@ -1402,9 +1327,6 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
 .pjd-next__all {
   margin: 16px 0 0;
 }
-.pjd .pjx-cta {
-  background: var(--paper);
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -1570,7 +1492,6 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjd-built__list li {
     min-height: 0;
   }
-  .pjx-cta__actions .btn,
   .pjd-hero__ctas .btn {
     width: 100%;
   }
@@ -1589,8 +1510,7 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
     transform: none;
     opacity: 1;
   }
-  .pjx-draw,
-  .pjx-cta__art path {
+  .pjx-draw {
     stroke-dashoffset: 0;
   }
   .pjx-strip__item {

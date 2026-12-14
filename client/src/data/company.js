@@ -93,40 +93,40 @@ export const PROCESS = [
     num: "01",
     title: "Understand",
     verb: "We listen first.",
-    text: "We sit with the people who will use the software, map how the work happens today, and agree on what success looks like in terms your business already measures.",
-    outputs: ["Requirement map", "Scope and priorities", "Estimate and timeline"],
+    text: "Requirement map, scope and priorities, estimate and timeline.",
+    outputs: [],
   },
   {
     id: "design",
     num: "02",
     title: "Design",
     verb: "Flows first, then screens.",
-    text: "You click through realistic prototypes before production code is written, so changes are cheap and decisions are visible.",
-    outputs: ["User flows", "Wireframes", "Clickable prototype"],
+    text: "User flows, wireframes and a clickable prototype.",
+    outputs: [],
   },
   {
     id: "develop",
     num: "03",
     title: "Develop",
     verb: "Short, visible cycles.",
-    text: "Regular demos on a staging environment. You watch the product take shape and steer it while it is still easy to steer.",
-    outputs: ["Iteration demos", "Staging environment", "Clean, documented code"],
+    text: "Regular demos on a staging site, with clean, documented code.",
+    outputs: [],
   },
   {
     id: "test",
     num: "04",
     title: "Test",
     verb: "Proven before it's public.",
-    text: "Functional, device and edge-case testing, plus acceptance testing where your own team runs real scenarios.",
-    outputs: ["QA across devices", "User acceptance testing", "Performance and security checks"],
+    text: "QA across devices,testing, performance and security checks.",
+    outputs: [],
   },
   {
     id: "deliver",
     num: "05",
     title: "Deliver",
     verb: "Launch is the beginning.",
-    text: "Deployment, handover and onboarding, then improvements guided by how people actually use the product.",
-    outputs: ["Deployment", "Team onboarding", "Support and improvements"],
+    text: "Handover, team training and improvements based on real use.",
+    outputs: [],
   },
 ];
 
@@ -196,12 +196,12 @@ export const DIFFERENCE = [
     market: "A fashionable stack sold as innovation, whether or not it fits the job.",
     ours: "React, AI and cloud only where they remove a real task — never as decoration.",
   },
-  {
-    id: "outcome",
-    topic: "How we judge it",
-    market: "Success measured in screens shipped and buzzwords on a slide.",
-    ours: "Hours saved, decisions made faster, customers served better.",
-  },
+  // {
+  //   id: "outcome",
+  //   topic: "How we judge it",
+  //   market: "Success measured in screens shipped and buzzwords on a slide.",
+  //   ours: "Hours saved, decisions made faster, customers served better.",
+  // },
   {
     id: "after",
     topic: "After launch",
@@ -212,9 +212,9 @@ export const DIFFERENCE = [
 
 export const CEO = {
   name: "Susheel Bhardwaj",
-  role: "Founder & CMD",
+  role: "Founder & CMD  ",
   image: "/leadership/ceo.jpg",
-  quote: "Intelligent platforms, automation systems and scalable products, designed with care and built to scale.",
+  quote: "“Intelligent platforms, automation systems and scalable products, designed with care and built to scale.”",
   body: "From Gurugram, AiMantra helps startups and enterprises turn ambitious ideas into products that ship: HRMS, analytics platforms and AI-powered enterprise tools built for real use, not demos.",
 };
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Arrow } from "../../ui/kit";
-import { BUDGETS, SERVICES, TIMELINES } from "./contactData";
+import { BUDGETS as DEFAULT_BUDGETS, SERVICES as DEFAULT_SERVICES, TIMELINES as DEFAULT_TIMELINES } from "./contactData";
+import { useSection } from "../../data/content";
 import { mailtoHref, submitInquiry } from "./contactApi";
 
 const EMPTY = {
@@ -51,6 +52,10 @@ export function validate(v) {
 const SERVER_FIELD = { name: "name", email: "email", company: "company", message: "message" };
 
 export default function ContactForm({ siteEmail, prefill }) {
+  const options = useSection("contact");
+  const SERVICES = options.formServices || DEFAULT_SERVICES;
+  const BUDGETS = options.budgets || DEFAULT_BUDGETS;
+  const TIMELINES = options.timelines || DEFAULT_TIMELINES;
   const [values, setValues] = useState(EMPTY);
   const [touched, setTouched] = useState({});
   const [serverErrors, setServerErrors] = useState({});

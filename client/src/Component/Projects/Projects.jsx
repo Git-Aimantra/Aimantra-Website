@@ -102,7 +102,7 @@ function Links({ project }) {
     <div className="pj-links">
       {project.caseStudy && (
         <ButtonLink to={project.caseStudy} variant="brand" size="sm">
-          Read the case study
+          View project
         </ButtonLink>
       )}
       <ButtonLink href={project.url} variant={project.caseStudy ? "ghost" : "brand"} size="sm">
@@ -257,33 +257,21 @@ function Portal({ project, n, tone, flip }) {
         </div>
         <div className={`pj-portal__media${p.cropped ? " is-cropped" : ""}${p.screens ? " has-screens" : ""}`}>
           {p.screens?.length ? (
-            <div className="pj-portal__screens">
-              {p.screens.map((s, i) => (
-                <Reveal key={s.src} mask delay={i} className="zoom">
-                  <BrowserFrame url={p.host} src={s.src} alt={s.alt} light ratio={s.ratio} />
-                </Reveal>
-              ))}
-            </div>
+            <Reveal mask className="zoom">
+              <ScreenSwitcher url={p.host} screens={p.screens} ratio={p.screensRatio} label={`${p.name} screens`} />
+            </Reveal>
           ) : (
-            <>
-              <Reveal mask className="zoom">
-                {p.cropped ? (
-                  <figure className="pj-crop">
-                    <img src={pub(p.desktop)} alt={p.alt} width="750" height="670" loading="lazy" decoding="async" />
-                  </figure>
-                ) : (
-                  <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light />
-                )}
-              </Reveal>
-            </>
+            <Reveal mask className="zoom">
+              {p.cropped ? (
+                <figure className="pj-crop">
+                  <img src={pub(p.desktop)} alt={p.alt} width="750" height="670" loading="lazy" decoding="async" />
+                </figure>
+              ) : (
+                <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light />
+              )}
+            </Reveal>
           )}
-          {p.screens?.length ? (
-            p.caption && <p className="pj-portal__caption">{p.caption}</p>
-          ) : (
-            <p className="pj-portal__caption">
-              Sign-in screen. The working screens sit behind a login and hold client data, so we don't show them here.
-            </p>
-          )}
+          {p.caption && <p className="pj-portal__caption">{p.caption}</p>}
         </div>
       </div>
     </section>

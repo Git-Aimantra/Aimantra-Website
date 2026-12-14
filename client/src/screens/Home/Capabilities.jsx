@@ -1,27 +1,28 @@
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
-import { useCmsBlock } from "../../data/cms";
+import { useCmsBlock, useSection } from "../../data/cms";
 
 export default function Capabilities({ index = "07", tone = "" }) {
   const { data: DIFFERENCE } = useCmsBlock("difference");
+  const head = useSection("difference");
   return (
     <section id="difference" className={`section caps ${tone}`.trim()} aria-labelledby="caps-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index={index}>Advantage</Eyebrow>
+            <Eyebrow index={index}>{head.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="caps-title" className="t-h2">
-              The industry default. The AiMantra standard.
+              {head.title}
             </h2>
           </Reveal>
-          <Reveal delay={2} className="shead__aside">
+          {/* <Reveal delay={2} className="shead__aside">
             <p>
               Most vendors sell familiarity. We sell software that earns its place — measured in
               decisions sped up, hours returned, and work that holds under real use.
             </p>
-          </Reveal>
+          </Reveal> */}
         </header>
 
         <div className="caps__compare" role="table" aria-label="Industry default versus AiMantra standard">

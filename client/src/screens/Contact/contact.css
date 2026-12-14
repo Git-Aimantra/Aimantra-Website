@@ -19,8 +19,7 @@
   color: var(--ink);
 }
 .ctx-h2 em,
-.ctx-hero__title em,
-.ctx-cta__title em {
+.ctx-hero__title em {
   font-family: var(--font-sans);
   font-style: italic;
   font-weight: 500;
@@ -988,79 +987,6 @@ html[data-theme="dark"] .ctx-fail strong {
   color: var(--subtle);
 }
 
-/* ---------- Closing CTA ---------- */
-.ctx-cta {
-  background: var(--paper);
-}
-.ctx-loc + .ctx-cta {
-  padding-top: var(--section-y);
-}
-.ctx-cta__panel {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: clamp(44px, 6vw, 92px) clamp(24px, 5vw, 80px);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background:
-    radial-gradient(55% 90% at 100% 0%, rgb(var(--blue-rgb) / 0.4), transparent 70%),
-    radial-gradient(45% 70% at 0% 100%, rgb(var(--crimson-rgb) / 0.24), transparent 70%),
-    var(--st-1);
-  box-shadow: var(--shadow-lift);
-}
-.ctx-cta__art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.ctx-cta__art path {
-  fill: none;
-  stroke: rgb(var(--white-rgb) / 0.16);
-  stroke-width: 1.2;
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-}
-.ctx-cta__panel.is-in .ctx-cta__art path {
-  animation: ctx-draw 2.6s var(--ease-emph) 0.3s forwards;
-}
-.ctx-cta__panel.is-in .ctx-cta__line--2 {
-  animation-delay: 0.6s;
-}
-.ctx-cta__title {
-  margin: 0;
-  max-width: 18em;
-  font-family: var(--font-sans);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: var(--ls-heading);
-  color: #fff;
-}
-.ctx-cta__title em {
-  font-size: 1.1em;
-  color: var(--blue-200);
-}
-.ctx-cta__copy {
-  margin: 0;
-  max-width: 34em;
-  font-size: var(--fs-lead);
-  line-height: 1.6;
-  color: var(--night-ink-2);
-}
-.ctx-cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .ctx-inq__grid {
@@ -1125,8 +1051,7 @@ html[data-theme="dark"] .ctx-fail strong {
     grid-template-columns: minmax(0, 1fr);
   }
   .ctx-submit,
-  .ctx-hero__ctas .btn,
-  .ctx-cta__actions .btn {
+  .ctx-hero__ctas .btn {
     width: 100%;
   }
   .ctx-opener--1,
@@ -1150,7 +1075,6 @@ html[data-theme="dark"] .ctx-fail strong {
 }
 @media (prefers-reduced-motion: reduce) {
   .ctx-draw,
-  .ctx-cta__art path,
   .ctx-done__mark circle,
   .ctx-done__mark path {
     stroke-dashoffset: 0;

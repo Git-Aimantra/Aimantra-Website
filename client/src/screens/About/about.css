@@ -439,6 +439,38 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
   position: relative;
   padding: clamp(28px, 3.5vw, 48px) clamp(0px, 3vw, 48px) clamp(28px, 3.5vw, 48px) 0;
   border-bottom: 1px solid var(--line);
+  transition-property: opacity, transform;
+}
+/* Brand rule draws across the cell top as each belief reveals (homepage pillars). */
+.ab-princ__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson-300) 0 34%, var(--blue-300) 34% 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s var(--ease-emph), width 0.7s var(--ease-emph);
+  transition-delay: calc(var(--d, 0) * var(--stagger) + 0.12s);
+  pointer-events: none;
+  z-index: 1;
+}
+.ab-princ__item:nth-child(even)::before {
+  left: clamp(20px, 3vw, 48px);
+}
+.ab-princ__item.is-in::before {
+  transform: scaleX(1);
+}
+.ab-princ__item.is-in:hover::before,
+.ab-princ__item.is-in:focus-within::before {
+  width: calc(100% - 8px);
+  transition-delay: 0s;
+}
+.ab-princ__item:nth-child(even).is-in:hover::before,
+.ab-princ__item:nth-child(even).is-in:focus-within::before {
+  width: calc(100% - clamp(20px, 3vw, 48px) - 8px);
 }
 .ab-princ__item:nth-child(odd) {
   border-right: 1px solid var(--line);
@@ -447,18 +479,74 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
   padding-left: clamp(20px, 3vw, 48px);
 }
 .ab-princ__num {
+  display: inline-block;
+  font-family: var(--font-sans);
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
   color: var(--num);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-emph), color var(--dur-2) var(--ease-out);
+  transition-delay: calc(var(--d, 0) * var(--stagger) + 0.08s);
+}
+.ab-princ__item.is-in .ab-princ__num {
+  opacity: 1;
+  transform: none;
 }
 .ab-princ__item h3 {
   margin: 16px 0 12px;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
   letter-spacing: var(--ls-display);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-emph), color var(--dur-2) var(--ease-out);
+  transition-delay: calc(var(--d, 0) * var(--stagger) + 0.16s);
+}
+.ab-princ__item.is-in h3 {
+  opacity: 1;
+  transform: none;
+}
+.ab-princ__item:hover h3,
+.ab-princ__item:focus-within h3 {
+  color: var(--blue-600); /* logo Mantra Blue */
+}
+/* Dark theme only: lighter blue on navy stages */
+html[data-theme="dark"] .ab-princ__item:hover h3,
+html[data-theme="dark"] .ab-princ__item:focus-within h3 {
+  color: var(--blue-300);
 }
 .ab-princ__item p {
   max-width: 46ch;
   color: var(--muted);
   line-height: 1.7;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-emph);
+  transition-delay: calc(var(--d, 0) * var(--stagger) + 0.26s);
+}
+.ab-princ__item.is-in p {
+  opacity: 1;
+  transform: none;
+}
+.ab-princ__item.rv-done .ab-princ__num,
+.ab-princ__item.rv-done h3,
+.ab-princ__item.rv-done p,
+.ab-princ__item.rv-done::before {
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-princ__item::before,
+  .ab-princ__num,
+  .ab-princ__item h3,
+  .ab-princ__item p {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ab-princ__item::before {
+    transform: scaleX(1) !important;
+  }
 }
 
 .ab-do__list {
@@ -513,8 +601,14 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
 .ab-index__wrap {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 72px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
+  gap: clamp(18px, 2.5vw, 40px);
+  align-items: start;
+  overflow: visible;
+}
+.ab-index {
+  overflow: visible;
+  padding-bottom: clamp(48px, 6vw, 88px);
 }
 .ab-index__list {
   list-style: none;
@@ -524,11 +618,11 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
 }
 .ab-index__row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1.3fr) minmax(0, 1fr);
   grid-template-areas: "n name sector" "n host host";
-  column-gap: 16px;
-  row-gap: 2px;
-  padding: 22px 0;
+  column-gap: 12px;
+  row-gap: 1px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   text-decoration: none;
@@ -540,12 +634,12 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
 }
 .ab-index__n {
   grid-area: n;
-  font-size: 12px;
-  padding-top: 8px;
+  font-size: 11px;
+  padding-top: 6px;
 }
 .ab-index__name {
   grid-area: name;
-  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.45rem);
   font-weight: 600;
   letter-spacing: var(--ls-display);
 }
@@ -553,12 +647,12 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
   grid-area: sector;
   justify-self: end;
   align-self: center;
-  font-size: 14px;
+  font-size: 12px;
   text-align: right;
 }
 .ab-index__host {
   grid-area: host;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--subtle);
 }
 .ab-index__thumb {
@@ -567,14 +661,19 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
 .ab-index__preview {
   --y: 0px;
   position: relative;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
   aspect-ratio: 16 / 10;
+  min-height: clamp(200px, 22vw, 320px);
   align-self: start;
   border-radius: var(--radius-frame);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
   background: var(--surface);
-  transform: translateY(clamp(0px, calc(var(--y) - 160px), 360px));
-  transition: transform 0.7s var(--ease-out);
+  will-change: transform;
+  transform: translate3d(0, var(--y), 0);
+  transition: transform 0.55s var(--ease-out);
 }
 .ab-index__preview img {
   position: absolute;
@@ -644,7 +743,7 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
     display: none;
   }
   .ab-index__row {
-    grid-template-columns: 44px minmax(0, 1fr) 96px;
+    grid-template-columns: 36px minmax(0, 1fr) 88px;
     grid-template-areas: "n name thumb" "n sector thumb" "n host thumb";
     align-items: center;
   }
@@ -655,7 +754,7 @@ html[data-theme="dark"] .ab-story__statement .sw--key {
   .ab-index__thumb {
     display: block;
     grid-area: thumb;
-    width: 96px;
+    width: 88px;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
