@@ -36,9 +36,20 @@ const META = {
     label: "Footer",
     group: "Site-wide",
     description:
-      "Footer link groups, legal links and the 'Start a project' call to action. Email, phone and address chips are edited under Site & contact details.",
+      "Studio line, link groups, legal links and the 'Start a project' call to action. Email, phone and address chips are edited under Site & contact details.",
     notes: "To change the email / phone / location chips, open Content → Site & contact details.",
-    fields: { "groups[].links[].to": { label: "Link (path such as /about or /#services)" }, "legal[].to": { label: "Link" } },
+    fields: {
+      studioLine: {
+        label: "Studio line (under the logo)",
+        type: "textarea",
+        hint: "Short line under the horizontal logo, e.g. Software studio in Gurugram…",
+      },
+      ctaTitle: { label: "CTA title" },
+      ctaText: { label: "CTA text", type: "textarea" },
+      ctaButton: { label: "CTA button label" },
+      "groups[].links[].to": { label: "Link (path such as /about or /#services)" },
+      "legal[].to": { label: "Link" },
+    },
     templates: { "groups[].links": { label: "", to: "/" }, legal: { label: "", to: "/" } },
   },
   hero: {
