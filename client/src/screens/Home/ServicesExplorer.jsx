@@ -97,7 +97,7 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
   }, []);
 
   return (
-    <section id="services-explorer" className="section svx tone-blue grain" data-tone="dark" aria-labelledby={headingId}>
+    <section id="services" className="section svx tone-blue grain" data-tone="dark" aria-labelledby={headingId}>
       <div className="wrap svx__wrap">
         <header className="shead">
           <Reveal className="shead__label">

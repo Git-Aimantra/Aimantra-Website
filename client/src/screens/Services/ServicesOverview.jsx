@@ -1,3 +1,4 @@
+import { Link } from "../../navigation";
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { SERVICE_DETAILS } from "./serviceContent";
@@ -6,16 +7,16 @@ import "./services.css";
 
 /*
  * "Four services. One team accountable for all of it." overview cards.
- * Moved from the Services page to the homepage; /#services lands here.
+ * Rendered at the end of the Projects page.
  */
 /* ---------- B. Overview ---------- */
-export default function ServicesOverview() {
+export default function ServicesOverview({ index = "01", id = "what-we-do" }) {
   return (
-    <section id="services" className="section svx svx-overview" aria-labelledby="svx-ov-title">
+    <section id={id} className="section svx svx-overview" aria-labelledby="svx-ov-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="01">What we do</Eyebrow>
+            <Eyebrow index={index}>What we do</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="svx-ov-title" className="t-h2">
@@ -33,7 +34,7 @@ export default function ServicesOverview() {
         <ul className="svx-cards">
           {SERVICE_DETAILS.map((s, i) => (
             <Reveal as="li" key={s.id} delay={i} className="svx-card-wrap">
-              <a className="svx-card" href={`#${s.id}`} data-k={s.key} aria-labelledby={`${s.id}-card`}>
+              <Link className="svx-card" to="/#services" data-k={s.key} aria-labelledby={`${s.id}-card`}>
                 <span className="svx-card__top">
                   <span className="svx-card__num">{s.num}</span>
                   <span className="svx-card__go" aria-hidden="true">
@@ -56,7 +57,7 @@ export default function ServicesOverview() {
                     <span key={t}>{t}</span>
                   ))}
                 </span>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </ul>

@@ -6,6 +6,7 @@ import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { INDUSTRIES, useCases } from "./projectContent";
 import { BuiltReveal, Chips, Img, useLightbox, useScrollVar } from "./parts";
+import ServicesOverview from "../Services/ServicesOverview";
 import "../Home/home.css";
 import "./projects.css";
 
@@ -40,6 +41,7 @@ export default function ProjectsPage() {
         })}
       </section>
       <Industries caseById={caseById} />
+      <ServicesOverview index="03" id="what-we-do" />
     </main>
   );
 }

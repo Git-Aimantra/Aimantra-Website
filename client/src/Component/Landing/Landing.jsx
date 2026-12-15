@@ -2,7 +2,6 @@ import HomeHero from "../../screens/Home/HomeHero";
 import Statement from "../../screens/Home/Statement";
 import Work from "../../screens/Home/Work";
 import ServicesExplorer from "../../screens/Home/ServicesExplorer";
-import ServicesOverview from "../../screens/Services/ServicesOverview";
 import Industries from "../../screens/Home/Industries";
 import Process from "../../screens/Home/Process";
 import Leadership from "../../screens/Home/Leadership";
@@ -21,7 +20,6 @@ export default function Landing() {
       <HomeHero />
       <Statement />
       <Work />
-      <ServicesOverview />
       <ServicesExplorer />
       <Industries />
       <Process />
