@@ -2,8 +2,8 @@ import axios from "axios";
 import { ENDPOINTS } from "../../axios";
 
 /**
- * POST {API_BASE_URL}/contact (server/src/routes/public.js), or REACT_APP_CONTACT_ENDPOINT
- * when set. The API stores the enquiry, emails the team and sends the visitor an
+ * POST {API_BASE_URL}/contact, or REACT_APP_CONTACT_ENDPOINT when set.
+ * The API stores the enquiry, emails the team and sends the visitor an
  * auto-reply; enquiries appear in /admin/enquiries.
  */
 export const CONTACT_ENDPOINT = ENDPOINTS.contact;
