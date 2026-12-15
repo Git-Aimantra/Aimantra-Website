@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:36:31.153Z",
+  "generatedAt": "2026-12-15T08:23:47.536Z",
   "sections": {
     "site": {
       "name": "AI Mantra",
@@ -948,6 +948,7 @@
       }
     },
     "homepage": {
+      "showShowreel": true,
       "showStatement": true,
       "showWork": true,
       "showServices": true,

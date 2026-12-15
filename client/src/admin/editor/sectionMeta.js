@@ -175,6 +175,10 @@ const META = {
     icon: "layout",
     description: "Turn whole homepage sections on or off. The numbers (03, 04…) update by themselves.",
     fields: {
+      showShowreel: {
+        label: "Show showreel",
+        hint: "The “Showreel · Recorded from the live sites, not mock-ups” strip with the live-site video just below the hero. Switch off to remove it from the homepage.",
+      },
       showStatement: { label: "Show “Approach” statement (01)" },
       showWork: { label: "Show “Our work” (02)" },
       showServices: { label: "Show “What we do” service cards" },

@@ -74,7 +74,8 @@ const DEFS = [
   },
   {
     id: "bd",
-    layout: "wide",
+    /* Same panel + desktop/phone language as HRMS — the old full-bleed "wide" layout fought the rest of the page. */
+    layout: "compact",
     aliases: ["business-development", "bd-portal"],
     industry: "Business Development · Bidding",
     industryKey: "business",
@@ -90,18 +91,20 @@ const DEFS = [
     solution:
       "Search Tender keeps the portal links in one page with last-opened tracking. The Tender Dashboard shows the pipeline from New Tenders through Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type views, a trend chart and an EMD tracker.",
     stack: ["React", "jsPDF"],
+    screensRatio: "1355 / 586",
     hero: { src: c("bd-dashboard.webp"), w: 1355, h: 586 },
     screens: [
       { src: c("bd-dashboard.webp"), w: 1355, h: 586, label: "Tender Dashboard", alt: byId.bd.screens[0].alt },
       { src: c("bd-search.webp"), w: 1358, h: 512, label: "Search Tender", alt: byId.bd.screens[1].alt },
-      {
-        src: c("bd-signin.webp"),
-        w: 1440,
-        h: 900,
-        label: "Sign in",
-        alt: "Business Development Portal sign-in: discover tenders, evaluate the bid, prepare the proposal, submit on time",
-      },
     ],
+    /* Sign-in is mobile / detail extra — not a third switcher tab (wrong aspect in the ultrawide frame). */
+    extra: {
+      src: c("bd-signin.webp"),
+      w: 1440,
+      h: 900,
+      label: "Sign in",
+      alt: "Business Development Portal sign-in: discover tenders, evaluate the bid, prepare the proposal, submit on time",
+    },
     phone: { src: "/work/bd-mobile.webp", alt: byId.bd.mobileAlt },
     /* The BD screen recording lives in work.js; the detail page uses the still screens instead. */
     reel: null,
@@ -293,6 +296,8 @@ function merge(base, def) {
     note: b.note || "",
     alt: b.alt || `${b.name || def.id} screen`,
     mobileAlt: b.mobileAlt || "",
+    screensRatio: def.screensRatio || b.screensRatio || null,
+    caption: b.caption || def.caption || "",
     /* Media comes from the detail layer only, so CMS placeholders (screens: [], extra: {}, reel: "") are ignored. */
     screens: def.screens || null,
     extra: def.extra || null,

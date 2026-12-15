@@ -19,6 +19,18 @@ const Password = lazy(() => import("./pages/Password"));
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 
+const pub = process.env.PUBLIC_URL || "";
+
+/** Official horizontal lockup — same asset as the public site. */
+export function BrandLogo({ className = "", alt = "AiMantra" }) {
+  return (
+    <picture className={"adm-brand__lockup" + (className ? " " + className : "")}>
+      <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
+      <img src={`${pub}/logo-horizontal.png`} alt={alt} width="1037" height="193" decoding="async" />
+    </picture>
+  );
+}
+
 const MAIN_NAV = [
   { to: "/admin", label: "Dashboard", end: true, Icon: LayoutDashboard },
   { to: "/admin/content", label: "All content", end: true, Icon: FileText },
@@ -89,20 +101,14 @@ function Layout({ children }) {
           {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           <span>{open ? "Close" : "Menu"}</span>
         </button>
-        <span className="adm-brand__mark">
-          <b>Ai</b>MANTRA <span className="adm-brand__tag">Admin</span>
-        </span>
+        <BrandLogo className="adm-brand__lockup--top" />
+        <span className="adm-brand__tag">Admin</span>
       </header>
       <div className="adm-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className="adm-side" id="adm-side">
         <div className="adm-brand">
-          <span className="adm-brand__logo" aria-hidden="true">Ai</span>
-          <span>
-            <span className="adm-brand__mark">
-              <b>Ai</b>MANTRA
-            </span>
-            <span className="adm-brand__tag">Superadmin</span>
-          </span>
+          <BrandLogo />
+          <span className="adm-brand__tag">Superadmin</span>
         </div>
         <nav className="adm-nav" aria-label="Admin">
           <NavItems items={MAIN_NAV} />

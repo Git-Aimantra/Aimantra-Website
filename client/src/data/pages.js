@@ -359,6 +359,7 @@ export const LEGAL = {
 };
 
 export const HOMEPAGE = {
+  showShowreel: true,
   showStatement: true,
   showWork: true,
   showServices: true,

@@ -247,7 +247,7 @@ function WideCase({ p, n }) {
           <ScreenSwitcher
             url={p.host}
             screens={p.screens}
-            ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+            ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
             label={`${p.name} screens`}
           />
         </Reveal>
@@ -286,7 +286,7 @@ function CompactCase({ p, n }) {
                 <ScreenSwitcher
                   url={p.host}
                   screens={p.screens}
-                  ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+                  ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
                   label={`${p.name} screens`}
                 />
               ) : (
@@ -317,7 +317,7 @@ function SplitCase({ p, n }) {
           <ScreenSwitcher
             url={p.host}
             screens={p.screens}
-            ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+            ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
             label={`${p.name} screens`}
           />
         </Reveal>

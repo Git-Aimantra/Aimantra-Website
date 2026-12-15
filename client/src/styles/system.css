@@ -932,41 +932,6 @@ html[data-theme="dark"] .phone__btn {
     animation: none;
   }
 }
-.phone__island {
-  position: absolute;
-  top: clamp(10px, 1.4vw, 14px);
-  left: 50%;
-  width: 28%;
-  height: clamp(11px, 1.3vw, 15px);
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #1a1d24;
-  box-shadow:
-    inset 0 0 0 1px rgb(var(--white-rgb) / 0.06),
-    0 1px 1px rgb(var(--deep-rgb) / 0.2);
-  z-index: 4;
-}
-.phone__island::before,
-.phone__island::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  border-radius: 50%;
-}
-.phone__island::before {
-  right: 7px;
-  width: 5px;
-  height: 5px;
-  background: radial-gradient(circle at 35% 35%, #3d4a63, #0b101a 70%);
-  box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / 0.12);
-}
-.phone__island::after {
-  right: 15px;
-  width: 3.5px;
-  height: 3.5px;
-  background: radial-gradient(circle at 40% 35%, #2a3344, #0a0e16 75%);
-}
 .phone__home {
   position: absolute;
   left: 50%;

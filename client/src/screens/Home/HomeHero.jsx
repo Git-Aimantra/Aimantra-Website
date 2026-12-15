@@ -103,9 +103,34 @@ function HeroReel() {
   );
 }
 
+/* Sections that can follow the hero, in page order, with the Homepage layout switch that hides each. */
+const AFTER_HERO = [
+  ["showStatement", "#statement"],
+  ["showWork", "#work"],
+  ["showServices", "#services"],
+  ["showIndustries", "#industries"],
+  ["showFounder", "#leadership"],
+  ["showDifference", "#difference"],
+  ["showFaq", "#faq"],
+];
+
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
   const heroContent = useSection("hero");
+  const layout = useSection("homepage");
+  // Missing (older saved content) counts as on, like the other homepage switches.
+  const showShowreel = layout.showShowreel !== false;
+  const nextAfter = AFTER_HERO.find(([flag]) => layout[flag] !== false);
+  const cueHref = showShowreel ? "#showreel" : nextAfter ? nextAfter[1] : null;
+
+  const onCueClick = (e) => {
+    // Everything below the hero is hidden: scroll to whatever follows the hero (normally the footer).
+    if (cueHref) return;
+    const next = hero.current && hero.current.nextElementSibling;
+    if (!next) return;
+    e.preventDefault();
+    next.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  };
   const stage = useRef(null);
   const hero = useRef(null);
 
@@ -138,7 +163,7 @@ export default function HomeHero() {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [showShowreel]);
 
   return (
     <>
@@ -157,13 +182,19 @@ export default function HomeHero() {
                 </li>
               ))}
             </ul>
-            <a href="#showreel" className="hero__cue" aria-label="Scroll to the showreel">
+            <a
+              href={cueHref || "#main"}
+              onClick={onCueClick}
+              className="hero__cue"
+              aria-label={showShowreel ? "Scroll to the showreel" : "Scroll to the next section"}
+            >
               <span aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
+      {showShowreel && (
       <section id="showreel" className="reelsec" aria-label="Showreel recorded from our live products">
         <div className="wrap reelsec__head">
           <p className="reelsec__label">
@@ -182,6 +213,7 @@ export default function HomeHero() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
