@@ -22,28 +22,24 @@ const REASONS = [
     id: "projects",
     title: "Meaningful Projects",
     text: "Work on software people use every day: an Ayurveda consultation platform, a tender-intelligence workspace for civil contractors, and the HR, bid and project-reporting portals teams sign into each morning.",
-    proof: "AyurMuni · Consult AI · CIPL HRMS · BD Portal · DPR Portal",
     visual: { kind: "browser", url: "ayurmuni.com", src: "/work/ayurmuni-desktop.webp", alt: "AyurMuni home page" },
   },
   {
     id: "learning",
     title: "Continuous Learning",
     text: "Every project is a new domain. Ayurveda one month, civil tenders, payroll or railway project reporting the next. You learn how a business really works, not just a new framework.",
-    proof: "Consult AI turns long tender documents into structured criteria.",
     visual: { kind: "browser", url: "civilmantra.consult-ai.in", src: "/about/consultai-workflow.webp", alt: "Consult AI product workflow, from tender discovery to bid strategy", ratio: "1301 / 358" },
   },
   {
     id: "freedom",
     title: "Creative Freedom",
     text: "Problem before pixels. When a process doesn't fit a template, we design software that fits the process, so questioning the brief and proposing a better way is part of the job.",
-    proof: "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment.",
     visual: { kind: "phone", src: "/work/ayurmuni-mobile.webp", alt: "AyurMuni on a phone" },
   },
   {
     id: "collab",
     title: "Collaborative Culture",
     text: "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
-    proof: "One team designs and engineers every product on this site.",
     visual: {
       kind: "screens",
       url: "cipl.aimantrahrms.com",
@@ -56,14 +52,12 @@ const REASONS = [
     id: "growth",
     title: "Professional Growth",
     text: "Own a surface, ship it, and take the next one. Short, visible cycles and regular demos mean your work reaches real users, and you see what it changes.",
-    proof: "The BD Portal follows every bid from New Tenders to Financial.",
     visual: { kind: "browser", url: "businessdevelopment.aimantra.co", src: "/work/bd-tender-dashboard.png", alt: "BD Portal Tender Dashboard", ratio: "1355 / 586" },
   },
   {
     id: "innovation",
     title: "Innovation-Driven Environment",
     text: "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration.",
-    proof: "Consult AI uses AI to extract eligibility criteria from tender documents.",
     visual: { kind: "browser", url: "civilmantra.consult-ai.in", src: "/work/consultai-desktop.webp", alt: "Consult AI landing page" },
   },
 ];
@@ -233,7 +227,6 @@ function WhySection() {
                 <div className="crx-why__body">
                   <div className="crx-why__inner">
                     <p>{item.text}</p>
-                    <p className="crx-why__proof">{item.proof}</p>
                   </div>
                 </div>
               </Reveal>
