@@ -1,7 +1,8 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useState } from "react";
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { adminApi, setUnauthorizedHandler } from "./adminApi";
-import { ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, UserRoundCheck, X } from "lucide-react";
+import { ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
+import { useTheme } from "../theme/ThemeContext";
 import { Spinner, ToastProvider } from "./ui";
 import { GROUP_ORDER, SECTION_KEYS, sectionInfo } from "./editor/sectionMeta";
 import "./admin.css";
@@ -46,6 +47,26 @@ const SETTINGS_NAV = [
 
 /* Content sections grouped by page, for the sidebar. */
 const CONTENT_GROUPS = GROUP_ORDER.map((g) => ({ g, keys: SECTION_KEYS.filter((k) => sectionInfo(k).group === g) })).filter((x) => x.keys.length);
+
+/** Light / dark switch for the admin. Shares the website's saved choice ("am-theme", default light). */
+export function AdminThemeToggle({ withText = false, className = "" }) {
+  const { theme, toggle } = useTheme();
+  const dark = theme === "dark";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button
+      type="button"
+      className={"adm-theme-toggle" + (withText ? " adm-theme-toggle--row" : "") + (className ? " " + className : "")}
+      onClick={toggle}
+      aria-label={label}
+      aria-pressed={dark}
+      title={label}
+    >
+      {dark ? <Sun size={17} strokeWidth={1.8} aria-hidden="true" /> : <Moon size={17} strokeWidth={1.8} aria-hidden="true" />}
+      {withText && <span>{dark ? "Light mode" : "Dark mode"}</span>}
+    </button>
+  );
+}
 
 const navClass = ({ isActive }) => "adm-nav__link" + (isActive ? " is-active" : "");
 
@@ -103,6 +124,7 @@ function Layout({ children }) {
         </button>
         <BrandLogo className="adm-brand__lockup--top" />
         <span className="adm-brand__tag">Admin</span>
+        <AdminThemeToggle className="adm-theme-toggle--top" />
       </header>
       <div className="adm-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className="adm-side" id="adm-side">
@@ -122,6 +144,7 @@ function Layout({ children }) {
           <NavItems items={SETTINGS_NAV} />
         </nav>
         <div className="adm-side__foot">
+          <AdminThemeToggle withText />
           <a className="adm-nav__link" href="/" target="_blank" rel="noopener noreferrer">
             <ExternalLink size={17} strokeWidth={1.8} aria-hidden="true" />
             <span>View website</span>

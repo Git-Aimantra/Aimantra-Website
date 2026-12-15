@@ -1852,3 +1852,292 @@ details[open] > summary > .adm-item__chev {
   }
 }
 
+
+/* =====================================================================
+   Light / dark theme for the admin (Dec 2026).
+   The choice is the website's own theme (html[data-theme], saved as
+   "am-theme", default light). Dark keeps the look defined above unchanged.
+   Light uses the public website's palette from styles/tokens.css:
+   off-white #F7F8FA page, white cards, ink navy #0B1B2E text, Mantra Blue
+   #0C74D3 accents, Poppins.
+   ===================================================================== */
+
+/* Theme switch buttons */
+.adm-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--adm-line-2, rgba(150, 178, 222, 0.24));
+  background: var(--adm-panel);
+  color: var(--adm-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.adm-theme-toggle:hover {
+  border-color: var(--adm-blue);
+}
+.adm-theme-toggle--row {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0 10px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--adm-muted);
+}
+.adm-theme-toggle--row:hover {
+  background: var(--adm-panel);
+  color: var(--adm-text);
+  border-color: transparent;
+}
+.adm-theme-toggle--top {
+  margin-left: auto;
+}
+.adm-theme-toggle--login {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+}
+
+/* Light theme */
+html.adm-root:not([data-theme="dark"]),
+html.adm-root:not([data-theme="dark"]) body {
+  background: var(--offwhite, #f7f8fa);
+  color: var(--charcoal, #0b1b2e);
+}
+html.adm-root:not([data-theme="dark"]) .adm,
+html.adm-root:not([data-theme="dark"]) .adm-login {
+  --adm-bg: #f7f8fa;
+  --adm-panel: #ffffff;
+  --adm-panel-2: #f1f3f7;
+  --adm-raise: #eaf3fd;
+  --adm-line: rgba(11, 31, 54, 0.12);
+  --adm-line-2: rgba(11, 31, 54, 0.2);
+  --adm-text: #0b1b2e;
+  --adm-muted: #4d5b6e;
+  --adm-label: #22324a;
+  --adm-blue: #0a5faf;
+  --adm-blue-2: #0c74d3;
+  --adm-red: #9a0002;
+  --adm-green: #1d7a4f;
+  --adm-amber: #8a5a00;
+  --adm-glow: rgba(12, 116, 211, 0.14);
+  --adm-shadow: 0 1px 2px rgba(11, 31, 54, 0.05), 0 10px 30px -14px rgba(11, 31, 54, 0.16);
+  --adm-input-bg: #ffffff;
+  --adm-heading: #0b1b2e;
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--adm-bg);
+  color: var(--adm-text);
+}
+html.adm-root:not([data-theme="dark"]) .adm {
+  background: radial-gradient(900px 420px at 85% -120px, rgba(12, 116, 211, 0.07), transparent 70%), var(--adm-bg);
+}
+html.adm-root:not([data-theme="dark"]) .adm-login {
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(12, 116, 211, 0.1), transparent 60%), var(--adm-bg);
+}
+
+/* Sidebar + navigation */
+html.adm-root:not([data-theme="dark"]) .adm-side {
+  background: #ffffff;
+  border-right-color: var(--adm-line);
+}
+html.adm-root:not([data-theme="dark"]) .adm-topbar {
+  background: rgba(255, 255, 255, 0.92);
+}
+html.adm-root:not([data-theme="dark"]) .adm-nav__heading {
+  color: #586678;
+}
+html.adm-root:not([data-theme="dark"]) .adm-navgroup__btn {
+  color: #22324a;
+}
+html.adm-root:not([data-theme="dark"]) .adm-nav__link.is-active {
+  background: linear-gradient(90deg, rgba(12, 116, 211, 0.12), rgba(12, 116, 211, 0.03));
+  color: #0a4c8c !important;
+}
+html.adm-root:not([data-theme="dark"]) .adm-nav__sub.is-active,
+html.adm-root:not([data-theme="dark"]) .adm-tab.is-active {
+  color: #0a4c8c !important;
+  background: #eaf3fd;
+}
+html.adm-root:not([data-theme="dark"]) .adm-who__avatar {
+  color: #0a4c8c;
+  background: #eaf3fd;
+}
+html.adm-root:not([data-theme="dark"]) .adm-scrim {
+  background: rgba(11, 27, 46, 0.4);
+}
+
+/* Headings and cards */
+html.adm-root:not([data-theme="dark"]) .adm-h1,
+html.adm-root:not([data-theme="dark"]) .adm-h2,
+html.adm-root:not([data-theme="dark"]) .adm-stat__value,
+html.adm-root:not([data-theme="dark"]) .adm-tile__title,
+html.adm-root:not([data-theme="dark"]) .adm-pop__title {
+  color: var(--adm-heading);
+}
+html.adm-root:not([data-theme="dark"]) .adm-card {
+  background: #ffffff;
+  border-color: var(--adm-line);
+  box-shadow: var(--adm-shadow);
+}
+html.adm-root:not([data-theme="dark"]) a.adm-stat:hover,
+html.adm-root:not([data-theme="dark"]) .adm-tile:hover {
+  border-color: rgba(12, 116, 211, 0.45);
+}
+html.adm-root:not([data-theme="dark"]) .adm-stat--hot .adm-stat__value {
+  color: var(--adm-amber);
+}
+
+/* Labels, hints */
+html.adm-root:not([data-theme="dark"]) .adm-label,
+html.adm-root:not([data-theme="dark"]) .adm-switch {
+  color: var(--adm-label);
+}
+html.adm-root:not([data-theme="dark"]) .adm-hint,
+html.adm-root:not([data-theme="dark"]) .adm-muted,
+html.adm-root:not([data-theme="dark"]) .adm-sub,
+html.adm-root:not([data-theme="dark"]) .adm-count {
+  color: #4d5b6e;
+}
+
+/* Inputs */
+html.adm-root:not([data-theme="dark"]) .adm-input {
+  background: var(--adm-input-bg);
+  color: var(--adm-text);
+  border-color: var(--adm-line-2);
+}
+html.adm-root:not([data-theme="dark"]) .adm-input:hover {
+  border-color: rgba(11, 31, 54, 0.36);
+}
+html.adm-root:not([data-theme="dark"]) .adm-input:focus {
+  border-color: #0c74d3;
+  box-shadow: 0 0 0 3px rgba(12, 116, 211, 0.18);
+}
+html.adm-root:not([data-theme="dark"]) .adm-input::placeholder {
+  color: #6b7889;
+}
+html.adm-root:not([data-theme="dark"]) .adm-icon-btn {
+  background: #ffffff;
+  color: var(--adm-text) !important;
+}
+html.adm-root:not([data-theme="dark"]) .adm-group,
+html.adm-root:not([data-theme="dark"]) .adm-list-field {
+  background: #f7f8fa;
+}
+html.adm-root:not([data-theme="dark"]) .adm-item {
+  background: #ffffff;
+}
+html.adm-root:not([data-theme="dark"]) .adm-switch__track {
+  background: #c5cedb;
+}
+html.adm-root:not([data-theme="dark"]) .adm-switch input:checked + .adm-switch__track {
+  background: #0c74d3;
+}
+html.adm-root:not([data-theme="dark"]) .adm-image__thumb {
+  background-color: #f1f3f7;
+  background-image: repeating-conic-gradient(rgba(11, 31, 54, 0.06) 0 25%, transparent 0 50%);
+}
+
+/* Buttons */
+html.adm-root:not([data-theme="dark"]) .adm-btn--primary {
+  background: linear-gradient(180deg, #0c74d3, #0a5faf);
+  box-shadow: 0 8px 20px -10px rgba(12, 116, 211, 0.6);
+  color: #fff !important;
+}
+html.adm-root:not([data-theme="dark"]) .adm-btn--primary:hover:not(:disabled) {
+  background: #0a5faf;
+}
+html.adm-root:not([data-theme="dark"]) .adm-btn--ghost {
+  border-color: rgba(11, 31, 54, 0.22);
+  background: #ffffff;
+}
+html.adm-root:not([data-theme="dark"]) .adm-btn--ghost:hover:not(:disabled) {
+  background: #f1f3f7;
+}
+html.adm-root:not([data-theme="dark"]) .adm-btn--soft {
+  background: #eaf3fd;
+  color: #0a4c8c !important;
+  border-color: rgba(12, 116, 211, 0.28);
+}
+html.adm-root:not([data-theme="dark"]) .adm-btn--soft:hover:not(:disabled) {
+  background: #d7e8fa;
+}
+html.adm-root:not([data-theme="dark"]) .adm-tile__icon {
+  color: #0a5faf;
+  background: #eaf3fd;
+  border-color: rgba(12, 116, 211, 0.2);
+}
+
+/* Tips, outline, badges */
+html.adm-root:not([data-theme="dark"]) .adm-tip {
+  color: #22324a;
+  background: #f3f8fe;
+  border-color: rgba(12, 116, 211, 0.25);
+}
+html.adm-root:not([data-theme="dark"]) .adm-outline a {
+  background: #ffffff;
+  color: #22324a !important;
+}
+html.adm-root:not([data-theme="dark"]) .adm-outline a:hover {
+  color: #0a4c8c !important;
+}
+html.adm-root:not([data-theme="dark"]) .adm-badge--muted {
+  background: #f1f3f7;
+}
+html.adm-root:not([data-theme="dark"]) .adm-table tr.is-unread td {
+  background: rgba(12, 116, 211, 0.05);
+}
+html.adm-root:not([data-theme="dark"]) .adm-pill {
+  background: #eaf3fd;
+  color: #22324a;
+}
+
+/* Save bar, history, modal, library */
+html.adm-root:not([data-theme="dark"]) .adm-savebar {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px rgba(11, 31, 54, 0.14);
+  color: var(--adm-muted);
+}
+html.adm-root:not([data-theme="dark"]) .adm-savebar.is-dirty {
+  color: var(--adm-text);
+  box-shadow: 0 14px 40px -12px rgba(11, 31, 54, 0.22), 0 0 0 4px rgba(245, 184, 76, 0.12);
+}
+html.adm-root:not([data-theme="dark"]) .adm-pop,
+html.adm-root:not([data-theme="dark"]) .adm-modal__card {
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(11, 31, 54, 0.2);
+}
+html.adm-root:not([data-theme="dark"]) .adm-modal {
+  background: rgba(11, 27, 46, 0.45);
+}
+html.adm-root:not([data-theme="dark"]) .adm-library button {
+  background: #f7f8fa;
+}
+html.adm-root:not([data-theme="dark"]) .adm-library img {
+  background: #f1f3f7;
+}
+html.adm-root:not([data-theme="dark"]) .adm-shell.is-open .adm-side {
+  box-shadow: 20px 0 60px rgba(11, 31, 54, 0.2);
+}
+
+/* Toasts (rendered outside .adm) */
+html.adm-root:not([data-theme="dark"]) .adm-toast {
+  background: #ffffff;
+  color: #0b1b2e;
+  border-color: rgba(29, 122, 79, 0.45);
+  box-shadow: 0 10px 30px rgba(11, 31, 54, 0.16);
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+html.adm-root:not([data-theme="dark"]) .adm-toast--error {
+  background: #fcefef;
+  color: #640002;
+  border-color: rgba(154, 0, 2, 0.45);
+}
