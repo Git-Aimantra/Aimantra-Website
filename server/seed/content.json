@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T05:12:43.053Z",
+  "generatedAt": "2026-12-15T08:23:47.536Z",
   "sections": {
     "site": {
       "name": "AI Mantra",
@@ -302,7 +302,7 @@
           "num": "04",
           "title": "Test",
           "verb": "Proven before it's public.",
-          "text": "QA across devices,testing, performance and security checks.",
+          "text": "QA across devices, testing, performance and security checks.",
           "outputs": []
         },
         {
@@ -327,6 +327,8 @@
     "difference": {
       "eyebrow": "Advantage",
       "title": "Why Choose AiMantra",
+      "marketLabel": "Industry default",
+      "oursLabel": "AiMantra standard",
       "items": [
         {
           "id": "process",
@@ -549,13 +551,13 @@
           "sector": "Project reporting",
           "type": "Enterprise portal · Custom software",
           "year": "Live",
-          "summary": "A project-reporting portal for infrastructure work across railways, highways and ropeways. A dashboard tracks project status, budget and payments, Railways Project Details lists each project with its LOA date, completion, cost and length, and a Letters Register keeps DPR correspondence with letter numbers, revisions and recipients.",
+          "summary": "A project-reporting portal for infrastructure work across railways, highways and ropeways. A dashboard tracks project status, budget and payments; each project opens into section details with billing progress; and an EOT Timeline records extensions of time against the LOA schedule.",
           "built": [
             "Dashboard with project status, budget and payments",
             "Overall portfolio progress",
             "Status distribution and sector budget split",
-            "Railways project details and section details",
-            "Letters register with filters"
+            "Project and section details with billing progress",
+            "EOT Timeline for extensions of time"
           ],
           "services": [
             "Custom software",
@@ -564,26 +566,27 @@
           "url": "https://www.dpr.aimantra.co/",
           "host": "dpr.aimantra.co",
           "desktop": "/work/dpr-project-dashboard.png",
-          "screensRatio": "1485 / 672",
+          "screensRatio": "1600 / 672",
           "screens": [
             {
               "src": "/work/dpr-project-dashboard.png",
-              "alt": "DPR Portal dashboard: totals for projects, completed, in progress and not started, total budget and amount to be billed, a payment summary of claimed, received, deductions and balances, overall portfolio progress, status distribution, sector budget split across highway, railway and ropeway, and a project timeline",
-              "ratio": "1485 / 672",
+              "alt": "DPR Portal dashboard: totals for projects, completed, in progress and not started, total budget and amount to be billed, payment summary, overall portfolio progress, status distribution, sector budget split and a project timeline",
+              "ratio": "1487 / 672",
               "label": "Dashboard"
             },
             {
               "src": "/work/dpr-railways-project-details.png",
-              "alt": "Railways Project Details: a table of railway projects with code, short name, project, LOA date, completion, cost in lakhs, length, sector and department, with filters for project, work type, company and date",
-              "ratio": "1513 / 672",
-              "label": "Railways Project Details",
-              "tab": "Railways Projects"
+              "alt": "DPR Portal project details for South Bypass 45m Overpass: section cost, LOA date, billing progress, and payment summary of claimed, received, deductions and balances",
+              "ratio": "1600 / 632",
+              "label": "Project Details",
+              "tab": "Project Details"
             },
             {
               "src": "/work/dpr-letters-register.png",
-              "alt": "Letters Register: DPR correspondence listed by project, section or workstage, letter number, date, revision, submitted to and description, with filters for project, section, status and date",
-              "ratio": "1485 / 672",
-              "label": "Letters Register"
+              "alt": "DPR Portal EOT Timeline for South Bypass 45m Overpass: LOA date, scheduled completion, extension-of-time records and Add EOT action",
+              "ratio": "1496 / 672",
+              "label": "EOT Timeline",
+              "tab": "EOT Timeline"
             }
           ],
           "alt": "DPR Portal dashboard showing project status, budget and payments"
@@ -695,41 +698,96 @@
         {
           "label": "Company",
           "links": [
-            { "label": "About", "to": "/about" },
-            { "label": "Services", "to": "/services" },
-            { "label": "Projects", "to": "/projects" },
-            { "label": "Career", "to": "/career" },
-            { "label": "Contact", "to": "/contact" }
+            {
+              "label": "About",
+              "to": "/about"
+            },
+            {
+              "label": "Services",
+              "to": "/services"
+            },
+            {
+              "label": "Projects",
+              "to": "/projects"
+            },
+            {
+              "label": "Career",
+              "to": "/career"
+            },
+            {
+              "label": "Contact",
+              "to": "/contact"
+            }
           ]
         },
         {
           "label": "Services",
           "links": [
-            { "label": "Website Development", "to": "/services#sv-web" },
-            { "label": "Web Applications", "to": "/services#sv-apps" },
-            { "label": "Mobile Apps", "to": "/services#sv-mobile" },
-            { "label": "Custom Software", "to": "/services#sv-software" }
+            {
+              "label": "Website Development",
+              "to": "/services#sv-web"
+            },
+            {
+              "label": "Web Applications",
+              "to": "/services#sv-apps"
+            },
+            {
+              "label": "Mobile Apps",
+              "to": "/services#sv-mobile"
+            },
+            {
+              "label": "Custom Software",
+              "to": "/services#sv-software"
+            }
           ]
         },
         {
           "label": "Work",
           "links": [
-            { "label": "AyurMuni", "to": "/projects/ayurmuni" },
-            { "label": "Consult AI", "to": "/projects/consultai" },
-            { "label": "CIPL HRMS", "to": "/projects/hrms" },
-            { "label": "BD Portal", "to": "/projects/bd" },
-            { "label": "DPR Portal", "to": "/projects/dpr" }
+            {
+              "label": "AyurMuni",
+              "to": "/projects/ayurmuni"
+            },
+            {
+              "label": "Consult AI",
+              "to": "/projects/consultai"
+            },
+            {
+              "label": "CIPL HRMS",
+              "to": "/projects/hrms"
+            },
+            {
+              "label": "BD Portal",
+              "to": "/projects/bd"
+            },
+            {
+              "label": "DPR Portal",
+              "to": "/projects/dpr"
+            }
           ]
         }
       ],
       "legal": [
-        { "label": "Privacy", "to": "/privacy" },
-        { "label": "Terms", "to": "/terms" },
-        { "label": "Cookies", "to": "/cookies" }
+        {
+          "label": "Privacy",
+          "to": "/privacy"
+        },
+        {
+          "label": "Terms",
+          "to": "/terms"
+        },
+        {
+          "label": "Cookies",
+          "to": "/cookies"
+        }
       ],
       "ctaTitle": "Start a project",
       "ctaText": "Bring us the problem. We'll bring the software.",
       "ctaButton": "Get a free proposal",
+      "ctaKicker": "Engage",
+      "secondaryLabel": "View work",
+      "secondaryTo": "/projects",
+      "copyrightName": "AiMantra",
       "studioLine": "Software studio in Gurugram — websites, apps and custom systems that ship."
     },
     "principles": {
@@ -819,6 +877,977 @@
           "position": "center 0%"
         }
       ]
+    },
+    "navbar": {
+      "links": [
+        {
+          "label": "Home",
+          "to": "/"
+        },
+        {
+          "label": "Projects",
+          "to": "/projects"
+        },
+        {
+          "label": "Career",
+          "to": "/career"
+        },
+        {
+          "label": "Contact",
+          "to": "/contact"
+        }
+      ],
+      "ctaLabel": "Get a free proposal",
+      "ctaTo": "/contact",
+      "menuLabel": "Menu"
+    },
+    "seo": {
+      "siteName": "AiMantra",
+      "homeTitle": "AiMantra | Websites, Apps & Custom Software, Gurugram",
+      "pages": {
+        "home": {
+          "title": "",
+          "description": "AiMantra is a software studio in Gurugram that designs and builds websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HR, bid and reporting portals."
+        },
+        "about": {
+          "title": "About",
+          "description": "AiMantra is a software development company in Gurugram building websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HRMS portals."
+        },
+        "services": {
+          "title": "Services",
+          "description": "Website development, web applications, mobile apps and custom software from AiMantra in Gurugram: one team from discovery to launch and support, with live products like AyurMuni, Consult AI, CIPL HRMS and the BD and DPR portals."
+        },
+        "projects": {
+          "title": "Projects",
+          "description": "AiMantra's work: AyurMuni, the Business Development Portal, CIPL HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens."
+        },
+        "career": {
+          "title": "Careers",
+          "description": "Careers at AiMantra, Gurugram. Build websites, web and mobile apps and custom software used every day, from AyurMuni and Consult AI to enterprise HR, bid and reporting portals. Send a general application."
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India."
+        },
+        "privacy": {
+          "title": "",
+          "description": ""
+        },
+        "terms": {
+          "title": "",
+          "description": ""
+        },
+        "cookies": {
+          "title": "",
+          "description": ""
+        },
+        "notFound": {
+          "title": "Page not found",
+          "description": ""
+        }
+      }
+    },
+    "homepage": {
+      "showShowreel": true,
+      "showStatement": true,
+      "showWork": true,
+      "showServices": true,
+      "showIndustries": true,
+      "showFounder": true,
+      "showDifference": true,
+      "showFaq": true
+    },
+    "servicesPage": {
+      "hero": {
+        "eyebrow": "Services · Software studio, Gurugram",
+        "titleLine1": "From the first click",
+        "titleLine2": "to the",
+        "titleAccent": "systems behind it.",
+        "lead": "Websites, web applications, mobile apps and custom software, designed and engineered by one team that learns how your business works before it writes a line of code.",
+        "ctaLabel": "Let's Discuss Your Project",
+        "ctaTo": "/contact",
+        "secondaryLabel": "Explore services",
+        "tags": [
+          "Web application",
+          "Mobile-first",
+          "Applied AI"
+        ],
+        "caption": "Real screens from Consult AI and AyurMuni."
+      },
+      "labels": {
+        "offer": "What we offer",
+        "problems": "Problems we solve",
+        "approach": "Our approach",
+        "tech": "Technologies & capabilities",
+        "seeProject": "See the project",
+        "shiftEyebrow": "Problems we solve",
+        "shiftTitle": "From friction to a site that works.",
+        "before": "Before",
+        "after": "With AiMantra",
+        "mobileCaption": "Phone screens captured from the live Consult AI, AyurMuni and CIPL HRMS products.",
+        "evidence": "Evidence"
+      },
+      "details": [
+        {
+          "id": "sv-web",
+          "num": "01",
+          "key": "web",
+          "title": "Website Development",
+          "short": "Websites",
+          "tagline": "Websites that explain you in seconds, then ask for the next step.",
+          "card": "Brand, product and landing sites that are fast, search-friendly and easy for your team to keep current.",
+          "tags": [
+            "Brand sites",
+            "Landing pages",
+            "SEO foundations"
+          ],
+          "headline": "A website that does the explaining for you.",
+          "intro": "Most visitors decide within a few scrolls whether you are worth a conversation. We build fast, mobile-first websites with a clear story, a clear next step and content your team can update without calling a developer.",
+          "offer": [
+            "Company and brand websites",
+            "Product and landing pages",
+            "Content you can update yourself",
+            "Performance and SEO foundations",
+            "Mobile-first, responsive layouts",
+            "Enquiry and lead capture flows"
+          ],
+          "problems": [
+            {
+              "before": "The site looks dated on a phone and slow on a weak connection.",
+              "after": "Mobile-first layouts and lean pages that load fast where your customers are."
+            },
+            {
+              "before": "Visitors can't tell what you do or what to do next.",
+              "after": "A clear story, one obvious next step and enquiries that reach the right person."
+            },
+            {
+              "before": "Every content change waits on a developer.",
+              "after": "Content your team can update themselves, on a modern framework."
+            }
+          ],
+          "approach": "We start with your audience and the one action you want from them, write the structure before the design, and build on modern frameworks with performance and search in mind from the first page.",
+          "tech": [
+            "React",
+            "Responsive UI",
+            "SEO foundations",
+            "Performance",
+            "Cloud hosting"
+          ],
+          "proof": {
+            "id": "ayurmuni",
+            "label": "AyurMuni",
+            "text": "A consumer Ayurveda platform: consultations, Prakriti assessment and care plans, live at ayurmuni.com."
+          }
+        },
+        {
+          "id": "sv-apps",
+          "num": "02",
+          "key": "apps",
+          "title": "Web Application Development",
+          "short": "Web applications",
+          "tagline": "The platforms your team and customers sign into every day.",
+          "card": "Browser platforms with accounts, roles, workflows and dashboards, designed around how decisions are made.",
+          "tags": [
+            "Role-based portals",
+            "Dashboards",
+            "APIs"
+          ],
+          "headline": "Platforms your team signs into every morning.",
+          "intro": "A web application has to hold real data, real permissions and real deadlines. We design the data model and the screens together, so the platform matches how your people work and the reports answer the questions they ask.",
+          "offer": [
+            "Role-based portals",
+            "Dashboards and reporting",
+            "Workflows and approvals",
+            "APIs and integrations",
+            "Search, filters and registers",
+            "Applied AI where it saves time"
+          ],
+          "value": [
+            {
+              "title": "One source of truth",
+              "text": "Status, budgets and documents in one place instead of scattered spreadsheets and inboxes."
+            },
+            {
+              "title": "Faster decisions",
+              "text": "Dashboards built around the questions your managers already ask every week."
+            },
+            {
+              "title": "Right access for each role",
+              "text": "People see and change what their role needs, and nothing more."
+            }
+          ],
+          "approach": "Map the roles and the decisions, model the data, prototype the key screens, then ship in short, visible cycles on a staging environment you can click through.",
+          "steps": [
+            "Map roles",
+            "Model data",
+            "Prototype screens",
+            "Ship in cycles"
+          ],
+          "tech": [
+            "React",
+            "Node.js",
+            "Python",
+            "APIs & integrations",
+            "Applied AI",
+            "Cloud"
+          ],
+          "proof": {
+            "id": "dpr",
+            "label": "DPR Portal",
+            "text": "Project status, budget and payments, project details and an EOT Timeline for railways, highways and ropeways."
+          }
+        },
+        {
+          "id": "sv-mobile",
+          "num": "03",
+          "key": "mobile",
+          "title": "Mobile App Development",
+          "short": "Mobile apps",
+          "tagline": "Your service, sized for a hand and a moving connection.",
+          "card": "Android and iOS experiences designed for thumbs, short sessions and uneven networks.",
+          "tags": [
+            "Android & iOS",
+            "Flutter",
+            "React Native"
+          ],
+          "headline": "Built for thumbs, short sessions and uneven networks.",
+          "intro": "On a phone, every extra step costs you a customer. We design Android and iOS experiences around the few things people come to do, native or cross-platform (Flutter, React Native), chosen for the product rather than the trend.",
+          "offer": [
+            "Customer-facing apps",
+            "Field and employee apps",
+            "Booking and consultation flows",
+            "Notifications and offline support"
+          ],
+          "problems": [
+            "Customers drop off in long, desktop-shaped flows.",
+            "Field teams lose work when the signal drops.",
+            "Two separate codebases double the cost of every change."
+          ],
+          "value": [
+            {
+              "title": "Fewer steps to done",
+              "text": "Flows cut down to what a person can finish in a short session."
+            },
+            {
+              "title": "Works on the move",
+              "text": "Offline support and notifications where the work happens away from a desk."
+            },
+            {
+              "title": "One team, both platforms",
+              "text": "Cross-platform when it fits, native when the product needs it."
+            }
+          ],
+          "tech": [
+            "Flutter",
+            "React Native",
+            "Android",
+            "iOS",
+            "Notifications",
+            "Offline support"
+          ],
+          "phones": [
+            {
+              "src": "/work/consultai-mobile.webp",
+              "alt": "Consult AI on a phone",
+              "label": "Consult AI"
+            },
+            {
+              "src": "/work/ayurmuni-mobile.webp",
+              "alt": "AyurMuni on a phone",
+              "label": "AyurMuni"
+            },
+            {
+              "src": "/work/hrms-mobile.webp",
+              "alt": "CIPL HRMS sign-in on a phone",
+              "label": "CIPL HRMS"
+            }
+          ]
+        },
+        {
+          "id": "sv-software",
+          "num": "04",
+          "key": "software",
+          "title": "Custom Software Development",
+          "short": "Custom software",
+          "tagline": "When nothing off the shelf fits, we build the thing that does.",
+          "card": "HR, operations, reporting and internal tools shaped around how your team already works.",
+          "tags": [
+            "HR & payroll",
+            "Bid pipelines",
+            "Reporting"
+          ],
+          "headline": "Software shaped to the process, not the other way round.",
+          "intro": "Off-the-shelf tools ask your team to change how the work gets done. We learn the people, the paperwork and the decisions first, then build HR, operations and reporting systems around that reality, secure by default.",
+          "offer": [
+            "HR, attendance and payroll",
+            "Bid and pipeline management",
+            "Project and progress reporting",
+            "Data migration and integration"
+          ],
+          "problems": [
+            "Critical work lives in a spreadsheet only one person understands.",
+            "Licences for tools that fit half the process.",
+            "No clear view of status until someone asks for a report."
+          ],
+          "value": [
+            {
+              "title": "Fits the way you work",
+              "text": "Your stages, your roles, your vocabulary, so adoption isn't a fight."
+            },
+            {
+              "title": "Secure by default",
+              "text": "Access controls and audit trails where the work needs them."
+            },
+            {
+              "title": "Grows with you",
+              "text": "Modules added as the business changes, without starting over."
+            }
+          ],
+          "approach": "We sit with the people who do the work, map how it happens today, and agree on success in terms your business already measures before a line of code is written.",
+          "tech": [
+            "React",
+            "Node.js",
+            "Python",
+            "Role-based access",
+            "Data migration",
+            "Cloud"
+          ],
+          "proof": {
+            "id": "bd",
+            "label": "BD Portal",
+            "text": "Every bid tracked from New Tenders to Financial, with conversion stats, a trend chart and an EMD tracker."
+          },
+          "related": [
+            {
+              "label": "CIPL HRMS",
+              "to": "/projects/hrms",
+              "text": "Records, attendance, leave and payroll"
+            },
+            {
+              "label": "DPR Portal",
+              "to": "/projects#dpr",
+              "text": "Project status and reporting"
+            }
+          ]
+        }
+      ],
+      "process": {
+        "eyebrow": "How we work",
+        "title": "Seven steps, no surprises.",
+        "aside": "The same method for a website or an enterprise portal. Pick a step to see what happens and what you get.",
+        "outputsLabel": "What you get",
+        "youLabel": "From you",
+        "steps": [
+          {
+            "id": "discover",
+            "title": "Discover",
+            "lead": "We listen first.",
+            "text": "We sit with the people who will use the software and map how the work happens today: the registers, spreadsheets and handoffs that hold the real process.",
+            "outputs": [
+              "Stakeholder conversations",
+              "Current-process map",
+              "Goals in your own terms"
+            ],
+            "you": "Time with the people who do the work."
+          },
+          {
+            "id": "strategy",
+            "title": "Strategy",
+            "lead": "Agree what success looks like.",
+            "text": "We turn what we heard into a scope with clear priorities, choose the right platform and technology for the job, and agree on success in terms your business already measures.",
+            "outputs": [
+              "Scope and priorities",
+              "Technology choice",
+              "Estimate and timeline"
+            ],
+            "you": "Decisions on priorities and budget."
+          },
+          {
+            "id": "design",
+            "title": "Design",
+            "lead": "Flows first, then screens.",
+            "text": "You click through realistic prototypes before production code is written, so changes are cheap and every decision is visible.",
+            "outputs": [
+              "User flows",
+              "Wireframes",
+              "Clickable prototype"
+            ],
+            "you": "Feedback on flows and screens."
+          },
+          {
+            "id": "develop",
+            "title": "Development",
+            "lead": "Short, visible cycles.",
+            "text": "Regular demos on a staging environment. You watch the product take shape and steer it while it is still easy to steer.",
+            "outputs": [
+              "Iteration demos",
+              "Staging environment",
+              "Clean, documented code"
+            ],
+            "you": "A short review at each demo."
+          },
+          {
+            "id": "test",
+            "title": "Testing",
+            "lead": "Proven before it's public.",
+            "text": "Functional, device and edge-case testing, plus acceptance testing where your own team runs real scenarios.",
+            "outputs": [
+              "QA across devices",
+              "User acceptance testing",
+              "Performance and security checks"
+            ],
+            "you": "Real scenarios from your team."
+          },
+          {
+            "id": "launch",
+            "title": "Launch",
+            "lead": "A calm go-live.",
+            "text": "Deployment to production, data moved across where needed, and onboarding so the people who use the software are confident from the first day.",
+            "outputs": [
+              "Deployment",
+              "Data migration",
+              "Team onboarding"
+            ],
+            "you": "A go-live date that suits the business."
+          },
+          {
+            "id": "support",
+            "title": "Support",
+            "lead": "Launch is the beginning.",
+            "text": "Support and improvements guided by how people actually use the product, so it keeps fitting the work as the work changes.",
+            "outputs": [
+              "Support",
+              "Improvements from real use",
+              "New modules as you grow"
+            ],
+            "you": "Tell us what's working and what isn't."
+          }
+        ]
+      },
+      "why": {
+        "eyebrow": "Why AiMantra",
+        "title": "Judged by what ships, not what's promised.",
+        "lead": "We would rather show you a product that's live than a number on a slide. Each reason below points to something you can open today.",
+        "linkLabel": "See all projects",
+        "pillars": [
+          {
+            "id": "quality",
+            "title": "Quality",
+            "text": "Code that is reviewed, tested and structured to be maintained, not just to survive a demo.",
+            "proof": "Our internal portals ship with role-based access."
+          },
+          {
+            "id": "innovation",
+            "title": "Innovation that earns its place",
+            "text": "AI, automation and new frameworks go in where they save someone real time. Never as decoration.",
+            "proof": "Consult AI uses AI to extract eligibility criteria from tender documents."
+          },
+          {
+            "id": "business",
+            "title": "Business understanding",
+            "text": "We judge our work by hours saved, decisions made faster and customers served better.",
+            "proof": "The BD Portal follows the real bid pipeline, from New Tenders to Financial."
+          },
+          {
+            "id": "scale",
+            "title": "Built to scale",
+            "text": "Sensible architecture, role-based access and a data model designed with the screens, so new users and modules don't mean a rebuild.",
+            "proof": "CIPL HRMS brings records, attendance, leave and payroll into one system."
+          },
+          {
+            "id": "partner",
+            "title": "Long-term partnership",
+            "text": "Launch is the beginning: onboarding, support and improvements guided by real use.",
+            "proof": "Every product we show on this site is live in production."
+          }
+        ]
+      },
+      "tech": {
+        "eyebrow": "Technology & expertise",
+        "title": "Modern technology, chosen for the problem.",
+        "aside": "Picked for the job rather than the trend, and kept to what we actually use in the products we ship.",
+        "groups": [
+          {
+            "id": "web",
+            "label": "Web & interfaces",
+            "items": [
+              {
+                "name": "React",
+                "mark": "Re",
+                "note": "Websites, portals and dashboards"
+              },
+              {
+                "name": "Responsive UI",
+                "mark": "UI",
+                "note": "Mobile-first layouts"
+              },
+              {
+                "name": "SEO & performance",
+                "mark": "SEO",
+                "note": "Foundations built in"
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "label": "Back end & data",
+            "items": [
+              {
+                "name": "Node.js",
+                "mark": "JS",
+                "note": "APIs and services"
+              },
+              {
+                "name": "Python",
+                "mark": "Py",
+                "note": "Data and AI workloads"
+              },
+              {
+                "name": "APIs & integrations",
+                "mark": "API",
+                "note": "Connect what you already use"
+              }
+            ]
+          },
+          {
+            "id": "mobile",
+            "label": "Mobile",
+            "items": [
+              {
+                "name": "Flutter",
+                "mark": "Fl",
+                "note": "Cross-platform apps"
+              },
+              {
+                "name": "React Native",
+                "mark": "RN",
+                "note": "Cross-platform apps"
+              },
+              {
+                "name": "Android & iOS",
+                "mark": "OS",
+                "note": "Native when the product needs it"
+              }
+            ]
+          },
+          {
+            "id": "cloud",
+            "label": "Cloud, AI & security",
+            "items": [
+              {
+                "name": "Cloud",
+                "mark": "Cl",
+                "note": "Deployment and hosting"
+              },
+              {
+                "name": "Applied AI",
+                "mark": "AI",
+                "note": "Document extraction, as in Consult AI"
+              },
+              {
+                "name": "Role-based access",
+                "mark": "RB",
+                "note": "Access controls and audit trails"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "projectsPage": {
+      "hero": {
+        "eyebrow": "Projects · Selected work",
+        "titleLine1": "Ideas We Turned Into",
+        "titleAccent": "Digital Experiences.",
+        "lead": "Explore how we transform business challenges into meaningful digital products through strategy, creativity, and technology.",
+        "ctaLabel": "Start Your Project",
+        "ctaTo": "/contact",
+        "secondaryLabel": "See the work",
+        "stripHint": "Real screens from five live products"
+      },
+      "work": {
+        "eyebrow": "Featured work",
+        "titleSuffix": "products,",
+        "titleAccent": "live today.",
+        "aside": "Every screen on this page was captured from the live product. Open a project for the full story, or visit the site itself."
+      },
+      "labels": {
+        "contribution": "AiMantra's contribution",
+        "viewProject": "View Project",
+        "workflow": "The workflow on the live product"
+      },
+      "industries": {
+        "eyebrow": "Industries",
+        "titleLead": "Different sectors,",
+        "titleAccent": "one way of working.",
+        "aside": "Each sector below links to the live work behind it.",
+        "items": [
+          {
+            "key": "healthcare",
+            "name": "Healthcare",
+            "line": "Consultations, self-assessment and care routines people can follow.",
+            "ids": [
+              "ayurmuni"
+            ]
+          },
+          {
+            "key": "business",
+            "name": "Business Management",
+            "line": "Pipelines, registers and decisions, so a team knows what to work on next.",
+            "ids": [
+              "bd"
+            ]
+          },
+          {
+            "key": "hr",
+            "name": "Human Resources",
+            "line": "Records, attendance, leave and payroll behind role-based access.",
+            "ids": [
+              "hrms"
+            ]
+          },
+          {
+            "key": "enterprise",
+            "name": "Enterprise Solutions",
+            "line": "Portals that bring a whole portfolio of projects, budgets and letters into one view.",
+            "ids": [
+              "dpr",
+              "bd",
+              "hrms"
+            ]
+          },
+          {
+            "key": "ai",
+            "name": "AI-Powered Experiences",
+            "line": "AI that reads long documents, with people reviewing what it extracts.",
+            "ids": [
+              "consultai"
+            ]
+          }
+        ]
+      }
+    },
+    "careerPage": {
+      "hero": {
+        "eyebrow": "Careers · Gurugram",
+        "titleLine1": "Build Your Future.",
+        "titleLine2": "Create What's Next.",
+        "lead": "At AiMantra, we believe great technology starts with great people. Bring your ideas, curiosity, and ambition — and build meaningful digital experiences with us.",
+        "ctaLabel": "Explore Opportunities",
+        "secondaryLabel": "Let's Connect",
+        "workLabel": "What you'd work on",
+        "workLinks": [
+          {
+            "label": "AyurMuni",
+            "to": "/projects#ayurmuni"
+          },
+          {
+            "label": "Consult AI",
+            "to": "/projects#consultai"
+          },
+          {
+            "label": "CIPL HRMS",
+            "to": "/projects/hrms"
+          },
+          {
+            "label": "BD Portal",
+            "to": "/projects#bd"
+          },
+          {
+            "label": "DPR Portal",
+            "to": "/projects#dpr"
+          }
+        ],
+        "nodes": [
+          "Curiosity",
+          "Ideas",
+          "Craft",
+          "Live in production"
+        ]
+      },
+      "why": {
+        "eyebrow": "Why work with AiMantra",
+        "title": "Real products, real users, and room to do your best work.",
+        "aside": "Six reasons, each one pointing at something you can open on this site today.",
+        "reasons": [
+          {
+            "id": "projects",
+            "title": "Meaningful Projects",
+            "text": "Work on software people use every day: an Ayurveda consultation platform, a tender-intelligence workspace for civil contractors, and the HR, bid and project-reporting portals teams sign into each morning.",
+            "proof": "AyurMuni · Consult AI · CIPL HRMS · BD Portal · DPR Portal"
+          },
+          {
+            "id": "learning",
+            "title": "Continuous Learning",
+            "text": "Every project is a new domain. Ayurveda one month, civil tenders, payroll or railway project reporting the next. You learn how a business really works, not just a new framework.",
+            "proof": "Consult AI turns long tender documents into structured criteria."
+          },
+          {
+            "id": "freedom",
+            "title": "Creative Freedom",
+            "text": "Problem before pixels. When a process doesn't fit a template, we design software that fits the process, so questioning the brief and proposing a better way is part of the job.",
+            "proof": "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment."
+          },
+          {
+            "id": "collab",
+            "title": "Collaborative Culture",
+            "text": "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
+            "proof": "One team designs and engineers every product on this site."
+          },
+          {
+            "id": "growth",
+            "title": "Professional Growth",
+            "text": "Own a surface, ship it, and take the next one. Short, visible cycles and regular demos mean your work reaches real users, and you see what it changes.",
+            "proof": "The BD Portal follows every bid from New Tenders to Financial."
+          },
+          {
+            "id": "innovation",
+            "title": "Innovation-Driven Environment",
+            "text": "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration.",
+            "proof": "Consult AI uses AI to extract eligibility criteria from tender documents."
+          }
+        ]
+      },
+      "life": {
+        "eyebrow": "Life at AiMantra",
+        "title": "How the work actually happens.",
+        "aside": "The way we work, shown through the products it has produced.",
+        "build": {
+          "kicker": "Building real-world solutions",
+          "title": "Five platforms, live in production.",
+          "text": "AyurMuni, Consult AI, CIPL HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
+          "linkLabel": "See the projects"
+        },
+        "collab": {
+          "kicker": "Team collaboration",
+          "title": "The people who'll use it are in the room.",
+          "text": "Designers and engineers sit with the people doing the work, from the first conversation to launch."
+        },
+        "learn": {
+          "kicker": "Learning & knowledge sharing",
+          "title": "Every domain gets written down.",
+          "text": "Requirement maps, user flows and documented code, so the next person can pick up where you left off.",
+          "domains": [
+            "Ayurveda & wellness",
+            "Civil tenders",
+            "HR & payroll",
+            "Railway projects",
+            "Bid pipelines",
+            "Highways & ropeways"
+          ]
+        },
+        "solve": {
+          "kicker": "Creative problem-solving",
+          "title": "An ancient framework, turned into a guided online assessment.",
+          "text": "AyurMuni turns Ayurveda's Prakriti body-type framework into something anyone can complete on a phone."
+        },
+        "innovate": {
+          "kicker": "Innovation & experimentation",
+          "title": "Prototype first, then build.",
+          "text": "Ideas are clicked through as realistic prototypes before production code, so they are tested while they are cheap to change. AI goes in only where it removes a real task."
+        }
+      },
+      "openings": {
+        "eyebrow": "Opportunities",
+        "titleOpen": "Open roles at AiMantra.",
+        "titleNone": "Opportunities at AiMantra.",
+        "loading": "Loading open roles…",
+        "emptyChip": "No current openings",
+        "emptyTitle": "We're not hiring for a specific role right now.",
+        "emptyText": "New roles appear here as soon as they open. In the meantime, if you'd like to build websites, web and mobile apps or custom software with us, send a general application and tell us what you'd bring.",
+        "emptyCta": "Send a general application",
+        "emptyLink": "See what we build"
+      },
+      "apply": {
+        "eyebrow": "General application",
+        "title": "Don't See Your Role? Let's Talk.",
+        "lead": "Tell us who you are, what you like to build and attach your resume. It goes straight to our team.",
+        "steps": [
+          {
+            "title": "Send it once.",
+            "text": "Your details and resume reach our team by email; your resume isn't published or stored on the website."
+          },
+          {
+            "title": "We read it.",
+            "text": "We look at your experience and the kind of work you want to do."
+          },
+          {
+            "title": "We get in touch",
+            "text": "if there's a fit, now or when a matching role opens."
+          }
+        ]
+      }
+    },
+    "contactPage": {
+      "hero": {
+        "eyebrow": "Contact",
+        "titleLine1": "Let’s Build Something",
+        "titleAccent": "Meaningful Together.",
+        "lead": "Every great digital experience starts with a conversation. Tell us what you’re planning, and let’s explore how Aimantra can help bring your vision to life.",
+        "ctaLabel": "Start a Conversation",
+        "chatTitle": "New conversation",
+        "chatTo": "to AiMantra",
+        "chatName": "AiMantra",
+        "chatReply": "Let’s talk it through."
+      },
+      "rail": {
+        "email": "Email",
+        "phone": "Phone",
+        "office": "Office",
+        "hours": "Hours",
+        "follow": "Follow"
+      },
+      "inquiry": {
+        "eyebrow": "Project inquiry",
+        "titleLead": "Tell us about",
+        "titleAccent": "your project.",
+        "lead": "Share as much or as little as you like. The more we know, the more useful our first conversation will be.",
+        "emailPrompt": "Prefer email? Write to"
+      },
+      "start": {
+        "eyebrow": "No brief needed",
+        "titleLead": "Not Sure Where to Start?",
+        "titleAccent": "That’s Okay.",
+        "lead": "You don’t need a finished specification to talk to us. Bring an idea, a business challenge or a technical requirement, and we’ll work out the next step together.",
+        "ctaLabel": "Start a Conversation",
+        "bringLabel": "Bring:"
+      },
+      "topics": {
+        "eyebrow": "What we can discuss",
+        "titleLead": "Five good reasons",
+        "titleAccent": "to get in touch.",
+        "centerLabel": "You + us",
+        "buttonLabel": "Discuss this with us",
+        "items": [
+          {
+            "key": "product",
+            "title": "New Product Development",
+            "line": "Turning an idea into a first release: who it’s for, what it has to do on day one and what can wait.",
+            "bring": "The problem, the people who have it, and any early sketches."
+          },
+          {
+            "key": "transformation",
+            "title": "Business Digital Transformation",
+            "line": "Moving work out of spreadsheets, email threads and paper into systems your team actually uses.",
+            "bring": "How the work runs today and where it slows down."
+          },
+          {
+            "key": "build",
+            "title": "Website and Application Development",
+            "line": "Websites, web applications and mobile apps, designed and built for the people who will use them.",
+            "bring": "The pages or screens you picture, who signs in and the must-have features."
+          },
+          {
+            "key": "improve",
+            "title": "Existing Software Improvements",
+            "line": "Making software you already run faster, clearer or easier to extend.",
+            "bring": "What works, what doesn’t and what you’d change first."
+          },
+          {
+            "key": "partner",
+            "title": "Long-Term Technology Partnerships",
+            "line": "A steady team for the product after launch: new features, support and the next phase.",
+            "bring": "Your roadmap, and how you’d like to work together."
+          }
+        ]
+      },
+      "location": {
+        "eyebrow": "Where we are",
+        "titlePrefix": "Based in",
+        "mapButton": "Load Google Map",
+        "mapsLink": "Open in Google Maps",
+        "note": "The map loads from Google only when you ask for it."
+      }
+    },
+    "legal": {
+      "eyebrow": "Legal",
+      "updatedLabel": "Last updated:",
+      "updated": "",
+      "tocLabel": "On this page",
+      "pages": [
+        {
+          "key": "privacy",
+          "title": "Privacy Policy",
+          "sections": [
+            {
+              "heading": "Information we collect",
+              "text": "We collect the details you submit through our contact, newsletter and career forms (such as name, email, phone number, company and resume files), along with basic technical data such as browser type and pages visited."
+            },
+            {
+              "heading": "How we use it",
+              "text": "We use this information to respond to enquiries, process job applications, improve our website and services, and send updates you have asked for. We do not sell your personal information."
+            },
+            {
+              "heading": "Sharing",
+              "text": "We share data only with service providers who help us operate the website and our business, or where required by law."
+            },
+            {
+              "heading": "Retention & your rights",
+              "text": "We keep information only as long as needed for the purposes above. You may request access, correction or deletion of your personal data at any time."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions about this policy? Email {email}."
+            }
+          ]
+        },
+        {
+          "key": "terms",
+          "title": "Terms of Service",
+          "sections": [
+            {
+              "heading": "Use of this website",
+              "text": "By using this website you agree to use it lawfully and not to interfere with its operation or attempt to access areas you are not authorised to use."
+            },
+            {
+              "heading": "Intellectual property",
+              "text": "All content, logos and designs on this website belong to {company} or its licensors and may not be reproduced without permission."
+            },
+            {
+              "heading": "No warranty",
+              "text": "The website and its content are provided “as is”. We make reasonable efforts to keep information accurate but do not guarantee it is complete or current."
+            },
+            {
+              "heading": "Limitation of liability",
+              "text": "To the extent permitted by law, {company} is not liable for losses arising from use of this website."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions about these terms? Email {email}."
+            }
+          ]
+        },
+        {
+          "key": "cookies",
+          "title": "Cookie Policy",
+          "sections": [
+            {
+              "heading": "What are cookies",
+              "text": "Cookies and similar technologies are small files stored on your device that help a website remember your preferences and understand how it is used."
+            },
+            {
+              "heading": "How we use them",
+              "text": "This website uses essential storage (for example to remember theme or an admin session) and Google Tag Manager / analytics cookies to understand how the site is used (pages visited, approximate location, and referral source). We do not use advertising cookies to sell ads."
+            },
+            {
+              "heading": "Managing cookies",
+              "text": "You can clear or block cookies at any time through your browser settings."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions? Email {email}."
+            }
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "eyebrow": "Error 404",
+      "title": "Page not found",
+      "text": "The page you’re looking for doesn’t exist or has been moved.",
+      "homeLabel": "Back to home",
+      "backLabel": "Go back",
+      "frameUrl": "aimantra.co/404"
     }
   }
 }

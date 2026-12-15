@@ -72,6 +72,19 @@ const settings = pgTable("settings", {
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
 
+/** Earlier versions of a content section: one row per save, so the admin can undo a change. */
+const contentRevisions = pgTable(
+  "content_revisions",
+  {
+    id: serial("id").primaryKey(),
+    key: text("key").notNull(),
+    data: jsonb("data").notNull(),
+    createdAt: ts("created_at").notNull().defaultNow(),
+    createdBy: integer("created_by"),
+  },
+  (t) => [index("content_revisions_key_idx").on(t.key, t.createdAt)]
+);
+
 /** Every file uploaded through the admin. */
 const media = pgTable("media", {
   id: serial("id").primaryKey(),
@@ -83,4 +96,4 @@ const media = pgTable("media", {
   createdAt: ts("created_at").notNull().defaultNow(),
 });
 
-module.exports = { admins, contentSections, enquiries, jobApplications, settings, media };
+module.exports = { admins, contentSections, contentRevisions, enquiries, jobApplications, settings, media };

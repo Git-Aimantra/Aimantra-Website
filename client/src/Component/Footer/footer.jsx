@@ -110,16 +110,18 @@ export default function Footer() {
           </div>
 
           <aside className="footer__cta">
-            <p className="footer__cta-kicker">Engage</p>
+            <p className="footer__cta-kicker">{content.ctaKicker || "Engage"}</p>
             <h2 className="footer__cta-title">{content.ctaTitle}</h2>
             <p className="footer__cta-text">{content.ctaText}</p>
             <div className="footer__cta-actions">
               <Link className="btn btn--sm" to="/contact">
                 {content.ctaButton} <Arrow size={15} />
               </Link>
-              <Link className="footer__ghost" to="/projects">
-                View work
-              </Link>
+              {content.secondaryLabel && (
+                <Link className="footer__ghost" to={content.secondaryTo || "/projects"}>
+                  {content.secondaryLabel}
+                </Link>
+              )}
             </div>
           </aside>
         </div>
@@ -148,7 +150,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {new Date().getFullYear()} AiMantra
+            © {new Date().getFullYear()} {content.copyrightName || site.name || "AiMantra"}
             {site.tagline ? <span className="footer__tag">{site.tagline}</span> : null}
           </p>
           <nav aria-label="Legal" className="footer__legal">

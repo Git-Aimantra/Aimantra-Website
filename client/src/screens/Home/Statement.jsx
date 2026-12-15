@@ -11,7 +11,7 @@ export default function Statement() {
   const PHRASES = content.phrases || [];
   const PILLARS = content.pillars || [];
   return (
-    <section className="section statement" aria-labelledby="statement-title">
+    <section id="statement" className="section statement" aria-labelledby="statement-title">
       <div className="statement__bg" aria-hidden="true" />
       <div className="wrap">
         <div className="statement__grid">

@@ -61,6 +61,9 @@ export const adminApi = {
   sections: () => data(api.get("/content")),
   section: (key) => data(api.get("/content/" + encodeURIComponent(key))),
   saveSection: (key, value) => data(api.put("/content/" + encodeURIComponent(key), { data: value })),
+  revisions: (key) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions")),
+  revision: (key, id) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions/" + id)),
+  media: () => data(api.get("/media")),
   upload(file, onProgress) {
     const form = new FormData();
     form.append("file", file);

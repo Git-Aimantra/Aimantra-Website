@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { adminApi, errorMessage } from "../adminApi";
-import { useAuth } from "../AdminApp";
+import { AdminThemeToggle, BrandLogo, useAuth } from "../AdminApp";
 
 export default function Login() {
   const { status, signIn } = useAuth();
@@ -35,11 +35,10 @@ export default function Login() {
 
   return (
     <div className="adm-login">
+      <AdminThemeToggle className="adm-theme-toggle--login" />
       <form className="adm-card adm-login__card" onSubmit={submit} noValidate>
         <div className="adm-brand adm-brand--center">
-          <span className="adm-brand__mark">
-            <b>Ai</b>MANTRA
-          </span>
+          <BrandLogo className="adm-brand__lockup--login" />
           <span className="adm-brand__tag">Admin</span>
         </div>
         <h1 className="adm-h1">Admin login</h1>

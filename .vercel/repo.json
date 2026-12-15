@@ -1,0 +1,11 @@
+{
+  "remoteName": "origin",
+  "projects": [
+    {
+      "id": "prj_zmc7c1hZA35JA5hixxORoKtb54nq",
+      "name": "aimantra-website",
+      "directory": ".",
+      "orgId": "team_zYrNjE0a5Z1EGHlMUMLmrHW9"
+    }
+  ]
+}

@@ -350,7 +350,7 @@ function WorkIndex() {
 // }
 
 export default function AboutPage() {
-  usePageMeta("About", DESCRIPTION);
+  usePageMeta("About", DESCRIPTION, "about");
   return (
     <main id="main" className="about">
       <Hero />

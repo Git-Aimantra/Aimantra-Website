@@ -189,7 +189,6 @@ export function PhoneFrame({ src, alt, className = "", eager = false, position }
         />
         <span className="phone__sheen" aria-hidden="true" />
       </div>
-      <span className="phone__island" aria-hidden="true" />
       <span className="phone__home" aria-hidden="true" />
     </figure>
   );

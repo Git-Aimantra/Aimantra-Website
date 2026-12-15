@@ -52,6 +52,17 @@ export function MailBadge({ label, status }) {
   );
 }
 
+const SAVE_TEXT = { dirty: "Unsaved changes", saving: "Saving…", saved: "Saved", clean: "Up to date" };
+/** Unsaved / saving / saved pill used by the editors. */
+export function SaveStatus({ status }) {
+  return (
+    <span className={`adm-status adm-status--${status}`} role="status" aria-live="polite">
+      <span className="adm-status__dot" aria-hidden="true" />
+      {SAVE_TEXT[status] || status}
+    </span>
+  );
+}
+
 export function Spinner({ label = "Loading" }) {
   return (
     <div className="adm-loading" role="status">

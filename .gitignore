@@ -12,15 +12,5 @@ client/.next/
 client/.env
 client/.env.local
 
-# Backend (server/)
-server/node_modules/
-server/.env
-server/uploads/
-# Leftover local SQLite from the removed Django API (safe to delete if present)
-server/db.sqlite3
-server/**/__pycache__/
-*.pyc
-
-# Root tooling
-node_modules/
-.vercel
+# Django backend
+# server/

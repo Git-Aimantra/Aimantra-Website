@@ -28,8 +28,8 @@ export default function Capabilities({ index = "07", tone = "" }) {
         <div className="caps__compare" role="table" aria-label="Industry default versus AiMantra standard">
           <div className="caps__cols" role="row" aria-hidden="true">
             <span className="caps__col-label caps__col-label--topic" />
-            <span className="caps__col-label">Industry default</span>
-            <span className="caps__col-label caps__col-label--ours">AiMantra standard</span>
+            <span className="caps__col-label">{head.marketLabel || "Industry default"}</span>
+            <span className="caps__col-label caps__col-label--ours">{head.oursLabel || "AiMantra standard"}</span>
           </div>
           <ul className="caps__list">
             {DIFFERENCE.map((row, i) => (

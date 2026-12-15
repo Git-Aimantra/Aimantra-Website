@@ -615,7 +615,7 @@ html[data-theme="dark"] .pjx-hero__title em {
   justify-content: flex-end;
 }
 
-/* 03 Compact panel */
+/* 03 Compact panel (HRMS, BD Portal) */
 .pjx-compact {
   position: relative;
   display: grid;
@@ -636,11 +636,25 @@ html[data-theme="dark"] .pjx-hero__title em {
   padding: 10px 20% 12% 0;
   isolation: isolate;
 }
+.pjx-compact__desk .frame {
+  box-shadow: var(--shadow-frame);
+}
 .pjx-compact__phone {
   position: absolute;
   right: 3%;
   bottom: 5%;
   width: clamp(118px, 34%, 172px);
+  z-index: 2;
+  filter: drop-shadow(0 18px 32px rgb(var(--deep-rgb) / 0.28));
+}
+/* Ultrawide dashboards (BD): give the phone a bit more clearance. */
+#case-bd .pjx-compact__media {
+  padding: 8px 18% 10% 0;
+}
+#case-bd .pjx-compact__phone {
+  width: clamp(108px, 30%, 156px);
+  right: 2%;
+  bottom: 4%;
 }
 
 /* 04 Split */
@@ -1507,8 +1521,18 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjd-built__list li {
     min-height: 0;
   }
+  .pjx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pjx-hero__ctas .btn,
   .pjd-hero__ctas .btn {
     width: 100%;
+    justify-content: center;
+  }
+  .pjx-built ol,
+  .pjx-steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (hover: none) {
