@@ -1,7 +1,7 @@
 import axios from "axios";
 import { SITE } from "./config";
 
-// The Express API (server/) is served from /api on the same origin: by Vercel in
+// The Django API (server/) is served from /api on the same origin: by Vercel in
 // production and through src/setupProxy.js in development.
 export const API_BASE_URL = (
   process.env.REACT_APP_API_BASE_URL ||
