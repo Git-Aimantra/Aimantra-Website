@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
-import { BrowserFrame, pub } from "../../ui/Media";
+import { TextLink } from "../../ui/kit";
+import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
-import { useCmsProjectMap } from "../../data/cms";
+import { useCmsProjectMap, useSection } from "../../data/cms";
 import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
@@ -35,21 +35,37 @@ function HeroReel() {
     }
     const v = video.current;
     if (!v) return undefined;
+    let visible = true;
+    const tryPlay = () => {
+      if (!visible || document.hidden) return;
+      v.muted = true;
+      const q = v.play?.();
+      if (q && q.catch) q.catch(() => {});
+    };
     const onEnded = () => setClip((i) => (i + 1) % REEL_PLAYLIST.length);
+    const onPause = () => {
+      if (!visible || document.hidden) return;
+      window.setTimeout(tryPlay, 40);
+    };
     v.addEventListener("ended", onEnded);
-    const p = v.play?.();
-    if (p && p.catch) p.catch(() => {});
+    v.addEventListener("pause", onPause);
+    v.addEventListener("canplay", tryPlay);
+    tryPlay();
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        const q = v.play?.();
-        if (q && q.catch) q.catch(() => {});
-      } else if (!v.paused) {
-        v.pause();
-      }
-    });
+      visible = !!e.isIntersecting;
+      if (visible) tryPlay();
+      else if (!v.paused) v.pause();
+    }, { rootMargin: "280px 0px", threshold: 0.01 });
     io.observe(v);
+    const onVis = () => {
+      if (!document.hidden) tryPlay();
+    };
+    document.addEventListener("visibilitychange", onVis);
     return () => {
       v.removeEventListener("ended", onEnded);
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("canplay", tryPlay);
+      document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
     };
   }, [active.src, active.holdMs, clip]);
@@ -78,6 +94,7 @@ function HeroReel() {
             playsInline
             autoPlay
             preload="auto"
+            loop={REEL_PLAYLIST.length < 2}
             aria-label="Showreel recorded from the live AyurMuni and Consult AI websites"
           />
         )}
@@ -86,8 +103,34 @@ function HeroReel() {
   );
 }
 
+/* Sections that can follow the hero, in page order, with the Homepage layout switch that hides each. */
+const AFTER_HERO = [
+  ["showStatement", "#statement"],
+  ["showWork", "#work"],
+  ["showServices", "#services"],
+  ["showIndustries", "#industries"],
+  ["showFounder", "#leadership"],
+  ["showDifference", "#difference"],
+  ["showFaq", "#faq"],
+];
+
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
+  const heroContent = useSection("hero");
+  const layout = useSection("homepage");
+  // Missing (older saved content) counts as on, like the other homepage switches.
+  const showShowreel = layout.showShowreel !== false;
+  const nextAfter = AFTER_HERO.find(([flag]) => layout[flag] !== false);
+  const cueHref = showShowreel ? "#showreel" : nextAfter ? nextAfter[1] : null;
+
+  const onCueClick = (e) => {
+    // Everything below the hero is hidden: scroll to whatever follows the hero (normally the footer).
+    if (cueHref) return;
+    const next = hero.current && hero.current.nextElementSibling;
+    if (!next) return;
+    e.preventDefault();
+    next.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  };
   const stage = useRef(null);
   const hero = useRef(null);
 
@@ -120,19 +163,17 @@ export default function HomeHero() {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [showShowreel]);
 
   return (
     <>
-      <section className="hero tone-night" data-tone="dark" aria-labelledby="hero-title" ref={hero}>
+      <section className="hero tone-night" data-tone="dark" aria-label="AiMantra hero" ref={hero}>
         <HeroFilm />
-
-       
 
         <div className="hero__foot hero-in" style={{ "--i": 6 }}>
           <div className="wrap hero__foot-in">
             <p className="hero__foot-label">
-              <span className="chip chip--live">Live in production</span>
+              <span className="chip chip--live">{heroContent.liveLabel || "Live in production"}</span>
             </p>
             <ul className="hero__proof">
               {PROJECTS.map((p) => (
@@ -141,14 +182,38 @@ export default function HomeHero() {
                 </li>
               ))}
             </ul>
-            <a href="#showreel" className="hero__cue" aria-label="Scroll to the showreel">
+            <a
+              href={cueHref || "#main"}
+              onClick={onCueClick}
+              className="hero__cue"
+              aria-label={showShowreel ? "Scroll to the showreel" : "Scroll to the next section"}
+            >
               <span aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
-      
+      {showShowreel && (
+      <section id="showreel" className="reelsec" aria-label="Showreel recorded from our live products">
+        <div className="wrap reelsec__head">
+          <p className="reelsec__label">
+            <span>Showreel</span> Recorded from the live sites, not mock-ups.
+          </p>
+          <TextLink to="/projects">All projects</TextLink>
+        </div>
+        <div className="wrap hero__stagewrap">
+          <div className="hero__stage" ref={stage}>
+            <div className="hero__rig">
+              <div className="hero__main">
+                <HeroReel />
+              </div>
+              <div className="hero__aside" />
+            </div>
+          </div>
+        </div>
+      </section>
+      )}
     </>
   );
 }

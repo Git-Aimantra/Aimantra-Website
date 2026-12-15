@@ -3,58 +3,123 @@
 Monorepo layout:
 
 | Folder | Stack | Role |
-|--------|--------|------|
-| `client/` | React (Create React App) | Marketing site |
-| `server/` | Django REST Framework | Careers, applications, contact API |
+|--------|-------|------|
+| `client/` | React (Create React App) | Marketing site, plus the superadmin panel at `/admin` |
+| `server/` | Node.js, Express, PostgreSQL (Drizzle ORM) | Content API, contact enquiries and emails, career applications, uploads |
+| `api/` | Vercel serverless entry | Wraps the Express app so Vercel serves it at `/api` |
 
-## Frontend
+## Quick start (local)
 
-```bash
-cd client
-npm install
-npm start
-```
-
-Runs at http://localhost:3000. API defaults to `http://127.0.0.1:8000/mantra` (see `client/src/axios.js` and `client/.env.example`).
-
-## Backend
+Needs Node.js 18.18+ and a PostgreSQL database (a free Neon or Supabase database works, or a local Postgres).
 
 ```bash
-cd server
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_careers
-python manage.py runserver 8000
+npm install                       # installs client/ and server/ too
+cp server/.env.example server/.env   # then fill in DATABASE_URL, JWT_SECRET, SUPERADMIN_* (see below)
+npm run db:migrate                # creates the tables
+npm run db:seed                   # imports the current site content + creates the superadmin
+npm run dev                       # API on :4000 and the site on :3000
 ```
 
-Details: [server/README.md](server/README.md).
+- Site: http://localhost:3000
+- Admin panel: http://localhost:3000/admin
+- API health check: http://localhost:3000/api/health
 
-## From repo root
+The site proxies `/api` to the API in development (`client/src/setupProxy.js`), so it uses the same paths as production. If the API is down, the site still renders: it falls back to the content bundled in `client/src/data`.
 
-```bash
-npm run client    # start React
-npm run server    # start Django on :8000
-npm run server:seed
-```
+### Scripts (from the repo root)
 
-## Admin portal
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | API (with auto-restart) and React dev server together |
+| `npm run db:migrate` | Apply database migrations (`server/drizzle`) |
+| `npm run db:seed` | Insert any content sections that are missing, the default email templates, and the superadmin if it doesn't exist. Never overwrites saved content |
+| `npm run db:seed:reset` | Overwrite **all** content sections with the bundled content (undoes admin edits) |
+| `npm run create-superadmin` | Create the superadmin, or reset its password, from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` |
+| `npm run content:export` | Rebuild `server/seed/content.json` from `client/src/data/defaults.js` after changing bundled content in code |
+| `npm run db:generate` | Create a new migration after changing `server/src/db/schema.js` |
+| `npm run smoke` | End-to-end API check against a running server (uses the superadmin login; adds and deletes one test enquiry) |
+| `npm run build` | Production build of the site |
 
-1. Create a Django user: `cd server && python manage.py createsuperuser`  
-   (or use seeded `admin` / `admin123` if present)
-2. Open http://localhost:3000/admin-login
-3. Manage careers, applications, leads, projects, services, site settings and content blocks
+## Setting up the services
 
-Write APIs require `Authorization: Token …` from login.
+### 1. Database: Neon or Supabase
+
+**Neon** (https://neon.tech)
+1. Create a project (pick the region closest to your Vercel region, e.g. Singapore/Mumbai for India).
+2. On the project dashboard press **Connect**, keep the default database and role, and turn on **Connection pooling**.
+3. Copy the connection string (it looks like `postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require`). That is `DATABASE_URL`.
+
+**Supabase** (https://supabase.com)
+1. Create a project and set a database password (save it in your password manager).
+2. Press **Connect** at the top of the project, open **Connection string**, and choose **Transaction pooler** (port 6543) for Vercel.
+3. Copy it and put your database password in place of `[YOUR-PASSWORD]`. That is `DATABASE_URL`.
+
+Then, from your computer, with `DATABASE_URL` in `server/.env`: `npm run db:migrate` and `npm run db:seed`. Run migrations from your computer (or CI), not from Vercel.
+
+### 2. Gmail app password (for the enquiry emails)
+
+1. Use the Google account that should send the emails (a Google Workspace address such as info@yourdomain works too).
+2. Turn on **2-Step Verification**: https://myaccount.google.com/security
+3. Open https://myaccount.google.com/apppasswords, name it "AiMantra website", and press **Create**.
+4. Copy the 16-character password. Put the address in `GMAIL_USER` and the password in `GMAIL_APP_PASSWORD` (spaces don't matter).
+5. Set `ADMIN_NOTIFY_EMAIL` to the inbox that should receive new-enquiry notifications.
+
+If the app passwords page says the setting isn't available, 2-Step Verification is off, or a Workspace admin has blocked app passwords.
+
+On each contact form submission the API saves the enquiry first, then sends you a notification and sends the visitor a branded thank-you. If an email fails, the enquiry is still saved and the failure shows on the enquiry in the admin panel. Edit the thank-you subject and text under **Admin > Mail templates**.
+
+### 3. Image uploads
+
+- Local development: `STORAGE_DRIVER=local` saves files in `server/uploads` (git-ignored).
+- Production (Vercel can't keep files on disk), choose one:
+  - **Supabase Storage**: create a **public** bucket (e.g. `site-media`) and, for CVs, a **private** bucket (e.g. `resumes`). Set `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings > API; keep it secret, server only), `SUPABASE_BUCKET`, `SUPABASE_PRIVATE_BUCKET`.
+  - **Cloudinary**: set `STORAGE_DRIVER=cloudinary`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+
+Uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). Videos are too big to upload through the admin panel: put them in `client/public/media` or on a CDN and paste the path into the field.
+
+### 4. The superadmin account
+
+Set `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (10+ characters) in `server/.env` and run `npm run db:seed` (creates it only if it doesn't exist) or `npm run create-superadmin` (creates it, or resets the password and signs out old sessions). After that you can delete `SUPERADMIN_PASSWORD` from the file, and change the password in the admin panel under **Password**.
+
+## Environment variables
+
+All server variables are documented in [server/.env.example](server/.env.example).
+
+| Variable | Local (`server/.env`) | Vercel (Project Settings > Environment Variables) |
+|----------|---------------------------|---------------------------------------------------|
+| `DATABASE_URL` | Your Neon/Supabase string or a local Postgres | Pooled Neon/Supabase string |
+| `JWT_SECRET` | Any long random string | A **different** long random string |
+| `SITE_ORIGIN` | `http://localhost:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
+| `PUBLIC_SITE_URL` | `http://localhost:3000` | `https://yourdomain.com` |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | Optional (or `MAIL_TRANSPORT=json` to only log emails) | Required for emails |
+| `STORAGE_DRIVER` and its keys | `local` | `supabase` or `cloudinary` |
+| `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | Only to create the account | Not needed |
+
+The React app needs no variables: it calls `/api` on the same domain. If an old `REACT_APP_API_BASE_URL` or `REACT_APP_CONTACT_ENDPOINT` pointing at a removed `/mantra` backend is still set on Vercel, delete it.
+
+## Deploying on Vercel
+
+The root `vercel.json` builds the React site from `client/` and deploys `api/index.js` as one serverless function for every `/api/*` route. Keep the Vercel project's **Root Directory** at the repository root (not `client`), otherwise the API is not deployed.
+
+1. Create the database, run `npm run db:migrate` and `npm run db:seed` against it from your computer.
+2. Add the environment variables above in Vercel (Production, and Preview if you use it).
+3. Deploy. Check `https://yourdomain.com/api/health`, then sign in at `https://yourdomain.com/admin`.
+
+Content changes made in the admin panel show on the live site within about a minute (the content response is cached for 60 seconds at the edge).
+
+## Admin panel
+
+`/admin` (lazy-loaded, separate from the public layout):
+
+- **Dashboard**: enquiry and application counts, recent enquiries, mail and storage status.
+- **Content**: every section of the site (hero, approach statement, services, industries, process, founder, why choose us, FAQ, projects, careers, contact page, footer, site and contact details). Lists can be added to, removed from and reordered; images can be uploaded with a preview; any section can be edited as JSON or restored to the original content.
+- **Enquiries**: all contact form submissions, search, read/unread, email status, delete.
+- **Applications**: career applications with CV download.
+- **Mail templates**: the visitor thank-you email and the notification subject, with a preview.
+- **Password**: change the admin password.
 
 ## Marketing media & content
 
 Image, video, preview, and copy requirements for every section that shows product data on the site:
 
 → **[client/MARKETING-ASSETS.md](client/MARKETING-ASSETS.md)**
-
-## Deploy notes
-
-- Production Vercel branch: **`main`**. Root `vercel.json` builds the CRA app from `client/` (`npm run build --prefix client` → `client/build`).
-- Alternate: set the Vercel project **Root Directory** to `client` and use `client/vercel.json`.
-- Point production `REACT_APP_API_BASE_URL` at your Django host, ending with `/mantra`.
-- Deploy: from repo root, `npx vercel --prod` (after `npm install --prefix client` works locally).

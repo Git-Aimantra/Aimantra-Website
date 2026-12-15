@@ -103,7 +103,7 @@ function ProjectPage({ p, cases }) {
               <ScreenSwitcher
                 url={p.host}
                 screens={p.screens}
-                ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
+                ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
                 label={`${p.name} screens`}
               />
             ) : (

@@ -10,7 +10,6 @@ export default function JobCard({ job, onApply }) {
     { label: "Experience", value: job.experience },
     { label: "Type", value: job.type },
     { label: "Location", value: job.location },
-    { label: "Salary", value: job.salary },
   ].filter((m) => m.value);
 
   return (

@@ -189,6 +189,14 @@
   }
 }
 
+@media (max-width: 480px) {
+  :root {
+    --gutter: clamp(16px, 4.8vw, 20px);
+    --section-y: clamp(40px, 9vw, 64px);
+    --fs-body: 0.9375rem;
+  }
+}
+
 /* ---- Dark mode: deep desaturated blue-navy surfaces (no black) ----
    page #0A1626 · alt #0D1C30 · surface #11243C · raised #18304E.
    Logo blue and crimson stay as accents only. */

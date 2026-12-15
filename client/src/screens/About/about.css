@@ -156,88 +156,13 @@ html[data-theme="dark"] .ab-hero__em {
 .ab-hero__phone {
   position: absolute;
   left: 2%;
-  top: 0;
-  width: 20%;
+  top: auto;
+  bottom: 4%;
+  width: clamp(112px, 24%, 168px);
   z-index: 2;
-  transition: transform var(--dur-4) var(--ease-emph);
-}
-/* Quieter titanium frame: thinner bezel, soft shadow — premium on paper, not heavy black. */
-.ab-hero__phone .phone {
-  --phone-radius: 28px;
-  padding: 5px;
-  background:
-    linear-gradient(155deg, #e8eaef 0%, #c5cad3 28%, #9aa1ad 58%, #dfe2e8 100%);
-  box-shadow:
-    0 18px 36px -22px rgb(var(--deep-rgb) / 0.28),
-    0 6px 14px -10px rgb(var(--deep-rgb) / 0.16),
-    inset 0 1px 0 rgb(var(--white-rgb) / 0.85),
-    inset 0 -1px 0 rgb(var(--deep-rgb) / 0.08),
-    inset 0 0 0 1px rgb(var(--deep-rgb) / 0.1);
-}
-.ab-hero__phone .phone__bezel {
-  inset: 1px;
-  border-radius: calc(var(--phone-radius) - 1px);
-  background: linear-gradient(165deg, rgb(var(--white-rgb) / 0.45), transparent 42%, rgb(var(--deep-rgb) / 0.04));
-  box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / 0.35);
-}
-.ab-hero__phone .phone__btn {
-  width: 2px;
-  background: linear-gradient(180deg, #b8bec8, #8b929e);
-  box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / 0.35);
-}
-.ab-hero__phone .phone__screen {
-  border-radius: calc(var(--phone-radius) - 5px);
-}
-.ab-hero__phone .phone__screen::after {
-  box-shadow: inset 0 0 0 1px rgb(var(--deep-rgb) / 0.06);
-}
-.ab-hero__phone .phone__island {
-  top: 11px;
-  width: 26%;
-  height: 12px;
-  background: #1a1d24;
-  box-shadow:
-    inset 0 0 0 1px rgb(var(--white-rgb) / 0.06),
-    0 1px 1px rgb(var(--deep-rgb) / 0.18);
-}
-.ab-hero__phone .phone__island::before {
-  right: 7px;
-  width: 5px;
-  height: 5px;
-}
-.ab-hero__phone .phone__island::after {
-  right: 15px;
-  width: 3.5px;
-  height: 3.5px;
-}
-.ab-hero__phone .phone__home {
-  bottom: 10px;
-  width: 28%;
-  height: 2.5px;
-  background: rgb(var(--deep-rgb) / 0.14);
-}
-.ab-hero__phone .phone__sheen {
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgb(var(--white-rgb) / 0.18) 50%,
-    transparent 62%
-  );
-}
-html[data-theme="dark"] .ab-hero__phone .phone {
-  background:
-    linear-gradient(155deg, #4a5160 0%, #2c323e 35%, #1a1f28 70%, #323844 100%);
-  box-shadow:
-    0 18px 36px -22px rgb(0 0 0 / 0.45),
-    0 6px 14px -10px rgb(0 0 0 / 0.3),
-    inset 0 1px 0 rgb(var(--white-rgb) / 0.16),
-    inset 0 0 0 1px rgb(var(--white-rgb) / 0.08);
 }
 .ab-hero__stage:hover .ab-hero__desk {
   transform: translateY(-4px);
-}
-.ab-hero__stage:hover .ab-hero__phone {
-  transform: translateY(-6px);
 }
 
 /* Nodes sit on the thread (viewBox 600 × 520). */
@@ -848,6 +773,21 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   }
   .ab-hero__founder span {
     font-size: 10.5px;
+  }
+  .ab-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ab-hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ab-index__row {
+    grid-template-columns: 32px minmax(0, 1fr) 72px;
+    gap: 8px 10px;
+  }
+  .ab-index__thumb {
+    width: 72px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Neon": {
+      "url": "https://mcp.neon.tech/mcp?projectId=odd-lab-35920554",
+      "headers": {}
+    }
+  }
+}

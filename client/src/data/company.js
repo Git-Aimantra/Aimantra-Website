@@ -117,7 +117,7 @@ export const PROCESS = [
     num: "04",
     title: "Test",
     verb: "Proven before it's public.",
-    text: "QA across devices,testing, performance and security checks.",
+    text: "QA across devices, testing, performance and security checks.",
     outputs: [],
   },
   {

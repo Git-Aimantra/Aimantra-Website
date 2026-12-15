@@ -534,10 +534,10 @@ html[data-theme="dark"] .pjx-hero__title em {
 }
 .pjx-feature__phone {
   position: absolute;
-  right: 0;
-  top: 18%;
-  width: 21%;
-  z-index: 5;
+  right: 1%;
+  bottom: 4%;
+  top: auto;
+  width: clamp(112px, 28%, 168px);
 }
 .pjx-peeks {
   display: grid;
@@ -615,7 +615,7 @@ html[data-theme="dark"] .pjx-hero__title em {
   justify-content: flex-end;
 }
 
-/* 03 Compact panel */
+/* 03 Compact panel (HRMS, BD Portal) */
 .pjx-compact {
   position: relative;
   display: grid;
@@ -633,14 +633,28 @@ html[data-theme="dark"] .pjx-hero__title em {
 }
 .pjx-compact__media {
   position: relative;
-  padding: 0 14% 8% 0;
+  padding: 10px 20% 12% 0;
+  isolation: isolate;
+}
+.pjx-compact__desk .frame {
+  box-shadow: var(--shadow-frame);
 }
 .pjx-compact__phone {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 27%;
-  z-index: 5;
+  right: 3%;
+  bottom: 5%;
+  width: clamp(118px, 34%, 172px);
+  z-index: 2;
+  filter: drop-shadow(0 18px 32px rgb(var(--deep-rgb) / 0.28));
+}
+/* Ultrawide dashboards (BD): give the phone a bit more clearance. */
+#case-bd .pjx-compact__media {
+  padding: 8px 18% 10% 0;
+}
+#case-bd .pjx-compact__phone {
+  width: clamp(108px, 30%, 156px);
+  right: 2%;
+  bottom: 4%;
 }
 
 /* 04 Split */
@@ -1031,13 +1045,14 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   position: relative;
 }
 .pjd-hero__stage.has-phone {
-  padding-right: 9%;
+  padding-right: 14%;
+  padding-bottom: 2%;
 }
 .pjd-hero__stage .pjd-hero__phone {
   position: absolute;
-  right: 0;
-  bottom: -5%;
-  width: 17%;
+  right: 1%;
+  bottom: 0;
+  width: clamp(108px, 24%, 168px);
   z-index: 5;
 }
 
@@ -1480,6 +1495,20 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjx-compact {
     padding: 20px;
   }
+  .pjx-compact__media {
+    padding: 6px 18% 10% 0;
+  }
+  .pjx-compact__phone {
+    width: clamp(96px, 32%, 140px);
+    right: 2%;
+    bottom: 4%;
+  }
+  .pjx-feature__phone {
+    width: clamp(96px, 26%, 140px);
+  }
+  .pjd-hero__stage .pjd-hero__phone {
+    width: clamp(96px, 28%, 140px);
+  }
   .pjx-ind__row {
     grid-template-columns: 44px minmax(0, 1fr);
   }
@@ -1492,8 +1521,18 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjd-built__list li {
     min-height: 0;
   }
+  .pjx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pjx-hero__ctas .btn,
   .pjd-hero__ctas .btn {
     width: 100%;
+    justify-content: center;
+  }
+  .pjx-built ol,
+  .pjx-steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (hover: none) {

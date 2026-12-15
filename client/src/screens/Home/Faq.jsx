@@ -1,64 +1,52 @@
 import { useState } from "react";
 import Reveal from "../../ui/Reveal";
+import { TextLink } from "../../ui/kit";
+import { useSection } from "../../data/content";
 
-/* Homepage "09 / FAQ" section, last on the homepage. Text from the homepage redesign mock-up. */
-const FAQS = [
-  {
-    q: "How much does a website or app cost?",
-    a: "It depends on scope. [Websites typically start at ₹X and apps at ₹X.] You get a fixed quote in your free proposal.",
-  },
-  {
-    q: "How long does a project take?",
-    a: "[A typical website takes X to Y weeks, and a web or mobile app X to Y months.] You see working software at every stage.",
-  },
-  {
-    q: "Who owns the code?",
-    a: "[You do. Full source code and IP transfer to you on final payment.]",
-  },
-  {
-    q: "Do you provide support after launch?",
-    a: "Yes. Onboarding, support and improvements are part of every engagement. [Add support plan terms.]",
-  },
-  {
-    q: "Do you sign an NDA?",
-    a: "[Yes, before we discuss any project details.]",
-  },
-  {
-    q: "Do you work with clients outside Gurugram?",
-    a: "[Yes, with clients across India and abroad, online and in person.]",
-  },
-];
+/* Homepage "08 / FAQ" section, last on the homepage. */
+/* Heading and questions: Admin -> Content -> FAQ (defaults in data/sections.js). */
 
-export default function Faq({ index = "09" }) {
+export default function Faq({ index = "08" }) {
   // Only one item open at a time; the first is open by default. null = all closed.
   const [open, setOpen] = useState(0);
+  const content = useSection("faq");
+  const FAQS = content.items || [];
+  const lines = content.titleLines || [];
 
   return (
     <section id="faq" className="section faqh" aria-labelledby="faq-title">
+      <div className="faqh__bg" aria-hidden="true" />
       <div className="wrap faqh__grid">
         <div className="faqh__aside">
           <Reveal className="faqh__eyebrow">
             <span className="faqh__rule" aria-hidden="true" />
             <b>{index}</b>
             <span aria-hidden="true">/</span>
-            <span>FAQ</span>
+            <span>{content.eyebrow}</span>
           </Reveal>
           <Reveal delay={1} as="h2" id="faq-title" className="t-h2 faqh__title">
-            Frequently
-            <br />
-            Asked
-            <br />
-            <span className="faqh__accent">Questions</span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {line}
+                <br />
+              </span>
+            ))}
+            <span className="faqh__accent">{content.titleAccent}</span>
+          </Reveal>
+          <Reveal delay={2} className="faqh__lead">
+            <p>Straight answers on cost, timelines, ownership and how we work — before you start a project.</p>
+            <TextLink to="/contact">Still unsure? Talk to us</TextLink>
           </Reveal>
         </div>
 
-        <Reveal delay={1} className="faqh__list">
+        <div className="faqh__list">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             const btnId = `faq-q-${i + 1}`;
             const panelId = `faq-a-${i + 1}`;
+            const num = String(i + 1).padStart(2, "0");
             return (
-              <div key={item.q} className={`faqh__item${isOpen ? " is-open" : ""}`}>
+              <Reveal key={item.q} delay={Math.min(i + 1, 5)} className={`faqh__item${isOpen ? " is-open" : ""}`}>
                 <h3 className="faqh__q">
                   <button
                     type="button"
@@ -68,9 +56,13 @@ export default function Faq({ index = "09" }) {
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
                   >
-                    <span>{item.q}</span>
+                    <span className="faqh__num" aria-hidden="true">
+                      {num}
+                    </span>
+                    <span className="faqh__label">{item.q}</span>
                     <span className="faqh__icon" aria-hidden="true">
-                      {isOpen ? "−" : "+"}
+                      <i />
+                      <i />
                     </span>
                   </button>
                 </h3>
@@ -79,10 +71,10 @@ export default function Faq({ index = "09" }) {
                     <p className="faqh__a">{item.a}</p>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

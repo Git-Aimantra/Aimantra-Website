@@ -10,19 +10,13 @@ import { ThemeProvider } from "./theme/ThemeContext";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
+const ServicesPage = lazy(() => import("./screens/Services/ServicesPage"));
 const ProjectsPage = lazy(() => import("./screens/Projects/ProjectsPage"));
 const ProjectDetail = lazy(() => import("./screens/Projects/ProjectDetail"));
 const Career       = lazy(() => import("./Component/Career/Career"));
 const Contact      = lazy(() => import("./screens/Contact/ContactPage"));
-const AdminDashboard    = lazy(() => import("./screens/admin/AdminDashboard"));
-const AdminCareers      = lazy(() => import("./screens/admin/AdminCareers"));
-const AdminApplications = lazy(() => import("./screens/admin/AdminApplications"));
-const AdminLeads        = lazy(() => import("./screens/admin/AdminLeads"));
-const AdminProjects     = lazy(() => import("./screens/admin/AdminProjects"));
-const AdminServices     = lazy(() => import("./screens/admin/AdminServices"));
-const AdminSite         = lazy(() => import("./screens/admin/AdminSite"));
-const AdminContent      = lazy(() => import("./screens/admin/AdminContent"));
-const AdminLogin        = lazy(() => import("./screens/AdminLogin"));
+// The superadmin panel has its own layout, routes and styles, loaded only on /admin.
+const AdminApp          = lazy(() => import("./admin/AdminApp"));
 const NotFound          = lazy(() => import("./screens/NotFound"));
 const Legal             = lazy(() => import("./screens/Legal"));
 
@@ -67,7 +61,8 @@ function Shell() {
   const hideLayout = pathname.startsWith("/admin");
   useEffect(() => startMotion(), []);
   // Each page, including every project detail page, gets its own entrance.
-  const routeKey = pathname;
+  // The admin panel handles its own page changes, so it keeps one key.
+  const routeKey = hideLayout ? "admin" : pathname;
 
   return (
     <>
@@ -82,7 +77,7 @@ function Shell() {
           <Routes>
             <Route path="/"             element={<Landing />} />
             <Route path="/about"        element={<AboutPage />} />
-            <Route path="/services"     element={<Navigate to="/#services" replace />} />
+            <Route path="/services"     element={<ServicesPage />} />
             <Route path="/projects"     element={<ProjectsPage />} />
             <Route path="/projects/hrms" element={<ProjectDetail id="hrms" />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
@@ -91,15 +86,8 @@ function Shell() {
             <Route path="/privacy"      element={<Legal kind="privacy" />} />
             <Route path="/terms"        element={<Legal kind="terms" />} />
             <Route path="/cookies"      element={<Legal kind="cookies" />} />
-            <Route path="/admin-login"       element={<AdminLogin />} />
-            <Route path="/admin"             element={<AdminDashboard />} />
-            <Route path="/admin/careers"     element={<AdminCareers />} />
-            <Route path="/admin/applications" element={<AdminApplications />} />
-            <Route path="/admin/leads"       element={<AdminLeads />} />
-            <Route path="/admin/projects"    element={<AdminProjects />} />
-            <Route path="/admin/services"    element={<AdminServices />} />
-            <Route path="/admin/site"        element={<AdminSite />} />
-            <Route path="/admin/content"     element={<AdminContent />} />
+            <Route path="/admin-login"       element={<Navigate to="/admin/login" replace />} />
+            <Route path="/admin/*"           element={<AdminApp />} />
             <Route path="*"                  element={<NotFound />} />
           </Routes>
           </div>

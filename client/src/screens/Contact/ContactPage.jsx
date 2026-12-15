@@ -4,14 +4,38 @@ import { useCmsSite } from "../../data/cms";
 import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import ContactForm from "./ContactForm";
-import { HOURS, NEXT_STEPS, SOCIAL_LABELS, START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { HOURS, NEXT_STEPS as DEFAULT_NEXT_STEPS, SOCIAL_LABELS, START_POINTS as DEFAULT_START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import { useSection } from "../../data/content";
+import { CONTACT_PAGE } from "../../data/pages";
 import "./contact.css";
+
+function useContactContent() {
+  const c = useSection("contact");
+  return { START_POINTS: c.startPoints || DEFAULT_START_POINTS, NEXT_STEPS: c.nextSteps || DEFAULT_NEXT_STEPS };
+}
+
+const mergeIn = (d, c) => ({ ...d, ...(c && typeof c === "object" ? c : {}) });
+/** Contact page headings and labels from Admin -> Content -> Contact page (copy), with the bundled copy filling any gap. */
+function useContactPage() {
+  const c = useSection("contactPage");
+  const D = CONTACT_PAGE;
+  const topics = mergeIn(D.topics, c.topics);
+  if (!Array.isArray(topics.items) || !topics.items.length) topics.items = TOPICS;
+  return {
+    hero: mergeIn(D.hero, c.hero),
+    rail: mergeIn(D.rail, c.rail),
+    inquiry: mergeIn(D.inquiry, c.inquiry),
+    start: mergeIn(D.start, c.start),
+    topics,
+    location: mergeIn(D.location, c.location),
+  };
+}
 
 const DESCRIPTION =
   "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.";
 
 export default function ContactPage() {
-  usePageMeta("Contact", DESCRIPTION);
+  usePageMeta("Contact", DESCRIPTION, "contact");
   const site = useCmsSite();
   const phone = verifiedPhone(site);
   const [prefill, setPrefill] = useState(null);
@@ -34,6 +58,7 @@ export default function ContactPage() {
 
 /* ---------- Hero + contact rail ---------- */
 function Hero({ site, phone }) {
+  const { hero: h } = useContactPage();
   return (
     <section className="ctx-hero page-top" aria-labelledby="ctx-title">
       <div className="ctx-hero__bg" aria-hidden="true">
@@ -45,25 +70,24 @@ function Hero({ site, phone }) {
       <div className="wrap ctx-hero__grid">
         <div className="ctx-hero__copy">
           <div className="enter" style={{ "--e": 0 }}>
-            <Eyebrow>Contact</Eyebrow>
+            <Eyebrow>{h.eyebrow}</Eyebrow>
           </div>
           <h1 id="ctx-title" className="ctx-hero__title">
             <span className="line-mask">
-              <span style={{ "--l": 0 }}>Let&rsquo;s Build Something</span>
+              <span style={{ "--l": 0 }}>{h.titleLine1}</span>
             </span>
             <span className="line-mask">
               <span style={{ "--l": 1 }}>
-                <em>Meaningful Together.</em>
+                <em>{h.titleAccent}</em>
               </span>
             </span>
           </h1>
           <p className="ctx-hero__lead enter" style={{ "--e": 2 }}>
-            Every great digital experience starts with a conversation. Tell us what you&rsquo;re planning, and let&rsquo;s
-            explore how Aimantra can help bring your vision to life.
+            {h.lead}
           </p>
           <div className="ctx-hero__ctas enter" style={{ "--e": 3 }}>
             <a className="btn btn--brand" href="#inquiry" onClick={goToForm}>
-              Start a Conversation
+              {h.ctaLabel}
               <Arrow />
             </a>
             {site.email && <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>}
@@ -80,12 +104,14 @@ function Hero({ site, phone }) {
 
 /** Illustrative thread: the three ways people start, and our reply. Decorative only. */
 function Conversation() {
+  const { START_POINTS } = useContactContent();
+  const { hero: h } = useContactPage();
   return (
     <div className="ctx-chat enter" style={{ "--e": 2 }} aria-hidden="true">
       <div className="ctx-chat__bar">
         <span className="ctx-chat__dot" />
-        <span>New conversation</span>
-        <span className="ctx-chat__to">to AiMantra</span>
+        <span>{h.chatTitle}</span>
+        <span className="ctx-chat__to">{h.chatTo}</span>
       </div>
       <ul className="ctx-chat__list">
         {START_POINTS.map((s, i) => (
@@ -95,8 +121,8 @@ function Conversation() {
           </li>
         ))}
         <li className="ctx-bub ctx-bub--us" style={{ "--d": 3 }}>
-          <b>AiMantra</b>
-          Let&rsquo;s talk it through.
+          <b>{h.chatName || "AiMantra"}</b>
+          {h.chatReply}
         </li>
         <li className="ctx-typing" style={{ "--d": 4 }}>
           <i />
@@ -110,6 +136,7 @@ function Conversation() {
 
 function ContactRail({ site, phone }) {
   const [copied, setCopied] = useState(false);
+  const { rail: R } = useContactPage();
   const socials = Object.entries(site.social || {}).filter(([, url]) => /^https?:\/\//i.test(url || ""));
   const copy = async () => {
     try {
@@ -127,7 +154,7 @@ function ContactRail({ site, phone }) {
         {site.email && (
           <li>
             <Mail size={18} aria-hidden="true" />
-            <span className="ctx-rail__label">Email</span>
+            <span className="ctx-rail__label">{R.email}</span>
             <span className="ctx-rail__value">
               <a href={`mailto:${site.email}`}>{site.email}</a>
               {typeof navigator !== "undefined" && navigator.clipboard && (
@@ -145,7 +172,7 @@ function ContactRail({ site, phone }) {
         {phone && (
           <li>
             <Phone size={18} aria-hidden="true" />
-            <span className="ctx-rail__label">Phone</span>
+            <span className="ctx-rail__label">{R.phone}</span>
             <span className="ctx-rail__value">
               <a href={`tel:${phone.href}`}>{phone.label}</a>
             </span>
@@ -154,7 +181,7 @@ function ContactRail({ site, phone }) {
         {site.address && (
           <li>
             <MapPin size={18} aria-hidden="true" />
-            <span className="ctx-rail__label">Office</span>
+            <span className="ctx-rail__label">{R.office}</span>
             <span className="ctx-rail__value">
               <a href="#location">{site.address}</a>
             </span>
@@ -162,15 +189,15 @@ function ContactRail({ site, phone }) {
         )}
         <li>
           <Clock size={18} aria-hidden="true" />
-          <span className="ctx-rail__label">Hours</span>
-          <span className="ctx-rail__value">{HOURS}</span>
+          <span className="ctx-rail__label">{R.hours}</span>
+          <span className="ctx-rail__value">{site.hours || HOURS}</span>
         </li>
         {socials.length > 0 && (
           <li>
             <span className="ctx-rail__icon-txt" aria-hidden="true">
               in
             </span>
-            <span className="ctx-rail__label">Follow</span>
+            <span className="ctx-rail__label">{R.follow}</span>
             <span className="ctx-rail__value ctx-rail__socials">
               {socials.map(([k, url]) => (
                 <a key={k} href={url} target="_blank" rel="noopener noreferrer">
@@ -188,18 +215,20 @@ function ContactRail({ site, phone }) {
 
 /* ---------- Form ---------- */
 function Inquiry({ site, prefill }) {
+  const { NEXT_STEPS } = useContactContent();
+  const { inquiry: Q } = useContactPage();
   return (
     <section className="section ctx-inq" id="inquiry" aria-labelledby="ctx-inq-title" tabIndex={-1}>
       <div className="wrap ctx-inq__grid">
         <div className="ctx-inq__aside">
           <Reveal>
-            <Eyebrow index="01">Project inquiry</Eyebrow>
+            <Eyebrow index="01">{Q.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="ctx-inq-title" className="ctx-h2">
-            Tell us about <em>your project.</em>
+            {Q.titleLead} <em>{Q.titleAccent}</em>
           </Reveal>
           <Reveal delay={2} as="p" className="ctx-inq__lead">
-            Share as much or as little as you like. The more we know, the more useful our first conversation will be.
+            {Q.lead}
           </Reveal>
           <ol className="ctx-steps">
             {NEXT_STEPS.map((s, i) => (
@@ -216,7 +245,7 @@ function Inquiry({ site, prefill }) {
           </ol>
           {site.email && (
             <Reveal delay={4} as="p" className="ctx-inq__alt">
-              Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>
+              {Q.emailPrompt} <a href={`mailto:${site.email}`}>{site.email}</a>
             </Reveal>
           )}
         </div>
@@ -230,23 +259,24 @@ function Inquiry({ site, prefill }) {
 
 /* ---------- Not sure where to start ---------- */
 function StartAnywhere() {
+  const { START_POINTS } = useContactContent();
+  const { start: S } = useContactPage();
   return (
     <section className="section ctx-start" aria-labelledby="ctx-start-title">
       <div className="wrap ctx-start__grid">
         <div className="ctx-start__head">
           <Reveal>
-            <Eyebrow index="02">No brief needed</Eyebrow>
+            <Eyebrow index="02">{S.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="ctx-start-title" className="ctx-h2">
-            Not Sure Where to Start? <em>That&rsquo;s Okay.</em>
+            {S.titleLead} <em>{S.titleAccent}</em>
           </Reveal>
           <Reveal delay={2} as="p" className="ctx-start__lead">
-            You don&rsquo;t need a finished specification to talk to us. Bring an idea, a business challenge or a technical
-            requirement, and we&rsquo;ll work out the next step together.
+            {S.lead}
           </Reveal>
           <Reveal delay={3}>
             <a className="btn btn--ghost" href="#inquiry" onClick={goToForm}>
-              Start a Conversation
+              {S.ctaLabel}
               <Arrow />
             </a>
           </Reveal>
@@ -257,7 +287,7 @@ function StartAnywhere() {
               <span className="ctx-opener__label">{s.label}</span>
               <p className="ctx-opener__line">{s.line}</p>
               <p className="ctx-opener__bring">
-                <span>Bring:</span> {s.bring}
+                <span>{S.bringLabel}</span> {s.bring}
               </p>
             </Reveal>
           ))}
@@ -268,14 +298,18 @@ function StartAnywhere() {
 }
 
 /* ---------- What we can discuss: a selectable map of topics ---------- */
-const RING = TOPICS.map((t, i) => {
-  const a = (-90 + i * 72) * (Math.PI / 180);
-  return { x: 160 + Math.cos(a) * 118, y: 160 + Math.sin(a) * 118 };
-});
+const ring = (n) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (-90 + (i * 360) / Math.max(1, n)) * (Math.PI / 180);
+    return { x: 160 + Math.cos(a) * 118, y: 160 + Math.sin(a) * 118 };
+  });
 
 function Topics({ onDiscuss }) {
   const [active, setActive] = useState(0);
-  const t = TOPICS[active];
+  const { topics: TP, start: S } = useContactPage();
+  const TOPICS = TP.items.map((x, i) => ({ ...x, key: x.key || "topic-" + i }));
+  const RING = ring(TOPICS.length);
+  const t = TOPICS[active] || TOPICS[0];
   const onKey = (e) => {
     const n = TOPICS.length;
     let next = null;
@@ -293,10 +327,10 @@ function Topics({ onDiscuss }) {
       <div className="wrap">
         <div className="ctx-topics__head">
           <Reveal>
-            <Eyebrow index="03">What we can discuss</Eyebrow>
+            <Eyebrow index="03">{TP.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="ctx-topics-title" className="ctx-h2">
-            Five good reasons <em>to get in touch.</em>
+            {TP.titleLead} <em>{TP.titleAccent}</em>
           </Reveal>
         </div>
         <Reveal className="ctx-topics__stage">
@@ -331,18 +365,18 @@ function Topics({ onDiscuss }) {
               ))}
               <circle className="ctx-orbit__core" cx="160" cy="160" r="30" />
               <text x="160" y="165" textAnchor="middle" className="ctx-orbit__label">
-                You + us
+                {TP.centerLabel}
               </text>
             </svg>
             <div className="ctx-topics__copy" key={t.key}>
-              <span className="ctx-topics__index">{String(active + 1).padStart(2, "0")} / 05</span>
+              <span className="ctx-topics__index">{String(active + 1).padStart(2, "0")} / {String(TOPICS.length).padStart(2, "0")}</span>
               <h3 className="ctx-topics__title">{t.title}</h3>
               <p className="ctx-topics__line">{t.line}</p>
               <p className="ctx-topics__bring">
-                <span>Bring:</span> {t.bring}
+                <span>{S.bringLabel}</span> {t.bring}
               </p>
               <a className="btn btn--sm" href="#inquiry" onClick={onDiscuss(t)}>
-                Discuss this with us
+                {TP.buttonLabel}
                 <Arrow />
               </a>
             </div>
@@ -356,6 +390,7 @@ function Topics({ onDiscuss }) {
 /* ---------- Location: static preview, Google Maps only on request ---------- */
 function Location({ site }) {
   const [live, setLive] = useState(false);
+  const { location: LC } = useContactPage();
   if (!site.address) return null;
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
   return (
@@ -394,27 +429,27 @@ function Location({ site }) {
                 <MapPin size={22} />
               </span>
               <button type="button" className="btn btn--sm ctx-map__load" onClick={() => setLive(true)}>
-                Load Google Map
+                {LC.mapButton}
               </button>
             </div>
           )}
         </Reveal>
         <div className="ctx-loc__copy">
           <Reveal>
-            <Eyebrow index="04">Where we are</Eyebrow>
+            <Eyebrow index="04">{LC.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="ctx-loc-title" className="ctx-h2">
-            Based in <em>{site.address.split(",")[0].trim()}.</em>
+            {LC.titlePrefix} <em>{site.address.split(",")[0].trim()}.</em>
           </Reveal>
           <Reveal delay={2} as="address" className="ctx-loc__addr">
             {site.address}
           </Reveal>
           <Reveal delay={2} as="p" className="ctx-loc__hours">
-            <Clock size={16} aria-hidden="true" /> {HOURS}
+            <Clock size={16} aria-hidden="true" /> {site.hours || HOURS}
           </Reveal>
           <Reveal delay={3} className="ctx-loc__links">
-            {site.mapsUrl && <TextLink href={site.mapsUrl}>Open in Google Maps</TextLink>}
-            <p className="ctx-loc__note">The map loads from Google only when you ask for it.</p>
+            {site.mapsUrl && <TextLink href={site.mapsUrl}>{LC.mapsLink}</TextLink>}
+            {LC.note && <p className="ctx-loc__note">{LC.note}</p>}
           </Reveal>
         </div>
       </div>

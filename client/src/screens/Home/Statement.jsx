@@ -1,48 +1,24 @@
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import ScrollWords from "../../ui/ScrollWords";
-import { useCmsSite } from "../../data/cms";
+import { useCmsSite, useSection } from "../../data/cms";
 
-/**
- * The statement, split into phrases so the key ones can carry an accent:
- *   em  = italic in brand blue; key = underlined in Ai Crimson.
- * Joined with spaces it reads exactly as the original sentence.
- */
-const PHRASES = [
-  { t: "Most software asks a business to change how it works. We do it" },
-  { t: "the other way round:", c: "em", glue: true },
-  { t: "we learn how the work actually happens," },
-  { t: "the people, the paperwork, the decisions," },
-  { t: "and build the software" },
-  { t: "around it.", c: "em", glue: true },
-];
-
-const PILLARS = [
-  {
-    title: "We understand the problem.",
-    text: "Conversations with the people closest to the work come before any screen. The brief is where we start; how the job really gets done is the specification.",
-  },
-  {
-    title: "We build it properly.",
-    text: "Websites, web and mobile apps and custom systems, engineered to be maintained and extended, not just demoed.",
-  },
-  {
-    title: "We help you move forward.",
-    text: "Launch is the beginning: onboarding, support and improvements guided by how people actually use the product.",
-  },
-];
+/* Phrases, pillars and labels: Admin -> Content -> Statement (defaults in data/sections.js). */
 
 export default function Statement() {
   const site = useCmsSite();
+  const content = useSection("statement");
+  const PHRASES = content.phrases || [];
+  const PILLARS = content.pillars || [];
   return (
-    <section className="section statement" aria-labelledby="statement-title">
+    <section id="statement" className="section statement" aria-labelledby="statement-title">
       <div className="statement__bg" aria-hidden="true" />
       <div className="wrap">
         <div className="statement__grid">
           <div className="statement__railwrap">
             <aside className="statement__rail">
               <Reveal>
-                <Eyebrow index="01">Approach</Eyebrow>
+                <Eyebrow index="01">{content.eyebrow}</Eyebrow>
               </Reveal>
               <span className="statement__read" aria-hidden="true">
                 <span />
@@ -56,7 +32,7 @@ export default function Statement() {
           <ScrollWords phrases={PHRASES} className="statement__text" id="statement-title" sectionSelector=".statement" />
 
           <Reveal as="p" className="statement__sub">
-            How we work
+            {content.subheading}
           </Reveal>
           <ol className="pillars">
             {PILLARS.map((p, i) => (

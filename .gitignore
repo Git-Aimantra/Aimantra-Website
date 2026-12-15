@@ -1,5 +1,10 @@
 .DS_Store
 
+# Secrets: never commit real environment files (the .env.example templates are kept)
+.env
+.env.*
+!.env.example
+
 # Frontend (client/)
 client/node_modules/
 client/build/
@@ -8,4 +13,4 @@ client/.env
 client/.env.local
 
 # Django backend
-server/
+# server/

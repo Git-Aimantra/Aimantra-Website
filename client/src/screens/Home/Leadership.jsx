@@ -4,20 +4,23 @@ import Reveal from "../../ui/Reveal";
 import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 import { Link } from "../../navigation";
-import { useCmsProjectMap, useCmsServices, useCmsSite } from "../../data/cms";
+import { useCmsProjectMap, useCmsServices, useCmsSite, useSection } from "../../data/cms";
 import { ArrowRight } from "lucide-react";
 
-/** Phrase set in italic Mantra Blue inside the quote (skipped if the quote changes). */
-const EMPHASIS = "designed with care";
+/** Phrase set in italic Mantra Blue inside the quote (Admin -> Content -> Founder; skipped if the quote doesn't contain it). */
+function cleanQuote(text = "") {
+  return text.replace(/^[“"'\s]+|[”"'\s]+$/g, "");
+}
 
-function QuoteText({ text }) {
-  const i = text.indexOf(EMPHASIS);
-  if (i < 0) return text;
+function QuoteText({ text = "", emphasis = "" }) {
+  const plain = cleanQuote(text);
+  const i = emphasis ? plain.indexOf(emphasis) : -1;
+  if (i < 0) return plain;
   return (
     <>
-      {text.slice(0, i)}
-      <em>{EMPHASIS}</em>
-      {text.slice(i + EMPHASIS.length)}
+      {plain.slice(0, i)}
+      <em>{emphasis}</em>
+      {plain.slice(i + emphasis.length)}
     </>
   );
 }
@@ -27,6 +30,7 @@ export default function Leadership({ index = "06", link = true }) {
   const frame = useRef(null);
   const site = useCmsSite();
   const CEO = site.ceo;
+  const founder = useSection("founder");
   const { projects } = useCmsProjectMap();
   const { data: SERVICES } = useCmsServices();
   const FACTS = [
@@ -66,7 +70,7 @@ export default function Leadership({ index = "06", link = true }) {
       <div className="wrap lead__grid">
         <Reveal mask className="lead__photo">
           <figure ref={frame} className="lead__frame">
-            <span className="lead__offset" aria-hidden="true" />
+            <span className="lead__rule" aria-hidden="true" />
             <div className="lead__img">
               {failed ? (
                 <div className="lead__fallback" aria-hidden="true">
@@ -87,31 +91,30 @@ export default function Leadership({ index = "06", link = true }) {
               )}
               <span className="lead__vignette" aria-hidden="true" />
             </div>
-            <figcaption className="lead__chip">
-              <span className="lead__chip-dot" aria-hidden="true" />
-              {CEO.role}
-            </figcaption>
           </figure>
         </Reveal>
 
         <div className="lead__copy">
           <Reveal>
-            <Eyebrow index={index}>Founder</Eyebrow>
+            <Eyebrow index={index}>{founder.eyebrow}</Eyebrow>
           </Reveal>
-          <Reveal delay={1}>
+          <Reveal delay={1} className="lead__who">
+            <h2 id="lead-title" className="lead__name">
+              {CEO.name}
+            </h2>
+            <p className="lead__role">{CEO.role}</p>
+          </Reveal>
+          <Reveal delay={2}>
             <blockquote className="lead__quote">
-              <span className="lead__mark" aria-hidden="true">
-                “
-              </span>
               <p>
-                <QuoteText text={CEO.quote} />”
+                <QuoteText text={CEO.quote} emphasis={founder.emphasis} />
               </p>
             </blockquote>
           </Reveal>
-          <Reveal delay={2}>
+          <Reveal delay={3}>
             <p className="lead__body">{CEO.body}</p>
           </Reveal>
-          <Reveal delay={2} as="ul" className="lead__facts" aria-label="AiMantra at a glance">
+          <Reveal delay={3} as="ul" className="lead__facts" aria-label="AiMantra at a glance">
             {FACTS.map((f) => (
               <li key={f.l}>
                 <b>{f.n}</b>
@@ -119,22 +122,14 @@ export default function Leadership({ index = "06", link = true }) {
               </li>
             ))}
           </Reveal>
-          <Reveal delay={3} className="lead__sign">
-            <div className="lead__who">
-              <h2 id="lead-title" className="lead__name">
-                {CEO.name}
-              </h2>
-              <p className="lead__role">{CEO.role}, AiMantra</p>
-            </div>
-            {link && (
+          {link && (
+            <Reveal delay={4} className="lead__sign">
               <Link className="lead__link" to="/about">
-                <span>About AiMantra</span>
-                <span className="lead__link-icon" aria-hidden="true">
-                  <ArrowRight size={15} strokeWidth={2} />
-                </span>
+                About AiMantra
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
-            )}
-          </Reveal>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

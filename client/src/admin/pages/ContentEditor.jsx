@@ -1,0 +1,327 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { Braces, ChevronRight, ExternalLink, History, RotateCcw } from "lucide-react";
+import { adminApi, errorMessage, formatDate } from "../adminApi";
+import { ErrorNote, SaveStatus, Spinner, useToast } from "../ui";
+import FieldEditor, { human } from "../editor/FieldEditor";
+import { sectionInfo } from "../editor/sectionMeta";
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+
+/**
+ * The database (Postgres jsonb) stores object keys in its own order, so after a
+ * save the fields would jump around. Put them back in the site's original order.
+ */
+function orderLike(value, ref) {
+  if (Array.isArray(value)) {
+    const refs = Array.isArray(ref) ? ref : [];
+    return value.map((v, i) => orderLike(v, refs[i] !== undefined ? refs[i] : refs[0]));
+  }
+  if (!isObj(value)) return value;
+  const r = isObj(ref) ? ref : {};
+  const keys = [...Object.keys(r).filter((k) => k in value), ...Object.keys(value).filter((k) => !(k in r))];
+  const out = {};
+  keys.forEach((k) => {
+    out[k] = orderLike(value[k], r[k]);
+  });
+  return out;
+}
+const siteUrl = (path) => (process.env.PUBLIC_URL || "") + (path || "/");
+
+function HistoryMenu({ sectionKey, onLoad }) {
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState(null);
+  const [error, setError] = useState("");
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    setRows(null);
+    setError("");
+    adminApi
+      .revisions(sectionKey)
+      .then(setRows)
+      .catch((err) => setError(errorMessage(err, "Couldn't load the history.")));
+    const close = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open, sectionKey]);
+  return (
+    <div className="adm-menu-wrap" ref={ref}>
+      <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <History size={14} aria-hidden="true" /> History
+      </button>
+      {open && (
+        <div className="adm-pop" role="menu">
+          <p className="adm-pop__title">Earlier saved versions</p>
+          <p className="adm-hint">Pick one to load it into the form. Nothing changes on the site until you press Save.</p>
+          {error && <p className="adm-error">{error}</p>}
+          {!rows && !error && <p className="adm-muted adm-small">Loading…</p>}
+          {rows && !rows.length && <p className="adm-muted adm-small">No earlier versions yet. One is kept each time you save.</p>}
+          {rows && rows.length > 0 && (
+            <ul className="adm-pop__list">
+              {rows.map((r) => (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setOpen(false);
+                      onLoad(r);
+                    }}
+                  >
+                    {formatDate(r.createdAt)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ContentEditor() {
+  const { key } = useParams();
+  const info = sectionInfo(key);
+  const { push } = useToast();
+  const [saved, setSaved] = useState(null);
+  const [draft, setDraft] = useState(null);
+  const [defaults, setDefaults] = useState(null);
+  const [updatedAt, setUpdatedAt] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+  const [mode, setMode] = useState("form");
+  const [jsonText, setJsonText] = useState("");
+  const [jsonError, setJsonError] = useState("");
+  const [problems, setProblems] = useState([]);
+
+  useEffect(() => {
+    setSaved(null);
+    setDraft(null);
+    setError("");
+    setMode("form");
+    setProblems([]);
+    adminApi
+      .section(key)
+      .then((d) => {
+        const data = orderLike(d.data, d.defaults);
+        setSaved(data);
+        setDraft(clone(data));
+        setDefaults(d.defaults);
+        setUpdatedAt(d.edited ? d.updatedAt : null);
+      })
+      .catch((err) => setError(errorMessage(err, "Couldn't load this section.")));
+  }, [key]);
+
+  const dirty = useMemo(() => {
+    if (!saved) return false;
+    if (mode === "json") return jsonText !== JSON.stringify(saved, null, 2);
+    return JSON.stringify(draft) !== JSON.stringify(saved);
+  }, [saved, draft, mode, jsonText]);
+
+  useEffect(() => {
+    if (dirty) setJustSaved(false);
+    if (!dirty) return undefined;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const current = useCallback(() => {
+    if (mode !== "json") return draft;
+    const parsed = JSON.parse(jsonText);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("The section must be a JSON object.");
+    return parsed;
+  }, [mode, draft, jsonText]);
+
+  function switchMode() {
+    if (mode === "form") {
+      setJsonText(JSON.stringify(draft, null, 2));
+      setJsonError("");
+      setMode("json");
+      return;
+    }
+    try {
+      setDraft(current());
+      setJsonError("");
+      setMode("form");
+    } catch (e) {
+      setJsonError("Fix the JSON first: " + e.message);
+    }
+  }
+
+  const save = useCallback(async () => {
+    let value;
+    try {
+      value = current();
+    } catch (e) {
+      setJsonError("Invalid JSON: " + e.message);
+      return;
+    }
+    setBusy(true);
+    setProblems([]);
+    try {
+      const d = await adminApi.saveSection(key, value);
+      const data = orderLike(d.data, defaults || value);
+      setSaved(data);
+      setDraft(clone(data));
+      if (mode === "json") setJsonText(JSON.stringify(data, null, 2));
+      setUpdatedAt(d.updatedAt);
+      setJustSaved(true);
+      push(info.label + " saved. The live site updates within about a minute.");
+    } catch (err) {
+      const data = err.response && err.response.status === 400 ? err.response.data : null;
+      if (data && typeof data === "object") {
+        setProblems(Object.entries(data).flatMap(([k, v]) => (Array.isArray(v) ? v : [v]).map((x) => String(x))));
+      }
+      push(errorMessage(err, "Couldn't save."), "error");
+    }
+    setBusy(false);
+  }, [current, key, mode, push, info.label, defaults]);
+
+  // Ctrl+S / Cmd+S saves.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        if (dirty && !busy) save();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [dirty, busy, save]);
+
+  function discard() {
+    if (!window.confirm("Discard your unsaved changes?")) return;
+    setDraft(clone(saved));
+    setJsonText(JSON.stringify(saved, null, 2));
+    setJsonError("");
+    setProblems([]);
+  }
+
+  function restoreDefaults() {
+    if (!window.confirm("Load the original website content into the form? Nothing changes on the site until you press Save.")) return;
+    setDraft(clone(defaults));
+    setJsonText(JSON.stringify(defaults, null, 2));
+    setMode("form");
+    push("Original content loaded. Press Save to publish it, or Discard to cancel.");
+  }
+
+  async function loadRevision(r) {
+    if (dirty && !window.confirm("Replace your unsaved changes with the version from " + formatDate(r.createdAt) + "?")) return;
+    try {
+      const d = await adminApi.revision(key, r.id);
+      const data = orderLike(d.data, defaults);
+      setDraft(clone(data));
+      setJsonText(JSON.stringify(data, null, 2));
+      setMode("form");
+      push("Version from " + formatDate(r.createdAt) + " loaded. Press Save to make it live.");
+    } catch (err) {
+      push(errorMessage(err, "Couldn't load that version."), "error");
+    }
+  }
+
+  if (error) return <ErrorNote>{error}</ErrorNote>;
+  if (!draft) return <Spinner />;
+
+  const status = busy ? "saving" : dirty ? "dirty" : justSaved ? "saved" : "clean";
+  const topKeys = draft && typeof draft === "object" ? Object.keys(draft) : [];
+
+  return (
+    <div className="adm-editor-page">
+      <nav className="adm-crumbs" aria-label="Breadcrumb">
+        <Link to="/admin/content">Content</Link>
+        <ChevronRight size={14} aria-hidden="true" />
+        <span>{info.group}</span>
+      </nav>
+      <header className="adm-head adm-head--editor">
+        <div>
+          <h1 className="adm-h1">{info.label}</h1>
+          {info.description && <p className="adm-sub">{info.description}</p>}
+          <p className="adm-meta">
+            <SaveStatus status={status} />
+            <span className="adm-muted adm-small">{updatedAt ? "Last saved " + formatDate(updatedAt) : "Never edited: the site shows the original content."}</span>
+          </p>
+        </div>
+        <div className="adm-head__actions">
+          <a className="adm-btn adm-btn--ghost adm-btn--sm" href={siteUrl(info.viewPath)} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={14} aria-hidden="true" /> View on site
+          </a>
+          <HistoryMenu sectionKey={key} onLoad={loadRevision} />
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={switchMode} title="For advanced users">
+            <Braces size={14} aria-hidden="true" /> {mode === "form" ? "Edit as JSON" : "Back to form"}
+          </button>
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={restoreDefaults} disabled={!defaults}>
+            <RotateCcw size={14} aria-hidden="true" /> Original
+          </button>
+        </div>
+      </header>
+
+      {info.notes && (
+        <div className="adm-tip" role="note">
+          <span className="adm-tip__icon" aria-hidden="true">i</span>
+          <p>{info.notes}</p>
+        </div>
+      )}
+      {problems.length > 0 && (
+        <div className="adm-card adm-notice adm-notice--error" role="alert">
+          <p>
+            <b>Not saved.</b> Please fix:
+          </p>
+          <ul>
+            {problems.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {mode === "form" && topKeys.length > 3 && (
+        <nav className="adm-outline" aria-label="Jump to a part of this section">
+          {topKeys.map((k) => (
+            <a key={k} href={"#fld-" + k} onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById("fld-" + k);
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}>
+              {(info.fields[k] && info.fields[k].label) || human(k)}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <div className="adm-card adm-editor">
+        {mode === "form" ? (
+          <FieldEditor value={draft} onChange={setDraft} meta={info} />
+        ) : (
+          <>
+            <p className="adm-hint adm-hint--block">Advanced: the raw content of this section. Keep the same structure; the server refuses changes that would break the site.</p>
+            <textarea className="adm-input adm-json" spellCheck={false} value={jsonText} onChange={(e) => setJsonText(e.target.value)} aria-label="Section JSON" />
+            <ErrorNote>{jsonError}</ErrorNote>
+          </>
+        )}
+      </div>
+
+      <div className={"adm-savebar is-" + status} role="region" aria-label="Save changes">
+        <span className="adm-savebar__msg">
+          <SaveStatus status={status} />
+          <span className="adm-savebar__help">{dirty ? "Press Save to publish (Ctrl+S)." : "Edit any field above; your changes are kept until you save."}</span>
+        </span>
+        <div className="adm-row">
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={discard} disabled={!dirty || busy}>
+            Discard
+          </button>
+          <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={!dirty || busy}>
+            {busy ? "Saving…" : "Save changes"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

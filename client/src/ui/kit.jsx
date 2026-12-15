@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "../navigation";
+import { useSection } from "../data/content";
 
 export function Arrow({ up = false, size = 16 }) {
   const Icon = up ? ArrowUpRight : ArrowRight;
@@ -90,10 +91,17 @@ function setMeta(selector, attr, key, value) {
 }
 
 /** Per-page <title> and description for SEO and sharing. */
-export function usePageMeta(title, description) {
+export function usePageMeta(defaultTitle, defaultDescription, pageKey) {
+  /* Admin -> Content -> SEO can override the title and description of each page. */
+  const seo = useSection("seo");
+  const override = (pageKey && seo.pages && seo.pages[pageKey]) || {};
+  const title = (override.title || "").trim() || defaultTitle;
+  const description = (override.description || "").trim() || defaultDescription;
+  const siteName = (seo.siteName || "").trim() || SITE_NAME;
+  const homeTitle = (seo.homeTitle || "").trim() || `${siteName} | Websites, Apps & Custom Software, Gurugram`;
   useEffect(() => {
     const prev = document.title;
-    const full = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Websites, Apps & Custom Software, Gurugram`;
+    const full = title ? `${title} | ${siteName}` : homeTitle;
     document.title = full;
     const undo = description
       ? [
@@ -106,5 +114,5 @@ export function usePageMeta(title, description) {
       document.title = prev;
       undo.forEach((fn) => fn());
     };
-  }, [title, description]);
+  }, [title, description, siteName, homeTitle]);
 }

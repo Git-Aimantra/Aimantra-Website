@@ -408,7 +408,7 @@ html[data-theme="dark"] .theme-toggle__moon {
   transform: rotate(-45deg);
 }
 
-/* ---------- Progress rule (condensed bar only) ---------- */
+/* ---------- Progress rule (condensed bar; also reused in Work section) ---------- */
 .nav__progress {
   position: absolute;
   left: 0;
@@ -462,6 +462,16 @@ html[data-theme="dark"] .theme-toggle__moon {
   .nav__cta,
   .nav__theme {
     display: none;
+  }
+  .nav__inner {
+    gap: 10px;
+  }
+  .nav__inner.wrap {
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+      max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+  .nav__logo img {
+    max-width: min(160px, 48vw);
   }
 }
 
