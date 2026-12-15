@@ -5,7 +5,7 @@ const { z } = require("zod");
 const { and, desc, eq, gte, ilike, or, sql, count } = require("drizzle-orm");
 const { getDb, schema } = require("../db/client");
 const auth = require("../lib/auth");
-const { SECTION_KEYS, DEFAULTS, checkShape, readAllSections, writeSection } = require("../lib/content");
+const { SECTION_KEYS, DEFAULTS, checkShape, withDefaults, saveRevision, readAllSections, writeSection } = require("../lib/content");
 const { getMailSettings, setSetting } = require("../lib/settings");
 const { mailStatus, renderAutoReply, renderAdminNotify } = require("../lib/mailer");
 const { putFile, privateFile, driver } = require("../lib/storage");
@@ -135,7 +135,8 @@ router.get(
       SECTION_KEYS.map((key) => ({
         key,
         updatedAt: byKey[key] ? byKey[key].updatedAt : null,
-        data: byKey[key] ? byKey[key].data : DEFAULTS[key],
+        edited: Boolean(byKey[key] && byKey[key].updatedBy),
+        data: withDefaults(key, byKey[key] ? byKey[key].data : undefined),
         stored: Boolean(byKey[key]),
       }))
     );
@@ -154,7 +155,7 @@ router.get(
     const key = sectionKey(req);
     const db = getDb();
     const [row] = await db.select().from(schema.contentSections).where(eq(schema.contentSections.key, key)).limit(1);
-    res.json({ key, data: row ? row.data : DEFAULTS[key], updatedAt: row ? row.updatedAt : null, defaults: DEFAULTS[key] });
+    res.json({ key, data: withDefaults(key, row ? row.data : undefined), updatedAt: row ? row.updatedAt : null, edited: Boolean(row && row.updatedBy), defaults: DEFAULTS[key] });
   })
 );
 
@@ -168,8 +169,50 @@ router.put(
     if (JSON.stringify(data).length > 1_500_000) throw new HttpError(413, "This section is too large.");
     const errors = checkShape(DEFAULTS[key], data);
     if (errors.length) throw new HttpError(400, "Invalid content", { data: errors });
+    const db = getDb();
+    const [previous] = await db.select().from(schema.contentSections).where(eq(schema.contentSections.key, key)).limit(1);
+    if (previous && JSON.stringify(previous.data) !== JSON.stringify(data)) {
+      try {
+        await saveRevision(key, previous.data, req.admin.id);
+      } catch (err) {
+        console.error("[content] could not keep the previous version", err.message);
+      }
+    }
     const row = await writeSection(key, data, req.admin.id);
     res.json({ key, data: row.data, updatedAt: row.updatedAt });
+  })
+);
+
+/* Version history: the last 20 saved versions of a section (newest first). */
+router.get(
+  "/content/:key/revisions",
+  wrap(async (req, res) => {
+    const key = sectionKey(req);
+    const db = getDb();
+    const r = schema.contentRevisions;
+    const rows = await db
+      .select({ id: r.id, createdAt: r.createdAt })
+      .from(r)
+      .where(eq(r.key, key))
+      .orderBy(desc(r.createdAt), desc(r.id))
+      .limit(20);
+    res.json(rows);
+  })
+);
+
+router.get(
+  "/content/:key/revisions/:id",
+  wrap(async (req, res) => {
+    const key = sectionKey(req);
+    const db = getDb();
+    const r = schema.contentRevisions;
+    const [row] = await db
+      .select()
+      .from(r)
+      .where(and(eq(r.key, key), eq(r.id, idParam(req))))
+      .limit(1);
+    if (!row) throw new HttpError(404, "That version no longer exists.");
+    res.json({ id: row.id, key, data: withDefaults(key, row.data), createdAt: row.createdAt });
   })
 );
 

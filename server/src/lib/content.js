@@ -24,11 +24,38 @@ function checkShape(ref, value, path = "data", errors = []) {
     return errors;
   }
   if (rk === "array" && ref.length && kind(ref[0]) !== "undefined") {
-    value.forEach((item, i) => checkShape(ref[0], item, path + "." + i, errors));
+    // Lists can mix item shapes (e.g. one service lists before/after pairs, another plain lines),
+    // so each item is compared with the original item at the same position, or the first one.
+    value.forEach((item, i) => checkShape(i < ref.length ? ref[i] : ref[0], item, path + "." + i, errors));
   } else if (rk === "object") {
     for (const k of Object.keys(value)) if (k in ref) checkShape(ref[k], value[k], path + "." + k, errors);
   }
   return errors;
+}
+
+const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+
+/**
+ * Stored section + any top-level fields added to the site since it was saved, so
+ * new fields show up in the admin with their original values (the public site
+ * does the same merge in client/src/data/content.js).
+ */
+function withDefaults(key, data) {
+  const d = DEFAULTS[key];
+  if (!isObj(d)) return data === undefined ? d : data;
+  if (!isObj(data)) return d;
+  return { ...d, ...data };
+}
+
+const REVISIONS_KEPT = 20;
+
+/** Keeps the version being replaced, then trims the history to the newest REVISIONS_KEPT. */
+async function saveRevision(key, data, adminId) {
+  const db = getDb();
+  await db.insert(schema.contentRevisions).values({ key, data, createdBy: adminId || null });
+  await db.execute(
+    sql`delete from content_revisions where key = ${key} and id not in (select id from content_revisions where key = ${key} order by created_at desc, id desc limit ${REVISIONS_KEPT})`
+  );
 }
 
 async function readAllSections() {
@@ -56,4 +83,4 @@ async function writeSection(key, data, adminId) {
   return row;
 }
 
-module.exports = { SECTION_KEYS, DEFAULTS, checkShape, readAllSections, writeSection };
+module.exports = { SECTION_KEYS, DEFAULTS, checkShape, withDefaults, saveRevision, readAllSections, writeSection };

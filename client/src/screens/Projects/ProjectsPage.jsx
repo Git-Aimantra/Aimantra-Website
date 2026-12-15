@@ -4,7 +4,9 @@ import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
-import { INDUSTRIES, useCases } from "./projectContent";
+import { useCases } from "./projectContent";
+import { useSection } from "../../data/content";
+import { PROJECTS_PAGE } from "../../data/pages";
 import { BuiltReveal, Chips, Img, useLightbox, useScrollVar } from "./parts";
 import "../Home/home.css";
 import "./projects.css";
@@ -13,25 +15,39 @@ const DESCRIPTION =
   "AiMantra's work: AyurMuni, the Business Development Portal, CIPL HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens.";
 
 const LAYOUTS = { feature: FeatureCase, wide: WideCase, compact: CompactCase, split: SplitCase, stage: StageCase };
+/** Projects page copy from Admin -> Content -> Projects page, with the bundled copy filling any gap. */
+function useProjectsPage() {
+  const c = useSection("projectsPage");
+  const D = PROJECTS_PAGE;
+  const ind = { ...D.industries, ...(c.industries || {}) };
+  if (!Array.isArray(ind.items)) ind.items = D.industries.items;
+  return {
+    hero: { ...D.hero, ...(c.hero || {}) },
+    work: { ...D.work, ...(c.work || {}) },
+    labels: { ...D.labels, ...(c.labels || {}) },
+    industries: ind,
+  };
+}
+
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 export default function ProjectsPage() {
-  usePageMeta("Projects", DESCRIPTION);
+  usePageMeta("Projects", DESCRIPTION, "projects");
   const { cases, caseById } = useCases();
+  const { work } = useProjectsPage();
   return (
     <main id="main" className="pjx">
       <Hero cases={cases} />
       <section className="pjx-work" id="work" aria-labelledby="pjx-work-title">
         <div className="wrap pjx-work__head">
           <Reveal>
-            <Eyebrow index="01">Featured work</Eyebrow>
+            <Eyebrow index="01">{work.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="pjx-work-title" className="pjx-h2">
-            {WORDS[cases.length] || cases.length} products, <em>live today.</em>
+            {WORDS[cases.length] || cases.length} {work.titleSuffix} <em>{work.titleAccent}</em>
           </Reveal>
           <Reveal delay={2} as="p" className="pjx-work__aside">
-            Every screen on this page was captured from the live product. Open a project for the full story, or visit the site
-            itself.
+            {work.aside}
           </Reveal>
         </div>
         {cases.map((p, i) => {
@@ -48,6 +64,7 @@ export default function ProjectsPage() {
 function Hero({ cases }) {
   const ref = useRef(null);
   const [active, setActive] = useState(0);
+  const { hero: h } = useProjectsPage();
   useScrollVar(ref, { mode: "leave" });
   return (
     <section ref={ref} className="pjx-hero page-top" aria-labelledby="pjx-title">
@@ -63,27 +80,26 @@ function Hero({ cases }) {
       </div>
       <div className="wrap pjx-hero__copy">
         <div className="enter" style={{ "--e": 0 }}>
-          <Eyebrow>Projects · Selected work</Eyebrow>
+          <Eyebrow>{h.eyebrow}</Eyebrow>
         </div>
         <h1 id="pjx-title" className="pjx-hero__title">
           <span className="line-mask">
-            <span style={{ "--l": 0 }}>Ideas We Turned Into</span>
+            <span style={{ "--l": 0 }}>{h.titleLine1}</span>
           </span>
           <span className="line-mask">
             <span style={{ "--l": 1 }}>
-              <em>Digital Experiences.</em>
+              <em>{h.titleAccent}</em>
             </span>
           </span>
         </h1>
         <div className="pjx-hero__side enter" style={{ "--e": 2 }}>
           <p className="pjx-hero__lead">
-            Explore how we transform business challenges into meaningful digital products through strategy, creativity, and
-            technology.
+            {h.lead}
           </p>
           <div className="pjx-hero__ctas">
-            <ButtonLink to="/contact">Start Your Project</ButtonLink>
+            <ButtonLink to={h.ctaTo || "/contact"}>{h.ctaLabel}</ButtonLink>
             <a className="btn btn--ghost" href="#work">
-              See the work
+              {h.secondaryLabel}
               <span className="pjx-down" aria-hidden="true">
                 ↓
               </span>
@@ -118,7 +134,7 @@ function Hero({ cases }) {
           ))}
         </ul>
         <p className="pjx-strip__hint" aria-hidden="true">
-          <span /> Real screens from five live products
+          <span /> {h.stripHint}
         </p>
       </div>
     </section>
@@ -127,6 +143,7 @@ function Hero({ cases }) {
 
 /* ---------- Shared text block for a case ---------- */
 function CaseText({ p, n, titleId, dark = false }) {
+  const { labels: L } = useProjectsPage();
   return (
     <div className={`pjx-case__text${dark ? " is-dark" : ""}`}>
       <p className="pjx-case__kicker">
@@ -141,14 +158,14 @@ function CaseText({ p, n, titleId, dark = false }) {
       {p.note && <p className="pjx-case__note">{p.note}</p>}
       {p.services.length > 0 && (
         <div className="pjx-case__contrib">
-          <span className="pjx-mini">AiMantra's contribution</span>
+          <span className="pjx-mini">{L.contribution}</span>
           <Chips items={p.services} />
         </div>
       )}
       {p.built.length > 0 && <BuiltReveal items={p.built} />}
       <div className="pjx-case__ctas">
         <ButtonLink to={`/projects/${p.id}`} size="sm">
-          View Project
+          {L.viewProject}
         </ButtonLink>
         {p.url && <TextLink href={p.url}>{p.host || "Live site"}</TextLink>}
       </div>
@@ -206,6 +223,7 @@ function FeatureCase({ p, n }) {
 
 /* 02: header row, full-width switcher, footer row */
 function WideCase({ p, n }) {
+  const { labels: L } = useProjectsPage();
   const titleId = `case-${p.id}-title`;
   return (
     <article id={`case-${p.id}`} className="pjx-case pjx-case--wide" aria-labelledby={titleId}>
@@ -235,13 +253,13 @@ function WideCase({ p, n }) {
         </Reveal>
         <Reveal className="pjx-wide__foot">
           <div className="pjx-case__contrib">
-            <span className="pjx-mini">AiMantra's contribution</span>
+            <span className="pjx-mini">{L.contribution}</span>
             <Chips items={p.services} />
           </div>
           <BuiltReveal items={p.built} />
           <div className="pjx-case__ctas">
             <ButtonLink to={`/projects/${p.id}`} size="sm">
-              View Project
+              {L.viewProject}
             </ButtonLink>
             <TextLink href={p.url}>{p.host}</TextLink>
           </div>
@@ -313,6 +331,7 @@ function SplitCase({ p, n }) {
 
 /* 05: dark stage, recorded footage + workflow */
 function StageCase({ p, n }) {
+  const { labels: L } = useProjectsPage();
   const titleId = `case-${p.id}-title`;
   return (
     <article id={`case-${p.id}`} className="pjx-case pjx-case--stage tone-crimson" data-tone="dark" aria-labelledby={titleId}>
@@ -326,7 +345,7 @@ function StageCase({ p, n }) {
             <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} />
           </Reveal>
           <Reveal delay={2} className="pjx-stage__flow">
-            <span className="pjx-mini">The workflow on the live product</span>
+            <span className="pjx-mini">{L.workflow}</span>
             <ol className="pjx-steps">
               {p.steps.map((s, i) => (
                 <li key={s} style={{ "--s": i }}>
@@ -344,27 +363,28 @@ function StageCase({ p, n }) {
 
 /* ---------- Industries: an index with a live screen that follows the row ---------- */
 function Industries({ caseById }) {
+  const { industries: I } = useProjectsPage();
   return (
     <section className="section pjx-ind" aria-labelledby="pjx-ind-title">
       <div className="wrap pjx-ind__grid">
         <div className="pjx-ind__head">
           <Reveal>
-            <Eyebrow index="02">Industries</Eyebrow>
+            <Eyebrow index="02">{I.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="pjx-ind-title" className="pjx-h2">
-            Different sectors, <em>one way of working.</em>
+            {I.titleLead} <em>{I.titleAccent}</em>
           </Reveal>
           <Reveal delay={2} as="p" className="pjx-ind__aside">
-            Each sector below links to the live work behind it.
+            {I.aside}
           </Reveal>
         </div>
         <ol className="pjx-ind__list">
-          {INDUSTRIES.map((ind, i) => {
-            const ids = ind.ids.filter((id) => caseById[id]);
+          {I.items.map((ind, i) => {
+            const ids = (Array.isArray(ind.ids) ? ind.ids : String(ind.ids || "").split(",")).map((x) => String(x).trim()).filter((id) => caseById[id]);
             const lead = caseById[ids[0]];
             if (!lead) return null;
             return (
-              <Reveal as="li" key={ind.key} delay={i} className="pjx-ind__row">
+              <Reveal as="li" key={ind.key || i} delay={i} className="pjx-ind__row">
                 <span className="pjx-ind__num" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>

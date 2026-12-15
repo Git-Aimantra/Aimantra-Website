@@ -60,6 +60,7 @@
   inset: 0;
   z-index: -1;
   background: var(--blue-900);
+  overflow: hidden;
 }
 
 .film__media {
@@ -2362,18 +2363,56 @@ html[data-theme="dark"] .lead__link:hover {
     object-position: 68% 50%;
   }
 
+  .film__media {
+    transform: translate3d(0, calc(var(--hp) * 10%), 0) scale(calc(1.04 - var(--hp) * 0.03));
+    transform-origin: 70% 40%;
+  }
+
+  .film__sound {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    padding: 7px 10px 7px 8px;
+    font-size: 11px;
+  }
+
   .hero__stage {
     transform: rotateX(calc((1 - var(--p)) * 8deg)) scale(calc(0.96 + var(--p) * 0.04));
   }
 
   .hero__phone {
-    width: 30%;
-    right: -3%;
-    bottom: -18%;
+    width: 28%;
+    right: 2%;
+    bottom: -10%;
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+
+  .hero__lead {
+    max-width: none;
+  }
+
+  .hero__ctas {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero__ctas .btn {
-    flex: 1 1 auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__foot-in {
+    min-height: 56px;
+    gap: 12px;
+  }
+
+  .spread__phone {
+    width: 28%;
+    right: 4%;
+    bottom: 0;
   }
 
   .caps__cols {

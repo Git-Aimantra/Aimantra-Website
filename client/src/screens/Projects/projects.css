@@ -1507,8 +1507,18 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjd-built__list li {
     min-height: 0;
   }
+  .pjx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pjx-hero__ctas .btn,
   .pjd-hero__ctas .btn {
     width: 100%;
+    justify-content: center;
+  }
+  .pjx-built ol,
+  .pjx-steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (hover: none) {

@@ -143,6 +143,8 @@ export const FOUNDER_EXTRA = {
 export const DIFFERENCE_HEAD = {
   eyebrow: "Advantage",
   title: "Why Choose AiMantra",
+  marketLabel: "Industry default",
+  oursLabel: "AiMantra standard",
 };
 
 export const FAQ = {
@@ -217,5 +219,9 @@ export const FOOTER = {
   ctaTitle: "Start a project",
   ctaText: "Bring us the problem. We'll bring the software.",
   ctaButton: "Get a free proposal",
+  ctaKicker: "Engage",
+  secondaryLabel: "View work",
+  secondaryTo: "/projects",
+  copyrightName: "AiMantra",
   studioLine: "Software studio in Gurugram — websites, apps and custom systems that ship.",
 };

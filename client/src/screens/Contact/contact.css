@@ -1050,9 +1050,14 @@ html[data-theme="dark"] .ctx-fail strong {
   .ctx-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .ctx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .ctx-submit,
   .ctx-hero__ctas .btn {
     width: 100%;
+    justify-content: center;
   }
   .ctx-opener--1,
   .ctx-opener--2,

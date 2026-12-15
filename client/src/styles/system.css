@@ -65,6 +65,13 @@ video {
   max-width: 100%;
   display: block;
 }
+iframe,
+canvas {
+  max-width: 100%;
+}
+iframe {
+  border: 0;
+}
 ::selection {
   background: rgb(var(--blue-rgb) / 0.2);
 }

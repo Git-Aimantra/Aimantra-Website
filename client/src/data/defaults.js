@@ -31,6 +31,7 @@ import {
   SERVICES_OVERVIEW_HEAD,
   STATEMENT,
 } from "./sections";
+import { CAREER_PAGE, CONTACT_PAGE, HOMEPAGE, LEGAL, NAVBAR, NOT_FOUND, PROJECTS_PAGE, SEO, SERVICES_PAGE } from "./pages";
 
 export const DEFAULT_SECTIONS = {
   site: {
@@ -75,4 +76,13 @@ export const DEFAULT_SECTIONS = {
   principles: { items: PRINCIPLES },
   strengths: { items: STRENGTHS },
   industryEvidence: { items: INDUSTRIES },
+  navbar: NAVBAR,
+  seo: SEO,
+  homepage: HOMEPAGE,
+  servicesPage: SERVICES_PAGE,
+  projectsPage: PROJECTS_PAGE,
+  careerPage: CAREER_PAGE,
+  contactPage: CONTACT_PAGE,
+  legal: LEGAL,
+  notFound: NOT_FOUND,
 };

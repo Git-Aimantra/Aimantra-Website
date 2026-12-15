@@ -102,6 +102,64 @@ function expect(cond, msg) {
     const r = await call("PUT", "/admin/content/faq", { data: { ...faq, items: "not a list" } });
     expect(r.status === 400, "status " + r.status);
   });
+  /* ---------- Dynamic content (navigation, SEO, page copy) and version history ---------- */
+  let navbar;
+  await step("GET /content includes the page sections", async () => {
+    const r = await call("GET", "/content");
+    const keys = Object.keys(r.json.sections || {});
+    const missing = ["navbar", "seo", "homepage", "servicesPage", "projectsPage", "careerPage", "contactPage", "legal", "notFound"].filter((k) => !keys.includes(k));
+    expect(!missing.length, "missing " + missing.join(", ") + " (run npm run db:seed)");
+    navbar = r.json.sections.navbar;
+    return keys.length + " sections";
+  });
+  await step("GET /admin/content lists every section", async () => {
+    const r = await call("GET", "/admin/content");
+    expect(r.status === 200 && Array.isArray(r.json), "status " + r.status);
+    expect(r.json.length >= 26, "only " + r.json.length);
+    return r.json.length + " sections";
+  });
+  await step("GET /admin/content/seo fills in new fields", async () => {
+    const r = await call("GET", "/admin/content/seo");
+    expect(r.status === 200 && r.json.data.pages && r.json.data.pages.home, "status " + r.status);
+  });
+  await step("Mixed-shape lists save (servicesPage unchanged)", async () => {
+    const g = await call("GET", "/admin/content/servicesPage");
+    const r = await call("PUT", "/admin/content/servicesPage", { data: g.json.data });
+    expect(r.status === 200, "status " + r.status + " " + JSON.stringify(r.json).slice(0, 200));
+  });
+  let revisionId;
+  await step("Admin edit shows on the public API", async () => {
+    const edited = { ...navbar, ctaLabel: "Smoke test label" };
+    const p = await call("PUT", "/admin/content/navbar", { data: edited });
+    expect(p.status === 200, "put " + p.status);
+    const r = await call("GET", "/content");
+    expect(r.json.sections.navbar.ctaLabel === "Smoke test label", "public API still shows " + r.json.sections.navbar.ctaLabel);
+  });
+  await step("Version history keeps the previous version", async () => {
+    const r = await call("GET", "/admin/content/navbar/revisions");
+    expect(r.status === 200 && r.json.length >= 1, "status " + r.status);
+    revisionId = r.json[0].id;
+    const v = await call("GET", "/admin/content/navbar/revisions/" + revisionId);
+    expect(v.status === 200 && v.json.data.ctaLabel === navbar.ctaLabel, "revision has " + (v.json && v.json.data && v.json.data.ctaLabel));
+    return r.json.length + " version(s)";
+  });
+  await step("Restore the previous navigation", async () => {
+    const v = await call("GET", "/admin/content/navbar/revisions/" + revisionId);
+    const p = await call("PUT", "/admin/content/navbar", { data: v.json.data });
+    expect(p.status === 200, "put " + p.status);
+    const r = await call("GET", "/content");
+    expect(r.json.sections.navbar.ctaLabel === navbar.ctaLabel, "not restored");
+  });
+  await step("Unknown section is a 404", async () => {
+    const r = await call("GET", "/admin/content/nope");
+    expect(r.status === 404, "status " + r.status);
+  });
+  await step("GET /admin/media", async () => {
+    const r = await call("GET", "/admin/media");
+    expect(r.status === 200 && Array.isArray(r.json), "status " + r.status);
+    return r.json.length + " file(s)";
+  });
+
   await step("POST /contact", async () => {
     const r = await call("POST", "/contact", {
       type: "contact",

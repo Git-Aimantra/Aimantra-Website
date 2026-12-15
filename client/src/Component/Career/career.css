@@ -1206,6 +1206,18 @@ html[data-theme="dark"] .crx-err {
     flex-direction: column;
     align-items: stretch;
   }
+  .crx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .crx-hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .crx-hero__work {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

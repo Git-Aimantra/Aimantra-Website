@@ -420,5 +420,28 @@ html[data-theme="dark"] .footer {
   }
   .footer__cta {
     border-radius: 16px;
+    padding: 18px 16px;
+  }
+  .footer__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .footer__cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .footer__chip {
+    max-width: 100%;
+  }
+  .footer__chip span {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 }

@@ -3,11 +3,12 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Link, useLocation } from "../../navigation";
 import ThemeToggle from "../../theme/ThemeToggle";
 import { useTheme } from "../../theme/ThemeContext";
-import { SITE } from "../../config";
+import { useCmsSite, useSection } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
 import "./navbar.css";
 
-const NAV = [
+/* Fallback only: the live links come from Admin -> Content -> Navigation. */
+const NAV_DEFAULT = [
   { label: "Home", to: "/" },
   // { label: "About Us", to: "/about" },
   { label: "Projects", to: "/projects" },
@@ -47,6 +48,11 @@ function Logo() {
  * change and resize to desktop).
  */
 export function Navbar() {
+  const navContent = useSection("navbar");
+  const site = useCmsSite();
+  const NAV = (Array.isArray(navContent.links) && navContent.links.length ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
+  const ctaLabel = navContent.ctaLabel || "Get a free proposal";
+  const ctaTo = navContent.ctaTo || "/contact";
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -242,8 +248,8 @@ export function Navbar() {
 
           <div className="nav__end">
             <ThemeToggle className="nav__theme" />
-            <Link className="nav__cta" to="/contact" onClick={onNav("/contact")}>
-              <span className="nav__cta-label">Get a free proposal</span>
+            <Link className="nav__cta" to={ctaTo} onClick={onNav(ctaTo)}>
+              <span className="nav__cta-label">{ctaLabel}</span>
               <span className="nav__cta-icon" aria-hidden="true">
                 <Arrow size={14} />
               </span>
@@ -282,7 +288,7 @@ export function Navbar() {
       >
         <div className="sheet__glow" aria-hidden="true" />
         <nav className="sheet__links wrap" aria-label="Mobile">
-          <p className="sheet__label">Menu</p>
+          <p className="sheet__label">{navContent.menuLabel || "Menu"}</p>
           <ul>
             {NAV.map((item, i) => {
               const active = isActive(pathname, item.to);
@@ -305,14 +311,16 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="sheet__foot wrap" style={{ "--i": NAV.length }}>
-          <Link className="sheet__cta" to="/contact" onClick={onNav("/contact")} tabIndex={open ? 0 : -1}>
-            Get a free proposal <Arrow size={16} />
+          <Link className="sheet__cta" to={ctaTo} onClick={onNav(ctaTo)} tabIndex={open ? 0 : -1}>
+            {ctaLabel} <Arrow size={16} />
           </Link>
           <div className="sheet__meta">
-            <a className="sheet__mail" href={`mailto:${SITE.email}`} tabIndex={open ? 0 : -1}>
-              <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
-              <span>{SITE.email}</span>
-            </a>
+            {site.email && (
+              <a className="sheet__mail" href={`mailto:${site.email}`} tabIndex={open ? 0 : -1}>
+                <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>{site.email}</span>
+              </a>
+            )}
             <span className="sheet__theme">
               <span>Theme</span> <ThemeToggle />
             </span>

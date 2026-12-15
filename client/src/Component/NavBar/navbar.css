@@ -463,6 +463,16 @@ html[data-theme="dark"] .theme-toggle__moon {
   .nav__theme {
     display: none;
   }
+  .nav__inner {
+    gap: 10px;
+  }
+  .nav__inner.wrap {
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+      max(var(--gutter), env(safe-area-inset-right, 0px));
+  }
+  .nav__logo img {
+    max-width: min(160px, 48vw);
+  }
 }
 
 /* ==========================================================================

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
-import { BrowserFrame, pub } from "../../ui/Media";
+import { TextLink } from "../../ui/kit";
+import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 import { useCmsProjectMap, useSection } from "../../data/cms";
 import HeroFilm from "./HeroFilm";
@@ -142,15 +142,13 @@ export default function HomeHero() {
 
   return (
     <>
-      <section className="hero tone-night" data-tone="dark" aria-labelledby="hero-title" ref={hero}>
+      <section className="hero tone-night" data-tone="dark" aria-label="AiMantra hero" ref={hero}>
         <HeroFilm />
-
-       
 
         <div className="hero__foot hero-in" style={{ "--i": 6 }}>
           <div className="wrap hero__foot-in">
             <p className="hero__foot-label">
-              <span className="chip chip--live">{heroContent.liveLabel}</span>
+              <span className="chip chip--live">{heroContent.liveLabel || "Live in production"}</span>
             </p>
             <ul className="hero__proof">
               {PROJECTS.map((p) => (
@@ -166,7 +164,24 @@ export default function HomeHero() {
         </div>
       </section>
 
-      
+      <section id="showreel" className="reelsec" aria-label="Showreel recorded from our live products">
+        <div className="wrap reelsec__head">
+          <p className="reelsec__label">
+            <span>Showreel</span> Recorded from the live sites, not mock-ups.
+          </p>
+          <TextLink to="/projects">All projects</TextLink>
+        </div>
+        <div className="wrap hero__stagewrap">
+          <div className="hero__stage" ref={stage}>
+            <div className="hero__rig">
+              <div className="hero__main">
+                <HeroReel />
+              </div>
+              <div className="hero__aside" />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
