@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ENDPOINTS } from "../../axios";
 
-/** POST /api/careers/apply (server/src/routes/public.js). Override with REACT_APP_CAREERS_ENDPOINT. */
+/** POST /api/careers/apply. Override with REACT_APP_CAREERS_ENDPOINT. */
 export const CAREERS_ENDPOINT = ENDPOINTS.careersApply;
 
 export class CareerApplyError extends Error {

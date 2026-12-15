@@ -5,20 +5,26 @@ Monorepo layout:
 | Folder | Stack | Role |
 |--------|-------|------|
 | `client/` | React (Create React App) | Marketing site, plus the superadmin panel at `/admin` |
-| `server/` | Node.js, Express, PostgreSQL (Drizzle ORM) | Content API, contact enquiries and emails, career applications, uploads |
-| `api/` | Vercel serverless entry | Wraps the Express app so Vercel serves it at `/api` |
+| `server/` | Python, Django + Django REST Framework, PostgreSQL | Content API, contact enquiries and emails, career applications, uploads |
+| `api/` | Vercel serverless entry | Wraps the Django app (WSGI, `api/index.py`) so Vercel serves it at `/api` |
 
 ## Quick start (local)
 
-Needs Node.js 18.18+ and a PostgreSQL database (a free Neon or Supabase database works, or a local Postgres).
+Needs Node.js 18.18+ (for the React site), Python 3.12+ (for the API) and a PostgreSQL database (a free Neon or Supabase database works, or a local Postgres).
 
 ```bash
-npm install                       # installs client/ and server/ too
-cp server/.env.example server/.env   # then fill in DATABASE_URL, JWT_SECRET, SUPERADMIN_* (see below)
-npm run db:migrate                # creates the tables
-npm run db:seed                   # imports the current site content + creates the superadmin
-npm run dev                       # API on :4000 and the site on :3000
+npm install                        # installs client/
+cd server
+python -m venv .venv
+.venv\Scripts\activate             # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env             # macOS/Linux: cp .env.example .env, then fill in DATABASE_URL, JWT_SECRET, SUPERADMIN_*
+python manage.py db_migrate        # creates the tables
+python manage.py db_seed           # imports the current site content + creates the superadmin
+python manage.py runserver    # the API on :8000 (leave it running)
 ```
+
+In a second terminal, from the repo root: `npm run client` (the site on :3000).
 
 - Site: http://localhost:3000
 - Admin panel: http://localhost:3000/admin
@@ -26,19 +32,22 @@ npm run dev                       # API on :4000 and the site on :3000
 
 The site proxies `/api` to the API in development (`client/src/setupProxy.js`), so it uses the same paths as production. If the API is down, the site still renders: it falls back to the content bundled in `client/src/data`.
 
-### Scripts (from the repo root)
+### Commands
+
+Run the `python manage.py` commands from `server/` with the virtual environment active.
 
 | Command | What it does |
 |---------|--------------|
-| `npm run dev` | API (with auto-restart) and React dev server together |
-| `npm run db:migrate` | Apply database migrations (`server/drizzle`) |
-| `npm run db:seed` | Insert any content sections that are missing, the default email templates, and the superadmin if it doesn't exist. Never overwrites saved content |
-| `npm run db:seed:reset` | Overwrite **all** content sections with the bundled content (undoes admin edits) |
-| `npm run create-superadmin` | Create the superadmin, or reset its password, from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` |
-| `npm run content:export` | Rebuild `server/seed/content.json` from `client/src/data/defaults.js` after changing bundled content in code |
-| `npm run db:generate` | Create a new migration after changing `server/src/db/schema.js` |
-| `npm run smoke` | End-to-end API check against a running server (uses the superadmin login; adds and deletes one test enquiry) |
-| `npm run build` | Production build of the site |
+| `python manage.py runserver` | The API on port 8000 (restarts on code changes) |
+| `python manage.py db_migrate` | Apply pending database migrations (`server/sql`) |
+| `python manage.py db_seed` | Insert any content sections that are missing, the default email templates, and the superadmin if it doesn't exist. Never overwrites saved content |
+| `python manage.py db_seed --reset` | Overwrite **all** content sections with the bundled content (undoes admin edits) |
+| `python manage.py create_superadmin` | Create the superadmin, or reset its password, from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` |
+| `python manage.py content_export` | Rebuild `server/seed/content.json` from `client/src/data/defaults.js` after changing bundled content in code |
+| `npm run client` | The React dev server (from the repo root) |
+| `npm run build` | Production build of the site (from the repo root) |
+
+New database changes go in a new `NNNN_name.sql` file in `server/sql/`; `python manage.py db_migrate` applies it.
 
 ## Setting up the services
 
@@ -54,7 +63,7 @@ The site proxies `/api` to the API in development (`client/src/setupProxy.js`), 
 2. Press **Connect** at the top of the project, open **Connection string**, and choose **Transaction pooler** (port 6543) for Vercel.
 3. Copy it and put your database password in place of `[YOUR-PASSWORD]`. That is `DATABASE_URL`.
 
-Then, from your computer, with `DATABASE_URL` in `server/.env`: `npm run db:migrate` and `npm run db:seed`. Run migrations from your computer (or CI), not from Vercel.
+Then, from your computer, with `DATABASE_URL` in `server/.env`: `python manage.py db_migrate` and `python manage.py db_seed` (from `server/`). Run migrations from your computer (or CI), not from Vercel.
 
 ### 2. Gmail app password (for the enquiry emails)
 
@@ -71,15 +80,13 @@ On each contact form submission the API saves the enquiry first, then sends you 
 ### 3. Image uploads
 
 - Local development: `STORAGE_DRIVER=local` saves files in `server/uploads` (git-ignored).
-- Production (Vercel can't keep files on disk), choose one:
-  - **Supabase Storage**: create a **public** bucket (e.g. `site-media`) and, for CVs, a **private** bucket (e.g. `resumes`). Set `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings > API; keep it secret, server only), `SUPABASE_BUCKET`, `SUPABASE_PRIVATE_BUCKET`.
-  - **Cloudinary**: set `STORAGE_DRIVER=cloudinary`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+- Production (Vercel can't keep files on disk): **Supabase Storage**. create a **public** bucket (e.g. `site-media`) and, for CVs, a **private** bucket (e.g. `resumes`). Set `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings > API; keep it secret, server only), `SUPABASE_BUCKET`, `SUPABASE_PRIVATE_BUCKET`.
 
 Uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). Videos are too big to upload through the admin panel: put them in `client/public/media` or on a CDN and paste the path into the field.
 
 ### 4. The superadmin account
 
-Set `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (10+ characters) in `server/.env` and run `npm run db:seed` (creates it only if it doesn't exist) or `npm run create-superadmin` (creates it, or resets the password and signs out old sessions). After that you can delete `SUPERADMIN_PASSWORD` from the file, and change the password in the admin panel under **Password**.
+Set `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` (10+ characters) in `server/.env` and run `python manage.py db_seed` (creates it only if it doesn't exist) or `python manage.py create_superadmin` (creates it, or resets the password and signs out old sessions). After that you can delete `SUPERADMIN_PASSWORD` from the file, and change the password in the admin panel under **Password**.
 
 ## Environment variables
 
@@ -91,17 +98,17 @@ All server variables are documented in [server/.env.example](server/.env.example
 | `JWT_SECRET` | Any long random string | A **different** long random string |
 | `SITE_ORIGIN` | `http://localhost:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
 | `PUBLIC_SITE_URL` | `http://localhost:3000` | `https://yourdomain.com` |
-| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | Optional (or `MAIL_TRANSPORT=json` to only log emails) | Required for emails |
-| `STORAGE_DRIVER` and its keys | `local` | `supabase` or `cloudinary` |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | Optional (or `MAIL_TRANSPORT=console` to only log emails) | Required for emails |
+| `STORAGE_DRIVER` and its keys | `local` | `supabase` |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | Only to create the account | Not needed |
 
 The React app needs no variables: it calls `/api` on the same domain. If an old `REACT_APP_API_BASE_URL` or `REACT_APP_CONTACT_ENDPOINT` pointing at a removed `/mantra` backend is still set on Vercel, delete it.
 
 ## Deploying on Vercel
 
-The root `vercel.json` builds the React site from `client/` and deploys `api/index.js` as one serverless function for every `/api/*` route. Keep the Vercel project's **Root Directory** at the repository root (not `client`), otherwise the API is not deployed.
+The root `vercel.json` builds the React site from `client/` and deploys `api/index.py` (the Django REST Framework app) as one Python serverless function for every `/api/*` route; Vercel installs `requirements.txt` for it. Keep the Vercel project's **Root Directory** at the repository root (not `client`), otherwise the API is not deployed.
 
-1. Create the database, run `npm run db:migrate` and `npm run db:seed` against it from your computer.
+1. Create the database, run `python manage.py db_migrate` and `python manage.py db_seed` (from `server/`) against it from your computer.
 2. Add the environment variables above in Vercel (Production, and Preview if you use it).
 3. Deploy. Check `https://yourdomain.com/api/health`, then sign in at `https://yourdomain.com/admin`.
 

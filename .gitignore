@@ -5,6 +5,9 @@
 .env.*
 !.env.example
 
+# Node
+node_modules/
+
 # Frontend (client/)
 client/node_modules/
 client/build/
@@ -12,5 +15,10 @@ client/.next/
 client/.env
 client/.env.local
 
-# Django backend
-# server/
+# Django API (server/): local Python env, caches, local uploads
+server/.venv/
+server/node_modules/
+__pycache__/
+*.pyc
+*.sqlite3
+server/uploads/
