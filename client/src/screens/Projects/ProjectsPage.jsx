@@ -29,22 +29,21 @@ function useProjectsPage() {
   };
 }
 
-const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-
 export default function ProjectsPage() {
   usePageMeta("Projects", DESCRIPTION, "projects");
   const { cases, caseById } = useCases();
   const { work } = useProjectsPage();
+  const workTitle = work.titleSuffix ? `${work.titleSuffix[0].toUpperCase()}${work.titleSuffix.slice(1)}` : "Products,";
   return (
     <main id="main" className="pjx">
       <Hero cases={cases} />
       <section className="pjx-work" id="work" aria-labelledby="pjx-work-title">
         <div className="wrap pjx-work__head">
           <Reveal>
-            <Eyebrow index="01">{work.eyebrow}</Eyebrow>
+            <Eyebrow>{work.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="pjx-work-title" className="pjx-h2">
-            {WORDS[cases.length] || cases.length} {work.titleSuffix} <em>{work.titleAccent}</em>
+            {workTitle} <em>{work.titleAccent}</em>
           </Reveal>
           <Reveal delay={2} as="p" className="pjx-work__aside">
             {work.aside}
@@ -52,7 +51,7 @@ export default function ProjectsPage() {
         </div>
         {cases.map((p, i) => {
           const Layout = LAYOUTS[p.layout] || CompactCase;
-          return <Layout key={p.id} p={p} n={String(i + 1).padStart(2, "0")} />;
+          return <Layout key={p.id} p={p} n={String(i + 1).padStart(2, "0")} reverse={i % 2 === 1} />;
         })}
       </section>
       <Industries caseById={caseById} />
@@ -186,11 +185,11 @@ function MediaLink({ p, children, className = "" }) {
 }
 
 /* 01: text left, layered desktop + phone, three real "peek" crops */
-function FeatureCase({ p, n }) {
+function FeatureCase({ p, n, reverse = false }) {
   const { open, node } = useLightbox(p.peeks);
   const titleId = `case-${p.id}-title`;
   return (
-    <article id={`case-${p.id}`} className="pjx-case pjx-case--feature" aria-labelledby={titleId}>
+    <article id={`case-${p.id}`} className={`pjx-case pjx-case--feature${reverse ? " pjx-case--rev" : ""}`} aria-labelledby={titleId}>
       <div className="wrap pjx-feature">
         <Reveal className="pjx-feature__text">
           <CaseText p={p} n={n} titleId={titleId} />
@@ -269,11 +268,11 @@ function WideCase({ p, n }) {
   );
 }
 
-/* 03: a soft panel, copy left, phone + sign-in right */
-function CompactCase({ p, n }) {
+/* 02 & 03: copy left/right alternating, live screen switcher opposite */
+function CompactCase({ p, n, reverse = false }) {
   const titleId = `case-${p.id}-title`;
   return (
-    <article id={`case-${p.id}`} className="pjx-case pjx-case--compact" aria-labelledby={titleId}>
+    <article id={`case-${p.id}`} className={`pjx-case pjx-case--compact${reverse ? " pjx-case--rev" : ""}`} aria-labelledby={titleId}>
       <div className="wrap">
         <div className="pjx-compact">
           <Reveal className="pjx-compact__text">
@@ -295,11 +294,6 @@ function CompactCase({ p, n }) {
                 </MediaLink>
               )}
             </Reveal>
-            {p.phone && (
-              <Reveal delay={2} className="pjx-compact__phone">
-                <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
-              </Reveal>
-            )}
           </div>
         </div>
       </div>
@@ -307,11 +301,11 @@ function CompactCase({ p, n }) {
   );
 }
 
-/* 04: switcher left, copy right */
-function SplitCase({ p, n }) {
+/* 04: alternating copy + switcher */
+function SplitCase({ p, n, reverse = false }) {
   const titleId = `case-${p.id}-title`;
   return (
-    <article id={`case-${p.id}`} className="pjx-case pjx-case--split" aria-labelledby={titleId}>
+    <article id={`case-${p.id}`} className={`pjx-case pjx-case--split${reverse ? " pjx-case--rev" : ""}`} aria-labelledby={titleId}>
       <div className="wrap pjx-split">
         <Reveal mask className="pjx-split__media">
           <ScreenSwitcher
@@ -330,20 +324,27 @@ function SplitCase({ p, n }) {
 }
 
 /* 05: dark stage, recorded footage + workflow */
-function StageCase({ p, n }) {
+function StageCase({ p, n, reverse = false }) {
   const { labels: L } = useProjectsPage();
   const titleId = `case-${p.id}-title`;
   return (
-    <article id={`case-${p.id}`} className="pjx-case pjx-case--stage tone-crimson" data-tone="dark" aria-labelledby={titleId}>
+    <article id={`case-${p.id}`} className={`pjx-case pjx-case--stage tone-crimson${reverse ? " pjx-case--rev" : ""}`} data-tone="dark" aria-labelledby={titleId}>
       <div className="pjx-stage__glow" aria-hidden="true" />
       <div className="wrap pjx-stage">
         <Reveal className="pjx-stage__text">
           <CaseText p={p} n={n} titleId={titleId} dark />
         </Reveal>
         <div className="pjx-stage__media">
-          <Reveal mask>
-            <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} />
-          </Reveal>
+          <div className="pjx-stage__visual">
+            <Reveal mask className="pjx-stage__desk">
+              <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} />
+            </Reveal>
+            {p.phone && (
+              <Reveal delay={2} className="pjx-stage__phone">
+                <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
+              </Reveal>
+            )}
+          </div>
           <Reveal delay={2} className="pjx-stage__flow">
             <span className="pjx-mini">{L.workflow}</span>
             <ol className="pjx-steps">
@@ -369,7 +370,7 @@ function Industries({ caseById }) {
       <div className="wrap pjx-ind__grid">
         <div className="pjx-ind__head">
           <Reveal>
-            <Eyebrow index="02">{I.eyebrow}</Eyebrow>
+            <Eyebrow>{I.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} as="h2" id="pjx-ind-title" className="pjx-h2">
             {I.titleLead} <em>{I.titleAccent}</em>

@@ -103,34 +103,12 @@ function HeroReel() {
   );
 }
 
-/* Sections that can follow the hero, in page order, with the Homepage layout switch that hides each. */
-const AFTER_HERO = [
-  ["showStatement", "#statement"],
-  ["showWork", "#work"],
-  ["showServices", "#services"],
-  ["showIndustries", "#industries"],
-  ["showFounder", "#leadership"],
-  ["showDifference", "#difference"],
-  ["showFaq", "#faq"],
-];
-
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
   const heroContent = useSection("hero");
   const layout = useSection("homepage");
   // Missing (older saved content) counts as on, like the other homepage switches.
   const showShowreel = layout.showShowreel !== false;
-  const nextAfter = AFTER_HERO.find(([flag]) => layout[flag] !== false);
-  const cueHref = showShowreel ? "#showreel" : nextAfter ? nextAfter[1] : null;
-
-  const onCueClick = (e) => {
-    // Everything below the hero is hidden: scroll to whatever follows the hero (normally the footer).
-    if (cueHref) return;
-    const next = hero.current && hero.current.nextElementSibling;
-    if (!next) return;
-    e.preventDefault();
-    next.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-  };
   const stage = useRef(null);
   const hero = useRef(null);
 
@@ -168,30 +146,18 @@ export default function HomeHero() {
   return (
     <>
       <section className="hero tone-night" data-tone="dark" aria-label="AiMantra hero" ref={hero}>
-        <HeroFilm />
-
-        <div className="hero__foot hero-in" style={{ "--i": 6 }}>
-          <div className="wrap hero__foot-in">
-            <p className="hero__foot-label">
-              <span className="chip chip--live">{heroContent.liveLabel || "Live in production"}</span>
-            </p>
-            <ul className="hero__proof">
-              {PROJECTS.map((p) => (
-                <li key={p.id}>
-                  <Link to={p.caseStudy || `/projects#${p.id}`}>{p.short || p.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={cueHref || "#main"}
-              onClick={onCueClick}
-              className="hero__cue"
-              aria-label={showShowreel ? "Scroll to the showreel" : "Scroll to the next section"}
-            >
-              <span aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+        <HeroFilm>
+          <p className="hero__foot-label">
+            <span className="chip chip--live">{heroContent.liveLabel || "Live in production"}</span>
+          </p>
+          <ul className="hero__proof">
+            {PROJECTS.map((p) => (
+              <li key={p.id}>
+                <Link to={p.caseStudy || `/projects#${p.id}`}>{p.short || p.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </HeroFilm>
       </section>
 
       {showShowreel && (

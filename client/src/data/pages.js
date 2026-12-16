@@ -127,7 +127,7 @@ export const PROJECTS_PAGE = {
   },
   work: {
     eyebrow: "Featured work",
-    titleSuffix: "products,",
+    titleSuffix: "Products,",
     titleAccent: "live today.",
     aside:
       "Every screen on this page was captured from the live product. Open a project for the full story, or visit the site itself.",
@@ -180,37 +180,31 @@ export const CAREER_PAGE = {
         id: "projects",
         title: "Meaningful Projects",
         text: "Work on software people use every day: an Ayurveda consultation platform, a tender-intelligence workspace for civil contractors, and the HR, bid and project-reporting portals teams sign into each morning.",
-        proof: "AyurMuni · Consult AI · CIPL HRMS · BD Portal · DPR Portal",
       },
       {
         id: "learning",
         title: "Continuous Learning",
         text: "Every project is a new domain. Ayurveda one month, civil tenders, payroll or railway project reporting the next. You learn how a business really works, not just a new framework.",
-        proof: "Consult AI turns long tender documents into structured criteria.",
       },
       {
         id: "freedom",
         title: "Creative Freedom",
         text: "Problem before pixels. When a process doesn't fit a template, we design software that fits the process, so questioning the brief and proposing a better way is part of the job.",
-        proof: "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment.",
       },
       {
         id: "collab",
         title: "Collaborative Culture",
         text: "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
-        proof: "One team designs and engineers every product on this site.",
       },
       {
         id: "growth",
         title: "Professional Growth",
         text: "Own a surface, ship it, and take the next one. Short, visible cycles and regular demos mean your work reaches real users, and you see what it changes.",
-        proof: "The BD Portal follows every bid from New Tenders to Financial.",
       },
       {
         id: "innovation",
         title: "Innovation-Driven Environment",
         text: "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration.",
-        proof: "Consult AI uses AI to extract eligibility criteria from tender documents.",
       },
     ],
   },

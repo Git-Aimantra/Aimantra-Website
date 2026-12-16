@@ -76,12 +76,12 @@ export const PROJECTS = [
     caseStudy: "/projects/hrms",
     desktop: w("hrms-dashboard.png"),
     mobile: w("hrms-mobile.webp"),
-    screensRatio: "1460 / 672",
+    screensRatio: "1460 / 662",
     screens: [
       {
         src: w("hrms-dashboard.png"),
         alt: "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
-        ratio: "1460 / 672",
+        ratio: "1460 / 662",
         label: "Dashboard",
       },
       {
@@ -93,7 +93,7 @@ export const PROJECTS = [
       {
         src: w("hrms-tickets.png"),
         alt: "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
-        ratio: "1489 / 672",
+        ratio: "1024 / 485",
         label: "Tickets",
       },
     ],

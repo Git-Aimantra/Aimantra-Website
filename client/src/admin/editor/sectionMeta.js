@@ -435,7 +435,7 @@ const META = {
       "openings.emptyText": { type: "textarea" },
       apply: { label: "General application block" },
     },
-    templates: { "why.reasons": { id: "projects", title: "", text: "", proof: "" }, "apply.steps": { title: "", text: "" } },
+    templates: { "why.reasons": { id: "projects", title: "", text: "" }, "apply.steps": { title: "", text: "" } },
   },
   contact: {
     label: "Contact form options",
