@@ -46,7 +46,14 @@ export default function Faq({ index = "08" }) {
             const panelId = `faq-a-${i + 1}`;
             const num = String(i + 1).padStart(2, "0");
             return (
-              <Reveal key={item.q} delay={Math.min(i + 1, 5)} className={`faqh__item${isOpen ? " is-open" : ""}`}>
+              <Reveal
+                key={item.q}
+                delay={Math.min(i + 1, 5)}
+                className={`faqh__item${isOpen ? " is-open" : ""}`}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") setOpen(i);
+                }}
+              >
                 <h3 className="faqh__q">
                   <button
                     type="button"

@@ -329,20 +329,13 @@ html[data-theme="dark"] .crx-node {
   grid-template-rows: 1fr;
 }
 .crx-why__inner p {
-  margin: 0;
+  margin: 0 0 20px;
   color: var(--muted);
   line-height: 1.65;
   max-width: 36em;
 }
 .crx-why__inner p:first-child {
   padding-top: 0;
-}
-.crx-why__proof {
-  margin: 10px 0 20px !important;
-  padding-left: 12px;
-  border-left: 2px solid var(--crimson-500);
-  color: var(--ink-2) !important;
-  font-size: 13.5px;
 }
 .crx-why__spot {
   position: sticky;
@@ -368,6 +361,14 @@ html[data-theme="dark"] .crx-node {
 .crx-why__stage .frame {
   width: 100%;
   box-shadow: var(--shadow-lift);
+}
+.crx-why__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+  object-fit: cover;
 }
 .crx-why__phone {
   width: min(200px, 46%);

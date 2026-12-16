@@ -954,9 +954,14 @@ html[data-theme="dark"] .ctx-fail strong {
 }
 .ctx-map__load {
   position: absolute;
-  left: 50%;
+  inset-inline: 0;
   bottom: 20px;
-  transform: translateX(-50%);
+  margin-inline: auto;
+  width: fit-content;
+}
+.ctx-map__load:hover,
+.ctx-map__load:active {
+  transform: none;
 }
 .ctx-loc__copy {
   display: grid;

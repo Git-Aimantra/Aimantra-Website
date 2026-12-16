@@ -1,19 +1,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { pub } from "./Media";
-import { prefersReducedMotion } from "./observe";
 
-const INTERVAL = 5000;
+const INTERVAL = 3000;
 
 /**
  * One browser frame that holds several product screens. Small labelled tabs
- * switch between them; they auto-advance gently unless the visitor hovers or
- * focuses the frame, is off-screen, or has asked for reduced motion.
+ * switch between them and auto-advance through all sections unless the visitor
+ * hovers or keyboard-focuses the frame, or it is off-screen.
  * All screens share one frame ratio and use object-fit: contain (no cropping).
  */
 export default function ScreenSwitcher({ url, screens, ratio, light = true, label, className = "" }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(true);
   const rootRef = useRef(null);
   const tabRefs = useRef([]);
@@ -21,23 +19,14 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
   const count = screens.length;
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return undefined;
-    const sync = () => setReduced(mq.matches || prefersReducedMotion());
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
-
-  useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const auto = count > 1 && !paused && !reduced && inView;
+  const auto = count > 1 && !paused && inView;
 
   useEffect(() => {
     if (!auto) return undefined;
@@ -64,7 +53,9 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
       style={{ margin: 0 }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onFocus={(e) => {
+        if (e.target.matches?.(":focus-visible")) setPaused(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
@@ -89,7 +80,7 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
             className={`frame__slide${i === active ? " is-active" : ""}`}
             src={pub(s.src)}
             alt={s.alt}
-            loading={i === 0 ? "eager" : "lazy"}
+            loading="eager"
             decoding="async"
           />
         ))}

@@ -1,0 +1,657 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-5678-4900-9abc-aimantra00001",
+    "name": "AiMantra Website API",
+    "description": "Complete sequential API collection for the AiMantra Website (Django REST Framework backend). Sign in via Admin -> Auth -> Login first; Postman stores the httpOnly `am_admin` session cookie automatically for all subsequent Admin requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@aimantra.co",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "change-me-10chars",
+      "type": "string"
+    },
+    {
+      "key": "sectionKey",
+      "value": "hero",
+      "type": "string"
+    },
+    {
+      "key": "revisionId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "enquiryId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "applicationId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "uploadPath",
+      "value": "media/example.png",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "description": "Public API & database health check.",
+      "item": [
+        {
+          "name": "1. Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            },
+            "description": "Checks API availability and PostgreSQL database connectivity. Returns `{ ok: true, db: true }`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "description": "Public site content bundle consumed by the React frontend.",
+      "item": [
+        {
+          "name": "1. Get Public Site Content",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "content"]
+            },
+            "description": "Returns all published CMS sections (`updatedAt`, `sections`)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "description": "Public contact / project enquiry submission.",
+      "item": [
+        {
+          "name": "1. Submit Contact Enquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"contact\",\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya@example.com\",\n  \"company\": \"Example Pvt Ltd\",\n  \"phone\": \"+91 98765 43210\",\n  \"message\": \"Service: Web Application Development\\nBudget: Not sure yet\\n\\nWe need a portal for our field teams.\",\n  \"source\": \"/contact\",\n  \"website\": \"\",\n  \"elapsed_ms\": 4500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
+            },
+            "description": "Submits a contact enquiry (rate-limited). Leave `website` empty (honeypot) and `elapsed_ms >= 1500`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Careers",
+      "description": "Public career application submission.",
+      "item": [
+        {
+          "name": "1. Submit Career Application",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Aarav Mehta",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "aarav@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+91 98765 43210",
+                  "type": "text"
+                },
+                {
+                  "key": "position",
+                  "value": "Full-Stack Developer",
+                  "type": "text"
+                },
+                {
+                  "key": "experience",
+                  "value": "3 years",
+                  "type": "text"
+                },
+                {
+                  "key": "portfolio_url",
+                  "value": "https://github.com/example",
+                  "type": "text"
+                },
+                {
+                  "key": "introduction",
+                  "value": "Built React and Django web applications in production.",
+                  "type": "text"
+                },
+                {
+                  "key": "consent",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "website",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/careers/apply",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "careers", "apply"]
+            },
+            "description": "Submits a career application with a PDF, DOC, or DOCX resume (max 5 MB). `consent` must be `\"true\"` and `website` honeypot must be empty."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "description": "Public static upload serving (active when STORAGE_DRIVER=local).",
+      "item": [
+        {
+          "name": "1. Get Public Uploaded File (Local Storage)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/uploads/{{uploadPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "uploads", "{{uploadPath}}"]
+            },
+            "description": "Serves a public uploaded image from `server/uploads/public/<uploadPath>` when `STORAGE_DRIVER=local`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "description": "Superadmin APIs. Run Auth -> Login first so Postman captures the `am_admin` httpOnly session cookie.",
+      "item": [
+        {
+          "name": "1. Auth",
+          "description": "Superadmin authentication, session check, password update, and logout.",
+          "item": [
+            {
+              "name": "1. Admin Login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/login",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "auth", "login"]
+                },
+                "description": "Authenticates the superadmin and sets the `am_admin` httpOnly JWT cookie."
+              }
+            },
+            {
+              "name": "2. Get Current Admin (Me)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/me",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "auth", "me"]
+                },
+                "description": "Verifies the active `am_admin` session and returns `{ email, lastLoginAt }`."
+              }
+            },
+            {
+              "name": "3. Change Admin Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currentPassword\": \"{{adminPassword}}\",\n  \"newPassword\": \"new-strong-password-123\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/password",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "auth", "password"]
+                },
+                "description": "Updates the superadmin password, revokes other active sessions, and re-issues the current session cookie."
+              }
+            },
+            {
+              "name": "4. Admin Logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/logout",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "auth", "logout"]
+                },
+                "description": "Clears the `am_admin` session cookie."
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Dashboard",
+          "description": "Superadmin overview counts and recent activity.",
+          "item": [
+            {
+              "name": "1. Get Dashboard Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/dashboard",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "dashboard"]
+                },
+                "description": "Returns counts for enquiries, job applications, recent enquiries, CMS sections, mail status, and storage driver."
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Content",
+          "description": "CMS section listing, editing, and revision history.",
+          "item": [
+            {
+              "name": "1. List All Content Sections",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/content",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "content"]
+                },
+                "description": "Lists all 26 CMS sections (`site`, `hero`, `statement`, `servicesOverview`, `services`, `industries`, `process`, `founder`, `difference`, `faq`, `projects`, `careers`, `contact`, `footer`, `principles`, `strengths`, `industryEvidence`, `navbar`, `seo`, `homepage`, `servicesPage`, `projectsPage`, `careerPage`, `contactPage`, `legal`, `notFound`)."
+              }
+            },
+            {
+              "name": "2. Get Content Section Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/content/{{sectionKey}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "content", "{{sectionKey}}"]
+                },
+                "description": "Fetches a single section's stored data, defaults, and metadata."
+              }
+            },
+            {
+              "name": "3. Update Content Section",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"data\": {\n    \"eyebrow\": \"AiMantra · Gurugram\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/content/{{sectionKey}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "content", "{{sectionKey}}"]
+                },
+                "description": "Validates shape against `DEFAULTS[key]`, saves a revision of the previous version, and updates the section."
+              }
+            },
+            {
+              "name": "4. List Section Revisions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/content/{{sectionKey}}/revisions",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "content", "{{sectionKey}}", "revisions"]
+                },
+                "description": "Returns the last 20 saved revisions for `{{sectionKey}}`, newest first."
+              }
+            },
+            {
+              "name": "5. Get Revision Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/content/{{sectionKey}}/revisions/{{revisionId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "content", "{{sectionKey}}", "revisions", "{{revisionId}}"]
+                },
+                "description": "Fetches the snapshot data for a specific revision ID."
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Enquiries",
+          "description": "Contact enquiries inbox management.",
+          "item": [
+            {
+              "name": "1. List Enquiries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/enquiries?status=all&q=&page=1&pageSize=25",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "enquiries"],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "all",
+                      "description": "all | unread | read"
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Search by name, email, company or message"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pageSize",
+                      "value": "25"
+                    }
+                  ]
+                },
+                "description": "Returns paginated enquiries with filter and search support."
+              }
+            },
+            {
+              "name": "2. Get Enquiry Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/enquiries/{{enquiryId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "enquiries", "{{enquiryId}}"]
+                },
+                "description": "Fetches full details for a single enquiry."
+              }
+            },
+            {
+              "name": "3. Update Enquiry Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"read\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/enquiries/{{enquiryId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "enquiries", "{{enquiryId}}"]
+                },
+                "description": "Marks an enquiry as `read` or `unread`."
+              }
+            },
+            {
+              "name": "4. Delete Enquiry",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/enquiries/{{enquiryId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "enquiries", "{{enquiryId}}"]
+                },
+                "description": "Permanently deletes an enquiry."
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Applications",
+          "description": "Career applications management and CV downloads.",
+          "item": [
+            {
+              "name": "1. List Job Applications",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/applications",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "applications"]
+                },
+                "description": "Lists the latest 500 job applications, newest first."
+              }
+            },
+            {
+              "name": "2. Update Application Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"read\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/applications/{{applicationId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "applications", "{{applicationId}}"]
+                },
+                "description": "Marks a job application as `read` or `unread`."
+              }
+            },
+            {
+              "name": "3. Download Candidate Resume",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/applications/{{applicationId}}/resume",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "applications", "{{applicationId}}", "resume"]
+                },
+                "description": "Downloads or redirects to a signed URL for the applicant's CV."
+              }
+            },
+            {
+              "name": "4. Delete Application",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/applications/{{applicationId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "applications", "{{applicationId}}"]
+                },
+                "description": "Permanently deletes a job application."
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Media",
+          "description": "Image uploads and media library listing.",
+          "item": [
+            {
+              "name": "1. Upload Image",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    },
+                    {
+                      "key": "dir",
+                      "value": "media",
+                      "type": "text",
+                      "description": "Optional subfolder (e.g. media, team, blog/covers). Cannot start with private."
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/uploads",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "uploads"]
+                },
+                "description": "Uploads a JPG, PNG, WebP, AVIF, or GIF image and returns `{ id, url, key, filename, size }`."
+              }
+            },
+            {
+              "name": "2. List Uploaded Media",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/media",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "media"]
+                },
+                "description": "Lists the latest 200 uploaded media files."
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Mail Settings",
+          "description": "Email template management and live preview.",
+          "item": [
+            {
+              "name": "1. Get Mail Templates & Status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/settings/mail",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "settings", "mail"]
+                },
+                "description": "Returns the current `autoReply` and `adminNotify` templates along with mail configuration status."
+              }
+            },
+            {
+              "name": "2. Preview Mail Templates",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"Thanks for reaching out to AiMantra\",\n      \"heading\": \"We received your message\",\n      \"body\": \"Hi {{name}},\\n\\nThanks for contacting AiMantra. Our team will get back to you shortly.\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"New enquiry from {{name}}\"\n    }\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/settings/mail/preview",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "settings", "mail", "preview"]
+                },
+                "description": "Renders `autoReply` and `adminNotify` using sample enquiry data without saving."
+              }
+            },
+            {
+              "name": "3. Update Mail Templates",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"Thanks for reaching out to AiMantra\",\n      \"heading\": \"We received your message\",\n      \"body\": \"Hi {{name}},\\n\\nThanks for contacting AiMantra. Our team will get back to you shortly.\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"New enquiry from {{name}}\"\n    }\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/settings/mail",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "admin", "settings", "mail"]
+                },
+                "description": "Saves updated email templates and returns `{ templates, status }`."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

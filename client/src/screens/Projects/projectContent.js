@@ -124,13 +124,13 @@ const DEFS = [
     solution:
       "A custom HR system for the CIPL team, covering employee records, attendance, leave workflows and payroll workflows behind role-based access.",
     stack: ["React", "Recharts", "jsPDF"],
-    hero: { src: "/work/hrms-dashboard.png", w: 1460, h: 672 },
+    hero: { src: "/work/hrms-dashboard.png", w: 1460, h: 662 },
     phone: { src: "/work/hrms-mobile.webp", alt: byId.hrms.mobileAlt },
     screens: [
       {
         src: "/work/hrms-dashboard.png",
         w: 1460,
-        h: 672,
+        h: 662,
         label: "Dashboard",
         alt: byId.hrms.screens[0].alt,
       },
@@ -143,16 +143,16 @@ const DEFS = [
       },
       {
         src: "/work/hrms-tickets.png",
-        w: 1489,
-        h: 672,
+        w: 1024,
+        h: 485,
         label: "Tickets",
         alt: byId.hrms.screens[2].alt,
       },
     ],
     gallery: [
-      { src: "/work/hrms-dashboard.png", w: 1460, h: 672, label: "Dashboard", alt: byId.hrms.screens[0].alt },
+      { src: "/work/hrms-dashboard.png", w: 1460, h: 662, label: "Dashboard", alt: byId.hrms.screens[0].alt },
       { src: "/work/hrms-attendance.png", w: 1501, h: 672, label: "Attendance", alt: byId.hrms.screens[1].alt },
-      { src: "/work/hrms-tickets.png", w: 1489, h: 672, label: "Tickets", alt: byId.hrms.screens[2].alt },
+      { src: "/work/hrms-tickets.png", w: 1024, h: 485, label: "Tickets", alt: byId.hrms.screens[2].alt },
     ],
     sources: { repo: "work.js summary, built, services, screens", live: "CIPL HRMS product screens (dashboard, attendance, tickets)" },
   },
