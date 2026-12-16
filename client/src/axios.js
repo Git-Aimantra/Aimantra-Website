@@ -2,11 +2,14 @@ import axios from "axios";
 import { SITE } from "./config";
 
 // The Django API (server/) is served from /api on the same origin in production (Vercel).
-// In development REACT_APP_API_BASE_URL can point at the API directly (http://127.0.0.1:8000/api).
+// In development (npm start) the browser calls Django directly on port 8000, so no .env file is
+// needed on a fresh checkout. Set REACT_APP_API_BASE_URL to use another address, or /api to go
+// through src/setupProxy.js instead.
 const LOOPBACK = ["localhost", "127.0.0.1"];
+const DEV_API = "http://127.0.0.1:8000/api";
 
 function resolveApiBase() {
-  const base = process.env.REACT_APP_API_BASE_URL || "/api";
+  const base = process.env.REACT_APP_API_BASE_URL || (process.env.NODE_ENV === "development" ? DEV_API : "/api");
   if (typeof window === "undefined") return base;
   try {
     // The admin session cookie is SameSite=Lax, so the page and the API must share a host.
