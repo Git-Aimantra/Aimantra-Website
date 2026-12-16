@@ -69,7 +69,7 @@ function Spread({ p, index, reverse = false }) {
       <div className="spread__body">
         <Reveal>
           <p className="spread__meta">
-            <span>{String(index).padStart(2, "0")}</span>
+            <span>{index}</span>
             {p.sector}
           </p>
         </Reveal>
@@ -159,16 +159,16 @@ export default function Work() {
         </header>
 
         <div className="work__showcase">
-          <Spread p={byId.ayurmuni} index={1} />
+          <Spread p={byId.ayurmuni} index="2.1" />
         </div>
 
-        <Spread p={byId.consultai} index={2} reverse />
+        <Spread p={byId.consultai} index="2.2" reverse />
 
         <div className="portals">
           <header className="portals__head">
             <Reveal className="portals__meta">
               <p className="spread__meta">
-                <span>03</span>Enterprise portals
+                <span>2.3</span>Enterprise portals
               </p>
             </Reveal>
             <Reveal delay={1} className="portals__title">
