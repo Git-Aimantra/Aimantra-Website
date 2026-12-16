@@ -151,8 +151,18 @@ EMAIL_HOST_PASSWORD = GMAIL_APP_PASSWORD
 EMAIL_TIMEOUT = int(env("MAIL_TIMEOUT_MS", "10000")) / 1000
 DEFAULT_FROM_EMAIL = f"{env('MAIL_FROM_NAME', 'AiMantra')} <{GMAIL_USER or 'no-reply@localhost'}>"
 
-# --- File storage (local disk or Supabase) -------------------------------------
-STORAGE_DRIVER = env("STORAGE_DRIVER", "local").lower()
+# --- File storage (AWS S3 when USE_S3=true, otherwise local disk or Supabase) ----
+USE_S3 = env("USE_S3", "false").lower() == "true"
+STORAGE_DRIVER = "s3" if USE_S3 else env("STORAGE_DRIVER", "local").lower()
+AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY")
+AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME")
+AWS_S3_REGION_NAME = env("AWS_S3_REGION_NAME", "ap-south-1")
+AWS_S3_SIGNATURE_NAME = env("AWS_S3_SIGNATURE_NAME", "s3v4")
+# Public file host: the bucket's own address, or a CloudFront domain set in AWS_S3_CUSTOM_DOMAIN.
+AWS_S3_CUSTOM_DOMAIN = env("AWS_S3_CUSTOM_DOMAIN") or f"{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com"
+AWS_DEFAULT_ACL = None if env("AWS_DEFAULT_ACL").lower() in ("", "none") else env("AWS_DEFAULT_ACL")
+AWS_S3_FILE_OVERWRITE = env("AWS_S3_FILE_OVERWRITE", "true").lower() != "false"
 UPLOAD_DIR = Path(env("UPLOAD_DIR", str(BASE_DIR / "uploads")))
 MAX_UPLOAD_BYTES = int(float(env("MAX_UPLOAD_MB", "4")) * 1024 * 1024)
 SUPABASE_URL = env("SUPABASE_URL").rstrip("/")
