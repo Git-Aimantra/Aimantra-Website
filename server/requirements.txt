@@ -2,9 +2,11 @@
 # Local install: python -m venv .venv && .venv/bin/pip install -r requirements.txt   (Windows: .venv\Scripts\pip)
 # The repo-root requirements.txt is a copy of this file for Vercel's Python build: edit this one, then copy it over.
 bcrypt==4.3.0
+boto3==1.45.1
 certifi==2026.11.20
 Django==5.2.20
 django-cors-headers==4.9.0
+django-storages==1.14.6
 djangorestframework==3.16.1
 psycopg[binary]==3.2.13
 PyJWT==2.15.1
