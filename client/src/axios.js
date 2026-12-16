@@ -1,12 +1,28 @@
 import axios from "axios";
 import { SITE } from "./config";
 
-// The Django API (server/) is served from /api on the same origin: by Vercel in
-// production and through src/setupProxy.js in development.
-export const API_BASE_URL = (
-  process.env.REACT_APP_API_BASE_URL ||
-  "/api"
-).replace(/\/+$/, "");
+// The Django API (server/) is served from /api on the same origin in production (Vercel).
+// In development REACT_APP_API_BASE_URL can point at the API directly (http://127.0.0.1:8000/api).
+const LOOPBACK = ["localhost", "127.0.0.1"];
+
+function resolveApiBase() {
+  const base = process.env.REACT_APP_API_BASE_URL || "/api";
+  if (typeof window === "undefined") return base;
+  try {
+    // The admin session cookie is SameSite=Lax, so the page and the API must share a host.
+    // Open the site on localhost or 127.0.0.1 and the API call follows the same one.
+    const url = new URL(base);
+    if (LOOPBACK.includes(url.hostname) && LOOPBACK.includes(window.location.hostname)) {
+      url.hostname = window.location.hostname;
+      return url.toString();
+    }
+  } catch (e) {
+    /* a relative base such as /api needs no change */
+  }
+  return base;
+}
+
+export const API_BASE_URL = resolveApiBase().replace(/\/+$/, "");
 
 export const ENDPOINTS = {
   health: `${API_BASE_URL}/health`,
