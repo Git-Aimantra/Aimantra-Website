@@ -9,7 +9,7 @@ module.exports = function setupProxy(app) {
   app.use(
     "/api",
     createProxyMiddleware({
-      target: process.env.API_PROXY_TARGET || "http://localhost:8000",
+      target: process.env.API_PROXY_TARGET || "http://127.0.0.1:8000",
       changeOrigin: false,
       logLevel: "warn",
     })

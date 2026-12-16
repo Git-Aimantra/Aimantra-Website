@@ -38,7 +38,7 @@ A new database change is a new `NNNN_name.sql` file in `sql/`; `db_migrate` appl
 | `content/` | CMS sections and version history; the public `/api/content` |
 | `enquiries/` | Contact form, enquiries inbox, email sending |
 | `careers/` | Career applications, CV upload and download |
-| `media_library/` | Image uploads and storage (local disk or Supabase) |
+| `media_library/` | Image uploads and storage (AWS S3, local disk or Supabase) |
 | `site_settings/` | Mail templates and their preview |
 | `dashboard/` | Dashboard counts |
 | `sql/`, `seed/` | SQL migrations and the bundled site content |

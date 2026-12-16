@@ -80,7 +80,10 @@ On each contact form submission the API saves the enquiry first, then sends you 
 ### 3. Image uploads
 
 - Local development: `STORAGE_DRIVER=local` saves files in `server/uploads` (git-ignored).
-- Production (Vercel can't keep files on disk): **Supabase Storage**. create a **public** bucket (e.g. `site-media`) and, for CVs, a **private** bucket (e.g. `resumes`). Set `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings > API; keep it secret, server only), `SUPABASE_BUCKET`, `SUPABASE_PRIVATE_BUCKET`.
+- Production (Vercel can't keep files on disk): **AWS S3**, set up the same way as the AyurMuni backend. Create a bucket and an IAM user with `s3:PutObject`, `s3:GetObject` and `s3:DeleteObject` on it. Public files (everything except `private/`) must be readable through a bucket policy or CloudFront. Then set `USE_S3=true`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME` and `AWS_S3_REGION_NAME` (default `ap-south-1`). Optional: `AWS_S3_CUSTOM_DOMAIN` (a CloudFront domain for the returned URLs). CVs go under `private/` and are only given out as 5-minute signed links.
+- Alternative: **Supabase Storage** with `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET`, `SUPABASE_PRIVATE_BUCKET`. `USE_S3=true` takes priority over `STORAGE_DRIVER`.
+
+**Upload API** (superadmin session required): `POST /api/admin/uploads`, multipart form with `file` (JPG, PNG, WebP, AVIF or GIF) and an optional `dir` folder such as `team` or `blog/covers` (default `media`). It stores the file and returns `201 {"id", "url", "key", "filename", "size"}`, where `url` is the public AWS URL (for example `https://<bucket>.s3.ap-south-1.amazonaws.com/team/2026/12/photo-3f9a1c0d2b7e.png`).
 
 Uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). Videos are too big to upload through the admin panel: put them in `client/public/media` or on a CDN and paste the path into the field.
 
@@ -99,7 +102,7 @@ All server variables are documented in [server/.env.example](server/.env.example
 | `SITE_ORIGIN` | `http://localhost:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
 | `PUBLIC_SITE_URL` | `http://localhost:3000` | `https://yourdomain.com` |
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | Optional (or `MAIL_TRANSPORT=console` to only log emails) | Required for emails |
-| `STORAGE_DRIVER` and its keys | `local` | `supabase` |
+| `USE_S3` and the `AWS_*` keys | `USE_S3=false` (files go to `server/uploads`) | `USE_S3=true` with the AWS keys |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | Only to create the account | Not needed |
 
 The React app needs no variables: it calls `/api` on the same domain. If an old `REACT_APP_API_BASE_URL` or `REACT_APP_CONTACT_ENDPOINT` pointing at a removed `/mantra` backend is still set on Vercel, delete it.

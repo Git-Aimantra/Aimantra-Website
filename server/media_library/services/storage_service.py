@@ -1,6 +1,7 @@
 """
-File storage for uploads, chosen by STORAGE_DRIVER:
+File storage for uploads, chosen by STORAGE_DRIVER (USE_S3=true forces s3):
   local     files under UPLOAD_DIR, public ones served at /api/uploads/ (development; Vercel's disk is read-only)
+  s3        AWS S3 (production): public files at the bucket/CloudFront address, private files (CVs) under private/ with signed links
   supabase  Supabase Storage (production)
 """
 import re
@@ -45,9 +46,38 @@ def supabase_location(visibility, key):
     return (settings.SUPABASE_PRIVATE_BUCKET if visibility == "private" else settings.SUPABASE_BUCKET), key
 
 
+def s3_storage(visibility):
+    """An S3 storage for public files (plain URLs) or private ones (kept under private/, signed 5-minute URLs)."""
+    if not (settings.AWS_ACCESS_KEY_ID and settings.AWS_SECRET_ACCESS_KEY and settings.AWS_STORAGE_BUCKET_NAME):
+        raise RuntimeError("AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_STORAGE_BUCKET_NAME are not set")
+    from storages.backends.s3 import S3Storage
+
+    private = visibility == "private"
+    options = {
+        "access_key": settings.AWS_ACCESS_KEY_ID,
+        "secret_key": settings.AWS_SECRET_ACCESS_KEY,
+        "bucket_name": settings.AWS_STORAGE_BUCKET_NAME,
+        "region_name": settings.AWS_S3_REGION_NAME,
+        "signature_version": settings.AWS_S3_SIGNATURE_NAME,
+        "default_acl": settings.AWS_DEFAULT_ACL,
+        "file_overwrite": settings.AWS_S3_FILE_OVERWRITE,
+        "object_parameters": {} if private else {"ContentDisposition": "inline", "CacheControl": "public, max-age=31536000"},
+        "querystring_auth": private,
+        "querystring_expire": 300,
+        "location": "private" if private else "",
+    }
+    if not private:
+        options["custom_domain"] = settings.AWS_S3_CUSTOM_DOMAIN
+    return S3Storage(**options)
+
+
 def put_file(file, visibility, folder):
     """Stores an uploaded file and returns (key, public url or None)."""
     key = make_key(folder, file.name)
+    if settings.STORAGE_DRIVER == "s3":
+        storage = s3_storage(visibility)
+        key = storage.save(key, file)
+        return key, (storage.url(key) if visibility == "public" else None)
     if settings.STORAGE_DRIVER == "supabase":
         bucket, key = supabase_location(visibility, key)
         supabase_request(
@@ -56,13 +86,16 @@ def put_file(file, visibility, folder):
         )
         return key, (f"{settings.SUPABASE_URL}/storage/v1/object/public/{bucket}/{key}" if visibility == "public" else None)
     if settings.ON_VERCEL:
-        raise RuntimeError("Vercel's disk is read-only: set STORAGE_DRIVER=supabase")
+        raise RuntimeError("Vercel's disk is read-only: set USE_S3=true (or STORAGE_DRIVER=supabase)")
     key = local_storage(visibility).save(key, file)
     return key, (f"/api/uploads/{key}" if visibility == "public" else None)
 
 
 def download_private_file(key, filename):
     """The response that gives the admin a private file (a CV): a short-lived signed link or the file itself."""
+    if settings.STORAGE_DRIVER == "s3":
+        disposition = f'attachment; filename="{(filename or "cv").replace(chr(34), "")}"'
+        return HttpResponseRedirect(s3_storage("private").url(key, parameters={"ResponseContentDisposition": disposition}))
     if settings.STORAGE_DRIVER == "supabase":
         bucket, key = supabase_location("private", key)
         signed = supabase_request("POST", f"object/sign/{bucket}/{key}", json={"expiresIn": 300}).json()
