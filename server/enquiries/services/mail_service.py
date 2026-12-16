@@ -1,4 +1,4 @@
-"""Contact-form mail: renders the auto-reply and the admin notification and sends them over Gmail SMTP."""
+"""Contact-form mail: renders the auto-reply and the admin notification and sends them over AWS SES or Gmail SMTP."""
 import logging
 import re
 
@@ -12,7 +12,11 @@ log = logging.getLogger("aimantra")
 def mail_configured():
     if not settings.MAIL_ENABLED:
         return False
-    return settings.MAIL_TRANSPORT == "console" or bool(settings.GMAIL_USER and settings.GMAIL_APP_PASSWORD)
+    if settings.MAIL_TRANSPORT == "console":
+        return True
+    if settings.MAIL_TRANSPORT == "ses":
+        return bool(settings.MAIL_FROM_EMAIL and settings.AWS_ACCESS_KEY_ID and settings.AWS_SECRET_ACCESS_KEY)
+    return bool(settings.GMAIL_USER and settings.GMAIL_APP_PASSWORD)
 
 
 def mail_status():
@@ -20,7 +24,7 @@ def mail_status():
         "enabled": settings.MAIL_ENABLED,
         "transport": settings.MAIL_TRANSPORT,
         "configured": mail_configured(),
-        "from": settings.GMAIL_USER or None,
+        "from": settings.MAIL_FROM_EMAIL or None,
         "adminTo": settings.ADMIN_NOTIFY_EMAIL or None,
     }
 

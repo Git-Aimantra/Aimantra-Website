@@ -132,24 +132,28 @@ COOKIE_SECURE = (env("COOKIE_SECURE") == "true") if env("COOKIE_SECURE") else ON
 SUPERADMIN_EMAIL = env("SUPERADMIN_EMAIL").strip().lower()
 SUPERADMIN_PASSWORD = env("SUPERADMIN_PASSWORD")
 
-# --- Mail (Gmail SMTP with an app password; MAIL_TRANSPORT=console only logs, for tests) -------
+# --- Mail: MAIL_TRANSPORT = ses (AWS SES), gmail (SMTP app password) or console (only logs, for tests) -------
 MAIL_ENABLED = env("MAIL_ENABLED", "true").lower() != "false"
 MAIL_TRANSPORT = env("MAIL_TRANSPORT", "gmail").lower()
 GMAIL_USER = env("GMAIL_USER")
 GMAIL_APP_PASSWORD = re.sub(r"\s+", "", env("GMAIL_APP_PASSWORD"))
 ADMIN_NOTIFY_EMAIL = env("ADMIN_NOTIFY_EMAIL")
-EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"
-    if MAIL_TRANSPORT == "console"
-    else "django.core.mail.backends.smtp.EmailBackend"
-)
+# SES only sends from a verified address or domain; Gmail sends from GMAIL_USER.
+MAIL_FROM_EMAIL = env("MAIL_FROM_EMAIL") or GMAIL_USER
+EMAIL_BACKEND = {
+    "console": "django.core.mail.backends.console.EmailBackend",
+    "ses": "django_ses.SESBackend",
+}.get(MAIL_TRANSPORT, "django.core.mail.backends.smtp.EmailBackend")
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
 EMAIL_HOST_USER = GMAIL_USER
 EMAIL_HOST_PASSWORD = GMAIL_APP_PASSWORD
 EMAIL_TIMEOUT = int(env("MAIL_TIMEOUT_MS", "10000")) / 1000
-DEFAULT_FROM_EMAIL = f"{env('MAIL_FROM_NAME', 'AiMantra')} <{GMAIL_USER or 'no-reply@localhost'}>"
+DEFAULT_FROM_EMAIL = f"{env('MAIL_FROM_NAME', 'AiMantra')} <{MAIL_FROM_EMAIL or 'no-reply@localhost'}>"
+# django-ses signs in with AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY (the S3 keys below).
+AWS_SES_REGION_NAME = env("AWS_SES_REGION_NAME", "ap-south-1")
+AWS_SES_REGION_ENDPOINT = f"email.{AWS_SES_REGION_NAME}.amazonaws.com"
 
 # --- File storage (AWS S3 when USE_S3=true, otherwise local disk or Supabase) ----
 USE_S3 = env("USE_S3", "false").lower() == "true"
