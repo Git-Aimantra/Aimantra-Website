@@ -104,21 +104,21 @@
 
 /* Hero film sound unlock — browsers block unmuted autoplay until a gesture. */
 .film__sound {
-  position: absolute;
-  z-index: 4;
-  right: clamp(16px, 3vw, 28px);
-  bottom: clamp(84px, 12vh, 120px);
+  flex: none;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
-  padding: 8px 12px 8px 10px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 7px 12px 7px 10px;
   border: 1px solid rgb(var(--white-rgb) / 0.28);
   border-radius: 999px;
   background: rgb(0 0 0 / 0.42);
   color: rgb(var(--white-rgb) / 0.94);
   font: inherit;
   font-size: 12px;
+  line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -283,44 +283,6 @@
 
 .hero__proof a:hover {
   color: var(--white);
-}
-
-.hero__cue {
-  position: relative;
-  flex: none;
-  width: 26px;
-  height: 42px;
-  border: 1px solid rgb(var(--white-rgb) / 0.35);
-  border-radius: 14px;
-}
-
-.hero__cue span {
-  position: absolute;
-  left: 50%;
-  top: 9px;
-  width: 2px;
-  height: 8px;
-  margin-left: -1px;
-  border-radius: 2px;
-  background: var(--white);
-  animation: cue 2.2s var(--ease-out) 1.6s 3 both;
-  /* three passes, then rests */
-}
-
-@keyframes cue {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-
-  30% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
 }
 
 /* ---------- Showreel stage (follows the hero) ---------- */
@@ -944,7 +906,7 @@ html[data-theme="dark"] .spread__aura-inner {
 }
 
 .portals__title {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 8;
 }
 
 .portals__title .t-h3 {
@@ -953,7 +915,7 @@ html[data-theme="dark"] .spread__aura-inner {
 }
 
 .portals__aside {
-  grid-column: 8 / -1;
+  grid-column: 9 / -1;
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.65;
@@ -2369,9 +2331,7 @@ html[data-theme="dark"] .lead__link:hover {
   }
 
   .film__sound {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: calc(72px + env(safe-area-inset-bottom));
-    padding: 7px 10px 7px 8px;
+    padding: 6px 10px 6px 8px;
     font-size: 11px;
   }
 
@@ -2455,8 +2415,7 @@ html[data-theme="dark"] .lead__link:hover {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .film__media,
-  .hero__cue span {
+  .film__media {
     animation: none;
     transform: none !important;
     opacity: 1;
@@ -2624,13 +2583,23 @@ html[data-theme="dark"] .lead__link:hover {
 
 .faqh__bg {
   position: absolute;
-  inset: 0;
+  inset: -8% -4%;
   z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(48% 62% at 8% 18%, rgb(var(--blue-rgb) / 0.08), transparent 68%),
     radial-gradient(36% 48% at 92% 78%, rgb(var(--crimson-rgb) / 0.05), transparent 70%),
     linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 42%, var(--paper) 100%);
+  animation: faqh-bg-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes faqh-bg-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.03);
+  }
 }
 
 html[data-theme="dark"] .faqh__bg {
@@ -2669,6 +2638,12 @@ html[data-theme="dark"] .faqh__bg {
   border-radius: 2px;
   background: var(--grad-signature);
   flex: none;
+  transform-origin: left center;
+}
+
+.faqh__eyebrow.is-in .faqh__rule {
+  animation: am-rule-in 0.9s var(--ease-emph) both;
+  animation-delay: 0.1s;
 }
 
 .faqh__eyebrow b {
@@ -2711,11 +2686,10 @@ html[data-theme="dark"] .faqh__bg {
   background: rgb(var(--white-rgb) / 0.72);
   box-shadow: var(--shadow-xs);
   overflow: hidden;
-  transition:
-    border-color 0.35s var(--ease-out),
-    box-shadow 0.45s var(--ease-out),
-    background 0.35s var(--ease-out),
-    transform 0.45s var(--ease-out);
+  transition-property: opacity, border-color, box-shadow, background, transform;
+  transition-duration: var(--dur-3), 0.35s, 0.45s, 0.35s, 0.45s;
+  transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-emph);
+  transition-delay: calc(var(--d, 0) * var(--stagger));
 }
 
 html[data-theme="dark"] .faqh__item {
@@ -2745,7 +2719,13 @@ html[data-theme="dark"] .faqh__item {
 .faqh__item:hover {
   border-color: rgb(var(--blue-rgb) / 0.22);
   box-shadow: var(--shadow-soft);
-  transform: translateY(-2px);
+  transform: translate3d(4px, -2px, 0);
+  transition-delay: 0s;
+}
+
+.faqh__item:hover::before {
+  opacity: 0.65;
+  transform: scaleY(0.5);
 }
 
 .faqh__item:nth-child(even):hover {
@@ -2756,7 +2736,7 @@ html[data-theme="dark"] .faqh__item {
   border-color: rgb(var(--blue-rgb) / 0.28);
   background: linear-gradient(135deg, rgb(var(--blue-rgb) / 0.06), rgb(var(--white-rgb) / 0.9) 48%);
   box-shadow: var(--shadow-soft);
-  transform: translateY(0);
+  transform: translate3d(4px, 0, 0);
   animation: faqh-open-pulse 0.7s var(--ease-out);
 }
 
@@ -2924,7 +2904,7 @@ html[data-theme="dark"] .faqh__icon {
 .faqh__panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.5s var(--ease-emph);
+  transition: grid-template-rows 0.42s var(--ease-emph);
 }
 
 .faqh__item.is-open .faqh__panel {
@@ -2955,6 +2935,8 @@ html[data-theme="dark"] .faqh__icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .faqh__bg,
+  .faqh__eyebrow.is-in .faqh__rule,
   .faqh__item.is-open {
     animation: none;
   }
@@ -2969,7 +2951,8 @@ html[data-theme="dark"] .faqh__icon {
     transition: none;
   }
 
-  .faqh__item:hover {
+  .faqh__item:hover,
+  .faqh__item.is-open {
     transform: none;
   }
 

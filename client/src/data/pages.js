@@ -127,7 +127,7 @@ export const PROJECTS_PAGE = {
   },
   work: {
     eyebrow: "Featured work",
-    titleSuffix: "products,",
+    titleSuffix: "Products,",
     titleAccent: "live today.",
     aside:
       "Every screen on this page was captured from the live product. Open a project for the full story, or visit the site itself.",

@@ -39,7 +39,7 @@ function wantsSmall() {
   return window.innerWidth * (window.devicePixelRatio || 1) < 1100;
 }
 
-export default function HeroFilm() {
+export default function HeroFilm({ children }) {
   const FILM = { ...FALLBACK_FILM, ...(useSection("hero").film || {}) };
   const video = useRef(null);
   const [still] = useState(() => wantsStill(FILM));
@@ -168,30 +168,35 @@ export default function HeroFilm() {
         </div>
         <div className="film__shade" />
       </div>
-      {!still && (
-        <button
-          type="button"
-          className={`film__sound${wantSound ? " is-on" : ""}`}
-          onClick={toggleSound}
-          aria-pressed={wantSound}
-          aria-label={wantSound ? "Mute hero film" : "Unmute hero film"}
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-            {wantSound ? (
-              <path
-                fill="currentColor"
-                d="M4 9v6h3.2L12 19.8V4.2L7.2 9H4zm12.5 3a4.5 4.5 0 0 0-2.3-3.9v7.8a4.5 4.5 0 0 0 2.3-3.9zm-2.3-8.1v2.1a6.6 6.6 0 0 1 0 12v2.1a8.7 8.7 0 0 0 0-16.2z"
-              />
-            ) : (
-              <path
-                fill="currentColor"
-                d="M4 9v6h3.2L12 19.8V4.2L7.2 9H4zm16.1-2.1-1.4-1.4-2.2 2.2-2.2-2.2-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2z"
-              />
-            )}
-          </svg>
-          <span>{wantSound ? "Sound on" : "Sound off"}</span>
-        </button>
-      )}
+      <div className="hero__foot hero-in" style={{ "--i": 6 }}>
+        <div className="wrap hero__foot-in">
+          {children}
+          {!still && (
+            <button
+              type="button"
+              className={`film__sound${wantSound ? " is-on" : ""}`}
+              onClick={toggleSound}
+              aria-pressed={wantSound}
+              aria-label={wantSound ? "Mute hero film" : "Unmute hero film"}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                {wantSound ? (
+                  <path
+                    fill="currentColor"
+                    d="M4 9v6h3.2L12 19.8V4.2L7.2 9H4zm12.5 3a4.5 4.5 0 0 0-2.3-3.9v7.8a4.5 4.5 0 0 0 2.3-3.9zm-2.3-8.1v2.1a6.6 6.6 0 0 1 0 12v2.1a8.7 8.7 0 0 0 0-16.2z"
+                  />
+                ) : (
+                  <path
+                    fill="currentColor"
+                    d="M4 9v6h3.2L12 19.8V4.2L7.2 9H4zm16.1-2.1-1.4-1.4-2.2 2.2-2.2-2.2-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2z"
+                  />
+                )}
+              </svg>
+              <span>{wantSound ? "Sound on" : "Sound off"}</span>
+            </button>
+          )}
+        </div>
+      </div>
     </>
   );
 }

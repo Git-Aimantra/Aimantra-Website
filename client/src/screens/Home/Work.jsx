@@ -105,7 +105,8 @@ function Portal({ p, i }) {
     <ScreenSwitcher
       url={p.host}
       screens={screens}
-      ratio={p.screensRatio || "2.2 / 1"}
+      /* Shared wide frame so the three portal cards stay identical in size. */
+      ratio="2.2 / 1"
       label={`${p.name} screens`}
     />
   ) : (

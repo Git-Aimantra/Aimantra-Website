@@ -474,12 +474,12 @@
           "caseStudy": "/projects/hrms",
           "desktop": "/work/hrms-dashboard.png",
           "mobile": "/work/hrms-mobile.webp",
-          "screensRatio": "1460 / 672",
+          "screensRatio": "1460 / 662",
           "screens": [
             {
               "src": "/work/hrms-dashboard.png",
               "alt": "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
-              "ratio": "1460 / 672",
+              "ratio": "1460 / 662",
               "label": "Dashboard"
             },
             {
@@ -491,7 +491,7 @@
             {
               "src": "/work/hrms-tickets.png",
               "alt": "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
-              "ratio": "1489 / 672",
+              "ratio": "1024 / 485",
               "label": "Tickets"
             }
           ],
@@ -1467,7 +1467,7 @@
       },
       "work": {
         "eyebrow": "Featured work",
-        "titleSuffix": "products,",
+        "titleSuffix": "Products,",
         "titleAccent": "live today.",
         "aside": "Every screen on this page was captured from the live product. Open a project for the full story, or visit the site itself."
       },

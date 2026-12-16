@@ -362,6 +362,14 @@ html[data-theme="dark"] .crx-node {
   width: 100%;
   box-shadow: var(--shadow-lift);
 }
+.crx-why__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+  object-fit: cover;
+}
 .crx-why__phone {
   width: min(200px, 46%);
 }
