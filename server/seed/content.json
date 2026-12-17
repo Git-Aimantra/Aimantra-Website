@@ -746,28 +746,40 @@
       "titleAccent": "Questions",
       "items": [
         {
-          "q": "What is AI Mantra?",
-          "a": "AI Mantra is a consultancy management system and a CivilMantra product: the operating system for infrastructure consultancies, covering a project from the first opportunity to the final reimbursement."
+          "q": "Why do infrastructure consultancies lose money on projects that look profitable on paper?",
+          "a": "Because the numbers live in different places. Budgets sit in spreadsheets, hours in timesheets, bills in emails and site progress in phone calls, so overruns show up only after the money is gone. AI Mantra puts cost against budget, hours and billing on one live record, so you can catch a slipping project while there is still time to fix it."
         },
         {
-          "q": "Who is it for?",
-          "a": "Infrastructure consultancies that can't afford blind spots, and the people they work with: the government department, the consultancy firm and the site project team all share access to the same data."
+          "q": "How is AI Mantra different from the separate tools we already use?",
+          "a": "Separate tools make you re-enter and re-explain the same project at every handoff. In AI Mantra each stage feeds the next automatically. A project moves, with its full history, from the BD Dashboard to the DPR Portal and then to Detailed Design. Nothing is re-typed and nothing is lost."
         },
         {
-          "q": "What does it cover?",
-          "a": "Four layers: Business Development & Design (BD Dashboard, DPR Portal, Detailed Design Portal), People Management (HRMS, Timesheet), Finance Management (Finance Portal) and Site Execution & Tracking (CSMS)."
+          "q": "Will it help us win more tenders?",
+          "a": "It helps you track and respond to opportunities in an organised way. The BD Dashboard gives leadership a real-time view of the tender pipeline, conversion stats and EMD tracking. That means fewer missed deadlines and a clearer view of where to put your bid effort."
         },
         {
-          "q": "How does it differ from using separate tools?",
-          "a": "Every stage feeds the next automatically. An eligible project moves, with its full history, from the BD Dashboard into the DPR Portal and then Detailed Design. Nothing is re-typed, re-explained or lost in a handoff."
+          "q": "Can we get paid faster and stop chasing reimbursements?",
+          "a": "Billing is tied to real work. Timesheet hours and site activity from CSMS flow straight into the Finance Portal. Invoicing, claims, payments received and balances sit in one place, with no reconciling spreadsheets at month end. That makes claims faster to raise and easier to defend."
         },
         {
-          "q": "What does it do for finance?",
-          "a": "The Finance Portal keeps budgeting, invoicing and billing, and reimbursements in one place, with real-time visibility into spend against plan for every project. Timesheet hours feed straight into billing."
+          "q": "How do we know what is really happening on site, without calling the team?",
+          "a": "Site teams log daily hours and activity against the right project in CSMS, and the data is visible as it happens. Leadership, the finance team and the government department all see the same real-time record, so there is no waiting for a weekly report."
         },
         {
-          "q": "Can leadership see where a project stands?",
-          "a": "Yes. The BD Dashboard gives a real-time pipeline view, and CSMS tracks daily site activity, hours, amounts and billing as they happen, so there is one source of truth for every stakeholder."
+          "q": "Who benefits from AI Mantra, and does everyone need to use it?",
+          "a": "Three groups work from the same data: consultancy firms (leadership, BD, design and finance), site project teams, and government departments, who get shared access to site activity, billing and reimbursements. Each group sees what it needs, so no one works from a different version of the truth."
+        },
+        {
+          "q": "Do we have to adopt the whole platform at once?",
+          "a": "No. AI Mantra has seven modules across four layers: BD Dashboard, DPR Portal, Detailed Design, HRMS, Timesheet, Finance Portal and CSMS. Because the modules connect, you can start where the pain is biggest and add layers as your team is ready."
+        },
+        {
+          "q": "Is this built by people who understand infrastructure projects?",
+          "a": "Yes. AI Mantra is a CivilMantra product, built for infrastructure consultancies and used in production. It follows the way these projects actually run: opportunity, design, people, billing, site work and reimbursement."
+        },
+        {
+          "q": "How do we see it working for our own projects?",
+          "a": "Talk to us. We will walk you through the platform using screens from the live portals and map it to how your firm runs projects today. Use the Contact page to book a conversation."
         }
       ]
     },

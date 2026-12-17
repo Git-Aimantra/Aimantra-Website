@@ -1510,9 +1510,22 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
   .pjx-peek span {
     display: none;
   }
+  /* On phones the handset mockup no longer sits on top of the browser screen (it hid half of it);
+     it gets its own row, centred under the screen. */
   .pjx-feature__phone,
   .pjx-stage__phone {
-    width: clamp(96px, 26%, 140px);
+    position: static;
+    right: auto;
+    bottom: auto;
+    width: min(48%, 190px);
+    margin: 22px auto 0;
+  }
+  /* Standing on its own row the handset sits upright (the lean only suits the overlap). */
+  .pjx-case .pjx-feature__phone .phone,
+  .pjx-case .pjx-stage__phone .phone,
+  .pjx-case .pjx-feature__phone:hover .phone,
+  .pjx-case .pjx-stage__phone:hover .phone {
+    transform: none;
   }
   .pjd-hero__stage .pjd-hero__phone {
     width: clamp(96px, 28%, 140px);

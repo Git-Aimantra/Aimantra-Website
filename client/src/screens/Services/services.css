@@ -301,6 +301,20 @@ html[data-theme="dark"] .svx-tag {
 .svx-card-wrap {
   display: flex;
 }
+/* The four overview cards alternate blue, red, blue, red (number, top edge, hover wash and tag tint all
+   follow --acc). Only these cards: the deep-dive sections below keep their own per-service colours. */
+.svx-cards .svx-card-wrap:nth-child(odd) .svx-card {
+  --acc: var(--blue-500);
+}
+.svx-cards .svx-card-wrap:nth-child(even) .svx-card {
+  --acc: var(--crimson-500);
+}
+html[data-theme="dark"] .svx-cards .svx-card-wrap:nth-child(odd) .svx-card {
+  --acc: var(--blue-300);
+}
+html[data-theme="dark"] .svx-cards .svx-card-wrap:nth-child(even) .svx-card {
+  --acc: var(--crimson-300);
+}
 .svx-card {
   position: relative;
   display: flex;
