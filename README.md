@@ -10,7 +10,7 @@ Monorepo layout:
 
 ## Quick start (local)
 
-Needs Node.js 18.18+ (for the React site), Python 3.12+ (for the API) and a PostgreSQL database (a free Neon or Supabase database works, or a local Postgres).
+Needs Node.js 18.18+ (for the React site), Python 3.12+ (for the API) and a PostgreSQL database (such as a DigitalOcean managed database, or a local Postgres).
 
 ```bash
 npm install                        # installs client/
@@ -18,8 +18,8 @@ cd server
 python -m venv .venv
 .venv\Scripts\activate             # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env             # macOS/Linux: cp .env.example .env, then fill in DATABASE_URL, JWT_SECRET, SUPERADMIN_*
-python manage.py db_migrate        # creates the tables
+copy .env.example .env             # macOS/Linux: cp .env.example .env, then fill in the DB_* values, JWT_SECRET, SUPERADMIN_*
+python manage.py migrate           # creates the tables
 python manage.py db_seed           # imports the current site content + creates the superadmin
 python manage.py runserver    # the API on :8000 (leave it running)
 ```
@@ -39,7 +39,8 @@ Run the `python manage.py` commands from `server/` with the virtual environment 
 | Command | What it does |
 |---------|--------------|
 | `python manage.py runserver` | The API on port 8000 (restarts on code changes) |
-| `python manage.py db_migrate` | Apply pending database migrations (`server/sql`) |
+| `python manage.py migrate` | Apply pending database migrations (each app's `migrations/` folder) |
+| `python manage.py makemigrations` | Create a migration after changing a model |
 | `python manage.py db_seed` | Insert any content sections that are missing, the default email templates, and the superadmin if it doesn't exist. Never overwrites saved content |
 | `python manage.py db_seed --reset` | Overwrite **all** content sections with the bundled content (undoes admin edits) |
 | `python manage.py create_superadmin` | Create the superadmin, or reset its password, from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` |
@@ -47,23 +48,19 @@ Run the `python manage.py` commands from `server/` with the virtual environment 
 | `npm run client` | The React dev server (from the repo root) |
 | `npm run build` | Production build of the site (from the repo root) |
 
-New database changes go in a new `NNNN_name.sql` file in `server/sql/`; `python manage.py db_migrate` applies it.
+A database change is a model change: edit the app's `models.py`, run `python manage.py makemigrations`, then `python manage.py migrate`.
 
 ## Setting up the services
 
-### 1. Database: Neon or Supabase
+### 1. Database: PostgreSQL
 
-**Neon** (https://neon.tech)
-1. Create a project (pick the region closest to your Vercel region, e.g. Singapore/Mumbai for India).
-2. On the project dashboard press **Connect**, keep the default database and role, and turn on **Connection pooling**.
-3. Copy the connection string (it looks like `postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require`). That is `DATABASE_URL`.
+Use any standard PostgreSQL database, such as a DigitalOcean managed database or a local Postgres. Create a database (for example `website`) and set its details in `server/.env`:
 
-**Supabase** (https://supabase.com)
-1. Create a project and set a database password (save it in your password manager).
-2. Press **Connect** at the top of the project, open **Connection string**, and choose **Transaction pooler** (port 6543) for Vercel.
-3. Copy it and put your database password in place of `[YOUR-PASSWORD]`. That is `DATABASE_URL`.
+`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE` (`disable` for a local Postgres, `require` for DigitalOcean) and `DB_CONN_MAX_AGE`.
 
-Then, from your computer, with `DATABASE_URL` in `server/.env`: `python manage.py db_migrate` and `python manage.py db_seed` (from `server/`). Run migrations from your computer (or CI), not from Vercel.
+For a DigitalOcean managed database also add the app's IP (or Vercel) to the database's trusted sources.
+
+Then, from your computer, with the `DB_*` values in `server/.env`: `python manage.py migrate` and `python manage.py db_seed` (from `server/`). Run migrations from your computer (or CI), not from Vercel.
 
 ### 2. Gmail app password (for the enquiry emails)
 
@@ -97,7 +94,7 @@ All server variables are documented in [server/.env.example](server/.env.example
 
 | Variable | Local (`server/.env`) | Vercel (Project Settings > Environment Variables) |
 |----------|---------------------------|---------------------------------------------------|
-| `DATABASE_URL` | Your Neon/Supabase string or a local Postgres | Pooled Neon/Supabase string |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE`, `DB_CONN_MAX_AGE` | Your PostgreSQL details (or a local Postgres) | Your PostgreSQL details (`DB_SSLMODE=require`) |
 | `JWT_SECRET` | Any long random string | A **different** long random string |
 | `SITE_ORIGIN` | `http://localhost:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
 | `PUBLIC_SITE_URL` | `http://localhost:3000` | `https://yourdomain.com` |
@@ -111,7 +108,7 @@ The React app needs no variables: it calls `/api` on the same domain. If an old 
 
 The root `vercel.json` builds the React site from `client/` and deploys `api/index.py` (the Django REST Framework app) as one Python serverless function for every `/api/*` route; Vercel installs `requirements.txt` for it. Keep the Vercel project's **Root Directory** at the repository root (not `client`), otherwise the API is not deployed.
 
-1. Create the database, run `python manage.py db_migrate` and `python manage.py db_seed` (from `server/`) against it from your computer.
+1. Create the database, run `python manage.py migrate` and `python manage.py db_seed` (from `server/`) against it from your computer.
 2. Add the environment variables above in Vercel (Production, and Preview if you use it).
 3. Deploy. Check `https://yourdomain.com/api/health`, then sign in at `https://yourdomain.com/admin`.
 
