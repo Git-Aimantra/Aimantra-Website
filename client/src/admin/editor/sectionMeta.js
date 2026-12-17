@@ -177,7 +177,7 @@ const META = {
     fields: {
       showShowreel: {
         label: "Show showreel",
-        hint: "The “Showreel · Recorded from the live sites, not mock-ups” strip with the live-site video just below the hero. Switch off to remove it from the homepage.",
+        hint: "The “Presentation” strip just below the hero, where the AI Mantra slides play on their own. Switch off to remove it from the homepage.",
       },
       showStatement: { label: "Show “Approach” statement (01)" },
       showWork: { label: "Show “Our work” (02)" },
@@ -234,6 +234,26 @@ const META = {
       "cards[].card": { label: "Card text", type: "textarea" },
       "cards[].num": { label: "Number", hint: "e.g. 01" },
       "cards[].id": { label: "ID", hint: "Links to that part of the Services page (sv-web, sv-apps, sv-mobile, sv-software)." },
+    },
+  },
+  deck: {
+    label: "Presentation (plays in the showreel)",
+    group: "Homepage",
+    viewPath: "/#showreel",
+    icon: "film",
+    description: "The AI Mantra pitch deck. It plays as slides in the homepage Showreel, just below the hero, in the site's design.",
+    notes: "Each slide has a layout (kind): cover, problem, chain, layers, flow, columns, cards, stakeholders, picture, module or closing. Edit the words freely. To add a slide, copy an existing one of the same kind. Module slides show a screenshot from /public/work.",
+    fields: {
+      slides: { label: "Slides", hint: "Shown in this order." },
+      "slides[].kind": { label: "Layout" },
+      "slides[].kicker": { label: "Small label above the title" },
+      "slides[].image": { type: "image", label: "Screenshot (module slides)" },
+      "slides[].imageAlt": { label: "Screenshot description (alt text)" },
+      "slides[].caption": { label: "Caption under the screenshot" },
+      "slides[].text": { type: "textarea" },
+      "slides[].lead": { type: "textarea" },
+      "slides[].seconds": { type: "number", label: "Seconds on screen", hint: "How long this slide stays up while the presentation plays. Empty = automatic." },
+      "slides[].chapter": { label: "Chapter", hint: "Slides with the same chapter are grouped in the tabs above the slides." },
     },
   },
   industries: {

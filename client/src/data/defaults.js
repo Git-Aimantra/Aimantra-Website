@@ -19,6 +19,7 @@ import {
 } from "../screens/Contact/contactData";
 import { SERVICE_DETAILS } from "../screens/Services/serviceContent";
 import {
+  DECK,
   DIFFERENCE_HEAD,
   FAQ,
   FOOTER,
@@ -58,6 +59,7 @@ export const DEFAULT_SECTIONS = {
       previewAlt: SERVICE_PREVIEWS[s.id] ? SERVICE_PREVIEWS[s.id].alt : "",
     })),
   },
+  deck: DECK,
   industries: HOME_INDUSTRIES,
   process: { ...PROCESS_HEAD, steps: PROCESS },
   founder: { ...FOUNDER_EXTRA, ...CEO },

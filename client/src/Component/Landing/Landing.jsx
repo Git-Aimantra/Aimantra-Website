@@ -2,8 +2,7 @@ import HomeHero from "../../screens/Home/HomeHero";
 import Statement from "../../screens/Home/Statement";
 import Work from "../../screens/Home/Work";
 import ServicesOverview from "../../screens/Services/ServicesOverview";
-import Industries from "../../screens/Home/Industries";
-import Leadership from "../../screens/Home/Leadership";
+import Industries from "../../screens/Home/Industries";import Leadership from "../../screens/Home/Leadership";
 import Capabilities from "../../screens/Home/Capabilities";
 import Faq from "../../screens/Home/Faq";
 import { usePageMeta } from "../../ui/kit";
@@ -11,7 +10,7 @@ import { useSection } from "../../data/content";
 import "../../screens/Home/home.css";
 
 const DESCRIPTION =
-  "AiMantra is a software studio in Gurugram that designs and builds websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HR, bid and reporting portals.";
+  "AI Mantra, a CivilMantra product, is the operating system for infrastructure consultancies: business development, DPR and design, people, finance and site execution on one platform, from the first opportunity to the final reimbursement.";
 
 /* Numbered blocks after the hero, in page order. Admin -> Content -> Homepage layout can hide any of them. */
 const BLOCKS = [

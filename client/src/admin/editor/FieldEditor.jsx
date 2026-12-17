@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronRight, Copy, ImagePlus, Images, Plus, Trash2
 import { adminApi, errorMessage } from "../adminApi";
 import { useToast } from "../ui";
 import { FIELD_HINTS } from "./sectionMeta";
+import { asset } from "../../ui/asset";
 
 /*
  * Recursive form for a section's JSON. Text, numbers, switches, images, lists
@@ -83,7 +84,7 @@ function hintFor(m, name, kind, sectionLabel) {
   return sectionLabel ? "Shown in “" + sectionLabel + "”." : "";
 }
 
-const preview = (src) => (/^\//.test(src) ? (process.env.PUBLIC_URL || "") + src : src);
+const preview = (src) => asset(src);
 
 function MediaLibrary({ onPick, onClose }) {
   const [items, setItems] = useState(null);

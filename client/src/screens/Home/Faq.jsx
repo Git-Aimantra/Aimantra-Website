@@ -34,7 +34,7 @@ export default function Faq({ index = "08" }) {
             <span className="faqh__accent">{content.titleAccent}</span>
           </Reveal>
           <Reveal delay={2} className="faqh__lead">
-            <p>Straight answers on cost, timelines, ownership and how we work — before you start a project.</p>
+            <p>Straight answers on what AI Mantra covers, who it is for and how the stages connect.</p>
             <TextLink to="/contact">Still unsure? Talk to us</TextLink>
           </Reveal>
         </div>

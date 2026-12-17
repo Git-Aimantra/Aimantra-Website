@@ -1,107 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { TextLink } from "../../ui/kit";
-import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 import { useCmsProjectMap, useSection } from "../../data/cms";
 import HeroFilm from "./HeroFilm";
+import DeckPlayer from "./DeckPlayer";
 import { Link } from "../../navigation";
-
-/**
- * Homepage product stage playlist — live-site reels from AyurMuni and Consult AI.
- */
-const REEL_PLAYLIST = [
-  { id: "ayurmuni", src: "/work/reel-ayurmuni.mp4", poster: "/work/reel-ayurmuni.webp" },
-  { id: "consultai", src: "/work/reel-consultai.mp4", poster: "/work/reel-consultai.webp" },
-];
-
-/** Showreel from live AyurMuni + Consult AI. Address bar follows the active clip. */
-function HeroReel() {
-  const video = useRef(null);
-  const [clip, setClip] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const { byId } = useCmsProjectMap();
-  const active = REEL_PLAYLIST[clip] || REEL_PLAYLIST[0];
-  const host = byId[active.id]?.host || byId.ayurmuni?.host || "ayurmuni.com";
-  const showStill = reduceMotion || !active.src;
-
-  useEffect(() => {
-    if (prefersReducedMotion() || navigator.connection?.saveData) {
-      setReduceMotion(true);
-      return undefined;
-    }
-    if (!active.src) {
-      const timer = window.setTimeout(() => setClip((i) => (i + 1) % REEL_PLAYLIST.length), active.holdMs || 5000);
-      return () => window.clearTimeout(timer);
-    }
-    const v = video.current;
-    if (!v) return undefined;
-    let visible = true;
-    const tryPlay = () => {
-      if (!visible || document.hidden) return;
-      v.muted = true;
-      const q = v.play?.();
-      if (q && q.catch) q.catch(() => {});
-    };
-    const onEnded = () => setClip((i) => (i + 1) % REEL_PLAYLIST.length);
-    const onPause = () => {
-      if (!visible || document.hidden) return;
-      window.setTimeout(tryPlay, 40);
-    };
-    v.addEventListener("ended", onEnded);
-    v.addEventListener("pause", onPause);
-    v.addEventListener("canplay", tryPlay);
-    tryPlay();
-    const io = new IntersectionObserver(([e]) => {
-      visible = !!e.isIntersecting;
-      if (visible) tryPlay();
-      else if (!v.paused) v.pause();
-    }, { rootMargin: "280px 0px", threshold: 0.01 });
-    io.observe(v);
-    const onVis = () => {
-      if (!document.hidden) tryPlay();
-    };
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      v.removeEventListener("ended", onEnded);
-      v.removeEventListener("pause", onPause);
-      v.removeEventListener("canplay", tryPlay);
-      document.removeEventListener("visibilitychange", onVis);
-      io.disconnect();
-    };
-  }, [active.src, active.holdMs, clip]);
-
-  return (
-    <figure className="frame hero__reel" style={{ margin: 0 }}>
-      <div className="frame__bar" aria-hidden="true">
-        <span className="frame__dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="frame__url">{host}</span>
-        <span className="hero__rec">Live site</span>
-      </div>
-      <div className="frame__media">
-        {showStill ? (
-          <img src={pub(active.poster)} alt={`${byId[active.id]?.name || "Product"} from the live site`} />
-        ) : (
-          <video
-            key={active.src}
-            ref={video}
-            src={pub(active.src)}
-            poster={pub(active.poster)}
-            muted
-            playsInline
-            autoPlay
-            preload="auto"
-            loop={REEL_PLAYLIST.length < 2}
-            aria-label="Showreel recorded from the live AyurMuni and Consult AI websites"
-          />
-        )}
-      </div>
-    </figure>
-  );
-}
 
 export default function HomeHero() {
   const { projects: PROJECTS } = useCmsProjectMap();
@@ -161,18 +64,18 @@ export default function HomeHero() {
       </section>
 
       {showShowreel && (
-      <section id="showreel" className="reelsec" aria-label="Showreel recorded from our live products">
+      <section id="showreel" className="reelsec" aria-label="The AI Mantra presentation">
         <div className="wrap reelsec__head">
           <p className="reelsec__label">
-            <span>Showreel</span> Recorded from the live sites, not mock-ups.
+            <span>Presentation</span> The AI Mantra story, from first lead to final reimbursement.
           </p>
-          <TextLink to="/projects">All projects</TextLink>
+          <TextLink to="/services">The platform</TextLink>
         </div>
         <div className="wrap hero__stagewrap">
           <div className="hero__stage" ref={stage}>
             <div className="hero__rig">
               <div className="hero__main">
-                <HeroReel />
+                <DeckPlayer />
               </div>
               <div className="hero__aside" />
             </div>

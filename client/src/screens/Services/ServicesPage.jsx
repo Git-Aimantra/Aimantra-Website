@@ -13,7 +13,7 @@ import "../Home/home.css";
 import "./services.css";
 
 const DESCRIPTION =
-  "Website development, web applications, mobile apps and custom software from AiMantra in Gurugram: one team from discovery to launch and support, with live products like AyurMuni, Consult AI, CIPL HRMS and the BD and DPR portals.";
+  "The AI Mantra platform in four layers: Business Development & Design, People Management, Finance Management, and Site Execution & Tracking, from the first opportunity to the final reimbursement.";
 
 const listOr = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback);
 
@@ -34,7 +34,7 @@ function useServicesPage() {
 }
 
 export default function ServicesPage() {
-  usePageMeta("Services", DESCRIPTION, "services");
+  usePageMeta("Platform", DESCRIPTION, "services");
   const { details } = useServicesPage();
   const [WEB, APPS, MOBILE, SOFTWARE] = details;
   return (
@@ -81,7 +81,7 @@ function Hero() {
               {h.secondaryLabel}
             </a>
           </div>
-          <ul className="svx-hero__index enter" style={{ "--e": 3 }} aria-label="Our services">
+          <ul className="svx-hero__index enter" style={{ "--e": 3 }} aria-label="The four platform layers">
             {details.map((s) => (
               <li key={s.id} data-k={s.key}>
                 <a href={`#${s.id}`}>
@@ -104,7 +104,7 @@ function Hero() {
             />
           </div>
           <div className="svx-hero__phone">
-            <PhoneFrame src="/work/ayurmuni-mobile.webp" alt="AyurMuni on a phone" eager />
+            <PhoneFrame src="/work/bd-mobile.webp" alt="BD Portal on a phone" eager />
           </div>
           {(h.tags || []).slice(0, 3).map((t, i) => (
             <span key={t + i} className={`svx-tag svx-tag--${"abc"[i]}`} aria-hidden="true">
@@ -272,21 +272,30 @@ function WebDive({ s }) {
 /* 02: Web apps: screens left (one switchable frame), copy right, value strip and a flow. */
 function AppsDive({ s }) {
   const L = useServicesPage().labels;
-  const dpr = byId.dpr;
+  const live = byId[s.proof.id];
+  const also = s.related || [];
   return (
     <section id={s.id} className="section svx-dive svx-apps" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-apps__grid">
           <Reveal mask className="svx-apps__visual">
-            <ScreenSwitcher url={dpr.host} screens={dpr.screens} ratio={dpr.screensRatio} label="DPR Portal screens" />
+            <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
           </Reveal>
           <div className="svx-apps__copy">
             <DiveHead s={s} index="03" />
             <Reveal delay={2}>
               <OfferList items={s.offer} />
-              <p className="svx-apps__note">
-                Also live: <Link to="/projects#consultai">Consult AI</Link> and <Link to="/projects#bd">BD Portal</Link>
-              </p>
+              {also.length > 0 && (
+                <p className="svx-apps__note">
+                  Also live:{" "}
+                  {also.map((r, i) => (
+                    <span key={r.label}>
+                      {i > 0 && (i === also.length - 1 ? " and " : ", ")}
+                      <Link to={r.to}>{r.label}</Link>
+                    </span>
+                  ))}
+                </p>
+              )}
             </Reveal>
           </div>
         </div>
@@ -304,7 +313,7 @@ function AppsDive({ s }) {
         <div className="svx-dive__foot">
           <Reveal className="svx-approach">
             <h3 className="svx-mini">{L.approach}</h3>
-            <ol className="svx-flow" aria-label="How we build web applications">
+            <ol className="svx-flow" aria-label="How people management works">
               {(s.steps || []).map((st, i) => (
                 <li key={st}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
@@ -385,7 +394,7 @@ function MobileDive({ s }) {
 /* 04: Custom software: a bento of screen, problems, value and approach. */
 function SoftwareDive({ s }) {
   const L = useServicesPage().labels;
-  const bd = byId.bd;
+  const live = byId[s.proof.id];
   return (
     <section id={s.id} className="section svx-dive svx-soft" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
@@ -400,11 +409,11 @@ function SoftwareDive({ s }) {
         <div className="svx-bento">
           <div className="svx-bento__left">
             <Reveal mask className="svx-bento__screen">
-              <ScreenSwitcher url={bd.host} screens={bd.screens} ratio={bd.screensRatio} label="BD Portal screens" />
+              <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
             </Reveal>
             <Reveal className="svx-soft__proofs">
               <Proof proof={s.proof} />
-              <ul className="svx-related" aria-label="More custom software we built">
+              <ul className="svx-related" aria-label="More live portals on the platform">
                 {(s.related || []).map((r) => (
                   <li key={r.label}>
                     <Link to={r.to}>

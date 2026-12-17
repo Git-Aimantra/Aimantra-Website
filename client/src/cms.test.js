@@ -41,7 +41,7 @@ describe("bundled fallback content (API unreachable)", () => {
     ["Home", "Projects", "Career", "Contact"].forEach((label) => {
       expect(main).toHaveTextContent(label);
     });
-    expect(screen.getAllByText(/get a free proposal/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/request a demo/i).length).toBeGreaterThan(0);
   });
 
   test("legal pages fill in the company email", () => {

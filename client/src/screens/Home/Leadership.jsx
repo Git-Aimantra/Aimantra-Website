@@ -35,7 +35,7 @@ export default function Leadership({ index = "06", link = true }) {
   const { data: SERVICES } = useCmsServices();
   const FACTS = [
     { n: String(projects.length).padStart(2, "0"), l: "Live products" },
-    { n: String(SERVICES.length).padStart(2, "0"), l: "Core services" },
+    { n: String(SERVICES.length).padStart(2, "0"), l: "Platform layers" },
     { n: "GGN", l: "Gurugram studio" },
   ];
 

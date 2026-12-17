@@ -15,19 +15,19 @@ export const NAVBAR = {
     { label: "Career", to: "/career" },
     { label: "Contact", to: "/contact" },
   ],
-  ctaLabel: "Get a free proposal",
+  ctaLabel: "Request a demo",
   ctaTo: "/contact",
   menuLabel: "Menu",
 };
 
 export const SEO = {
   siteName: "AiMantra",
-  homeTitle: "AiMantra | Websites, Apps & Custom Software, Gurugram",
+  homeTitle: "AI Mantra | The Operating System for Infrastructure Consultancies",
   pages: {
     home: {
       title: "",
       description:
-        "AiMantra is a software studio in Gurugram that designs and builds websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HR, bid and reporting portals.",
+        "AI Mantra, a CivilMantra product, is the operating system for infrastructure consultancies: business development, DPR and design, people, finance and site execution on one platform, from the first opportunity to the final reimbursement.",
     },
     about: {
       title: "About",
@@ -35,9 +35,9 @@ export const SEO = {
         "AiMantra is a software development company in Gurugram building websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HRMS portals.",
     },
     services: {
-      title: "Services",
+      title: "Platform",
       description:
-        "Website development, web applications, mobile apps and custom software from AiMantra in Gurugram: one team from discovery to launch and support, with live products like AyurMuni, Consult AI, CIPL HRMS and the BD and DPR portals.",
+        "The AI Mantra platform in four layers: Business Development & Design (BD Dashboard, DPR Portal, Detailed Design), People Management (HRMS, Timesheet), Finance Management (Finance Portal) and Site Execution & Tracking (CSMS).",
     },
     projects: {
       title: "Projects",
@@ -63,52 +63,52 @@ export const SEO = {
 
 export const SERVICES_PAGE = {
   hero: {
-    eyebrow: "Services · Software studio, Gurugram",
-    titleLine1: "From the first click",
-    titleLine2: "to the",
-    titleAccent: "systems behind it.",
+    eyebrow: "The platform · A CivilMantra product",
+    titleLine1: "One system. Every stage.",
+    titleLine2: "Total",
+    titleAccent: "visibility.",
     lead:
-      "Websites, web applications, mobile apps and custom software, designed and engineered by one team that learns how your business works before it writes a line of code.",
-    ctaLabel: "Let's Discuss Your Project",
+      "From the first opportunity to the final reimbursement: business development, design, people, finance and site execution on one connected platform for infrastructure consultancies.",
+    ctaLabel: "Request a demo",
     ctaTo: "/contact",
-    secondaryLabel: "Explore services",
-    tags: ["Web application", "Mobile-first", "Applied AI"],
-    caption: "Real screens from Consult AI and AyurMuni.",
+    secondaryLabel: "Explore the platform",
+    tags: ["Real-time tracking", "One source of truth", "Every stakeholder"],
+    caption: "Real screens from the live CivilMantra products.",
   },
   labels: {
-    offer: "What we offer",
-    problems: "Problems we solve",
-    approach: "Our approach",
-    tech: "Technologies & capabilities",
-    seeProject: "See the project",
-    shiftEyebrow: "Problems we solve",
-    shiftTitle: "From friction to a site that works.",
+    offer: "What's in it",
+    problems: "The problems it removes",
+    approach: "How it works",
+    tech: "Modules & capabilities",
+    seeProject: "See the live portal",
+    shiftEyebrow: "The problem",
+    shiftTitle: "From silos to one connected system.",
     before: "Before",
-    after: "With AiMantra",
-    mobileCaption: "Phone screens captured from the live Consult AI, AyurMuni and CIPL HRMS products.",
-    evidence: "Evidence",
+    after: "With AI Mantra",
+    mobileCaption: "Phone screens captured from the live CivilMantra products: BD Portal, CIPL HRMS and Consult AI.",
+    evidence: "In the platform",
   },
   details: SERVICE_DETAILS,
   process: {
-    eyebrow: "How we work",
-    title: "Seven steps, no surprises.",
-    aside: "The same method for a website or an enterprise portal. Pick a step to see what happens and what you get.",
+    eyebrow: "The full picture",
+    title: "One flow. Six stages.",
+    aside: "Every stage feeds the next, automatically. Pick a stage to see what it does and what you get.",
     outputsLabel: "What you get",
-    youLabel: "From you",
+    youLabel: "Your part",
     steps: STEPS,
   },
   why: {
-    eyebrow: "Why AiMantra",
-    title: "Judged by what ships, not what's promised.",
+    eyebrow: "Why AI Mantra",
+    title: "One system. Total visibility.",
     lead:
-      "We would rather show you a product that's live than a number on a slide. Each reason below points to something you can open today.",
-    linkLabel: "See all projects",
+      "Built by CivilMantra for infrastructure consultancies that can't afford blind spots, from the first opportunity to the final reimbursement.",
+    linkLabel: "See the live portals",
     pillars: PILLARS,
   },
   tech: {
-    eyebrow: "Technology & expertise",
-    title: "Modern technology, chosen for the problem.",
-    aside: "Picked for the job rather than the trend, and kept to what we actually use in the products we ship.",
+    eyebrow: "The modules",
+    title: "Seven modules, one platform.",
+    aside: "BD Dashboard, DPR Portal, Detailed Design, HRMS, Timesheet, Finance Portal and CSMS, grouped by layer.",
     groups: TECH_GROUPS,
   },
 };

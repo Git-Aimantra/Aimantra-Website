@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { observe, prefersReducedMotion } from "./observe";
+import { asset } from "./asset";
 
-const pub = (p) => `${process.env.PUBLIC_URL || ""}${p}`;
+// A site media path -> its URL (AWS S3 when REACT_APP_ASSET_BASE_URL is set, otherwise the site itself).
+const pub = asset;
 
 function saveData() {
   return typeof navigator !== "undefined" && !!navigator.connection?.saveData;

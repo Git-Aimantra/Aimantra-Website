@@ -98,7 +98,7 @@ export function usePageMeta(defaultTitle, defaultDescription, pageKey) {
   const title = (override.title || "").trim() || defaultTitle;
   const description = (override.description || "").trim() || defaultDescription;
   const siteName = (seo.siteName || "").trim() || SITE_NAME;
-  const homeTitle = (seo.homeTitle || "").trim() || `${siteName} | Websites, Apps & Custom Software, Gurugram`;
+  const homeTitle = (seo.homeTitle || "").trim() || `${siteName} | The Operating System for Infrastructure Consultancies`;
   useEffect(() => {
     const prev = document.title;
     const full = title ? `${title} | ${siteName}` : homeTitle;

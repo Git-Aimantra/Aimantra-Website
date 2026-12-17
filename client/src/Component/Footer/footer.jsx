@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { asset } from "../../ui/asset";
 import { Link } from "../../navigation";
 import { useCmsSite, useSection } from "../../data/cms";
 import { FOOTER as FOOTER_DEFAULT } from "../../data/sections";
@@ -7,7 +8,6 @@ import "./footer.css";
 
 /* Link groups, legal links and CTA: Admin -> Content -> Footer (defaults in data/sections.js). */
 
-const pub = process.env.PUBLIC_URL || "";
 
 function resolveGroups(groups) {
   const list = Array.isArray(groups) ? groups : [];
@@ -30,7 +30,7 @@ export default function Footer() {
 
   const studioLine =
     content.studioLine ||
-    "Software studio in Gurugram — websites, apps and custom systems that ship.";
+    "The operating system for infrastructure consultancies. A CivilMantra product.";
 
   return (
     <footer className="footer tone-deep grain" data-tone="dark">
@@ -40,9 +40,9 @@ export default function Footer() {
           <div className="footer__studio">
             <Link to="/" className="footer__logo" aria-label="AiMantra, home">
               <picture>
-                <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
+                <source type="image/webp" srcSet={asset("/logo-horizontal.webp")} />
                 <img
-                  src={`${pub}/logo-horizontal.png`}
+                  src={asset("/logo-horizontal.png")}
                   alt="AiMantra"
                   width="1037"
                   height="193"
@@ -128,10 +128,10 @@ export default function Footer() {
 
         <div className="footer__brand" aria-hidden="true">
           <picture>
-            <source type="image/webp" srcSet={`${pub}/logo-mark.webp`} />
+            <source type="image/webp" srcSet={asset("/logo-mark.webp")} />
             <img
               className="footer__mark"
-              src={`${pub}/logo-mark.png`}
+              src={asset("/logo-mark.png")}
               alt=""
               width="218"
               height="218"
@@ -140,7 +140,7 @@ export default function Footer() {
           </picture>
           <img
             className="footer__watermark"
-            src={`${pub}/logo-wordmark.png`}
+            src={asset("/logo-wordmark.png")}
             alt=""
             width="1200"
             height="240"

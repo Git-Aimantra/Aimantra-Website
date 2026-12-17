@@ -66,8 +66,9 @@ def s3_storage(visibility):
         "querystring_expire": 300,
         "location": "private" if private else "",
     }
-    if not private:
-        options["custom_domain"] = settings.AWS_S3_CUSTOM_DOMAIN
+    # Private files must use the real S3 host so the link carries a signature (a custom/CloudFront domain would not sign it).
+    options["custom_domain"] = False if private else settings.AWS_S3_CUSTOM_DOMAIN
+    options["endpoint_url"] = f"https://s3.{settings.AWS_S3_REGION_NAME}.amazonaws.com"
     return S3Storage(**options)
 
 

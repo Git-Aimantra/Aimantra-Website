@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { asset } from "../../ui/asset";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Link, useLocation } from "../../navigation";
 import ThemeToggle from "../../theme/ThemeToggle";
@@ -16,7 +17,6 @@ const NAV_DEFAULT = [
   { label: "Contact", to: "/contact" },
 ];
 
-const pub = process.env.PUBLIC_URL || "";
 const DESKTOP_MQ = "(min-width: 1081px)";
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -32,8 +32,8 @@ function isActive(pathname, to) {
 function Logo() {
   return (
     <picture className="nav__logo">
-      <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
-      <img src={`${pub}/logo-horizontal.png`} alt="AiMantra" width="1037" height="193" decoding="async" />
+      <source type="image/webp" srcSet={asset("/logo-horizontal.webp")} />
+      <img src={asset("/logo-horizontal.png")} alt="AiMantra" width="1037" height="193" decoding="async" />
     </picture>
   );
 }
@@ -51,7 +51,7 @@ export function Navbar() {
   const navContent = useSection("navbar");
   const site = useCmsSite();
   const NAV = (Array.isArray(navContent.links) && navContent.links.length ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
-  const ctaLabel = navContent.ctaLabel || "Get a free proposal";
+  const ctaLabel = navContent.ctaLabel || "Request a demo";
   const ctaTo = navContent.ctaTo || "/contact";
   const { pathname } = useLocation();
   const { theme } = useTheme();

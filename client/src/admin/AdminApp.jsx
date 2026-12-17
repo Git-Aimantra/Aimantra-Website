@@ -1,4 +1,5 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useState } from "react";
+import { asset } from "../ui/asset";
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { adminApi, setUnauthorizedHandler } from "./adminApi";
 import { ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
@@ -20,14 +21,13 @@ const Password = lazy(() => import("./pages/Password"));
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 
-const pub = process.env.PUBLIC_URL || "";
 
 /** Official horizontal lockup — same asset as the public site. */
 export function BrandLogo({ className = "", alt = "AiMantra" }) {
   return (
     <picture className={"adm-brand__lockup" + (className ? " " + className : "")}>
-      <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
-      <img src={`${pub}/logo-horizontal.png`} alt={alt} width="1037" height="193" decoding="async" />
+      <source type="image/webp" srcSet={asset("/logo-horizontal.webp")} />
+      <img src={asset("/logo-horizontal.png")} alt={alt} width="1037" height="193" decoding="async" />
     </picture>
   );
 }
