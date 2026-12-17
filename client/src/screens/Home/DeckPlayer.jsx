@@ -1,18 +1,31 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { useSection } from "../../data/content";
-import { prefersReducedMotion } from "../../ui/observe";
+import { asset } from "../../ui/asset";
 import "./presentation.css";
 
 /*
  * The AI Mantra pitch deck as a slide player, drawn in the site's own design. It plays inside the homepage
- * Showreel (HomeHero.jsx): slides advance on their own, pause while hovered, focused or off screen, and the
- * play/pause button, arrows, chapters and dots take over. Slides: Admin -> Content -> Presentation
+ * Showreel (HomeHero.jsx): slides advance on their own and loop, pausing only while off screen, in a hidden
+ * tab, or while a keyboard user is focused in it; the play/pause button, arrows, chapters and dots take over. Slides: Admin -> Content -> Presentation
  * (defaults: DECK in data/sections.js). Every slide kind is a small layout below; unknown kinds fall back
  * to a title + text slide.
  */
 
 const pad = (n) => String(n).padStart(2, "0");
+
+/* The real AiMantra logo (pinwheel mark + wordmark). Both colourways are rendered and CSS shows the one that
+   matches the site theme: official colours in light mode, the lightened on-dark tint in dark mode. */
+function Logo({ small }) {
+  return (
+    <span className={`dk__logo${small ? " dk__logo--sm" : ""}`} aria-hidden="true">
+      <img className="dk__logo-mark dk__lg--light" src={asset("/logo-mark.png")} alt="" width="218" height="218" decoding="async" />
+      <img className="dk__logo-mark dk__lg--dark" src={asset("/logo-mark-ondark.png")} alt="" width="218" height="218" decoding="async" />
+      <img className="dk__logo-word dk__lg--light" src={asset("/logo-wordmark.png")} alt="" width="830" height="190" decoding="async" />
+      <img className="dk__logo-word dk__lg--dark" src={asset("/logo-wordmark-ondark.png")} alt="" width="830" height="190" decoding="async" />
+    </span>
+  );
+}
 
 /* A connector between two nodes: a line with a travelling pulse and an arrow head. */
 function Arrow() {
@@ -34,7 +47,10 @@ function Cover({ s }) {
         <i />
         <i />
       </span>
-      <h3 className="dk__brand">{s.title}</h3>
+      <h3 className="dk__brand">
+        <Logo />
+        <span className="dk__sr">{s.title}</span>
+      </h3>
       <p className="dk__sub">{s.subtitle}</p>
       <p className="dk__note">{s.note}</p>
     </div>
@@ -247,6 +263,7 @@ function Module({ s }) {
 function Closing({ s }) {
   return (
     <div className="dk__center">
+      <Logo small />
       <h3 className="dk__closing">{s.title}</h3>
       <p className="dk__sub">{s.text}</p>
       {s.cta && (
@@ -285,8 +302,10 @@ export default function DeckPlayer() {
   const content = useSection("deck");
   const slides = content.slides || [];
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const [hold, setHold] = useState(false); // pointer or keyboard focus is on the player
+  // Always starts playing (a visible play / pause button is there for anyone who wants it stopped);
+  // the system "reduce motion" setting only removes the slide animations, see presentation.css.
+  const [playing, setPlaying] = useState(true);
+  const [hold, setHold] = useState(false); // a keyboard user is working in the player
   const [inView, setInView] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const stage = useRef(null);
@@ -395,7 +414,14 @@ export default function DeckPlayer() {
   const pct = last ? (i / last) * 100 : 100;
 
   return (
-    <div className="deckp" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+    <div
+      className="deckp"
+      onFocus={(e) => {
+        // Pause only for keyboard focus; a mouse click must not freeze the carousel.
+        if (e.target.matches && e.target.matches(":focus-visible")) setHold(true);
+      }}
+      onBlur={() => setHold(false)}
+    >
       {chapters.length > 1 && (
         <nav className="dkc" aria-label="Presentation chapters">
           {chapters.map((c, n) => {
@@ -455,7 +481,10 @@ export default function DeckPlayer() {
             <Body s={s} />
           </div>
           <footer className="dk__foot" aria-hidden="true">
-            <span>AI MANTRA</span>
+            <span className="dk__foot-logo">
+              <img className="dk__lg--light" src={asset("/logo-wordmark.png")} alt="" height="14" decoding="async" />
+              <img className="dk__lg--dark" src={asset("/logo-wordmark-ondark.png")} alt="" height="14" decoding="async" />
+            </span>
             <span>{i + 1}</span>
           </footer>
         </article>

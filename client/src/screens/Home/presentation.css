@@ -82,7 +82,7 @@
   border-radius: 6px;
 }
 
-/* ---------- the stage: always dark, in light and dark mode ---------- */
+/* ---------- the stage: follows the site theme (light by default, dark in dark mode) ---------- */
 .dk {
   --dk-bg: #091324;
   --dk-card: rgba(255, 255, 255, 0.045);
@@ -93,19 +93,64 @@
   --dk-blue: #7aa7ee;
   --dk-blue-2: #b9d2ff;
   --dk-text: #c6d0e2;
+  --dk-text-hi: #dde3ee;
   --dk-muted: #8f9db6;
+  --dk-strong: #ffffff;
+  --dk-w: 255 255 255;
+  --dk-title-grad: linear-gradient(180deg, #ffffff 30%, #b6c8ea);
+  --dk-pulse: #ffffff;
+  --dk-glow: 0.55;
+  --dk-scheme: dark;
+  --dk-shadow: 0 50px 90px -40px rgba(6, 18, 40, 0.75), 0 24px 40px -28px rgba(6, 18, 40, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --dk-card-shadow: rgba(0, 0, 0, 0.7);
+  --dk-nav-bg: rgba(9, 19, 36, 0.55);
+  --dk-win: #0f1d34;
+  --dk-win-shadow: rgba(0, 0, 0, 0.85);
+  --dk-logo-glow: drop-shadow(0 0 28px rgba(122, 167, 238, 0.4));
+}
+
+html:not([data-theme="dark"]) .dk {
+  --dk-bg: linear-gradient(160deg, #ffffff 0%, #f3f7fd 55%, #e9f0fb 100%);
+  --dk-card: rgba(255, 255, 255, 0.72);
+  --dk-card-hi: rgba(255, 255, 255, 0.98);
+  --dk-line: rgba(14, 40, 90, 0.12);
+  --dk-red: #d8353c;
+  --dk-red-2: #c4262e;
+  --dk-blue: #2563c4;
+  --dk-blue-2: #1d4f9f;
+  --dk-text: #3d4b63;
+  --dk-text-hi: #26354f;
+  --dk-muted: #66758e;
+  --dk-strong: #0b1c36;
+  --dk-w: 14 40 90;
+  --dk-title-grad: linear-gradient(180deg, #0b1c36 35%, #2c4f8d);
+  --dk-pulse: #7aa7ee;
+  --dk-glow: 0.3;
+  --dk-scheme: light;
+  --dk-shadow: 0 40px 80px -42px rgba(20, 50, 100, 0.45), 0 20px 36px -26px rgba(20, 50, 100, 0.3), 0 0 0 1px rgba(14, 40, 90, 0.08);
+  --dk-card-shadow: rgba(20, 50, 100, 0.28);
+  --dk-nav-bg: rgba(255, 255, 255, 0.82);
+  --dk-win: #ffffff;
+  --dk-win-shadow: rgba(20, 50, 100, 0.4);
+  --dk-logo-glow: none;
+}
+
+/* the logo colourway that matches the theme */
+html[data-theme="dark"] .dk__lg--light,
+html:not([data-theme="dark"]) .dk__lg--dark {
+  display: none;
+}
+
+.dk {
   position: relative;
   margin-top: 14px;
   border-radius: 26px;
   overflow: hidden;
   background: var(--dk-bg);
-  color: #ffffff;
-  color-scheme: dark;
+  color: var(--dk-strong);
+  color-scheme: var(--dk-scheme);
   container-type: inline-size;
-  box-shadow:
-    0 50px 90px -40px rgba(6, 18, 40, 0.75),
-    0 24px 40px -28px rgba(6, 18, 40, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: var(--dk-shadow);
   outline-offset: 5px;
 }
 
@@ -117,7 +162,7 @@
   z-index: 4;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04) 28%, rgba(240, 106, 110, 0.28) 62%, rgba(122, 167, 238, 0.4));
+  background: linear-gradient(140deg, rgb(var(--dk-w) / 0.34), rgb(var(--dk-w) / 0.04) 28%, rgba(240, 106, 110, 0.28) 62%, rgba(122, 167, 238, 0.4));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -164,7 +209,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   filter: blur(70px);
-  opacity: 0.55;
+  opacity: var(--dk-glow);
   animation: dk-drift 22s ease-in-out infinite alternate;
 }
 
@@ -192,7 +237,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--dk-w) / 0.06);
   z-index: 5;
 }
 
@@ -224,7 +269,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.4px);
+  background-image: radial-gradient(rgb(var(--dk-w) / 0.11) 1px, transparent 1.4px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 78%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 78%);
@@ -243,7 +288,7 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  -webkit-text-stroke: 1px rgb(var(--dk-w) / 0.07);
   pointer-events: none;
   user-select: none;
 }
@@ -332,33 +377,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dk__slide.is-fwd,
-  .dk__slide.is-back,
-  .dk__head > *,
-  .dk__body > *,
-  .dk__card,
-  .dk__rowitem,
-  .dk__points li,
-  .dk__list li,
-  .dk__tags li,
-  .dk__silo,
-  .dk__shared > *,
-  .dk__stagewin,
-  .dk__bullets li,
-  .dk__glow::before,
-  .dk__glow::after,
-  .dk__arrow i::after,
-  .dk__rings i,
-  .dk__brand,
-  .dk__livecap span {
-    animation: none !important;
-  }
-  .dk__bar span,
-  .dkc__bar i {
-    transition: none;
-  }
-}
 
 .dk__head {
   flex: none;
@@ -371,7 +389,7 @@
   padding: 0.5em 1.1em 0.5em 0.9em;
   border-radius: 999px;
   border: 1px solid var(--dk-line);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--dk-w) / 0.04);
   font-size: 0.74em;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -404,7 +422,7 @@
   line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #ffffff 30%, #b6c8ea);
+  background: var(--dk-title-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -448,7 +466,7 @@
   font-size: 1.4em;
   line-height: 1.32;
   letter-spacing: -0.015em;
-  color: #ffffff;
+  color: var(--dk-strong);
 }
 
 .dk__chip {
@@ -456,7 +474,7 @@
   padding: 0.4em 1em;
   border-radius: 999px;
   border: 1px solid rgba(122, 167, 238, 0.45);
-  color: #dde3ee;
+  color: var(--dk-text-hi);
   font-size: 0.85em;
 }
 
@@ -542,7 +560,7 @@
   list-style: none;
   background: linear-gradient(155deg, var(--dk-card-hi), var(--dk-card) 55%);
   border: 1px solid var(--dk-line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 40px -28px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 40px -28px var(--dk-card-shadow);
   backdrop-filter: blur(10px);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
@@ -571,7 +589,7 @@
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: #ffffff;
+  color: var(--dk-strong);
 }
 
 .dk__card p {
@@ -625,7 +643,7 @@
   display: grid;
   gap: 0.55em;
   font-size: 0.95em;
-  color: #dde3ee;
+  color: var(--dk-text-hi);
 }
 
 .dk__bullets li {
@@ -684,7 +702,7 @@
   top: 0;
   bottom: 0;
   width: 45%;
-  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  background: linear-gradient(90deg, transparent, var(--dk-pulse), transparent);
   animation: dk-pulse 2.6s linear infinite;
 }
 
@@ -717,7 +735,7 @@
   font-weight: 600;
   font-size: 1em;
   letter-spacing: -0.005em;
-  color: #ffffff;
+  color: var(--dk-strong);
   min-height: 4.2em;
 }
 
@@ -762,7 +780,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.82em;
-  color: #ffffff;
+  color: var(--dk-strong);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -771,7 +789,7 @@
   align-self: flex-start;
   padding: 0.4em 1em;
   border-radius: 999px;
-  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border: 1px dashed rgb(var(--dk-w) / 0.3);
   color: var(--dk-muted);
   font-size: 0.84em;
 }
@@ -900,9 +918,9 @@
   margin: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #0f1d34;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 40px 70px -28px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  background: var(--dk-win);
+  border: 1px solid rgb(var(--dk-w) / 0.14);
+  box-shadow: 0 40px 70px -28px var(--dk-win-shadow), 0 0 0 1px rgb(var(--dk-w) / 0.12);
   transform: rotateY(-8deg) rotateX(2.5deg);
   transform-origin: left center;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -917,8 +935,8 @@
   align-items: center;
   gap: 0.45em;
   padding: 0.75em 1em;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgb(var(--dk-w) / 0.09), rgb(var(--dk-w) / 0.03));
+  border-bottom: 1px solid rgb(var(--dk-w) / 0.08);
 }
 
 .dk__frame i {
@@ -941,7 +959,7 @@
   height: 1.3em;
   margin-left: 0.8em;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--dk-w) / 0.07);
 }
 
 .dk__shot img {
@@ -956,7 +974,7 @@
 .dk__gloss {
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 34%);
+  background: linear-gradient(115deg, rgb(var(--dk-w) / 0.16), transparent 34%);
   pointer-events: none;
 }
 
@@ -1046,7 +1064,7 @@
   width: 36em;
   height: 36em;
   border-style: solid;
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgb(var(--dk-w) / 0.06);
   animation-direction: reverse;
   animation-duration: 90s;
 }
@@ -1067,24 +1085,64 @@
 .dk__brand {
   position: relative;
   margin: 0;
-  font-size: 5.8em;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  background: linear-gradient(100deg, #ffffff 20%, var(--dk-blue-2) 45%, #ffffff 60%, var(--dk-blue) 85%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: dk-shine 7s ease-in-out infinite alternate;
+  display: flex;
+  justify-content: center;
 }
 
-@keyframes dk-shine {
-  to {
-    background-position: 100% 0;
-  }
+/* the real AiMantra logo: pinwheel mark + wordmark, in the on-dark colours */
+.dk__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95em;
 }
 
+.dk__logo-mark {
+  display: block;
+  height: 5.6em;
+  width: auto;
+  filter: var(--dk-logo-glow);
+}
+
+.dk__logo-word {
+  display: block;
+  height: 3.7em;
+  width: auto;
+}
+
+.dk__logo--sm {
+  gap: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.dk__logo--sm .dk__logo-mark {
+  height: 3em;
+}
+
+.dk__logo--sm .dk__logo-word {
+  height: 1.9em;
+}
+
+.dk__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dk__foot-logo {
+  display: block;
+  height: 1.15em;
+  width: auto;
+  opacity: 0.7;
+}
+
+.dk__foot-logo img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
 .dk__sub {
   position: relative;
   margin: 0;
@@ -1112,7 +1170,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   max-width: 14em;
-  background: linear-gradient(180deg, #ffffff 35%, #b6c8ea);
+  background: var(--dk-title-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1164,16 +1222,17 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(9, 19, 36, 0.55);
+  border: 1px solid rgb(var(--dk-w) / 0.2);
+  background: var(--dk-nav-bg);
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: var(--dk-strong);
   cursor: pointer;
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 24px -10px var(--dk-card-shadow);
   transition: background 0.25s ease, opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .dk__nav:hover:not(:disabled) {
+  color: #fff;
   background: linear-gradient(135deg, var(--dk-red), #ff8a7a);
   border-color: transparent;
   transform: scale(1.08);
@@ -1185,7 +1244,7 @@
 }
 
 .dk__nav:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--dk-strong);
   outline-offset: 2px;
 }
 
@@ -1323,8 +1382,12 @@
     font-size: 1.95em;
   }
 
-  .dk__brand {
-    font-size: 3.6em;
+  .dk__logo-mark {
+    height: 3.8em;
+  }
+
+  .dk__logo-word {
+    height: 2.5em;
   }
 
   .dk__closing {
@@ -1483,8 +1546,108 @@
   }
 }
 
+/* ---------- the presentation always animates ----------
+   The site-wide "reduced motion" rule (motion.css) squashes every animation and transition to ~0ms, which made
+   the slides snap with no motion for visitors whose OS has animation effects switched off. This is the showreel
+   carousel, so its motion is restored here. The play / pause button is still there to stop it. */
 @media (prefers-reduced-motion: reduce) {
-  .dk__dots button.is-running::before {
-    animation: none;
+  .deckp .dk__slide.is-fwd {
+    animation: dk-in-fwd 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards !important;
+  }
+
+  .deckp .dk__slide.is-back {
+    animation: dk-in-back 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards !important;
+  }
+
+  .deckp .dk__head > *,
+  .deckp .dk__body > *,
+  .deckp .dk__card,
+  .deckp .dk__rowitem,
+  .deckp .dk__points li,
+  .deckp .dk__list li,
+  .deckp .dk__tags li,
+  .deckp .dk__silo,
+  .deckp .dk__shared > *,
+  .deckp .dk__stagewin,
+  .deckp .dk__bullets li {
+    animation: dk-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards !important;
+    animation-delay: calc(var(--d, 0) * 70ms + 140ms) !important;
+  }
+
+  .deckp .dk__glow::before {
+    animation: dk-drift 22s ease-in-out infinite alternate !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__glow::after {
+    animation: dk-drift 28s ease-in-out infinite alternate-reverse !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__rings i {
+    animation: dk-spin 60s linear infinite !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__rings i:nth-child(2) {
+    animation: dk-spin 90s linear infinite reverse !important;
+  }
+
+  .deckp .dk__rings i:nth-child(3) {
+    animation: dk-spin 120s linear infinite !important;
+  }
+
+  .deckp .dk__arrow i::after {
+    animation: dk-pulse 2.6s linear infinite !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__livecap span {
+    animation: dk-live 2s ease-out infinite !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__dots button.is-running::before {
+    animation: dk-dwell var(--dwell, 7s) linear forwards !important;
+    animation-delay: 0s !important;
+  }
+
+  .deckp .dk__bar span {
+    transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+
+  .deckp .dkc__bar i {
+    transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+
+  .deckp .dkc__tab,
+  .deckp .dkc__n {
+    transition: color 0.25s ease !important;
+  }
+
+  .deckp .dk__card {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease !important;
+  }
+
+  .deckp .dk__shot {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+
+  .deckp .dk__nav {
+    transition: background 0.25s ease, opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease !important;
+  }
+
+  .deckp .dk__play,
+  .deckp .dk__full {
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+  }
+
+  .deckp .dk__dots button::after {
+    transition: background 0.3s ease, height 0.3s ease, top 0.3s ease !important;
+  }
+
+  .deckp .dk__cta,
+  .deckp .dk__cta::after {
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
   }
 }
