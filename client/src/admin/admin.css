@@ -854,6 +854,26 @@ select.adm-input {
   padding: 40px 0;
   color: var(--adm-muted);
 }
+.adm-loading--full {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 0;
+}
+.adm-spin-logo {
+  display: inline-flex;
+}
+.adm-spin-logo img {
+  width: 44px;
+  height: 44px;
+  animation: adm-spin 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-spin-logo img {
+    animation-duration: 3s;
+  }
+}
 .adm-spin {
   width: 18px;
   height: 18px;

@@ -170,7 +170,7 @@ function Layout({ children }) {
 function Protected({ children }) {
   const { status } = useAuth();
   const location = useLocation();
-  if (status === "loading") return <Spinner label="Checking your session" />;
+  if (status === "loading") return <Spinner full label="Checking your session" />;
   if (status !== "in") return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
   return <Layout>{children}</Layout>;
 }
@@ -217,7 +217,7 @@ export default function AdminApp() {
     <AuthContext.Provider value={{ ...auth, signIn, signOut }}>
       <ToastProvider>
         <div className="adm">
-          <Suspense fallback={<Spinner />}>
+          <Suspense fallback={<Spinner full />}>
             <Routes>
               <Route path="login" element={<Login />} />
               <Route index element={<Protected><Dashboard /></Protected>} />

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { asset } from "../ui/asset";
 
 const ToastContext = createContext({ push: () => {} });
 
@@ -63,10 +64,15 @@ export function SaveStatus({ status }) {
   );
 }
 
-export function Spinner({ label = "Loading" }) {
+/** Loading indicator: the AiMantra logo mark, rotating. `full` centres it on the whole screen. */
+export function Spinner({ label = "Loading", full = false }) {
   return (
-    <div className="adm-loading" role="status">
-      <span className="adm-spin" aria-hidden="true" /> {label}…
+    <div className={"adm-loading" + (full ? " adm-loading--full" : "")} role="status">
+      <picture className="adm-spin-logo" aria-hidden="true">
+        <source type="image/webp" srcSet={asset("/logo-mark.webp")} />
+        <img src={asset("/logo-mark.png")} alt="" width="44" height="44" decoding="async" />
+      </picture>
+      <span>{label}…</span>
     </div>
   );
 }
