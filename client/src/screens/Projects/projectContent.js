@@ -35,7 +35,7 @@ const DEFS = [
     approach:
       "The product is organised around what a visitor is looking for. The navigation leads with Prakriti, Doctors, Diet, Products, Yoga and Health Concerns, and doctors are listed with their names and MD Ayurveda qualifications before anyone books.",
     solution:
-      "One platform for consultation, self-assessment and everyday care, on the web and on mobile. Medicine and Care Plan sections are marked as coming soon on the live site.",
+      "One platform for consultation, self-assessment and everyday care, on the web and on mobile: verified doctors, Prakriti assessment, medicines and products, diet and yoga programmes, and care-plan packages.",
     stack: ["React", "Vite"],
     hero: { src: "/work/ayurmuni-desktop.webp", w: 1600, h: 1000 },
     phone: { src: "/work/ayurmuni-mobile.webp", alt: byId.ayurmuni.mobileAlt },
