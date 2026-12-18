@@ -113,7 +113,9 @@ html[data-theme="dark"] .pjx-hero__bg {
 .pjx-hero__title em {
   font-size: 1.08em;
   line-height: 1.06;
-  padding-right: 0.14em;
+  padding-right: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: linear-gradient(90deg, var(--crimson-500) 0%, var(--blue-500) 55%, var(--blue-700) 100%);
   -webkit-background-clip: text;
   background-clip: text;
