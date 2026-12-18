@@ -1011,10 +1011,15 @@ html[data-theme="dark"] .crx-err {
 }
 .crx-hp {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: 0;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .crx-alert {
   display: grid;

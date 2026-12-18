@@ -452,6 +452,8 @@
 }
 
 .reelsec__head .tlink {
+  flex: none;
+  white-space: nowrap;
   color: var(--ink);
 }
 
@@ -3153,6 +3155,39 @@ html[data-theme="dark"] .faqh__icon {
 }
 
 @media (max-width: 639px) {
+  .reelsec {
+    /* Let the stage pan horizontally when a slide is still wider than the phone. */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .reelsec__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero__stagewrap {
+    perspective: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .hero__stage {
+    transform: none !important;
+  }
+
+  .hero__rig,
+  .hero__main,
+  .deckp {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .faqh__btn {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;

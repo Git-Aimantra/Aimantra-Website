@@ -16,8 +16,8 @@
 
 .dkc__tab {
   position: relative;
-  flex: 1 1 0;
-  min-width: 128px;
+  flex: 1 0 auto;
+  min-width: max-content;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: baseline;
@@ -1456,22 +1456,107 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   }
 }
 
-@media (max-width: 639px) {
-  .dk {
-    border-radius: 20px;
-    max-width: 100%;
+/*
+ * Phone / small tablet: media-query fallback for the @container slide rules
+ * (some WebViews size the container late). Stage becomes a scrollport so the
+ * full landscape composition can be panned when it still overflows.
+ */
+@media (max-width: 899px) {
+  .dk__slide {
+    aspect-ratio: auto;
+    min-height: 26em;
+    font-size: 13.5px;
+    padding: 2em 1.5em 1.6em;
   }
 
-  .dkc {
-    max-width: 100%;
-  }
-
-  .dkc__tab {
-    min-width: 108px;
+  .dk__title {
+    font-size: 1.95em;
   }
 
   .dk__grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dk__split,
+  .dk__split--module {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6em;
+  }
+
+  .dk__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dk__rowitem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dk__arrow,
+  .dk__row--six .dk__arrow {
+    width: 2.6em;
+    height: 2.2em;
+    padding: 0.2em 0;
+    justify-content: center;
+    transform: rotate(90deg);
+    transform-origin: center;
+    align-self: center;
+  }
+
+  .dk__row--parties {
+    flex-direction: column;
+  }
+
+  .dk__body {
+    padding-bottom: 2.4em;
+  }
+}
+
+@media (max-width: 639px) {
+  .deckp {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .dk {
+    border-radius: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    /* Allow panning if a slide still paints wider than the phone. */
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .dk__slide {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dkc {
+    max-width: 100%;
+    margin-top: 26px;
+    /* Keep chapter tabs swipeable. */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+  }
+
+  .dkc__tab {
+    flex: 0 0 auto;
+    min-width: max-content;
+    padding-inline: 2px 10px;
+    scroll-snap-align: start;
+  }
+
+  .dk__grid--4 {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dk__grid--2,
@@ -1505,10 +1590,6 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   .dk__dots {
     order: 3;
     flex-basis: 100%;
-  }
-
-  .dkc {
-    margin-top: 26px;
   }
 }
 
