@@ -4,8 +4,8 @@
     "site": {
       "name": "AI Mantra",
       "tagline": "The Operating System for Infrastructure Consultancies.",
-      "email": "info@aimantrahrms.com",
-      "phone": "+91 98765 43210",
+      "email": "services@aimantra.co",
+      "phone": "+91 88002 42621",
       "address": "Gurugram, Haryana, India",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
       "hours": "9am – 6pm IST",
@@ -319,7 +319,7 @@
               "s": "DPR Portal"
             },
             {
-              "t": "Detailed Design",
+              "t": "Detailed design",
               "s": "Detailed Design Portal"
             }
           ],
