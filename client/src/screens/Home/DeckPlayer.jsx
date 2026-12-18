@@ -59,22 +59,24 @@ function Cover({ s }) {
 
 function Problem({ s }) {
   return (
-    <div className="dk__split">
-      <ul className="dk__list">
-        {(s.points || []).map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-      <div className="dk__silos" aria-hidden="true">
-        {(s.silos || []).map((x, i) => (
-          <div key={x} className="dk__silo">
-            {i > 0 && <span className="dk__x">✕</span>}
-            <span className="dk__chip dk__chip--lg">{x}</span>
-          </div>
-        ))}
-        <p className="dk__caption">{s.caption}</p>
+    <>
+      <div className="dk__split">
+        <ul className="dk__list">
+          {(s.points || []).map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <div className="dk__silos" aria-hidden="true">
+          {(s.silos || []).map((x, i) => (
+            <div key={x} className="dk__silo">
+              {i > 0 && <span className="dk__x">✕</span>}
+              <span className="dk__chip dk__chip--lg">{x}</span>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+      {s.caption && <p className="dk__caption">{s.caption}</p>}
+    </>
   );
 }
 
