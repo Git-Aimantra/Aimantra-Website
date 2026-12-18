@@ -236,10 +236,6 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
           <p className="adm-muted">No uploaded image matches “{query}”.</p>
         )}
         {filtered.length > 0 && (
-        {error && <p className="adm-error">{error}</p>}
-        {!items && !error && <AdminMediaSkeleton count={6} />}
-        {items && !items.length && <p className="adm-muted">Nothing uploaded yet. Use “Upload image” to add one.</p>}
-        {items && items.length > 0 && (
           <ul className="adm-library">
             {filtered.map((m) => {
               const selected = currentUrl && m.url === currentUrl;
