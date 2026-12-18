@@ -77,7 +77,7 @@ export const SERVICE_PREVIEWS = {
   },
   "sv-apps": {
     src: "/work/hrms-dashboard.png",
-    alt: "CIPL HRMS dashboard: attendance summary, calendar and performance scores",
+    alt: "HRMS dashboard: attendance summary, calendar and performance scores",
   },
   "sv-mobile": {
     src: "/work/dpr-project-dashboard.png",
@@ -223,7 +223,7 @@ export const FOOTER = {
       links: [
         { label: "AyurMuni", to: "/projects/ayurmuni" },
         { label: "Consult AI", to: "/projects/consultai" },
-        { label: "CIPL HRMS", to: "/projects/hrms" },
+        { label: "HRMS", to: "/projects/hrms" },
         { label: "BD Portal", to: "/projects/bd" },
         { label: "DPR Portal", to: "/projects/dpr" },
       ],
@@ -241,7 +241,7 @@ export const FOOTER = {
   secondaryLabel: "View work",
   secondaryTo: "/projects",
   copyrightName: "AiMantra",
-  studioLine: "The operating system for infrastructure consultancies. A CivilMantra product.",
+  studioLine: "The operating system for infrastructure consultancies.",
 };
 
 /* The AI Mantra pitch deck. It plays as slides in the homepage Showreel (Admin -> Content -> Presentation). */
@@ -256,7 +256,7 @@ export const DECK = {
       id: "cover",
       chapter: "Overview",
       kind: "cover",
-      kicker: "A CivilMantra product",
+      kicker: "",
       title: "AI MANTRA",
       subtitle: "The Operating System for Infrastructure Consultancies",
       note: "Consultancy Management System · From First Opportunity to Final Reimbursement",
@@ -420,8 +420,8 @@ export const DECK = {
         "Connected directly to Timesheet for accurate utilization data",
       ],
       image: "/work/hrms-dashboard.png",
-      imageAlt: "CIPL HRMS dashboard with an attendance summary, calendar and performance scores",
-      caption: "Live CIPL HRMS",
+      imageAlt: "HRMS dashboard with an attendance summary, calendar and performance scores",
+      caption: "Live HRMS",
     },
     {
       id: "timesheet",
@@ -438,8 +438,8 @@ export const DECK = {
         "Manager approval workflow built in",
       ],
       image: "/work/hrms-attendance.png",
-      imageAlt: "CIPL HRMS attendance screen",
-      caption: "Attendance in the live CIPL HRMS",
+      imageAlt: "HRMS attendance screen",
+      caption: "Attendance in the live HRMS",
     },
     {
       id: "finance-cards",

@@ -232,18 +232,23 @@ html[data-theme="dark"] .footer {
 }
 .footer__cta-actions {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 18px;
 }
 .footer__ghost {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 3px;
   color: rgb(var(--white-rgb) / 0.72);
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   border-bottom: 1px solid rgb(var(--white-rgb) / 0.28);
   padding-bottom: 1px;
+  cursor: pointer;
   transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
 }
 .footer__ghost:hover {

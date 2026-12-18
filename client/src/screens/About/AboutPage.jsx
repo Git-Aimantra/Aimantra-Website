@@ -27,7 +27,7 @@ const DESCRIPTION =
 const LIVE_PRODUCTS = [
   { id: "ayurmuni", name: "AyurMuni", to: "/projects#ayurmuni" },
   { id: "consultai", name: "Consult AI", to: "/projects#consultai" },
-  { id: "hrms", name: "CIPL HRMS", to: "/projects/hrms" },
+  { id: "hrms", name: "HRMS", to: "/projects/hrms" },
   { id: "bd", name: "BD Portal", to: "/projects#bd" },
   { id: "dpr", name: "DPR Portal", to: "/projects#dpr" },
 ];

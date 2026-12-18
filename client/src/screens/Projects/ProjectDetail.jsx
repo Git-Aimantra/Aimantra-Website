@@ -8,7 +8,7 @@ import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import NotFound from "../NotFound";
 import { useCases, useGrace } from "./projectContent";
-import { Chips, Img, useLightbox, useScrollVar } from "./parts";
+import { Img, useLightbox, useScrollVar } from "./parts";
 import { trackCta, trackProjectView } from "../../analytics/tracker";
 import { ProjectDetailSkeleton } from "../../ui/Skeleton";
 import "../Home/home.css";
@@ -51,6 +51,21 @@ function useActiveChapter(ids) {
     return () => io.disconnect();
   }, [key]);
   return active;
+}
+
+function renderHost(host) {
+  if (!host) return null;
+  const parts = String(host).split(".");
+  return parts.map((part, idx) => (
+    <span key={`${part}-${idx}`}>
+      {idx > 0 && (
+        <>
+          .<wbr />
+        </>
+      )}
+      {part}
+    </span>
+  ));
 }
 
 function ProjectPage({ p, cases }) {
@@ -130,7 +145,7 @@ function ProjectPage({ p, cases }) {
                 <span>Live in production</span>
                 {p.url && (
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
-                    {p.host}
+                    {renderHost(p.host)}
                     <ArrowUpRight size={13} aria-hidden="true" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -159,12 +174,6 @@ function ProjectPage({ p, cases }) {
                         ))}
                       </ul>
                     </dd>
-                  </div>
-                )}
-                {p.note && (
-                  <div>
-                    <dt>Note</dt>
-                    <dd>{p.note}</dd>
                   </div>
                 )}
               </dl>
@@ -211,8 +220,10 @@ function ProjectPage({ p, cases }) {
                 </ol>
                 {p.url && (
                   <a className="pjd-rail__visit" href={p.url} target="_blank" rel="noopener noreferrer">
-                    Visit {p.host}
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                    <span>
+                      Visit {renderHost(p.host)}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
@@ -225,7 +236,7 @@ function ProjectPage({ p, cases }) {
                   as="article"
                   key={c.id}
                   id={c.id}
-                  className={`pjd-chapter${i === 0 ? " is-lead" : ""}${c.key === "solution" ? " is-solution tone-deep" : ""}`}
+                  className={`pjd-chapter${i === 0 ? " is-lead" : ""}`}
                 >
                   <header className="pjd-chapter__head">
                     <span className="pjd-chapter__num" aria-hidden="true">
@@ -294,9 +305,9 @@ function ProjectPage({ p, cases }) {
               )}
             </div>
 
-            <div className={`pjd-screens__grid${phoneInGallery ? " has-phone" : ""}`}>
+            <div className={`pjd-screens__grid${phoneInGallery ? " has-phone" : ""}${phoneInGallery && gallery.length <= 2 ? " has-stacked" : ""}`}>
               {gallery.length > 0 && (
-                <ul className="pjd-gallery">
+                <ul className={`pjd-gallery${phoneInGallery && gallery.length <= 2 ? " is-stacked" : ""}`}>
                   {gallery.map((g, i) => (
                     <Reveal as="li" key={g.src} delay={i % 2} className={i === 0 && gallery.length > 2 ? "is-wide" : undefined}>
                       <button type="button" className="pjd-shot" onClick={() => open(i)} aria-label={`Enlarge: ${g.label}`}>
@@ -341,7 +352,7 @@ function ProjectPage({ p, cases }) {
         </section>
       )}
 
-      {/* Tech + live link + CTA */}
+      {/* Live link + CTA */}
       <section className="section pjd-final tone-deep grain" data-tone="dark" aria-labelledby="pjd-final-title">
         <div className="pjd-final__glow" aria-hidden="true" />
         <div className="wrap pjd-final__inner">
@@ -362,27 +373,20 @@ function ProjectPage({ p, cases }) {
             </Reveal>
           </div>
 
-          <div className="pjd-final__side">
-            {p.stack?.length > 0 && (
-              <Reveal delay={1} className="pjd-tech">
-                <h3 className="pjx-mini">Front-end technology</h3>
-                <Chips items={p.stack} className="pjx-chips--lg" />
-                <p className="pjd-tech__note">Detected from the live site's public front-end code.</p>
-              </Reveal>
-            )}
-            {p.url && (
-              <Reveal delay={2} as="a" className="pjd-visit" href={p.url} target="_blank" rel="noopener noreferrer">
+          {p.url && (
+            <div className="pjd-final__side">
+              <Reveal delay={1} as="a" className="pjd-visit" href={p.url} target="_blank" rel="noopener noreferrer">
                 <span className="pjd-visit__text">
                   <span className="pjx-mini">See it for yourself</span>
-                  <span className="pjd-visit__host">{p.host}</span>
+                  <span className="pjd-visit__host">{renderHost(p.host)}</span>
                 </span>
                 <span className="pjd-visit__go" aria-hidden="true">
                   <ArrowUpRight size={20} />
                 </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </Reveal>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 

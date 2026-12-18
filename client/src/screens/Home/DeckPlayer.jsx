@@ -267,7 +267,7 @@ function Closing({ s }) {
       <h3 className="dk__closing">{s.title}</h3>
       <p className="dk__sub">{s.text}</p>
       {s.cta && (
-        <Link className="dk__cta" to={s.ctaTo || "/contact"}>
+        <Link className="dk__cta" to={(s.ctaTo || "/contact") === "/contact" ? "/contact#inquiry" : s.ctaTo}>
           {s.cta}
         </Link>
       )}
@@ -466,16 +466,22 @@ export default function DeckPlayer() {
           aria-label={`${i + 1} of ${slides.length}: ${s.title}`}
           aria-live={running ? "off" : "polite"}
         >
-          {s.kind !== "closing" && (
-            <header className="dk__head">
-              <span className="dk__kicker">
-                <span className="dk__rule" aria-hidden="true" />
-                {s.num && <b>{pad(s.num)}</b>}
-                {s.kicker}
-              </span>
-              {s.kind !== "cover" && <h3 className="dk__title">{s.title}</h3>}
-            </header>
-          )}
+          {s.kind !== "closing" && (() => {
+            const kicker = s.kind === "cover" && /^\s*a civilmantra product\s*$/i.test(s.kicker || "") ? "" : s.kicker;
+            if (!kicker && s.kind === "cover") return null;
+            return (
+              <header className="dk__head">
+                {(kicker || s.num) && (
+                  <span className="dk__kicker">
+                    <span className="dk__rule" aria-hidden="true" />
+                    {s.num && <b>{pad(s.num)}</b>}
+                    {kicker}
+                  </span>
+                )}
+                {s.kind !== "cover" && <h3 className="dk__title">{s.title}</h3>}
+              </header>
+            );
+          })()}
           {s.kind === "closing" && <span className="dk__kicker dk__kicker--solo">{s.kicker}</span>}
           <div className="dk__body">
             <Body s={s} />

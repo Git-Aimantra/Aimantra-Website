@@ -62,8 +62,8 @@ export const PROJECTS = [
   },
   {
     id: "hrms",
-    name: "CIPL HRMS",
-    short: "CIPL HRMS",
+    name: "HRMS",
+    short: "HRMS",
     sector: "HR & workforce",
     type: "Enterprise portal · Custom software",
     year: "Live",
@@ -80,25 +80,25 @@ export const PROJECTS = [
     screens: [
       {
         src: w("hrms-dashboard.png"),
-        alt: "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
+        alt: "HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
         ratio: "1460 / 662",
         label: "Dashboard",
       },
       {
         src: w("hrms-attendance.png"),
-        alt: "CIPL HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
+        alt: "HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
         ratio: "1501 / 672",
         label: "Attendance",
       },
       {
         src: w("hrms-tickets.png"),
-        alt: "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
+        alt: "HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
         ratio: "1024 / 485",
         label: "Tickets",
       },
     ],
-    alt: "CIPL HRMS dashboard with attendance calendar and performance scores",
-    mobileAlt: "CIPL HRMS sign-in on a phone",
+    alt: "HRMS dashboard with attendance calendar and performance scores",
+    mobileAlt: "HRMS sign-in on a phone",
   },
   {
     id: "bd",
