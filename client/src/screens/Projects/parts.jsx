@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
+import { useImageLoaded } from "../../ui/Skeleton";
 
 /**
  * Writes a 0..1 scroll progress to a CSS variable on the element while it is on
@@ -43,17 +44,22 @@ export function useScrollVar(ref, { name = "--p", mode = "pass" } = {}) {
   }, [ref, name, mode]);
 }
 
-/** Plain <img> with intrinsic size (no layout shift) and lazy loading below the fold. */
+/** Plain <img> with intrinsic size (no layout shift), lazy loading, and skeleton shimmer while loading. */
 export function Img({ src, w, h, alt = "", eager = false, className = "", style }) {
+  const ref = useRef(null);
+  const [loaded, onLoaded] = useImageLoaded(ref, src);
   return (
     <img
+      ref={ref}
       src={pub(src)}
       width={w}
       height={h}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      className={className}
+      onLoad={onLoaded}
+      onError={onLoaded}
+      className={`${loaded ? "" : "skel "}${className}`.trim() || undefined}
       style={style}
     />
   );

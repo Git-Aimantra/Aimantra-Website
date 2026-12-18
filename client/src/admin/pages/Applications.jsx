@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { Badge, ErrorNote, PageHead, Spinner, useToast } from "../ui";
+import { AdminStackSkeleton, Badge, ErrorNote, PageHead, useToast } from "../ui";
 
 export default function Applications() {
   const { push } = useToast();
@@ -41,7 +41,7 @@ export default function Applications() {
   }
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!rows) return <Spinner />;
+  if (!rows) return <AdminStackSkeleton rows={5} />;
 
   return (
     <>

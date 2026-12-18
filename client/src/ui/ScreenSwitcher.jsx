@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { pub } from "./Media";
+import { useImageLoaded } from "./Skeleton";
 
 const INTERVAL = 3000;
 
@@ -14,7 +15,9 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   const rootRef = useRef(null);
+  const firstImgRef = useRef(null);
   const tabRefs = useRef([]);
+  const [firstLoaded, onFirstLoaded] = useImageLoaded(firstImgRef, screens[0]?.src);
   const uid = useId();
   const count = screens.length;
 
@@ -70,9 +73,11 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
         <span style={{ width: 39 }} />
       </div>
       <div className="frame__media frame__slides" data-fit="contain" style={{ ["--frame-ar"]: ratio }}>
+        {!firstLoaded && <span className="skel skel-media-overlay" aria-hidden="true" />}
         {screens.map((s, i) => (
           <img
             key={s.src}
+            ref={i === 0 ? firstImgRef : undefined}
             id={`${uid}-panel-${i}`}
             role="tabpanel"
             aria-labelledby={`${uid}-tab-${i}`}
@@ -82,6 +87,8 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
             alt={s.alt}
             loading="eager"
             decoding="async"
+            onLoad={i === 0 ? onFirstLoaded : undefined}
+            onError={i === 0 ? onFirstLoaded : undefined}
           />
         ))}
       </div>

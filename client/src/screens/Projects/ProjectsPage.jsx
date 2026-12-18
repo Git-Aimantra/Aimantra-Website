@@ -323,21 +323,20 @@ function SplitCase({ p, n, reverse = false }) {
   );
 }
 
-/* 05: dark stage, recorded footage + workflow */
+/* 05: light stage matching 01–04, recorded footage + workflow */
 function StageCase({ p, n, reverse = false }) {
   const { labels: L } = useProjectsPage();
   const titleId = `case-${p.id}-title`;
   return (
-    <article id={`case-${p.id}`} className={`pjx-case pjx-case--stage tone-crimson${reverse ? " pjx-case--rev" : ""}`} data-tone="dark" aria-labelledby={titleId}>
-      <div className="pjx-stage__glow" aria-hidden="true" />
+    <article id={`case-${p.id}`} className={`pjx-case pjx-case--stage${reverse ? " pjx-case--rev" : ""}`} aria-labelledby={titleId}>
       <div className="wrap pjx-stage">
         <Reveal className="pjx-stage__text">
-          <CaseText p={p} n={n} titleId={titleId} dark />
+          <CaseText p={p} n={n} titleId={titleId} />
         </Reveal>
         <div className="pjx-stage__media">
           <div className="pjx-stage__visual">
             <Reveal mask className="pjx-stage__desk">
-              <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} />
+              <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} light />
             </Reveal>
             {p.phone && (
               <Reveal delay={2} className="pjx-stage__phone">

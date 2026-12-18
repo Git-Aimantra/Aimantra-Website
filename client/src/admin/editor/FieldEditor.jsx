@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronRight, Copy, ImagePlus, Images, Plus, Trash2, Upload, X } from "lucide-react";
 import { adminApi, errorMessage } from "../adminApi";
-import { useToast } from "../ui";
+import { AdminMediaSkeleton, useToast } from "../ui";
 import { FIELD_HINTS } from "./sectionMeta";
 import { asset } from "../../ui/asset";
 
@@ -110,7 +110,7 @@ function MediaLibrary({ onPick, onClose }) {
           </button>
         </div>
         {error && <p className="adm-error">{error}</p>}
-        {!items && !error && <p className="adm-muted">Loading…</p>}
+        {!items && !error && <AdminMediaSkeleton count={6} />}
         {items && !items.length && <p className="adm-muted">Nothing uploaded yet. Use “Upload image” to add one.</p>}
         {items && items.length > 0 && (
           <ul className="adm-library">

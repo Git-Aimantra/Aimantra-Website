@@ -231,10 +231,10 @@
           "kicker": "The problem",
           "title": "One Project, Too Many Silos",
           "points": [
-            "Business development is tracked separately from design, which is tracked separately from execution.",
-            "Every handoff (bid to DPR, DPR to design, design to site) depends on emails, calls and spreadsheets.",
-            "Leadership can't see, in real time, where any single project actually stands.",
-            "Government departments, the firm and site teams each hold a different version of the truth."
+            "BD, design and site execution are tracked in separate silos.",
+            "Every handoff relies on emails, calls and spreadsheets.",
+            "Leadership lacks real-time visibility into project status.",
+            "Clients, the firm and site teams hold conflicting data."
           ],
           "silos": [
             "Business Dev",
@@ -257,7 +257,7 @@
             "Coordination & tracking"
           ],
           "banner": "All powered by one connected software layer: AI Mantra",
-          "text": "To run projects, you need people. To run people, you need management. To manage well, you need coordination and constant tracking. All of it needs software."
+          "text": "Projects need people, people need management, and management needs one connected system."
         },
         {
           "id": "layers",
@@ -301,7 +301,7 @@
         },
         {
           "id": "flow-bd",
-          "chapter": "Business & design",
+          "chapter": "Business & Design",
           "kind": "flow",
           "kicker": "Layer 1 · Business development & design",
           "title": "From First Lead to Final Design",
@@ -324,11 +324,11 @@
             }
           ],
           "note": "Not eligible? Parked for review.",
-          "text": "An eligible project moves, with its full history, straight into the DPR Portal and then the Detailed Design Portal. Nothing is re-typed, re-explained or lost in a handoff."
+          "text": "Eligible projects move straight into the DPR Portal and Detailed Design Portal with zero re-entry."
         },
         {
           "id": "bd",
-          "chapter": "Business & design",
+          "chapter": "Business & Design",
           "kind": "module",
           "num": "1",
           "kicker": "Layer 1 · Business development",
@@ -346,7 +346,7 @@
         },
         {
           "id": "dpr",
-          "chapter": "Business & design",
+          "chapter": "Business & Design",
           "kind": "module",
           "num": "2",
           "kicker": "Layer 1 · Business development",
@@ -364,7 +364,7 @@
         },
         {
           "id": "design",
-          "chapter": "Business & design",
+          "chapter": "Business & Design",
           "kind": "module",
           "num": "3",
           "kicker": "Layer 1 · Business development",
@@ -451,7 +451,7 @@
           "kind": "cards",
           "kicker": "Layer 3 · Finance management",
           "title": "Every Rupee, Tracked",
-          "intro": "The Finance Portal keeps budgeting, billing and reimbursement in one place, so no project ever loses money to a spreadsheet.",
+          "intro": "Budgeting, billing and reimbursements in one place — nothing lost to spreadsheets.",
           "cards": [
             {
               "title": "Project budgeting",
@@ -543,7 +543,7 @@
             "Finance Portal",
             "CSMS"
           ],
-          "text": "Every stage feeds the next, automatically. Nothing is re-entered, nothing is lost.",
+          "text": "Every stage feeds the next automatically — nothing re-entered, nothing lost.",
           "tags": [
             "Real-time tracking",
             "Every stakeholder",
@@ -557,7 +557,7 @@
           "kind": "closing",
           "kicker": "AI Mantra",
           "title": "One system. Every stage. Total visibility.",
-          "text": "Built by CivilMantra for infrastructure consultancies that can't afford blind spots, from the first opportunity to the final reimbursement.",
+          "text": "Built by CivilMantra for infrastructure consultancies — from first lead to final reimbursement.",
           "cta": "Request a demo",
           "ctaTo": "/contact"
         }
@@ -1518,7 +1518,7 @@
             "Reimbursements"
           ],
           "headline": "Every rupee tracked, from budget to reimbursement.",
-          "intro": "The Finance Portal keeps budgeting, billing and reimbursement in one place, so no project ever loses money to a spreadsheet.",
+          "intro": "Budgeting, billing and reimbursements in one place — nothing lost to spreadsheets.",
           "offer": [
             "Project-wise budgeting and cost tracking",
             "Invoicing and billing management",

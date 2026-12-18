@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Braces, ChevronRight, ExternalLink, History, RotateCcw } from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { ErrorNote, SaveStatus, Spinner, useToast } from "../ui";
+import { AdminEditorSkeleton, AdminListSkeleton, ErrorNote, SaveStatus, useToast } from "../ui";
 import FieldEditor, { human } from "../editor/FieldEditor";
 import { sectionInfo } from "../editor/sectionMeta";
 
@@ -56,7 +56,7 @@ function HistoryMenu({ sectionKey, onLoad }) {
           <p className="adm-pop__title">Earlier saved versions</p>
           <p className="adm-hint">Pick one to load it into the form. Nothing changes on the site until you press Save.</p>
           {error && <p className="adm-error">{error}</p>}
-          {!rows && !error && <p className="adm-muted adm-small">Loading…</p>}
+          {!rows && !error && <AdminListSkeleton rows={4} />}
           {rows && !rows.length && <p className="adm-muted adm-small">No earlier versions yet. One is kept each time you save.</p>}
           {rows && rows.length > 0 && (
             <ul className="adm-pop__list">
@@ -228,7 +228,7 @@ export default function ContentEditor() {
   }
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!draft) return <Spinner />;
+  if (!draft) return <AdminEditorSkeleton />;
 
   const status = busy ? "saving" : dirty ? "dirty" : justSaved ? "saved" : "clean";
   const topKeys = draft && typeof draft === "object" ? Object.keys(draft) : [];

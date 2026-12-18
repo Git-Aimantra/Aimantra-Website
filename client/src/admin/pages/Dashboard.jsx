@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { Badge, ErrorNote, MailBadge, PageHead, Spinner } from "../ui";
+import { AdminDashboardSkeleton, Badge, ErrorNote, MailBadge, PageHead } from "../ui";
 
 function Stat({ label, value, to, tone }) {
   const body = (
@@ -31,7 +31,7 @@ export default function Dashboard() {
   }, []);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!data) return <Spinner />;
+  if (!data) return <AdminDashboardSkeleton />;
   const { enquiries, applications, recent, mail, content, storage } = data;
 
   return (

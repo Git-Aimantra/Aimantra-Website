@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { observe, prefersReducedMotion } from "./observe";
+import { useImageLoaded } from "./Skeleton";
 import { asset } from "./asset";
 
 // A site media path -> its URL (AWS S3 when REACT_APP_ASSET_BASE_URL is set, otherwise the site itself).
@@ -139,6 +140,8 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
 
 /** Browser chrome around a real product screen (image or footage). */
 export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate, srcSet, sizes }) {
+  const imgRef = useRef(null);
+  const [imgLoaded, onImgLoaded] = useImageLoaded(imgRef, src);
   return (
     <figure className={`frame ${light ? "frame--light" : ""} ${className}`.trim()} style={{ margin: 0 }}>
       <div className="frame__bar" aria-hidden="true">
@@ -158,15 +161,21 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
         {video ? (
           <AutoVideo src={video} poster={poster || src} alt={alt} eager={eager} rate={rate} />
         ) : (
-          <img
-            src={pub(src)}
-            srcSet={srcSet}
-            sizes={srcSet ? sizes : undefined}
-            alt={alt}
-            loading={eager ? "eager" : "lazy"}
-            decoding="async"
-            style={position ? { objectPosition: position } : undefined}
-          />
+          <>
+            {!imgLoaded && <span className="skel skel-media-overlay" aria-hidden="true" />}
+            <img
+              ref={imgRef}
+              src={pub(src)}
+              srcSet={srcSet}
+              sizes={srcSet ? sizes : undefined}
+              alt={alt}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+              onLoad={onImgLoaded}
+              onError={onImgLoaded}
+              style={position ? { objectPosition: position } : undefined}
+            />
+          </>
         )}
       </div>
     </figure>
@@ -174,6 +183,8 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
 }
 
 export function PhoneFrame({ src, alt, className = "", eager = false, position }) {
+  const imgRef = useRef(null);
+  const [imgLoaded, onImgLoaded] = useImageLoaded(imgRef, src);
   return (
     <figure className={`phone ${className}`.trim()} style={{ margin: 0 }}>
       <span className="phone__btn phone__btn--silent" aria-hidden="true" />
@@ -182,11 +193,15 @@ export function PhoneFrame({ src, alt, className = "", eager = false, position }
       <span className="phone__btn phone__btn--power" aria-hidden="true" />
       <div className="phone__bezel" aria-hidden="true" />
       <div className="phone__screen">
+        {!imgLoaded && <span className="skel skel-media-overlay" aria-hidden="true" />}
         <img
+          ref={imgRef}
           src={pub(src)}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
+          onLoad={onImgLoaded}
+          onError={onImgLoaded}
           style={position ? { objectPosition: position } : undefined}
         />
         <span className="phone__sheen" aria-hidden="true" />

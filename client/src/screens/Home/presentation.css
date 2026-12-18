@@ -862,6 +862,7 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   margin: 0.5em 0 0;
   font-size: 0.9em;
   font-style: italic;
+  text-align: center;
   color: var(--dk-muted);
 }
 
@@ -1525,22 +1526,48 @@ html:not([data-theme="dark"]) .dk__lg--dark {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    /* Allow panning if a slide still paints wider than the phone. */
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    /* Keep outer page scroll working smoothly; horizontal swipe handles slide navigation. */
+    overflow: hidden;
+    touch-action: pan-y;
   }
 
   .dk__slide {
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    height: 348px;
+    min-height: 0;
+    font-size: 11px;
+    padding: 1.35em 1.25em 1.25em;
     box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .dk__title {
+    font-size: 1.6em;
+    margin-top: 0.35em;
+  }
+
+  .dk__body {
+    gap: 0.7em;
+    padding: 0.45em 0;
+    justify-content: center;
+  }
+
+  .dk__slide--cover .dk__body,
+  .dk__slide--closing .dk__body {
+    justify-content: center;
+  }
+
+  .dk__foot {
+    justify-content: flex-start;
+    gap: 12px;
+    padding-right: 92px;
   }
 
   .dkc {
     max-width: 100%;
-    margin-top: 26px;
+    margin-top: 18px;
     /* Keep chapter tabs swipeable. */
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -1555,36 +1582,195 @@ html:not([data-theme="dark"]) .dk__lg--dark {
     scroll-snap-align: start;
   }
 
-  .dk__grid--4 {
-    grid-template-columns: minmax(0, 1fr);
+  .dk__grid--4,
+  .dk__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.6em;
   }
 
-  .dk__grid--2,
+  .dk__card {
+    padding: 0.8em;
+    gap: 0.3em;
+    border-radius: 12px;
+  }
+
+  .dk__card h4 {
+    font-size: 1.05em;
+    margin-top: 0.1em;
+  }
+
+  .dk__card p,
+  .dk__bullets,
+  .dk__text,
+  .dk__lead {
+    font-size: 0.92em;
+    line-height: 1.38;
+  }
+
+  .dk__tags {
+    display: none;
+  }
+
+  .dk__num,
+  .dk__badge {
+    width: 1.8em;
+    height: 1.8em;
+    font-size: 0.85em;
+  }
+
+  .dk__card--col {
+    padding: 0.85em;
+  }
+
+  .dk__bullets {
+    gap: 0.3em;
+  }
+
   .dk__split,
   .dk__split--module {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.85em;
+  }
+
+  .dk__list {
+    gap: 0.5em;
+    font-size: 0.95em;
+  }
+
+  .dk__silos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45em;
+  }
+
+  .dk__silo {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dk__x {
+    display: none;
+  }
+
+  .dk__chip--lg {
+    padding: 0.4em 0.85em;
+    font-size: 0.85em;
+    border-radius: 10px;
+  }
+
+  .dk__caption {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.25em;
+    font-size: 0.85em;
+  }
+
+  .dk__row,
+  .dk__row--six,
+  .dk__row--parties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.5em;
+  }
+
+  .dk__row--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dk__rowitem {
+    display: contents;
+  }
+
+  .dk__arrow,
+  .dk__row--six .dk__arrow {
+    display: none;
+  }
+
+  .dk__node {
+    height: 100%;
+    min-height: 2.6em;
+    padding: 0.5em 0.6em;
+    box-sizing: border-box;
+    font-size: 0.88em;
+    border-radius: 12px;
+  }
+
+  .dk__banner {
+    padding: 0.65em 0.9em;
+    font-size: 0.78em;
+  }
+
+  .dk__points {
+    margin-top: 0.65em;
+    gap: 0.45em;
+  }
+
+  .dk__points li {
+    font-size: 0.92em;
+    gap: 0.65em;
+  }
+
+  .dk__points li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .dk__frame {
+    display: none;
+  }
+
+  .dk__shot {
+    border-radius: 10px;
+  }
+
+  .dk__shot img {
+    aspect-ratio: 16 / 9;
+    max-height: 112px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .dk__livecap {
+    margin-top: 0.5em;
+    font-size: 0.72em;
+  }
+
+  .dk__shared {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45em;
+  }
+
+  .dk__shared .dk__node {
+    flex: 1 1 auto;
+    min-height: 2.4em;
+    font-size: 0.82em;
   }
 
   .dk__nav {
     top: auto;
     bottom: 10px;
     translate: none;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
 
   .dk__nav--prev {
     left: auto;
-    right: 62px;
+    right: 56px;
   }
 
   .dk__nav--next {
-    right: 14px;
+    right: 12px;
   }
 
   .dk__controls {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
+    margin-top: 16px;
   }
 
   .dk__dots {

@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import ContactPage from "./screens/Contact/ContactPage";
+import ApplicationForm from "./Component/Career/ApplicationForm";
 import AdminApp from "./admin/AdminApp";
 import { adminApi } from "./admin/adminApi";
 import { ThemeProvider } from "./theme/ThemeContext";
@@ -87,5 +88,32 @@ describe("contact form", () => {
     );
     expect(payload.message).toContain("Phone: +91 98765 43210");
     expect(payload.message).toContain("Service: " + firstService);
+  });
+});
+
+describe("career application form", () => {
+  test("shows a Remove button under the Resume box that clears an attached file", async () => {
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <ApplicationForm />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    const removeBtn = screen.getByRole("button", { name: /^remove$/i });
+    expect(removeBtn).toBeDisabled();
+
+    const fileInput = screen.getByLabelText(/^resume/i);
+    const file = new File(["resume content"], "candidate-cv.pdf", { type: "application/pdf" });
+    await userEvent.upload(fileInput, file);
+
+    expect(screen.getByText("candidate-cv.pdf")).toBeInTheDocument();
+    expect(removeBtn).toBeEnabled();
+
+    await userEvent.click(removeBtn);
+
+    expect(screen.queryByText("candidate-cv.pdf")).not.toBeInTheDocument();
+    expect(removeBtn).toBeDisabled();
   });
 });
