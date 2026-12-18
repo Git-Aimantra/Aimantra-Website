@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Eyebrow, TextLink, Arrow, usePageMeta } from "../../ui/kit";
+import { trackCta } from "../../analytics/tracker";
 import Reveal from "../../ui/Reveal";
 import ScrollWords from "../../ui/ScrollWords";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
-import { useCmsBlock, useCmsProjectMap, useCmsServices, useCmsSite } from "../../data/cms";
+import { useCmsBlock, useCmsProjectMap, useCmsServices } from "../../data/cms";
 import { Link } from "../../navigation";
-import Process from "../Home/Process";
-import Leadership from "../Home/Leadership";
+// import Process from "../Home/Process";
+// import Leadership from "../Home/Leadership"; // Founder & CMD section — temporarily off
 import "../Home/home.css";
 import "./about.css";
 
@@ -26,16 +27,15 @@ const DESCRIPTION =
 const LIVE_PRODUCTS = [
   { id: "ayurmuni", name: "AyurMuni", to: "/projects#ayurmuni" },
   { id: "consultai", name: "Consult AI", to: "/projects#consultai" },
-  { id: "hrms", name: "CIPL HRMS", to: "/projects/hrms" },
+  { id: "hrms", name: "HRMS", to: "/projects/hrms" },
   { id: "bd", name: "BD Portal", to: "/projects#bd" },
   { id: "dpr", name: "DPR Portal", to: "/projects#dpr" },
 ];
 
 /* Hero: same language as the Services and Careers heroes. One thread, drawn once,
    links the company's method (understand the work, then build software that fits it)
-   to real product screens and the founder. */
+   to real product screens. */
 function Hero() {
-  const CEO = useCmsSite().ceo;
   return (
     <section className="ab-hero page-top" aria-labelledby="ab-title">
       <div className="ab-hero__bg" aria-hidden="true" />
@@ -61,7 +61,9 @@ function Hero() {
             starts working with it.
           </p>
           <div className="ab-hero__ctas enter" style={{ "--e": 2 }}>
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
+            <ButtonLink to="/contact" onClick={() => trackCta("Let's Discuss Your Project", "about_hero")}>
+              Let's Discuss Your Project
+            </ButtonLink>
             <a className="btn btn--ghost ab-hero__story" href="#ab-story-title">
               Our story
               <span className="btn__arrow" aria-hidden="true">
@@ -117,6 +119,7 @@ function Hero() {
           </span>
 
         </div>
+          {/* Founder & CMD byline — temporarily off
           <div className="ab-hero__byline">
             <figure className="ab-hero__founder">
               <img
@@ -133,6 +136,7 @@ function Hero() {
               </figcaption>
             </figure>
           </div>
+          */}
         </div>
       </div>
     </section>
@@ -350,7 +354,7 @@ function WorkIndex() {
 // }
 
 export default function AboutPage() {
-  usePageMeta("About", DESCRIPTION);
+  usePageMeta("About", DESCRIPTION, "about");
   return (
     <main id="main" className="about">
       <Hero />

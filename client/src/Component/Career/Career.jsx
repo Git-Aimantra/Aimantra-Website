@@ -3,11 +3,13 @@
 import { useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import { OpeningsSkeleton } from "../../ui/Skeleton";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
-import { byId } from "../../data/work";
-import { useCmsCareers, useCmsSite } from "../../data/cms";
+import { useCmsCareers, useSection } from "../../data/cms";
+// import { useCmsSite } from "../../data/cms"; // Founder & CMD block — temporarily off
+import { CAREER_PAGE } from "../../data/pages";
 import JobCard from "./JobCard";
 import ApplicationForm from "./ApplicationForm";
 import "./career.css";
@@ -21,56 +23,61 @@ const REASONS = [
     id: "projects",
     title: "Meaningful Projects",
     text: "Work on software people use every day: an Ayurveda consultation platform, a tender-intelligence workspace for civil contractors, and the HR, bid and project-reporting portals teams sign into each morning.",
-    proof: "AyurMuni · Consult AI · CIPL HRMS · BD Portal · DPR Portal",
-    visual: { kind: "browser", url: "ayurmuni.com", src: "/work/ayurmuni-desktop.webp", alt: "AyurMuni home page" },
+    visual: { kind: "image", src: "/career/meaningful-projects.jpg", alt: "Laptop displaying a dashboard beside engineering blueprints and Ayurvedic herbs" },
   },
   {
     id: "learning",
     title: "Continuous Learning",
     text: "Every project is a new domain. Ayurveda one month, civil tenders, payroll or railway project reporting the next. You learn how a business really works, not just a new framework.",
-    proof: "Consult AI turns long tender documents into structured criteria.",
-    visual: { kind: "browser", url: "civilmantra.consult-ai.in", src: "/about/consultai-workflow.webp", alt: "Consult AI product workflow, from tender discovery to bid strategy", ratio: "1301 / 358" },
+    visual: { kind: "image", src: "/career/continuous-learning.jpg", alt: "Four domains: Ayurveda botanicals, civil blueprints, payroll ledger and railway tracks" },
   },
   {
     id: "freedom",
     title: "Creative Freedom",
     text: "Problem before pixels. When a process doesn't fit a template, we design software that fits the process, so questioning the brief and proposing a better way is part of the job.",
-    proof: "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment.",
-    visual: { kind: "phone", src: "/work/ayurmuni-mobile.webp", alt: "AyurMuni on a phone" },
+    visual: { kind: "image", src: "/career/creative-freedom.jpg", alt: "Problem before pixels: notebook workflow sketches beside a tablet interface" },
   },
   {
     id: "collab",
     title: "Collaborative Culture",
     text: "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers.",
-    proof: "One team designs and engineers every product on this site.",
-    visual: {
-      kind: "screens",
-      url: "cipl.aimantrahrms.com",
-      screens: byId.hrms.screens,
-      ratio: byId.hrms.screensRatio,
-      label: "CIPL HRMS screens",
-    },
+    visual: { kind: "image", src: "/career/collaborative-culture.jpg", alt: "Cross-functional team collaborating together around a laptop and notebooks" },
   },
   {
     id: "growth",
     title: "Professional Growth",
     text: "Own a surface, ship it, and take the next one. Short, visible cycles and regular demos mean your work reaches real users, and you see what it changes.",
-    proof: "The BD Portal follows every bid from New Tenders to Financial.",
-    visual: { kind: "browser", url: "businessdevelopment.aimantra.co", src: "/work/bd-tender-dashboard.png", alt: "BD Portal Tender Dashboard", ratio: "1355 / 586" },
+    visual: { kind: "image", src: "/career/professional-growth.jpg", alt: "Team demoing a dashboard beside a To Do, In Progress, Review and Done board" },
   },
   {
     id: "innovation",
     title: "Innovation-Driven Environment",
     text: "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration.",
-    proof: "Consult AI uses AI to extract eligibility criteria from tender documents.",
-    visual: { kind: "browser", url: "civilmantra.consult-ai.in", src: "/work/consultai-desktop.webp", alt: "Consult AI landing page" },
+    visual: { kind: "image", src: "/career/innovation-driven.jpg", alt: "Open tender RFP book beside a tablet extracting eligibility criteria" },
   },
 ];
 
-const DOMAINS = ["Ayurveda & wellness", "Civil tenders", "HR & payroll", "Railway projects", "Bid pipelines", "Highways & ropeways"];
+/* The text of each reason is edited in Admin -> Content -> Career page; the screen beside it is matched by id. */
+const VISUALS = Object.fromEntries(REASONS.map((r) => [r.id, r.visual]));
+
+const merge = (d, c) => ({ ...d, ...(c && typeof c === "object" ? c : {}) });
+/** Career page copy from the CMS, with the bundled copy filling any gap. */
+function useCareerPage() {
+  const c = useSection("careerPage");
+  const D = CAREER_PAGE;
+  const life = merge(D.life, c.life);
+  ["build", "collab", "learn", "solve", "innovate"].forEach((k) => {
+    life[k] = merge(D.life[k], c.life && c.life[k]);
+  });
+  const why = merge(D.why, c.why);
+  if (!Array.isArray(why.reasons) || !why.reasons.length) why.reasons = D.why.reasons;
+  const apply = merge(D.apply, c.apply);
+  if (!Array.isArray(apply.steps)) apply.steps = D.apply.steps;
+  return { hero: merge(D.hero, c.hero), why, life, openings: merge(D.openings, c.openings), apply };
+}
 
 export default function Career() {
-  usePageMeta("Careers", DESCRIPTION);
+  usePageMeta("Careers", DESCRIPTION, "career");
   const formRef = useRef(null);
   const { data: openings, loading } = useCmsCareers();
   const hasOpenings = openings.length > 0;
@@ -95,46 +102,47 @@ export default function Career() {
 
 /* ---------- 1. Hero ---------- */
 function Hero({ hasOpenings }) {
+  const { hero: h } = useCareerPage();
+  const nodes = h.nodes || [];
   return (
     <section className="crx-hero page-top" aria-labelledby="crx-title">
       <div className="crx-hero__bg" aria-hidden="true" />
       <div className="wrap crx-hero__grid">
         <div className="crx-hero__copy">
           <div className="enter" style={{ "--e": -3 }}>
-            <Eyebrow>Careers · Gurugram</Eyebrow>
+            <Eyebrow>{h.eyebrow}</Eyebrow>
           </div>
           <h1 id="crx-title" className="crx-hero__title">
             <span className="line-mask">
-              <span style={{ "--l": 0 }}>Build Your Future.</span>
+              <span style={{ "--l": 0 }}>{h.titleLine1}</span>
             </span>
             <span className="line-mask">
               <span style={{ "--l": 1 }} className="crx-hero__em">
-                Create What's Next.
+                {h.titleLine2}
               </span>
             </span>
           </h1>
           <p className="crx-hero__lead enter" style={{ "--e": 1 }}>
-            At AiMantra, we believe great technology starts with great people. Bring your ideas, curiosity, and ambition —
-            and build meaningful digital experiences with us.
+            {h.lead}
           </p>
           <div className="crx-hero__ctas enter" style={{ "--e": 2 }}>
             <a className="btn btn--brand" href={hasOpenings ? "#openings" : "#apply"}>
-              Explore Opportunities
+              {h.ctaLabel}
               <span className="btn__arrow" aria-hidden="true">
                 ↓
               </span>
             </a>
             <a className="btn btn--ghost" href="#apply">
-              Let's Connect
+              {h.secondaryLabel}
             </a>
           </div>
           <p className="crx-hero__work enter" style={{ "--e": 3 }}>
-            <span>What you'd work on</span>
-            <Link to="/projects#ayurmuni">AyurMuni</Link>
-            <Link to="/projects#consultai">Consult AI</Link>
-            <Link to="/projects/hrms">CIPL HRMS</Link>
-            <Link to="/projects#bd">BD Portal</Link>
-            <Link to="/projects#dpr">DPR Portal</Link>
+            <span>{h.workLabel}</span>
+            {(h.workLinks || []).filter((l) => l && l.label).map((l) => (
+              <Link key={l.label + l.to} to={l.to || "/projects"}>
+                {l.label}
+              </Link>
+            ))}
           </p>
         </div>
 
@@ -155,16 +163,16 @@ function Hero({ hasOpenings }) {
             <PhoneFrame src="/work/consultai-mobile.webp" alt="" eager />
           </div>
           <span className="crx-node crx-node--1">
-            <i>01</i> Curiosity
+            <i>01</i> {nodes[0] || "Curiosity"}
           </span>
           <span className="crx-node crx-node--2">
-            <i>02</i> Ideas
+            <i>02</i> {nodes[1] || "Ideas"}
           </span>
           <span className="crx-node crx-node--3">
-            <i>03</i> Craft
+            <i>03</i> {nodes[2] || "Craft"}
           </span>
           <span className="crx-node crx-node--4">
-            <i>04</i> Live in production
+            <i>04</i> {nodes[3] || "Live in production"}
           </span>
         </div>
       </div>
@@ -175,30 +183,32 @@ function Hero({ hasOpenings }) {
 /* ---------- 2. Why work with us: editorial list + sticky spotlight ---------- */
 function WhySection() {
   const [active, setActive] = useState(0);
-  const r = REASONS[active];
+  const { why: W } = useCareerPage();
+  const reasons = W.reasons.map((x) => ({ ...x, visual: VISUALS[x.id] || x.visual || VISUALS.projects }));
+  const r = reasons[active] || reasons[0];
   return (
     <section id="why" className="section crx-why" aria-labelledby="crx-why-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="01">Why work with AiMantra</Eyebrow>
+            <Eyebrow index="01">{W.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-why-title" className="t-h2">
-              Real products, real users, and room to do your best work.
+              {W.title}
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>Six reasons, each one pointing at something you can open on this site today.</p>
+            <p>{W.aside}</p>
           </Reveal>
         </header>
 
         <div className="crx-why__grid">
           <ol className="crx-why__list">
-            {REASONS.map((item, i) => (
+            {reasons.map((item, i) => (
               <Reveal
                 as="li"
-                key={item.id}
+                key={item.id || i}
                 delay={i % 3}
                 className={`crx-why__item row-fx ${i === active ? "is-on" : ""}`.trim()}
                 onMouseEnter={() => setActive(i)}
@@ -212,7 +222,6 @@ function WhySection() {
                 <div className="crx-why__body">
                   <div className="crx-why__inner">
                     <p>{item.text}</p>
-                    <p className="crx-why__proof">{item.proof}</p>
                   </div>
                 </div>
               </Reveal>
@@ -220,11 +229,13 @@ function WhySection() {
           </ol>
 
           <Reveal delay={1} className="crx-why__spot" aria-hidden="true">
-            <div className="crx-why__stage" key={r.id}>
+            <div className="crx-why__stage" key={r.id || active}>
               {r.visual.kind === "phone" ? (
                 <div className="crx-why__phone">
                   <PhoneFrame src={r.visual.src} alt="" />
                 </div>
+              ) : r.visual.kind === "image" ? (
+                <img className="crx-why__photo" src={pub(r.visual.src)} alt="" />
               ) : r.visual.kind === "screens" ? (
                 <ScreenSwitcher
                   url={r.visual.url}
@@ -248,32 +259,33 @@ function WhySection() {
 
 /* ---------- 3. Life at AiMantra: navy mosaic ---------- */
 function LifeSection() {
-  const CEO = useCmsSite().ceo;
+  // const CEO = useCmsSite().ceo; // Founder & CMD block — temporarily off
+  const { life: L } = useCareerPage();
   return (
     <section id="life" className="section crx-life tone-deep grain" data-tone="dark" aria-labelledby="crx-life-title">
       <div className="crx-life__glow" aria-hidden="true" />
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="02">Life at AiMantra</Eyebrow>
+            <Eyebrow index="02">{L.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-life-title" className="t-h2">
-              How the work actually happens.
+              {L.title}
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>The way we work, shown through the products it has produced.</p>
+            <p>{L.aside}</p>
           </Reveal>
         </header>
 
         <div className="crx-mosaic">
           <Reveal className="crx-tile crx-tile--build">
             <div className="crx-tile__text">
-              <span className="crx-tile__k">Building real-world solutions</span>
-              <h3>Five platforms, live in production.</h3>
-              <p>AyurMuni, Consult AI, CIPL HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.</p>
-              <TextLink to="/projects">See the projects</TextLink>
+              <span className="crx-tile__k">{L.build.kicker}</span>
+              <h3>{L.build.title}</h3>
+              <p>{L.build.text}</p>
+              {L.build.linkLabel && <TextLink to="/projects">{L.build.linkLabel}</TextLink>}
             </div>
             <div className="crx-tile__media">
               <BrowserFrame url="businessdevelopment.aimantra.co" src="/work/bd-tender-dashboard.png" alt="BD Portal Tender Dashboard" ratio="1355 / 586" light />
@@ -289,17 +301,17 @@ function LifeSection() {
               <text x="134" y="96">Engineering</text>
               <text x="88" y="34">Users</text>
             </svg>
-            <span className="crx-tile__k">Team collaboration</span>
-            <h3>The people who'll use it are in the room.</h3>
-            <p>Designers and engineers sit with the people doing the work, from the first conversation to launch.</p>
+            <span className="crx-tile__k">{L.collab.kicker}</span>
+            <h3>{L.collab.title}</h3>
+            <p>{L.collab.text}</p>
           </Reveal>
 
           <Reveal delay={2} className="crx-tile crx-tile--learn">
-            <span className="crx-tile__k">Learning & knowledge sharing</span>
-            <h3>Every domain gets written down.</h3>
-            <p>Requirement maps, user flows and documented code, so the next person can pick up where you left off.</p>
+            <span className="crx-tile__k">{L.learn.kicker}</span>
+            <h3>{L.learn.title}</h3>
+            <p>{L.learn.text}</p>
             <ul className="crx-domains" aria-label="Domains we have built for">
-              {DOMAINS.map((d) => (
+              {(L.learn.domains || []).map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
@@ -310,25 +322,23 @@ function LifeSection() {
               <PhoneFrame src="/work/ayurmuni-mobile.webp" alt="AyurMuni on a phone" />
             </div>
             <div>
-              <span className="crx-tile__k">Creative problem-solving</span>
-              <h3>An ancient framework, turned into a guided online assessment.</h3>
-              <p>AyurMuni turns Ayurveda's Prakriti body-type framework into something anyone can complete on a phone.</p>
+              <span className="crx-tile__k">{L.solve.kicker}</span>
+              <h3>{L.solve.title}</h3>
+              <p>{L.solve.text}</p>
             </div>
           </Reveal>
 
           <Reveal delay={1} className="crx-tile crx-tile--innovate">
-            <span className="crx-tile__k">Innovation & experimentation</span>
-            <h3>Prototype first, then build.</h3>
-            <p>
-              Ideas are clicked through as realistic prototypes before production code, so they are tested while they
-              are cheap to change. AI goes in only where it removes a real task.
-            </p>
+            <span className="crx-tile__k">{L.innovate.kicker}</span>
+            <h3>{L.innovate.title}</h3>
+            <p>{L.innovate.text}</p>
             <div className="crx-tile__strip">
               <img src={pub("/about/consultai-workflow.webp")} alt="Consult AI workflow: discover tenders, examine specifications, evaluate bids" loading="lazy" decoding="async" width="1301" height="358" />
             </div>
           </Reveal>
         </div>
 
+        {/* Founder & CMD block — temporarily off
         <Reveal className="crx-founder">
           <img className="crx-founder__img" src={pub(CEO.image)} alt={`${CEO.name}, ${CEO.role}`} loading="lazy" decoding="async" width="954" height="960" />
           <blockquote>
@@ -338,6 +348,7 @@ function LifeSection() {
             </footer>
           </blockquote>
         </Reveal>
+        */}
       </div>
     </section>
   );
@@ -345,16 +356,17 @@ function LifeSection() {
 
 /* ---------- 4. Openings ---------- */
 function Openings({ openings, loading, hasOpenings, onApply }) {
+  const { openings: O } = useCareerPage();
   return (
     <section id="openings" className="section crx-open" aria-labelledby="crx-open-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="03">Opportunities</Eyebrow>
+            <Eyebrow index="03">{O.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="crx-open-title" className="t-h2">
-              {hasOpenings ? "Open roles at AiMantra." : "Opportunities at AiMantra."}
+              {hasOpenings ? O.titleOpen : O.titleNone}
             </h2>
           </Reveal>
           {hasOpenings && (
@@ -368,9 +380,7 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
         </header>
 
         {loading && !hasOpenings ? (
-          <p className="crx-open__loading t-soft" role="status">
-            Loading open roles…
-          </p>
+          <OpeningsSkeleton />
         ) : hasOpenings ? (
           <div className="crx-jobs">
             {openings.map((job, i) => (
@@ -393,20 +403,17 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
               </svg>
             </div>
             <div className="crx-empty__copy">
-              <span className="chip">No current openings</span>
-              <h3>We're not hiring for a specific role right now.</h3>
-              <p>
-                New roles appear here as soon as they open. In the meantime, if you'd like to build websites, web and
-                mobile apps or custom software with us, send a general application and tell us what you'd bring.
-              </p>
+              <span className="chip">{O.emptyChip}</span>
+              <h3>{O.emptyTitle}</h3>
+              <p>{O.emptyText}</p>
               <div className="crx-empty__ctas">
                 <a className="btn btn--brand" href="#apply">
-                  Send a general application
+                  {O.emptyCta}
                   <span className="btn__arrow" aria-hidden="true">
                     ↓
                   </span>
                 </a>
-                <TextLink to="/projects">See what we build</TextLink>
+                {O.emptyLink && <TextLink to="/projects">{O.emptyLink}</TextLink>}
               </div>
             </div>
           </Reveal>
@@ -418,34 +425,30 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
 
 /* ---------- 5. General application ---------- */
 function ApplySection({ formRef, openings }) {
+  const { apply: A } = useCareerPage();
   return (
     <section id="apply" className="section crx-apply" aria-labelledby="crx-apply-title">
       <div className="wrap crx-apply__grid">
         <div className="crx-apply__side">
           <Reveal>
-            <Eyebrow index="04">General application</Eyebrow>
+            <Eyebrow index="04">{A.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
             <h2 id="crx-apply-title" className="t-h2">
-              Don't See Your Role? Let's Talk.
+              {A.title}
             </h2>
           </Reveal>
           <Reveal delay={2}>
             <p className="crx-apply__lead">
-              Tell us who you are, what you like to build and attach your resume. It goes straight to our team.
+              {A.lead}
             </p>
           </Reveal>
           <Reveal as="ol" delay={2} className="crx-apply__steps" aria-label="What happens next">
-            <li>
-              <b>Send it once.</b> Your details and resume reach our team by email; your resume isn't published or
-              stored on the website.
-            </li>
-            <li>
-              <b>We read it.</b> We look at your experience and the kind of work you want to do.
-            </li>
-            <li>
-              <b>We get in touch</b> if there's a fit, now or when a matching role opens.
-            </li>
+            {A.steps.filter(Boolean).map((st, i) => (
+              <li key={(st.title || "") + i}>
+                <b>{st.title}</b> {st.text}
+              </li>
+            ))}
           </Reveal>
         </div>
         <Reveal delay={1} className="crx-apply__card">

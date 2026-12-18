@@ -9,9 +9,11 @@
  * The `sources` field on each project records where its copy came from.
  */
 import { useEffect, useState } from "react";
-import { byId } from "../../data/work";
+import { mapAssets } from "../../ui/asset";
+import { byId as STATIC_BY_ID } from "../../data/work";
 import { useCmsProjectMap } from "../../data/cms";
 
+const byId = mapAssets(STATIC_BY_ID);
 const c = (name) => `/work/cases/${name}`;
 
 /*
@@ -73,114 +75,6 @@ const DEFS = [
     sources: { repo: "work.js summary, built, services", live: "ayurmuni.com meta description and navigation" },
   },
   {
-    id: "bd",
-    layout: "wide",
-    aliases: ["business-development", "bd-portal"],
-    industry: "Business Development · Bidding",
-    industryKey: "business",
-    tagline: "Every bid, from tender notice to final submission.",
-    card: "One register for the team to find opportunities, decide what to bid on and deliver complete proposals before the deadline.",
-    overview:
-      "One register for the team to find opportunities, decide what to bid on and deliver complete proposals before the deadline. " +
-      "Search Tender gathers central, state and other portal links such as eProcure, Defence and IREPS, and the Tender Dashboard follows the pipeline from New Tenders to Financial.",
-    challenge:
-      "Tender notices are published across central, state and other portals. A bidding team has to keep checking them, decide which opportunities are worth pursuing, and keep every proposal moving towards submission.",
-    approach:
-      "The portal follows the bid itself: discover tenders, evaluate the bid, prepare the proposal, submit on time. At evaluation the team reviews eligibility, scope and competition, then records the bid or no-bid decision. Access is role-based, and every sign-in is tied to an employee account.",
-    solution:
-      "Search Tender keeps the portal links in one page with last-opened tracking. The Tender Dashboard shows the pipeline from New Tenders through Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type views, a trend chart and an EMD tracker.",
-    stack: ["React", "jsPDF"],
-    hero: { src: c("bd-dashboard.webp"), w: 1355, h: 586 },
-    screens: [
-      { src: c("bd-dashboard.webp"), w: 1355, h: 586, label: "Tender Dashboard", alt: byId.bd.screens[0].alt },
-      { src: c("bd-search.webp"), w: 1358, h: 512, label: "Search Tender", alt: byId.bd.screens[1].alt },
-      {
-        src: c("bd-signin.webp"),
-        w: 1440,
-        h: 900,
-        label: "Sign in",
-        alt: "Business Development Portal sign-in: discover tenders, evaluate the bid, prepare the proposal, submit on time",
-      },
-    ],
-    phone: { src: "/work/bd-mobile.webp", alt: byId.bd.mobileAlt },
-    /* The BD screen recording lives in work.js; the detail page uses the still screens instead. */
-    reel: null,
-    sources: { repo: "work.js summary, built, services, screens", live: "businessdevelopment.aimantra.co sign-in page copy" },
-  },
-  {
-    id: "hrms",
-    layout: "compact",
-    aliases: ["cipl-hrms"],
-    industry: "Human Resources",
-    industryKey: "hr",
-    tagline: "Employee records, attendance, leave and payroll in one secure system.",
-    challenge:
-      "HR work at CIPL touches every employee: their records, their attendance, their leave and their pay. Those workflows needed to sit in one secure place, with access controlled by role.",
-    approach:
-      "Security first. The portal opens on a sign-in, and role-based access decides what each person can open. Records, attendance, leave and payroll workflows live side by side in the same system.",
-    solution:
-      "A custom HR system for the CIPL team, covering employee records, attendance, leave workflows and payroll workflows behind role-based access.",
-    stack: ["React", "Recharts", "jsPDF"],
-    hero: { src: "/work/hrms-dashboard.png", w: 1460, h: 672 },
-    phone: { src: "/work/hrms-mobile.webp", alt: byId.hrms.mobileAlt },
-    screens: [
-      {
-        src: "/work/hrms-dashboard.png",
-        w: 1460,
-        h: 672,
-        label: "Dashboard",
-        alt: byId.hrms.screens[0].alt,
-      },
-      {
-        src: "/work/hrms-attendance.png",
-        w: 1501,
-        h: 672,
-        label: "Attendance",
-        alt: byId.hrms.screens[1].alt,
-      },
-      {
-        src: "/work/hrms-tickets.png",
-        w: 1489,
-        h: 672,
-        label: "Tickets",
-        alt: byId.hrms.screens[2].alt,
-      },
-    ],
-    gallery: [
-      { src: "/work/hrms-dashboard.png", w: 1460, h: 672, label: "Dashboard", alt: byId.hrms.screens[0].alt },
-      { src: "/work/hrms-attendance.png", w: 1501, h: 672, label: "Attendance", alt: byId.hrms.screens[1].alt },
-      { src: "/work/hrms-tickets.png", w: 1489, h: 672, label: "Tickets", alt: byId.hrms.screens[2].alt },
-    ],
-    sources: { repo: "work.js summary, built, services, screens", live: "CIPL HRMS product screens (dashboard, attendance, tickets)" },
-  },
-  {
-    id: "dpr",
-    layout: "split",
-    aliases: ["dpr-portal"],
-    industry: "Enterprise · Project reporting",
-    industryKey: "enterprise",
-    tagline: "Project reporting for railways, highways and ropeways.",
-    card: "A dashboard tracks project status, budget and payments. Project Details opens each section with billing progress, and an EOT Timeline records extensions of time.",
-    challenge:
-      "Each project in a railway, highway and ropeway portfolio carries its own status, budget, payments and schedule, and the portfolio still has to be reported as a whole.",
-    approach:
-      "Start with the whole portfolio, then go deeper. The dashboard opens on totals and payments, each project has its own details and billing progress, and extensions of time sit on an EOT Timeline.",
-    solution:
-      "A dashboard with projects completed, in progress and not started, total budget and amount to be billed, a payment summary, overall progress, status distribution and a sector budget split. Project Details shows section cost, LOA date, billing progress and balances. An EOT Timeline records extensions against the scheduled completion.",
-    stack: ["React"],
-    hero: { src: c("dpr-dashboard.png"), w: 1487, h: 672 },
-    screens: [
-      { src: c("dpr-dashboard.png"), w: 1487, h: 672, label: "Dashboard", alt: byId.dpr.screens[0].alt },
-      { src: c("dpr-railways.png"), w: 1600, h: 632, label: "Project Details", alt: byId.dpr.screens[1].alt },
-      { src: c("dpr-letters.png"), w: 1496, h: 672, label: "EOT Timeline", alt: byId.dpr.screens[2].alt },
-    ],
-    extra: { src: "/work/dpr-signin.webp", w: 750, h: 670, label: "Sign in", alt: "DPR Portal sign-in screen" },
-    sources: {
-      repo: "work.js summary, built, services, screens",
-      live: "dpr.aimantra.co sign-in page and public front-end code",
-    },
-  },
-  {
     id: "consultai",
     layout: "stage",
     aliases: ["consult-ai"],
@@ -231,6 +125,117 @@ const DEFS = [
       live: "civilmantra.consult-ai.in product copy",
     },
   },
+  {
+    id: "hrms",
+    layout: "compact",
+    aliases: ["cipl-hrms"],
+    industry: "Human Resources",
+    industryKey: "hr",
+    tagline: "Employee records, attendance, leave and payroll in one secure system.",
+    challenge:
+      "HR work at CIPL touches every employee: their records, their attendance, their leave and their pay. Those workflows needed to sit in one secure place, with access controlled by role.",
+    approach:
+      "Security first. The portal opens on a sign-in, and role-based access decides what each person can open. Records, attendance, leave and payroll workflows live side by side in the same system.",
+    solution:
+      "A custom HR system for the CIPL team, covering employee records, attendance, leave workflows and payroll workflows behind role-based access.",
+    stack: ["React", "Recharts", "jsPDF"],
+    hero: { src: "/work/hrms-dashboard.png", w: 1460, h: 662 },
+    phone: { src: "/work/hrms-mobile.webp", alt: byId.hrms.mobileAlt },
+    screens: [
+      {
+        src: "/work/hrms-dashboard.png",
+        w: 1460,
+        h: 662,
+        label: "Dashboard",
+        alt: byId.hrms.screens[0].alt,
+      },
+      {
+        src: "/work/hrms-attendance.png",
+        w: 1501,
+        h: 672,
+        label: "Attendance",
+        alt: byId.hrms.screens[1].alt,
+      },
+      {
+        src: "/work/hrms-tickets.png",
+        w: 1024,
+        h: 485,
+        label: "Tickets",
+        alt: byId.hrms.screens[2].alt,
+      },
+    ],
+    gallery: [
+      { src: "/work/hrms-dashboard.png", w: 1460, h: 662, label: "Dashboard", alt: byId.hrms.screens[0].alt },
+      { src: "/work/hrms-attendance.png", w: 1501, h: 672, label: "Attendance", alt: byId.hrms.screens[1].alt },
+      { src: "/work/hrms-tickets.png", w: 1024, h: 485, label: "Tickets", alt: byId.hrms.screens[2].alt },
+    ],
+    sources: { repo: "work.js summary, built, services, screens", live: "HRMS product screens (dashboard, attendance, tickets)" },
+  },
+  {
+    id: "bd",
+    /* Same panel + desktop/phone language as HRMS — the old full-bleed "wide" layout fought the rest of the page. */
+    layout: "compact",
+    aliases: ["business-development", "bd-portal"],
+    industry: "Business Development · Bidding",
+    industryKey: "business",
+    tagline: "Every bid, from tender notice to final submission.",
+    card: "One register for the team to find opportunities, decide what to bid on and deliver complete proposals before the deadline.",
+    overview:
+      "One register for the team to find opportunities, decide what to bid on and deliver complete proposals before the deadline. " +
+      "Search Tender gathers central, state and other portal links such as eProcure, Defence and IREPS, and the Tender Dashboard follows the pipeline from New Tenders to Financial.",
+    challenge:
+      "Tender notices are published across central, state and other portals. A bidding team has to keep checking them, decide which opportunities are worth pursuing, and keep every proposal moving towards submission.",
+    approach:
+      "The portal follows the bid itself: discover tenders, evaluate the bid, prepare the proposal, submit on time. At evaluation the team reviews eligibility, scope and competition, then records the bid or no-bid decision. Access is role-based, and every sign-in is tied to an employee account.",
+    solution:
+      "Search Tender keeps the portal links in one page with last-opened tracking. The Tender Dashboard shows the pipeline from New Tenders through Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type views, a trend chart and an EMD tracker.",
+    stack: ["React", "jsPDF"],
+    screensRatio: "1355 / 586",
+    hero: { src: c("bd-dashboard.webp"), w: 1355, h: 586 },
+    screens: [
+      { src: c("bd-dashboard.webp"), w: 1355, h: 586, label: "Tender Dashboard", alt: byId.bd.screens[0].alt },
+      { src: c("bd-search.webp"), w: 1358, h: 512, label: "Search Tender", alt: byId.bd.screens[1].alt },
+    ],
+    /* Sign-in is mobile / detail extra — not a third switcher tab (wrong aspect in the ultrawide frame). */
+    extra: {
+      src: c("bd-signin.webp"),
+      w: 1440,
+      h: 900,
+      label: "Sign in",
+      alt: "Business Development Portal sign-in: discover tenders, evaluate the bid, prepare the proposal, submit on time",
+    },
+    phone: { src: "/work/bd-mobile.webp", alt: byId.bd.mobileAlt },
+    /* The BD screen recording lives in work.js; the detail page uses the still screens instead. */
+    reel: null,
+    sources: { repo: "work.js summary, built, services, screens", live: "businessdevelopment.aimantra.co sign-in page copy" },
+  },
+  {
+    id: "dpr",
+    layout: "split",
+    aliases: ["dpr-portal"],
+    industry: "Enterprise · Project reporting",
+    industryKey: "enterprise",
+    tagline: "Project reporting for railways, highways and ropeways.",
+    card: "A dashboard tracks project status, budget and payments. Project Details opens each section with billing progress, and an EOT Timeline records extensions of time.",
+    challenge:
+      "Each project in a railway, highway and ropeway portfolio carries its own status, budget, payments and schedule, and the portfolio still has to be reported as a whole.",
+    approach:
+      "Start with the whole portfolio, then go deeper. The dashboard opens on totals and payments, each project has its own details and billing progress, and extensions of time sit on an EOT Timeline.",
+    solution:
+      "A dashboard with projects completed, in progress and not started, total budget and amount to be billed, a payment summary, overall progress, status distribution and a sector budget split. Project Details shows section cost, LOA date, billing progress and balances. An EOT Timeline records extensions against the scheduled completion.",
+    stack: ["React"],
+    hero: { src: c("dpr-dashboard.png"), w: 1487, h: 672 },
+    screens: [
+      { src: c("dpr-dashboard.png"), w: 1487, h: 672, label: "Dashboard", alt: byId.dpr.screens[0].alt },
+      { src: c("dpr-railways.png"), w: 1600, h: 632, label: "Project Details", alt: byId.dpr.screens[1].alt },
+      { src: c("dpr-letters.png"), w: 1496, h: 672, label: "EOT Timeline", alt: byId.dpr.screens[2].alt },
+    ],
+    extra: { src: "/work/dpr-signin.webp", w: 750, h: 670, label: "Sign in", alt: "DPR Portal sign-in screen" },
+    sources: {
+      repo: "work.js summary, built, services, screens",
+      live: "dpr.aimantra.co sign-in page and public front-end code",
+    },
+  },
 ];
 
 export const INDUSTRIES = [
@@ -267,6 +272,8 @@ export const INDUSTRIES = [
 ];
 
 const DEF_IDS = new Set(DEFS.map((d) => d.id));
+/** Detail-layer media paths → AWS when REACT_APP_ASSET_BASE_URL is set. */
+const DETAIL = mapAssets(DEFS);
 const list = (v) =>
   Array.isArray(v)
     ? v
@@ -293,6 +300,8 @@ function merge(base, def) {
     note: b.note || "",
     alt: b.alt || `${b.name || def.id} screen`,
     mobileAlt: b.mobileAlt || "",
+    screensRatio: def.screensRatio || b.screensRatio || null,
+    caption: b.caption || def.caption || "",
     /* Media comes from the detail layer only, so CMS placeholders (screens: [], extra: {}, reel: "") are ignored. */
     screens: def.screens || null,
     extra: def.extra || null,
@@ -328,7 +337,7 @@ function generic(p) {
 /** Featured projects: CMS text + detail layer. Extra CMS projects are appended. */
 export function useCases() {
   const { projects, byId: cms, fromApi } = useCmsProjectMap();
-  const known = DEFS.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));
+  const known = DETAIL.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));
   const extras = fromApi ? projects.filter((p) => p && p.id && !DEF_IDS.has(p.id) && p.desktop).map(generic) : [];
   const cases = [...known, ...extras];
   const caseById = {};

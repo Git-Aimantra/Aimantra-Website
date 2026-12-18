@@ -1,7 +1,32 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  BarChart3,
+  Briefcase,
+  ExternalLink,
+  Film,
+  FolderKanban,
+  Home,
+  Inbox,
+  Layers,
+  Mail,
+  UserRound,
+  UserRoundCheck,
+} from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { Badge, ErrorNote, MailBadge, PageHead, Spinner } from "../ui";
+import { AdminDashboardSkeleton, Badge, ErrorNote, MailBadge, PageHead } from "../ui";
+
+const QUICK_ACTIONS = [
+  { to: "/admin/analytics", title: "Analytics", desc: "Visitors, traffic sources, devices, and conversion events.", Icon: BarChart3 },
+  { to: "/admin/content/hero", title: "Hero & background video", desc: "Change the homepage headline, buttons, and video poster.", Icon: Film },
+  { to: "/admin/content/homepage", title: "Homepage layout", desc: "Edit homepage section headings and show/hide blocks.", Icon: Home },
+  { to: "/admin/content/projects", title: "Projects & case studies", desc: "Update project screenshots, descriptions, and reels.", Icon: FolderKanban },
+  { to: "/admin/content/services", title: "Services", desc: "Edit service cards, descriptions, and preview images.", Icon: Layers },
+  { to: "/admin/content/founder", title: "Founder & leadership", desc: "Update founder photo, bio, and quote.", Icon: UserRound },
+  { to: "/admin/enquiries", title: "Contact enquiries", desc: "Read messages sent through the Contact form.", Icon: Inbox },
+  { to: "/admin/applications", title: "Job applications", desc: "Review CVs and career submissions.", Icon: UserRoundCheck },
+  { to: "/admin/mail", title: "Email templates", desc: "Customize admin alerts and visitor auto-replies.", Icon: Mail },
+];
 
 function Stat({ label, value, to, tone }) {
   const body = (
@@ -31,12 +56,44 @@ export default function Dashboard() {
   }, []);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!data) return <Spinner />;
+  if (!data) return <AdminDashboardSkeleton />;
   const { enquiries, applications, recent, mail, content, storage } = data;
 
   return (
     <>
-      <PageHead title="Dashboard" sub="Enquiries, applications and the state of the site content." />
+      <PageHead title="Dashboard" sub="Manage your website text, images, enquiries, and job applications from one place.">
+        <a className="adm-btn adm-btn--ghost adm-btn--sm" href="/" target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={14} aria-hidden="true" /> View live site
+        </a>
+        <Link className="adm-btn adm-btn--primary adm-btn--sm" to="/admin/content">
+          <Briefcase size={14} aria-hidden="true" /> Edit website content
+        </Link>
+      </PageHead>
+
+      <div className="adm-guide" role="region" aria-label="How editing works">
+        <div className="adm-guide__step">
+          <span className="adm-guide__num">1</span>
+          <div>
+            <strong>Pick a section</strong>
+            <span>Choose any page from the sidebar or Quick actions below.</span>
+          </div>
+        </div>
+        <div className="adm-guide__step">
+          <span className="adm-guide__num">2</span>
+          <div>
+            <strong>Edit text or upload images</strong>
+            <span>Drag &amp; drop photos or pick from your uploaded media library.</span>
+          </div>
+        </div>
+        <div className="adm-guide__step">
+          <span className="adm-guide__num">3</span>
+          <div>
+            <strong>Save &amp; publish</strong>
+            <span>Changes go live automatically — and every save keeps a backup version you can restore anytime.</span>
+          </div>
+        </div>
+      </div>
+
       <div className="adm-stats">
         <Stat label="Enquiries" value={enquiries.total} to="/admin/enquiries" />
         <Stat label="Unread enquiries" value={enquiries.unread} to="/admin/enquiries?status=unread" tone={enquiries.unread ? "hot" : ""} />
@@ -61,6 +118,26 @@ export default function Dashboard() {
         </div>
       )}
 
+      <section className="adm-section-group">
+        <div className="adm-section-group__head">
+          <h2 className="adm-h2">Quick actions</h2>
+          <p className="adm-hint">Jump straight to the most common website updates.</p>
+        </div>
+        <div className="adm-quick">
+          {QUICK_ACTIONS.map(({ to, title, desc, Icon }) => (
+            <Link key={to} to={to} className="adm-card adm-quick__card">
+              <span className="adm-tile__icon" aria-hidden="true">
+                <Icon size={18} strokeWidth={1.8} />
+              </span>
+              <span className="adm-quick__body">
+                <span className="adm-quick__title">{title}</span>
+                <span className="adm-quick__desc">{desc}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <div className="adm-grid2">
         <section className="adm-card">
           <div className="adm-card__head">
@@ -70,7 +147,7 @@ export default function Dashboard() {
             </Link>
           </div>
           {recent.length === 0 ? (
-            <p className="adm-muted">No enquiries yet.</p>
+            <p className="adm-muted">No enquiries yet. Messages from the Contact page will appear here.</p>
           ) : (
             <ul className="adm-list">
               {recent.map((e) => (
@@ -91,13 +168,13 @@ export default function Dashboard() {
           )}
         </section>
         <section className="adm-card">
-          <h2 className="adm-h2">System</h2>
+          <h2 className="adm-h2">System status</h2>
           <dl className="adm-dl">
             <dt>Content sections</dt>
             <dd>
-              {content.sections} saved{content.lastUpdated ? ", last change " + formatDate(content.lastUpdated) : ""}
+              {content.sections} active{content.lastUpdated ? ", last updated " + formatDate(content.lastUpdated) : ""}
             </dd>
-            <dt>Mail</dt>
+            <dt>Email delivery</dt>
             <dd>
               {mail.configured ? <Badge kind="ok">Ready ({mail.transport})</Badge> : <Badge kind="warn">Not configured</Badge>}
               {mail.adminTo && <span className="adm-muted"> Notifications go to {mail.adminTo}</span>}
@@ -106,7 +183,7 @@ export default function Dashboard() {
             <dd>{storage}</dd>
           </dl>
           <Link className="adm-btn adm-btn--ghost adm-btn--sm" to="/admin/content">
-            Edit site content
+            Browse all content sections
           </Link>
         </section>
       </div>

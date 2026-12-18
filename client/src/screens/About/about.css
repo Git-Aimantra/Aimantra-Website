@@ -763,6 +763,11 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   .ab-hero__founder {
     padding: 5px 12px 5px 5px;
     gap: 8px;
+    max-width: 100%;
+  }
+  .ab-hero__founder figcaption {
+    white-space: normal;
+    min-width: 0;
   }
   .ab-hero__founder img {
     width: 36px;
@@ -773,6 +778,24 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   }
   .ab-hero__founder span {
     font-size: 10.5px;
+  }
+  .ab-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ab-hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .ab-index__row {
+    grid-template-columns: 32px minmax(0, 1fr) 72px;
+    gap: 8px 10px;
+  }
+  .ab-index__thumb {
+    width: 72px;
+  }
+  .ab-hero__visual {
+    max-width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

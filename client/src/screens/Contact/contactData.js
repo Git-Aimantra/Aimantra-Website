@@ -7,10 +7,11 @@
  */
 
 export const SERVICES = [
-  "Website Development",
-  "Web Application Development",
-  "Mobile App Development",
-  "Custom Software Development",
+  "Business Development & Design",
+  "People Management",
+  "Finance Management",
+  "Site Execution & Tracking",
+  "The full platform",
   "Other",
 ];
 

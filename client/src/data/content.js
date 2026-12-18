@@ -7,9 +7,14 @@
 import { useSyncExternalStore } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../axios";
-import { DEFAULT_SECTIONS } from "./defaults";
+import { mapAssets } from "../ui/asset";
+import { DEFAULT_SECTIONS as RAW_DEFAULTS } from "./defaults";
 
-const CACHE_KEY = "am_content_v1";
+// Media paths rewritten to AWS when REACT_APP_ASSET_BASE_URL is set (relative paths stay for seed/export).
+export const DEFAULT_SECTIONS = mapAssets(RAW_DEFAULTS);
+
+// Bump the suffix whenever the content is rewritten wholesale, so browsers drop their old copy.
+const CACHE_KEY = "am_content_v2";
 const IS_TEST = process.env.NODE_ENV === "test";
 
 function isObj(v) {
@@ -19,11 +24,13 @@ function isObj(v) {
 /** Section-level merge: CMS fields win, fields the CMS doesn't have fall back to the defaults. */
 function merge(api) {
   const out = { ...DEFAULT_SECTIONS };
-  if (!isObj(api)) return out;
-  Object.keys(DEFAULT_SECTIONS).forEach((k) => {
-    if (isObj(api[k])) out[k] = { ...DEFAULT_SECTIONS[k], ...api[k] };
-  });
-  return out;
+  if (isObj(api)) {
+    Object.keys(DEFAULT_SECTIONS).forEach((k) => {
+      if (isObj(api[k])) out[k] = { ...DEFAULT_SECTIONS[k], ...api[k] };
+    });
+  }
+  // Media paths in the content (/work/..., /media/...) point at AWS S3 when REACT_APP_ASSET_BASE_URL is set.
+  return mapAssets(out);
 }
 
 function readCache() {
@@ -38,7 +45,7 @@ function readCache() {
 
 const cached = readCache();
 let snapshot = {
-  sections: cached ? merge(cached) : DEFAULT_SECTIONS,
+  sections: merge(cached),
   fromApi: Boolean(cached),
   settled: IS_TEST,
 };
@@ -89,5 +96,3 @@ export function useSection(key) {
   const { sections } = useContent();
   return sections[key] || DEFAULT_SECTIONS[key] || {};
 }
-
-export { DEFAULT_SECTIONS };

@@ -4,7 +4,10 @@ import Reveal from "../../ui/Reveal";
 import { BrowserFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { observe, prefersReducedMotion } from "../../ui/observe";
-import { byId } from "../../data/work";
+import { mapAssets } from "../../ui/asset";
+import { byId as STATIC_BY_ID } from "../../data/work";
+
+const byId = mapAssets(STATIC_BY_ID);
 
 /** Thin crimson→blue border; spin starts when this preview enters view. */
 function AuraFrame({ children }) {
@@ -69,7 +72,7 @@ function Spread({ p, index, reverse = false }) {
       <div className="spread__body">
         <Reveal>
           <p className="spread__meta">
-            <span>{String(index).padStart(2, "0")}</span>
+            <span>{index}</span>
             {p.sector}
           </p>
         </Reveal>
@@ -105,7 +108,8 @@ function Portal({ p, i }) {
     <ScreenSwitcher
       url={p.host}
       screens={screens}
-      ratio={p.screensRatio || "2.2 / 1"}
+      /* Shared wide frame so the three portal cards stay identical in size. */
+      ratio="2.2 / 1"
       label={`${p.name} screens`}
     />
   ) : (
@@ -131,9 +135,8 @@ function Portal({ p, i }) {
         </h3>
         <p className="portal__text">{blurb}</p>
         <div className="portal__links">
-          {p.caseStudy && <TextLink to={p.caseStudy}>View project</TextLink>}
-          <TextLink href={p.url} muted={!!p.caseStudy}>
-            {p.caseStudy ? "Visit live site" : `Visit ${p.short || p.name}`}
+          <TextLink to={p.caseStudy || `/projects/${p.id}`}>
+            {`Visit ${p.short || p.name}`}
           </TextLink>
         </div>
       </Reveal>
@@ -159,16 +162,16 @@ export default function Work() {
         </header>
 
         <div className="work__showcase">
-          <Spread p={byId.ayurmuni} index={1} />
+          <Spread p={byId.ayurmuni} index="2.1" />
         </div>
 
-        <Spread p={byId.consultai} index={2} reverse />
+        <Spread p={byId.consultai} index="2.2" reverse />
 
         <div className="portals">
           <header className="portals__head">
             <Reveal className="portals__meta">
               <p className="spread__meta">
-                <span>03</span>Enterprise portals
+                <span>2.3</span>Enterprise portals
               </p>
             </Reveal>
             <Reveal delay={1} className="portals__title">
@@ -176,6 +179,7 @@ export default function Work() {
             </Reveal>
             <Reveal delay={2} className="portals__aside">
               <p>Three production portals in one view. Open any project for the full walkthrough.</p>
+              <TextLink to="/projects">Explore projects</TextLink>
             </Reveal>
           </header>
           <div className="portals__grid">
@@ -184,10 +188,6 @@ export default function Work() {
             ))}
           </div>
         </div>
-
-        <Reveal className="work__more">
-          <TextLink to="/projects">Explore every project</TextLink>
-        </Reveal>
       </div>
     </section>
   );

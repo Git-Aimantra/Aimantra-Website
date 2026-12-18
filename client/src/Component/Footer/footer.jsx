@@ -1,13 +1,16 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
-import { Link } from "../../navigation";
+import { asset } from "../../ui/asset";
+import { Link, useLocation } from "../../navigation";
 import { useCmsSite, useSection } from "../../data/cms";
 import { FOOTER as FOOTER_DEFAULT } from "../../data/sections";
 import { Arrow } from "../../ui/kit";
+import { goToForm } from "../../screens/Contact/contactData";
+import { scrollToElement } from "../../ui/observe";
+import { trackCta } from "../../analytics/tracker";
 import "./footer.css";
 
 /* Link groups, legal links and CTA: Admin -> Content -> Footer (defaults in data/sections.js). */
 
-const pub = process.env.PUBLIC_URL || "";
 
 function resolveGroups(groups) {
   const list = Array.isArray(groups) ? groups : [];
@@ -16,6 +19,7 @@ function resolveGroups(groups) {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
   const site = useCmsSite();
   const content = useSection("footer");
   const GROUPS = resolveGroups(content.groups);
@@ -30,7 +34,11 @@ export default function Footer() {
 
   const studioLine =
     content.studioLine ||
-    "Software studio in Gurugram — websites, apps and custom systems that ship.";
+    "The operating system for infrastructure consultancies.";
+  const secondaryTarget =
+    (content.secondaryTo || "/projects") === "/projects"
+      ? "/projects#work"
+      : content.secondaryTo;
 
   return (
     <footer className="footer tone-deep grain" data-tone="dark">
@@ -40,9 +48,9 @@ export default function Footer() {
           <div className="footer__studio">
             <Link to="/" className="footer__logo" aria-label="AiMantra, home">
               <picture>
-                <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
+                <source type="image/webp" srcSet={asset("/logo-horizontal.webp")} />
                 <img
-                  src={`${pub}/logo-horizontal.png`}
+                  src={asset("/logo-horizontal.png")}
                   alt="AiMantra"
                   width="1037"
                   height="193"
@@ -53,13 +61,13 @@ export default function Footer() {
             <p className="footer__studio-line">{studioLine}</p>
             <div className="footer__contact">
               {site.email && (
-                <a className="footer__chip" href={`mailto:${site.email}`}>
+                <a className="footer__chip" href={`mailto:${site.email}`} data-track-loc="footer">
                   <Mail size={14} aria-hidden="true" />
                   <span>{site.email}</span>
                 </a>
               )}
               {site.phone && (
-                <a className="footer__chip" href={`tel:${site.phoneHref || site.phone}`}>
+                <a className="footer__chip" href={`tel:${site.phoneHref || site.phone}`} data-track-loc="footer">
                   <Phone size={14} aria-hidden="true" />
                   <span>{site.phone}</span>
                 </a>
@@ -110,26 +118,48 @@ export default function Footer() {
           </div>
 
           <aside className="footer__cta">
-            <p className="footer__cta-kicker">Engage</p>
+            <p className="footer__cta-kicker">{content.ctaKicker || "Engage"}</p>
             <h2 className="footer__cta-title">{content.ctaTitle}</h2>
             <p className="footer__cta-text">{content.ctaText}</p>
             <div className="footer__cta-actions">
-              <Link className="btn btn--sm" to="/contact">
+              <Link
+                className="btn btn--sm"
+                to="/contact#inquiry"
+                onClick={(e) => {
+                  trackCta(content.ctaButton || "Request a demo", "footer");
+                  if (pathname === "/contact") goToForm(e);
+                }}
+              >
                 {content.ctaButton} <Arrow size={15} />
               </Link>
-              <Link className="footer__ghost" to="/projects">
-                View work
-              </Link>
+              {content.secondaryLabel && (
+                <Link
+                  className="footer__ghost"
+                  to={secondaryTarget}
+                  onClick={(e) => {
+                    trackCta(content.secondaryLabel, "footer");
+                    const [toPath, toHash] = String(secondaryTarget).split("#");
+                    if ((toPath || "/") === pathname) {
+                      e.preventDefault();
+                      const el = toHash ? document.getElementById(toHash) : null;
+                      if (el) scrollToElement(el, true);
+                      else window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  {content.secondaryLabel}
+                </Link>
+              )}
             </div>
           </aside>
         </div>
 
         <div className="footer__brand" aria-hidden="true">
           <picture>
-            <source type="image/webp" srcSet={`${pub}/logo-mark.webp`} />
+            <source type="image/webp" srcSet={asset("/logo-mark.webp")} />
             <img
               className="footer__mark"
-              src={`${pub}/logo-mark.png`}
+              src={asset("/logo-mark.png")}
               alt=""
               width="218"
               height="218"
@@ -138,7 +168,7 @@ export default function Footer() {
           </picture>
           <img
             className="footer__watermark"
-            src={`${pub}/logo-wordmark.png`}
+            src={asset("/logo-wordmark.png")}
             alt=""
             width="1200"
             height="240"
@@ -148,7 +178,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {new Date().getFullYear()} AiMantra
+            © {new Date().getFullYear()} {content.copyrightName || site.name || "AiMantra"}
             {site.tagline ? <span className="footer__tag">{site.tagline}</span> : null}
           </p>
           <nav aria-label="Legal" className="footer__legal">

@@ -34,7 +34,7 @@ export default function Faq({ index = "08" }) {
             <span className="faqh__accent">{content.titleAccent}</span>
           </Reveal>
           <Reveal delay={2} className="faqh__lead">
-            <p>Straight answers on cost, timelines, ownership and how we work — before you start a project.</p>
+            <p>Straight answers on margins, tenders, billing and site visibility, the questions consultancy leaders ask before they switch.</p>
             <TextLink to="/contact">Still unsure? Talk to us</TextLink>
           </Reveal>
         </div>
@@ -46,7 +46,14 @@ export default function Faq({ index = "08" }) {
             const panelId = `faq-a-${i + 1}`;
             const num = String(i + 1).padStart(2, "0");
             return (
-              <Reveal key={item.q} delay={Math.min(i + 1, 5)} className={`faqh__item${isOpen ? " is-open" : ""}`}>
+              <Reveal
+                key={item.q}
+                delay={Math.min(i + 1, 5)}
+                className={`faqh__item${isOpen ? " is-open" : ""}`}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") setOpen(i);
+                }}
+              >
                 <h3 className="faqh__q">
                   <button
                     type="button"

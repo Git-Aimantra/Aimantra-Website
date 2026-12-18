@@ -4,6 +4,7 @@ import { Arrow } from "../../ui/kit";
 import { EXPERIENCE_OPTIONS as DEFAULT_EXPERIENCE, POSITION_OPTIONS as DEFAULT_POSITIONS } from "../../data/careers";
 import { useSection } from "../../data/content";
 import { RESUME_EXTENSIONS, RESUME_MAX_BYTES, submitCareerApplication } from "./careersApi";
+import { trackCareerSuccess } from "../../analytics/tracker";
 
 const EMPTY = {
   fullName: "",
@@ -157,6 +158,7 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
   };
 
   const clearFile = () => {
+    if (!values.resume) return;
     pickFile(null);
     if (fileRef.current) fileRef.current.value = "";
     fileRef.current?.focus();
@@ -187,6 +189,7 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
     setProgress(0);
     try {
       await submitCareerApplication(values, { onProgress: setProgress });
+      trackCareerSuccess({ role: values.position || "general" });
       setStatus("success");
     } catch (ex) {
       if (ex.kind === "invalid" && ex.fields) {
@@ -460,11 +463,16 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
               </span>
             )}
           </label>
-          {values.resume && (
-            <button type="button" className="crx-drop__clear" onClick={clearFile}>
-              Remove file
+          <div className="crx-drop__actions">
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm crx-drop__clear"
+              onClick={clearFile}
+              disabled={!values.resume || sending}
+            >
+              Remove
             </button>
-          )}
+          </div>
           {values.resume && (
             <span className="sr-only" id={id("resume-hint")}>
               PDF, DOC or DOCX, up to 5 MB

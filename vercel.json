@@ -1,12 +1,12 @@
 {
   "framework": "create-react-app",
-  "installCommand": "npm install --prefix client && npm install --prefix server",
+  "installCommand": "npm install --prefix client",
   "buildCommand": "npm run build --prefix client",
   "outputDirectory": "client/build",
   "functions": {
-    "api/index.js": {
+    "api/index.py": {
       "maxDuration": 30,
-      "includeFiles": "server/seed/**"
+      "includeFiles": "server/{aimantra,common,accounts,content,dashboard,enquiries,careers,media_library,site_settings,seed}/**"
     }
   },
   "rewrites": [

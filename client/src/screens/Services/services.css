@@ -143,7 +143,7 @@ html[data-theme="dark"] .svx-hero__em {
 }
 .svx-hero__index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, auto));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 10px 0 0;
   padding: 0;
@@ -300,6 +300,20 @@ html[data-theme="dark"] .svx-tag {
 }
 .svx-card-wrap {
   display: flex;
+}
+/* The four overview cards alternate blue, red, blue, red (number, top edge, hover wash and tag tint all
+   follow --acc). Only these cards: the deep-dive sections below keep their own per-service colours. */
+.svx-cards .svx-card-wrap:nth-child(odd) .svx-card {
+  --acc: var(--blue-500);
+}
+.svx-cards .svx-card-wrap:nth-child(even) .svx-card {
+  --acc: var(--crimson-500);
+}
+html[data-theme="dark"] .svx-cards .svx-card-wrap:nth-child(odd) .svx-card {
+  --acc: var(--blue-300);
+}
+html[data-theme="dark"] .svx-cards .svx-card-wrap:nth-child(even) .svx-card {
+  --acc: var(--crimson-300);
 }
 .svx-card {
   position: relative;
@@ -1610,6 +1624,18 @@ html[data-theme="dark"] .svx-bento__icon {
 }
 
 @media (max-width: 900px) {
+  .svx-hero__index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svx-hero__index li:nth-child(3) {
+    border-left: 0;
+  }
+  .svx-hero__index li:nth-child(3) a {
+    padding-left: 0;
+  }
+  .svx-hero__index li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
   .svx-shift__cols {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -1707,20 +1733,32 @@ html[data-theme="dark"] .svx-bento__icon {
 }
 
 @media (max-width: 640px) {
-  .svx-hero__index {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .svx-hero__stage,
+  .svx-mobile__phones,
+  .svx-apps__visual {
+    max-width: 100%;
+    min-width: 0;
   }
-  .svx-hero__index li:nth-child(3) {
-    border-left: 0;
+  .svx-mobile__slot--0,
+  .svx-mobile__slot--2 {
+    margin-left: 0;
+    margin-right: 0;
   }
-  .svx-hero__index li:nth-child(3) a {
-    padding-left: 0;
+  .svx-mobile__slot--0 .phone,
+  .svx-mobile__slot--2 .phone {
+    transform: none;
   }
-  .svx-hero__index li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
+  .svx-mobile__label {
+    position: static;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+    opacity: 1;
+    margin-top: 4px;
   }
   .svx-hero__stage {
-    padding-right: 14%;
+    padding-right: 0;
+    padding-bottom: 0;
   }
   .svx-tag--b {
     right: 0;
@@ -1748,15 +1786,24 @@ html[data-theme="dark"] .svx-bento__icon {
   .svx-bento__right {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svx-hero__stage {
-    padding-bottom: 0;
-  }
   .svx-hero__caption {
     position: static;
     margin-top: 14px;
   }
   .svx-hero__phone {
     bottom: 26px;
+  }
+  .svx-hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .svx-hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .svx-steps__rail {
+    margin-inline: calc(var(--gutter) * -0.25);
+    padding-inline: calc(var(--gutter) * 0.25);
   }
   .svx-steps__main {
     grid-template-columns: minmax(0, 1fr);

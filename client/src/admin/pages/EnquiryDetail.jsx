@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { Badge, ErrorNote, MailBadge, PageHead, Spinner, useToast } from "../ui";
+import { AdminDetailSkeleton, Badge, ErrorNote, MailBadge, PageHead, useToast } from "../ui";
 
 export default function EnquiryDetail() {
   const { id } = useParams();
@@ -59,7 +59,7 @@ export default function EnquiryDetail() {
   }
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!e) return <Spinner />;
+  if (!e) return <AdminDetailSkeleton />;
   const meta = e.meta || {};
 
   return (

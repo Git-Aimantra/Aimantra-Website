@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { ErrorNote, MailBadge, PageHead, Spinner } from "../ui";
+import { AdminTableSkeleton, ErrorNote, MailBadge, PageHead } from "../ui";
 
 const TABS = [
   ["all", "All"],
@@ -59,7 +59,7 @@ export default function Enquiries() {
         </form>
       </div>
       <ErrorNote>{error}</ErrorNote>
-      {!data && !error && <Spinner />}
+      {!data && !error && <AdminTableSkeleton rows={6} />}
       {data && (
         <div className="adm-card adm-table-wrap">
           {data.items.length === 0 ? (

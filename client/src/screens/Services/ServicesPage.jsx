@@ -1,22 +1,51 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { byId } from "../../data/work";
-import { SERVICE_DETAILS, STEPS, PILLARS, TECH_GROUPS } from "./serviceContent";
+import { SERVICE_DETAILS } from "./serviceContent";
+import { useSection } from "../../data/content";
+import { SERVICES_PAGE } from "../../data/pages";
 import { LineIcon } from "./ServiceArt";
+import { trackCta, trackServiceView } from "../../analytics/tracker";
 import "../Home/home.css";
 import "./services.css";
 
 const DESCRIPTION =
-  "Website development, web applications, mobile apps and custom software from AiMantra in Gurugram: one team from discovery to launch and support, with live products like AyurMuni, Consult AI, CIPL HRMS and the BD and DPR portals.";
+  "The AI Mantra platform in four layers: Business Development & Design, People Management, Finance Management, and Site Execution & Tracking, from the first opportunity to the final reimbursement.";
 
-const [WEB, APPS, MOBILE, SOFTWARE] = SERVICE_DETAILS;
+const listOr = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback);
+
+/** Services page copy from Admin -> Content -> Services page, with the bundled copy filling any gap. */
+function useServicesPage() {
+  const c = useSection("servicesPage");
+  const D = SERVICES_PAGE;
+  const details = listOr(c.details, D.details);
+  return {
+    hero: { ...D.hero, ...(c.hero || {}) },
+    labels: { ...D.labels, ...(c.labels || {}) },
+    // The four deep-dive layouts are fixed; each one reads its service by position.
+    details: SERVICE_DETAILS.map((d, i) => ({ ...d, ...(details[i] || {}) })),
+    process: { ...D.process, ...(c.process || {}), steps: listOr(c.process && c.process.steps, D.process.steps) },
+    why: { ...D.why, ...(c.why || {}), pillars: listOr(c.why && c.why.pillars, D.why.pillars) },
+    tech: { ...D.tech, ...(c.tech || {}), groups: listOr(c.tech && c.tech.groups, D.tech.groups) },
+  };
+}
 
 export default function ServicesPage() {
-  usePageMeta("Services", DESCRIPTION);
+  usePageMeta("Platform", DESCRIPTION, "services");
+  const { details } = useServicesPage();
+  const [WEB, APPS, MOBILE, SOFTWARE] = details;
+  const trackedKey = details.map((s) => `${s?.id || s?.key || ""}:${s?.title || s?.name || ""}`).join("|");
+  useEffect(() => {
+    if (!trackedKey) return;
+    trackedKey.split("|").forEach((entry) => {
+      const [id, title] = entry.split(":");
+      if (id) trackServiceView(id, title || id);
+    });
+  }, [trackedKey]);
   return (
     <main id="main" className="svx">
       <Hero />
@@ -33,36 +62,35 @@ export default function ServicesPage() {
 
 /* ---------- A. Hero ---------- */
 function Hero() {
+  const { hero: h, details } = useServicesPage();
   return (
     <section className="svx-hero page-top" aria-labelledby="svx-title">
       <HeroBackdrop />
       <div className="wrap svx-hero__grid">
         <div className="svx-hero__copy">
           <div className="enter" style={{ "--e": -3 }}>
-            <Eyebrow>Services · Software studio, Gurugram</Eyebrow>
+            <Eyebrow>{h.eyebrow}</Eyebrow>
           </div>
           <h1 id="svx-title" className="svx-hero__title">
             <span className="line-mask">
-              <span style={{ "--l": 0 }}>From the first click</span>
+              <span style={{ "--l": 0 }}>{h.titleLine1}</span>
             </span>
             <span className="line-mask">
               <span style={{ "--l": 1 }}>
-                to the <em className="svx-hero__em">systems behind it.</em>
+                {h.titleLine2} <em className="svx-hero__em">{h.titleAccent}</em>
               </span>
             </span>
           </h1>
           <p className="svx-hero__lead enter" style={{ "--e": 1 }}>
-            Websites, web applications, mobile apps and custom software, designed and engineered by one team that
-            learns how your business works before it writes a line of code.
+            {h.lead}
           </p>
           <div className="svx-hero__ctas enter" style={{ "--e": 2 }}>
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
-            <a className="btn btn--ghost" href="#svx-overview">
-              Explore services
-            </a>
+            <ButtonLink to={(h.ctaTo || "/contact") === "/contact" ? "/contact#inquiry" : h.ctaTo} onClick={() => trackCta(h.ctaLabel || "Services CTA", "services_hero")}>
+              {h.ctaLabel}
+            </ButtonLink>
           </div>
-          <ul className="svx-hero__index enter" style={{ "--e": 3 }} aria-label="Our services">
-            {SERVICE_DETAILS.map((s) => (
+          <ul className="svx-hero__index enter" style={{ "--e": 3 }} aria-label="The four platform layers">
+            {details.map((s) => (
               <li key={s.id} data-k={s.key}>
                 <a href={`#${s.id}`}>
                   <b>{s.num}</b>
@@ -84,20 +112,18 @@ function Hero() {
             />
           </div>
           <div className="svx-hero__phone">
-            <PhoneFrame src="/work/ayurmuni-mobile.webp" alt="AyurMuni on a phone" eager />
+            <PhoneFrame src="/work/bd-mobile.webp" alt="BD Portal on a phone" eager />
           </div>
-          <span className="svx-tag svx-tag--a" aria-hidden="true">
-            <i /> Web application
-          </span>
-          <span className="svx-tag svx-tag--b" aria-hidden="true">
-            <i /> Mobile-first
-          </span>
-          <span className="svx-tag svx-tag--c" aria-hidden="true">
-            <i /> Applied AI
-          </span>
-          <p className="svx-hero__caption">
-            <span className="chip chip--live">Live</span> Real screens from Consult AI and AyurMuni.
-          </p>
+          {(h.tags || []).slice(0, 3).map((t, i) => (
+            <span key={t + i} className={`svx-tag svx-tag--${"abc"[i]}`} aria-hidden="true">
+              <i /> {t}
+            </span>
+          ))}
+          {h.caption && (
+            <p className="svx-hero__caption">
+              <span className="chip chip--live">Live</span> {h.caption}
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -142,7 +168,9 @@ function DiveHead({ s, index, align }) {
   );
 }
 
-function TechRow({ items, label = "Technologies & capabilities" }) {
+function TechRow({ items = [], label }) {
+  const L = useServicesPage().labels;
+  label = label || L.tech;
   return (
     <div className="svx-techrow">
       <span className="svx-techrow__label">{label}</span>
@@ -155,7 +183,7 @@ function TechRow({ items, label = "Technologies & capabilities" }) {
   );
 }
 
-function OfferList({ items, cols = 2 }) {
+function OfferList({ items = [], cols = 2 }) {
   return (
     <ul className={`svx-offer svx-offer--c${cols}`}>
       {items.map((o) => (
@@ -171,6 +199,8 @@ function OfferList({ items, cols = 2 }) {
 }
 
 function Proof({ proof, to }) {
+  const L = useServicesPage().labels;
+  if (!proof) return null;
   const p = byId[proof.id];
   return (
     <p className="svx-proof">
@@ -178,13 +208,14 @@ function Proof({ proof, to }) {
       <span>
         <b>{proof.label}.</b> {proof.text}
       </span>
-      <TextLink to={to || (p?.caseStudy ?? `/projects#${proof.id}`)}>See the project</TextLink>
+      <TextLink to={to || (p?.caseStudy ?? `/projects#${proof.id}`)}>{L.seeProject}</TextLink>
     </p>
   );
 }
 
 /* 01: Website: text left, live reel right, then before → after rows. */
 function WebDive({ s }) {
+  const L = useServicesPage().labels;
   const p = byId[s.proof.id];
   return (
     <section id={s.id} className="section svx-dive svx-web" data-k={s.key} aria-labelledby={`${s.id}-title`}>
@@ -193,7 +224,7 @@ function WebDive({ s }) {
           <div className="svx-web__copy">
             <DiveHead s={s} index="02" />
             <Reveal delay={2}>
-              <h3 className="svx-mini">What we offer</h3>
+              <h3 className="svx-mini">{L.offer}</h3>
               <OfferList items={s.offer} />
             </Reveal>
           </div>
@@ -204,17 +235,17 @@ function WebDive({ s }) {
 
         <div className="svx-shift">
           <Reveal className="svx-shift__intro">
-            <Eyebrow>Problems we solve</Eyebrow>
-            <h3 className="svx-shift__title">From friction to a site that works.</h3>
+            <Eyebrow>{L.shiftEyebrow}</Eyebrow>
+            <h3 className="svx-shift__title">{L.shiftTitle}</h3>
           </Reveal>
           <div className="svx-shift__compare" role="table" aria-label="Before versus with AiMantra">
             <Reveal className="svx-shift__cols" role="row">
               <span className="svx-shift__leg" aria-hidden="true" />
-              <span className="svx-shift__leg svx-shift__leg--before">Before</span>
-              <span className="svx-shift__leg svx-shift__leg--after">With AiMantra</span>
+              <span className="svx-shift__leg svx-shift__leg--before">{L.before}</span>
+              <span className="svx-shift__leg svx-shift__leg--after">{L.after}</span>
             </Reveal>
             <ul className="svx-shift__body">
-              {s.problems.map((r, i) => (
+              {(s.problems || []).map((r, i) => (
                 <Reveal as="li" key={r.before} delay={i} className="svx-shift__row row-fx" role="row">
                   <span className="svx-shift__idx" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
@@ -233,7 +264,7 @@ function WebDive({ s }) {
 
         <div className="svx-dive__foot">
           <Reveal className="svx-approach">
-            <h3 className="svx-mini">Our approach</h3>
+            <h3 className="svx-mini">{L.approach}</h3>
             <p>{s.approach}</p>
           </Reveal>
           <Reveal delay={1} className="svx-dive__side">
@@ -248,27 +279,37 @@ function WebDive({ s }) {
 
 /* 02: Web apps: screens left (one switchable frame), copy right, value strip and a flow. */
 function AppsDive({ s }) {
-  const dpr = byId.dpr;
+  const L = useServicesPage().labels;
+  const live = byId[s.proof.id];
+  const also = s.related || [];
   return (
     <section id={s.id} className="section svx-dive svx-apps" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-apps__grid">
           <Reveal mask className="svx-apps__visual">
-            <ScreenSwitcher url={dpr.host} screens={dpr.screens} ratio={dpr.screensRatio} label="DPR Portal screens" />
+            <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
           </Reveal>
           <div className="svx-apps__copy">
             <DiveHead s={s} index="03" />
             <Reveal delay={2}>
               <OfferList items={s.offer} />
-              <p className="svx-apps__note">
-                Also live: <Link to="/projects#consultai">Consult AI</Link> and <Link to="/projects#bd">BD Portal</Link>
-              </p>
+              {also.length > 0 && (
+                <p className="svx-apps__note">
+                  Also live:{" "}
+                  {also.map((r, i) => (
+                    <span key={r.label}>
+                      {i > 0 && (i === also.length - 1 ? " and " : ", ")}
+                      <Link to={r.to}>{r.label}</Link>
+                    </span>
+                  ))}
+                </p>
+              )}
             </Reveal>
           </div>
         </div>
 
         <div className="svx-value">
-          {s.value.map((v, i) => (
+          {(s.value || []).map((v, i) => (
             <Reveal key={v.title} delay={i} className="svx-value__item">
               <span className="svx-value__n">{String(i + 1).padStart(2, "0")}</span>
               <h3>{v.title}</h3>
@@ -279,9 +320,9 @@ function AppsDive({ s }) {
 
         <div className="svx-dive__foot">
           <Reveal className="svx-approach">
-            <h3 className="svx-mini">Our approach</h3>
-            <ol className="svx-flow" aria-label="How we build web applications">
-              {s.steps.map((st, i) => (
+            <h3 className="svx-mini">{L.approach}</h3>
+            <ol className="svx-flow" aria-label="How people management works">
+              {(s.steps || []).map((st, i) => (
                 <li key={st}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   {st}
@@ -302,6 +343,7 @@ function AppsDive({ s }) {
 
 /* 03: Mobile: dark stage, three phones centred between offer and problems. */
 function MobileDive({ s }) {
+  const L = useServicesPage().labels;
   return (
     <section
       id={s.id}
@@ -316,12 +358,12 @@ function MobileDive({ s }) {
 
         <div className="svx-mobile__stage">
           <Reveal className="svx-mobile__col">
-            <h3 className="svx-mini">What we offer</h3>
+            <h3 className="svx-mini">{L.offer}</h3>
             <OfferList items={s.offer} cols={1} />
           </Reveal>
 
           <div className="svx-mobile__phones">
-            {s.phones.map((ph, i) => (
+            {(s.phones || []).map((ph, i) => (
               <Reveal key={ph.src} delay={i + 1} className={`svx-mobile__slot svx-mobile__slot--${i}`}>
                 <PhoneFrame src={ph.src} alt={ph.alt} />
                 <span className="svx-mobile__label">{ph.label}</span>
@@ -330,9 +372,9 @@ function MobileDive({ s }) {
           </div>
 
           <Reveal delay={2} className="svx-mobile__col svx-mobile__col--right">
-            <h3 className="svx-mini">Problems we solve</h3>
+            <h3 className="svx-mini">{L.problems}</h3>
             <ul className="svx-plist">
-              {s.problems.map((p) => (
+              {(s.problems || []).map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
@@ -340,7 +382,7 @@ function MobileDive({ s }) {
         </div>
 
         <div className="svx-mobile__value">
-          {s.value.map((v, i) => (
+          {(s.value || []).map((v, i) => (
             <Reveal key={v.title} delay={i} className="svx-mobile__vitem">
               <h3>{v.title}</h3>
               <p>{v.text}</p>
@@ -350,7 +392,7 @@ function MobileDive({ s }) {
 
         <Reveal className="svx-mobile__foot">
           <TechRow items={s.tech} />
-          <p className="svx-mobile__caption">Phone screens captured from the live Consult AI, AyurMuni and CIPL HRMS products.</p>
+          {L.mobileCaption && <p className="svx-mobile__caption">{L.mobileCaption}</p>}
         </Reveal>
       </div>
     </section>
@@ -359,14 +401,15 @@ function MobileDive({ s }) {
 
 /* 04: Custom software: a bento of screen, problems, value and approach. */
 function SoftwareDive({ s }) {
-  const bd = byId.bd;
+  const L = useServicesPage().labels;
+  const live = byId[s.proof.id];
   return (
     <section id={s.id} className="section svx-dive svx-soft" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-soft__head">
           <DiveHead s={s} index="05" />
           <Reveal delay={2} className="svx-soft__offer">
-            <h3 className="svx-mini">What we offer</h3>
+            <h3 className="svx-mini">{L.offer}</h3>
             <OfferList items={s.offer} cols={1} />
           </Reveal>
         </div>
@@ -374,12 +417,12 @@ function SoftwareDive({ s }) {
         <div className="svx-bento">
           <div className="svx-bento__left">
             <Reveal mask className="svx-bento__screen">
-              <ScreenSwitcher url={bd.host} screens={bd.screens} ratio={bd.screensRatio} label="BD Portal screens" />
+              <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
             </Reveal>
             <Reveal className="svx-soft__proofs">
               <Proof proof={s.proof} />
-              <ul className="svx-related" aria-label="More custom software we built">
-                {s.related.map((r) => (
+              <ul className="svx-related" aria-label="More live portals on the platform">
+                {(s.related || []).map((r) => (
                   <li key={r.label}>
                     <Link to={r.to}>
                       <b>{r.label}</b>
@@ -393,21 +436,21 @@ function SoftwareDive({ s }) {
 
           <div className="svx-bento__right">
             <Reveal delay={1} className="svx-bento__tile svx-bento__problems">
-              <h3 className="svx-mini">Problems we solve</h3>
+              <h3 className="svx-mini">{L.problems}</h3>
               <ul className="svx-plist">
-                {s.problems.map((p) => (
+                {(s.problems || []).map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
             </Reveal>
             <Reveal delay={2} className="svx-bento__tile svx-bento__approach">
-              <h3 className="svx-mini">Our approach</h3>
+              <h3 className="svx-mini">{L.approach}</h3>
               <p>{s.approach}</p>
               <TechRow items={s.tech} />
             </Reveal>
           </div>
 
-          {s.value.map((v, i) => (
+          {(s.value || []).map((v, i) => (
             <Reveal key={v.title} delay={i} className="svx-bento__tile svx-bento__value card-fx">
               <span className="svx-bento__icon" aria-hidden="true">
                 <LineIcon name={["business", "quality", "scale"][i]} />
@@ -424,10 +467,12 @@ function SoftwareDive({ s }) {
 
 /* ---------- D. Process ---------- */
 function ProcessSection() {
+  const { process: P } = useServicesPage();
+  const STEPS = P.steps;
   const [active, setActive] = useState(0);
   const tabs = useRef([]);
   const uid = useId();
-  const step = STEPS[active];
+  const step = STEPS[active] || STEPS[0];
 
   const onKey = (e) => {
     const last = STEPS.length - 1;
@@ -448,19 +493,19 @@ function ProcessSection() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="06">How we work</Eyebrow>
+            <Eyebrow index="06">{P.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="svx-pr-title" className="t-h2">
-              Seven steps, no surprises.
+              {P.title}
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>The same method for a website or an enterprise portal. Pick a step to see what happens and what you get.</p>
+            <p>{P.aside}</p>
           </Reveal>
         </header>
 
-        <Reveal className="svx-steps" style={{ "--p": active / (STEPS.length - 1) }}>
+        <Reveal className="svx-steps" style={{ "--p": active / Math.max(1, STEPS.length - 1) }}>
           <div className="svx-steps__rail" role="tablist" aria-label="Our delivery process" onKeyDown={onKey}>
             <span className="svx-steps__track" aria-hidden="true">
               <span />
@@ -499,13 +544,13 @@ function ProcessSection() {
               </div>
             </div>
             <div className="svx-steps__out">
-              <h4>What you get</h4>
+              <h4>{P.outputsLabel}</h4>
               <ul>
-                {step.outputs.map((o) => (
+                {(step.outputs || []).map((o) => (
                   <li key={o}>{o}</li>
                 ))}
               </ul>
-              <h4>From you</h4>
+              <h4>{P.youLabel}</h4>
               <p>{step.you}</p>
             </div>
           </div>
@@ -517,28 +562,28 @@ function ProcessSection() {
 
 /* ---------- E. Why AiMantra ---------- */
 function WhySection() {
+  const { why: Y, labels: L } = useServicesPage();
   return (
     <section id="svx-why" className="section svx-why" aria-labelledby="svx-why-title">
       <div className="wrap svx-why__grid">
         <div className="svx-why__side">
           <Reveal>
-            <Eyebrow index="07">Why AiMantra</Eyebrow>
+            <Eyebrow index="07">{Y.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
             <h2 id="svx-why-title" className="t-h2">
-              Judged by what ships, not what's promised.
+              {Y.title}
             </h2>
           </Reveal>
           <Reveal delay={2}>
             <p className="svx-why__lead">
-              We would rather show you a product that's live than a number on a slide. Each reason below points to
-              something you can open today.
+              {Y.lead}
             </p>
-            <TextLink to="/projects">See all projects</TextLink>
+            {Y.linkLabel && <TextLink to="/projects">{Y.linkLabel}</TextLink>}
           </Reveal>
         </div>
         <ol className="svx-why__list">
-          {PILLARS.map((p, i) => (
+          {Y.pillars.map((p, i) => (
             <Reveal as="li" key={p.id} delay={i % 3} className="svx-why__row row-fx">
               <span className="svx-why__icon" aria-hidden="true">
                 <LineIcon name={p.id} />
@@ -548,7 +593,7 @@ function WhySection() {
                 <p>{p.text}</p>
               </div>
               <p className="svx-why__proof">
-                <span>Evidence</span>
+                <span>{L.evidence}</span>
                 {p.proof}
               </p>
             </Reveal>
@@ -561,31 +606,32 @@ function WhySection() {
 
 /* ---------- F. Technology ---------- */
 function TechSection() {
+  const { tech: TG } = useServicesPage();
   return (
     <section id="svx-tech" className="section svx-tech" aria-labelledby="svx-tech-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="08">Technology & expertise</Eyebrow>
+            <Eyebrow index="08">{TG.eyebrow}</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="svx-tech-title" className="t-h2">
-              Modern technology, chosen for the problem.
+              {TG.title}
             </h2>
           </Reveal>
           <Reveal delay={2} className="shead__aside">
-            <p>Picked for the job rather than the trend, and kept to what we actually use in the products we ship.</p>
+            <p>{TG.aside}</p>
           </Reveal>
         </header>
         <div className="svx-tech__grid">
-          {TECH_GROUPS.map((g, gi) => (
+          {TG.groups.map((g, gi) => (
             <Reveal key={g.id} delay={gi} className="svx-tech__group card-fx">
               <h3 className="svx-tech__label">
                 <span>{String(gi + 1).padStart(2, "0")}</span>
                 {g.label}
               </h3>
               <ul>
-                {g.items.map((it) => (
+                {(g.items || []).map((it) => (
                   <li key={it.name}>
                     <span className="svx-tech__mono" aria-hidden="true">
                       {it.mark}

@@ -1,49 +1,53 @@
 /** Company content shared across pages. Drawn from AiMantra's own copy. */
 
+/*
+ * The four platform layers. The ids (sv-web, sv-apps, sv-mobile, sv-software) are fixed anchors that
+ * the Services page layouts, colours and the admin editor key on; only the wording changes.
+ */
 export const SERVICES = [
   {
     id: "sv-web",
     num: "01",
-    title: "Website Development",
-    line: "Websites that explain you in seconds, then ask for the next step.",
-    text: "Fast, search-friendly, mobile-first websites with a clear story and a clear next step. Built on modern frameworks so your team can keep the content current after launch.",
-    points: ["Company and brand websites", "Product and landing pages", "Content you can update yourself", "Performance and SEO foundations"],
-    proof: "ayurmuni",
-    image: "/work/ayurmuni-desktop.webp",
-    url: "ayurmuni.com",
+    title: "Business Development & Design",
+    line: "From first lead to final design, with nothing re-typed along the way.",
+    text: "Track opportunities, check eligibility up front and move projects from bid to design. An eligible project moves, with its full history, from the BD Dashboard into the DPR Portal and then the Detailed Design Portal.",
+    points: ["BD Dashboard", "DPR Portal", "Detailed Design Portal", "Eligibility check before resources are committed"],
+    proof: "bd",
+    image: "/work/bd-desktop.webp",
+    url: "businessdevelopment.aimantra.co",
   },
   {
     id: "sv-apps",
     num: "02",
-    title: "Web Application Development",
-    line: "The platforms your team and customers sign into every day.",
-    text: "Browser products with accounts, roles, workflows and dashboards. The data model and the screens are designed together, so the system matches how decisions are actually made.",
-    points: ["Role-based portals", "Dashboards and reporting", "Workflows and approvals", "APIs and integrations"],
-    proof: "consultai",
-    image: "/work/consultai-desktop.webp",
-    url: "civilmantra.consult-ai.in",
+    title: "People Management",
+    line: "The team behind every project, and how their time is spent.",
+    text: "HRMS is the single record of who is on the team, their roles and which projects they are allocated to. Timesheet logs daily hours against the right project and feeds straight into finance and billing.",
+    points: ["HRMS", "Timesheet", "Project-wise allocation", "Manager approval workflow"],
+    proof: "hrms",
+    image: "/work/hrms-desktop.webp",
+    url: "cipl.aimantrahrms.com",
   },
   {
     id: "sv-mobile",
     num: "03",
-    title: "Mobile App Development",
-    line: "Your service, sized for a hand and a moving connection.",
-    text: "Android and iOS experiences designed for thumbs, short sessions and uneven networks. Native or cross-platform (Flutter, React Native), chosen for the product rather than the trend.",
-    points: ["Customer-facing apps", "Field and employee apps", "Booking and consultation flows", "Notifications and offline support"],
-    proof: "ayurmuni",
-    image: "/work/ayurmuni-mobile.webp",
-    phone: true,
+    title: "Finance Management",
+    line: "Budget, bill and reimburse, with cost visibility on every project.",
+    text: "The Finance Portal keeps budgeting, billing and reimbursement in one place, so no project loses money to a spreadsheet. Spend is visible against plan, project by project.",
+    points: ["Project budgeting", "Invoicing and billing", "Reimbursements", "Cost vs. budget in real time"],
+    proof: "dpr",
+    image: "/work/dpr-project-dashboard.png",
+    url: "dpr.aimantra.co",
   },
   {
     id: "sv-software",
     num: "04",
-    title: "Custom Software Development",
-    line: "When nothing off the shelf fits, we build the thing that does.",
-    text: "HR, operations, reporting and internal tools shaped around how your team already works. Secure by default, with access controls and audit trails where the work needs them.",
-    points: ["HR, attendance and payroll", "Bid and pipeline management", "Project and progress reporting", "Data migration and integration"],
-    proof: "bd",
-    image: "/work/bd-desktop.webp",
-    url: "businessdevelopment.aimantra.co",
+    title: "Site Execution & Tracking",
+    line: "The live pulse of every project, on the ground.",
+    text: "CSMS tracks daily site activity and hours worked, and logs amounts, billing and reimbursements as they happen, with shared access for the government department, the consultancy firm and the site team.",
+    points: ["CSMS", "Daily site activity and hours", "Billing and reimbursements as they happen", "One shared source of truth"],
+    proof: "dpr",
+    image: "/work/dpr-railways-project-details.png",
+    url: "dpr.aimantra.co",
   },
 ];
 
@@ -71,7 +75,7 @@ export const INDUSTRIES = [
     id: "hr",
     name: "HR & workforce",
     text: "Employee records, attendance, leave and payroll for an enterprise team.",
-    evidence: "CIPL HRMS",
+    evidence: "HRMS",
     projectId: "hrms",
     image: "/work/hrms-mobile.webp",
     position: "center 30%",
@@ -87,46 +91,55 @@ export const INDUSTRIES = [
   },
 ];
 
+/** The full flow, one step per stage: every stage feeds the next. */
 export const PROCESS = [
   {
-    id: "understand",
+    id: "bd",
     num: "01",
-    title: "Understand",
-    verb: "We listen first.",
-    text: "Requirement map, scope and priorities, estimate and timeline.",
-    outputs: [],
+    title: "BD Dashboard",
+    verb: "Every opportunity, tracked.",
+    text: "A centralized log of every incoming project, with a built-in eligibility check before resources are committed. Not eligible? It is parked for review.",
+    outputs: ["Opportunity log", "Eligibility check", "Real-time pipeline view"],
+  },
+  {
+    id: "dpr",
+    num: "02",
+    title: "DPR Portal",
+    verb: "Eligible becomes a report.",
+    text: "An eligible opportunity moves, with its full history, into a structured workspace for preparing and reviewing the Detailed Project Report.",
+    outputs: ["DPR workspace", "Deadline tracking", "Version control across drafts"],
   },
   {
     id: "design",
-    num: "02",
-    title: "Design",
-    verb: "Flows first, then screens.",
-    text: "User flows, wireframes and a clickable prototype.",
-    outputs: [],
-  },
-  {
-    id: "develop",
     num: "03",
-    title: "Develop",
-    verb: "Short, visible cycles.",
-    text: "Regular demos on a staging site, with clean, documented code.",
-    outputs: [],
+    title: "Detailed Design",
+    verb: "Concept to final drawings.",
+    text: "Once the DPR is approved, the engineering design stage is managed from concept to final drawings, with reviews and approvals built in.",
+    outputs: ["Milestones and deliverables", "Drawings repository", "Review and approval workflow"],
   },
   {
-    id: "test",
+    id: "people",
     num: "04",
-    title: "Test",
-    verb: "Proven before it's public.",
-    text: "QA across devices, testing, performance and security checks.",
-    outputs: [],
+    title: "HRMS & Timesheet",
+    verb: "The right people, the right hours.",
+    text: "HRMS holds the team, roles and project allocations. Timesheet logs daily hours against the right project and feeds straight into finance and billing.",
+    outputs: ["Employee records and roles", "Daily time entries per project", "Manager approvals"],
   },
   {
-    id: "deliver",
+    id: "finance",
     num: "05",
-    title: "Deliver",
-    verb: "Launch is the beginning.",
-    text: "Handover, team training and improvements based on real use.",
-    outputs: [],
+    title: "Finance Portal",
+    verb: "Every rupee, tracked.",
+    text: "Budgeting, billing and reimbursement in one place, with real-time visibility into spend against plan, project by project.",
+    outputs: ["Project budgets", "Invoicing and billing", "Reimbursements"],
+  },
+  {
+    id: "csms",
+    num: "06",
+    title: "CSMS",
+    verb: "The pulse of the site.",
+    text: "Daily site activity, hours worked, amounts, billing and reimbursements are logged as they happen, with shared access for the government department, the firm and the site team.",
+    outputs: ["Daily site tracking", "Billing as it happens", "Shared access for all three"],
   },
 ];
 
@@ -176,37 +189,31 @@ export const STRENGTHS = [
   },
 ];
 
-/** Market default vs what AiMantra delivers — used on home and services. */
+/** Siloed tools vs one connected platform — used on home and services. */
 export const DIFFERENCE = [
   {
-    id: "process",
-    topic: "The brief",
-    market: "Template software that asks your team to change how the work gets done.",
-    ours: "We learn the people, paperwork and decisions first, then build around that reality.",
+    id: "visibility",
+    topic: "Visibility",
+    market: "Leadership can't see, in real time, where any single project actually stands.",
+    ours: "A real-time pipeline and project view for leadership, from the first opportunity onward.",
   },
   {
-    id: "demo",
-    topic: "What you see",
-    market: "Polished demos and feature lists that struggle once real users arrive.",
-    ours: "Live products you can sign into — built to be maintained, extended and lived with.",
+    id: "handoffs",
+    topic: "Handoffs",
+    market: "Bid to DPR, DPR to design, design to site: every handoff depends on emails, calls and spreadsheets.",
+    ours: "Every stage feeds the next automatically. Nothing is re-typed, re-explained or lost.",
   },
   {
-    id: "tech",
-    topic: "Technology",
-    market: "A fashionable stack sold as innovation, whether or not it fits the job.",
-    ours: "React, AI and cloud only where they remove a real task — never as decoration.",
+    id: "truth",
+    topic: "Source of truth",
+    market: "The government department, the firm and the site team each hold a different version of the truth.",
+    ours: "One shared source of truth, with no disputes over what happened, or when.",
   },
-  // {
-  //   id: "outcome",
-  //   topic: "How we judge it",
-  //   market: "Success measured in screens shipped and buzzwords on a slide.",
-  //   ours: "Hours saved, decisions made faster, customers served better.",
-  // },
   {
-    id: "after",
-    topic: "After launch",
-    market: "Handover, then silence — until the next change request invoice.",
-    ours: "Launch is the beginning: onboarding, support and improvements guided by real use.",
+    id: "money",
+    topic: "Money",
+    market: "Budgets, bills and reimbursements scattered across spreadsheets, so projects lose money quietly.",
+    ours: "Budgeting, billing and reimbursement in one place, with cost against budget visible in real time.",
   },
 ];
 
@@ -218,4 +225,4 @@ export const CEO = {
   body: "From Gurugram, AiMantra helps startups and enterprises turn ambitious ideas into products that ship: HRMS, analytics platforms and AI-powered enterprise tools built for real use, not demos.",
 };
 
-export const TAGLINE = "Unleashing innovation, beyond imagination.";
+export const TAGLINE = "The Operating System for Infrastructure Consultancies.";

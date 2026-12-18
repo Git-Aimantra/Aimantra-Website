@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T05:12:43.053Z",
+  "generatedAt": "2026-12-17T06:08:16.704Z",
   "sections": {
     "site": {
       "name": "AI Mantra",
-      "tagline": "Unleashing innovation, beyond imagination.",
+      "tagline": "The Operating System for Infrastructure Consultancies.",
       "email": "info@aimantrahrms.com",
       "phone": "+91 98765 43210",
       "address": "Gurugram, Haryana, India",
@@ -21,6 +21,10 @@
       "film": {
         "webm": "",
         "mp4": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmTablet": "",
+        "mp4Tablet": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmMobile": "",
+        "mp4Mobile": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
         "webmSmall": "",
         "mp4Small": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
         "posterAvif": "/media/spark-hero-poster.avif",
@@ -31,226 +35,547 @@
       }
     },
     "statement": {
-      "eyebrow": "Approach",
+      "eyebrow": "The platform",
       "phrases": [
         {
-          "t": "Most software asks a business to change how it works. We do it",
+          "t": "Every infrastructure project follows one chain: projects, people, management, coordination and tracking.",
           "c": "",
           "glue": false
         },
         {
-          "t": "the other way round:",
-          "c": "em",
-          "glue": true
-        },
-        {
-          "t": "we learn how the work actually happens,",
+          "t": "AI Mantra connects all of it, from the first opportunity to the final reimbursement,",
           "c": "",
           "glue": false
         },
         {
-          "t": "the people, the paperwork, the decisions,",
+          "t": "in",
           "c": "",
           "glue": false
         },
         {
-          "t": "and build the software",
-          "c": "",
-          "glue": false
-        },
-        {
-          "t": "around it.",
+          "t": "one connected platform.",
           "c": "em",
           "glue": true
         }
       ],
-      "subheading": "How we work",
+      "subheading": "How it fits together",
       "pillars": [
         {
-          "title": "We understand the problem.",
-          "text": "Conversations with the people closest to the work come before any screen. The brief is where we start; how the job really gets done is the specification."
+          "title": "One project, too many silos.",
+          "text": "Business development, design, people, finance and site work are usually tracked in separate places, and every handoff rides on emails, calls and spreadsheets."
         },
         {
-          "title": "We build it properly.",
-          "text": "Websites, web and mobile apps and custom systems, engineered to be maintained and extended, not just demoed."
+          "title": "Four layers, one platform.",
+          "text": "Business Development & Design, People Management, Finance Management, and Site Execution & Tracking, all on one connected software layer."
         },
         {
-          "title": "We help you move forward.",
-          "text": "Launch is the beginning: onboarding, support and improvements guided by how people actually use the product."
+          "title": "One source of truth.",
+          "text": "The government department, the firm and the site team see the same real-time data, so there are no disputes over what happened, or when."
         }
       ]
     },
     "servicesOverview": {
-      "eyebrow": "What we do",
-      "title": "Four services. One team accountable for all of it.",
-      "aside": "Strategy, design, engineering and support stay under one roof, so nothing gets lost between the website, the app and the systems behind them.",
+      "eyebrow": "The platform",
+      "title": "Four layers. One platform.",
+      "aside": "From the first opportunity to the final reimbursement, every stage feeds the next automatically. Nothing is re-entered, nothing is lost.",
       "cards": [
         {
           "id": "sv-web",
           "key": "web",
           "num": "01",
-          "title": "Website Development",
-          "card": "Brand, product and landing sites that are fast, search-friendly and easy for your team to keep current.",
+          "title": "Business Development & Design",
+          "card": "Track opportunities, check eligibility up front and move projects from bid to design, without re-typing anything.",
           "tags": [
-            "Brand sites",
-            "Landing pages",
-            "SEO foundations"
+            "BD Dashboard",
+            "DPR Portal",
+            "Detailed Design"
           ]
         },
         {
           "id": "sv-apps",
           "key": "apps",
           "num": "02",
-          "title": "Web Application Development",
-          "card": "Browser platforms with accounts, roles, workflows and dashboards, designed around how decisions are made.",
+          "title": "People Management",
+          "card": "Know who is on the team, where they are deployed and how their time is spent.",
           "tags": [
-            "Role-based portals",
-            "Dashboards",
-            "APIs"
+            "HRMS",
+            "Timesheet",
+            "Allocation"
           ]
         },
         {
           "id": "sv-mobile",
           "key": "mobile",
           "num": "03",
-          "title": "Mobile App Development",
-          "card": "Android and iOS experiences designed for thumbs, short sessions and uneven networks.",
+          "title": "Finance Management",
+          "card": "Budget, bill and reimburse, with cost visibility on every project.",
           "tags": [
-            "Android & iOS",
-            "Flutter",
-            "React Native"
+            "Budgeting",
+            "Invoicing",
+            "Reimbursements"
           ]
         },
         {
           "id": "sv-software",
           "key": "software",
           "num": "04",
-          "title": "Custom Software Development",
-          "card": "HR, operations, reporting and internal tools shaped around how your team already works.",
+          "title": "Site Execution & Tracking",
+          "card": "CSMS tracks daily site activity, time and money on the ground, in real time.",
           "tags": [
-            "HR & payroll",
-            "Bid pipelines",
-            "Reporting"
+            "CSMS",
+            "Real time",
+            "Shared access"
           ]
         }
       ]
     },
     "services": {
-      "eyebrow": "Services",
-      "title": "Four ways we move a business forward.",
-      "aside": "Each one is something we already run in production. Choose a service to see where it lives.",
+      "eyebrow": "The platform",
+      "title": "Seven modules across four layers.",
+      "aside": "BD Dashboard, DPR Portal, Detailed Design, HRMS, Timesheet, Finance Portal and CSMS. Choose a layer to see the screens behind it.",
       "items": [
         {
           "id": "sv-web",
           "num": "01",
-          "title": "Website Development",
-          "line": "Websites that explain you in seconds, then ask for the next step.",
-          "text": "Fast, search-friendly, mobile-first websites with a clear story and a clear next step. Built on modern frameworks so your team can keep the content current after launch.",
+          "title": "Business Development & Design",
+          "line": "From first lead to final design, with nothing re-typed along the way.",
+          "text": "Track opportunities, check eligibility up front and move projects from bid to design. An eligible project moves, with its full history, from the BD Dashboard into the DPR Portal and then the Detailed Design Portal.",
           "points": [
-            "Company and brand websites",
-            "Product and landing pages",
-            "Content you can update yourself",
-            "Performance and SEO foundations"
-          ],
-          "proof": "ayurmuni",
-          "image": "/work/ayurmuni-desktop.webp",
-          "url": "ayurmuni.com",
-          "previewImage": "/media/responsive-web-design.webp",
-          "previewAlt": "Illustration of a responsive website shown on a desktop monitor, laptop, tablet and phone"
-        },
-        {
-          "id": "sv-apps",
-          "num": "02",
-          "title": "Web Application Development",
-          "line": "The platforms your team and customers sign into every day.",
-          "text": "Browser products with accounts, roles, workflows and dashboards. The data model and the screens are designed together, so the system matches how decisions are actually made.",
-          "points": [
-            "Role-based portals",
-            "Dashboards and reporting",
-            "Workflows and approvals",
-            "APIs and integrations"
-          ],
-          "proof": "consultai",
-          "image": "/work/consultai-desktop.webp",
-          "url": "civilmantra.consult-ai.in",
-          "previewImage": "/media/web-app-dashboard.webp",
-          "previewAlt": "Illustration of a web application dashboard with charts, a workflow diagram and connected tools"
-        },
-        {
-          "id": "sv-mobile",
-          "num": "03",
-          "title": "Mobile App Development",
-          "line": "Your service, sized for a hand and a moving connection.",
-          "text": "Android and iOS experiences designed for thumbs, short sessions and uneven networks. Native or cross-platform (Flutter, React Native), chosen for the product rather than the trend.",
-          "points": [
-            "Customer-facing apps",
-            "Field and employee apps",
-            "Booking and consultation flows",
-            "Notifications and offline support"
-          ],
-          "proof": "ayurmuni",
-          "image": "/work/ayurmuni-mobile.webp",
-          "phone": true,
-          "previewImage": "/media/mobile-app-ecosystem.webp",
-          "previewAlt": "Illustration of a mobile app on a smartphone surrounded by connected feature icons"
-        },
-        {
-          "id": "sv-software",
-          "num": "04",
-          "title": "Custom Software Development",
-          "line": "When nothing off the shelf fits, we build the thing that does.",
-          "text": "HR, operations, reporting and internal tools shaped around how your team already works. Secure by default, with access controls and audit trails where the work needs them.",
-          "points": [
-            "HR, attendance and payroll",
-            "Bid and pipeline management",
-            "Project and progress reporting",
-            "Data migration and integration"
+            "BD Dashboard",
+            "DPR Portal",
+            "Detailed Design Portal",
+            "Eligibility check before resources are committed"
           ],
           "proof": "bd",
           "image": "/work/bd-desktop.webp",
           "url": "businessdevelopment.aimantra.co",
-          "previewImage": "/media/connected-ai-core.webp",
-          "previewAlt": "Illustration of an AI core connected to code, analytics, cloud and automation modules"
+          "previewImage": "/work/bd-tender-dashboard.png",
+          "previewAlt": "BD Portal Tender Dashboard: the opportunity pipeline with conversion stats and an EMD tracker"
+        },
+        {
+          "id": "sv-apps",
+          "num": "02",
+          "title": "People Management",
+          "line": "The team behind every project, and how their time is spent.",
+          "text": "HRMS is the single record of who is on the team, their roles and which projects they are allocated to. Timesheet logs daily hours against the right project and feeds straight into finance and billing.",
+          "points": [
+            "HRMS",
+            "Timesheet",
+            "Project-wise allocation",
+            "Manager approval workflow"
+          ],
+          "proof": "hrms",
+          "image": "/work/hrms-desktop.webp",
+          "url": "cipl.aimantrahrms.com",
+          "previewImage": "/work/hrms-dashboard.png",
+          "previewAlt": "HRMS dashboard: attendance summary, calendar and performance scores"
+        },
+        {
+          "id": "sv-mobile",
+          "num": "03",
+          "title": "Finance Management",
+          "line": "Budget, bill and reimburse, with cost visibility on every project.",
+          "text": "The Finance Portal keeps budgeting, billing and reimbursement in one place, so no project loses money to a spreadsheet. Spend is visible against plan, project by project.",
+          "points": [
+            "Project budgeting",
+            "Invoicing and billing",
+            "Reimbursements",
+            "Cost vs. budget in real time"
+          ],
+          "proof": "dpr",
+          "image": "/work/dpr-project-dashboard.png",
+          "url": "dpr.aimantra.co",
+          "previewImage": "/work/dpr-project-dashboard.png",
+          "previewAlt": "DPR Portal dashboard: project status, total budget, amount to be billed and a payment summary"
+        },
+        {
+          "id": "sv-software",
+          "num": "04",
+          "title": "Site Execution & Tracking",
+          "line": "The live pulse of every project, on the ground.",
+          "text": "CSMS tracks daily site activity and hours worked, and logs amounts, billing and reimbursements as they happen, with shared access for the government department, the consultancy firm and the site team.",
+          "points": [
+            "CSMS",
+            "Daily site activity and hours",
+            "Billing and reimbursements as they happen",
+            "One shared source of truth"
+          ],
+          "proof": "dpr",
+          "image": "/work/dpr-railways-project-details.png",
+          "url": "dpr.aimantra.co",
+          "previewImage": "/work/dpr-railways-project-details.png",
+          "previewAlt": "DPR Portal project details: section cost, billing progress and a payment summary of claimed, received and balances"
+        }
+      ]
+    },
+    "deck": {
+      "fullscreenLabel": "Full screen",
+      "prevLabel": "Previous slide",
+      "nextLabel": "Next slide",
+      "playLabel": "Play the presentation",
+      "pauseLabel": "Pause the presentation",
+      "slides": [
+        {
+          "id": "cover",
+          "chapter": "Overview",
+          "kind": "cover",
+          "kicker": "",
+          "title": "AI MANTRA",
+          "subtitle": "The Operating System for Infrastructure Consultancies",
+          "note": "Consultancy Management System · From First Opportunity to Final Reimbursement"
+        },
+        {
+          "id": "problem",
+          "chapter": "Overview",
+          "kind": "problem",
+          "kicker": "The problem",
+          "title": "One Project, Too Many Silos",
+          "points": [
+            "BD, design and site execution are tracked in separate silos.",
+            "Every handoff relies on emails, calls and spreadsheets.",
+            "Leadership lacks real-time visibility into project status.",
+            "Clients, the firm and site teams hold conflicting data."
+          ],
+          "silos": [
+            "Business Dev",
+            "Design",
+            "People & Finance",
+            "Site Execution"
+          ],
+          "caption": "No shared data. No single source of truth."
+        },
+        {
+          "id": "chain",
+          "chapter": "Overview",
+          "kind": "chain",
+          "kicker": "The insight",
+          "title": "Every Project Follows One Chain",
+          "chain": [
+            "Projects",
+            "People",
+            "Management",
+            "Coordination & tracking"
+          ],
+          "banner": "All powered by one connected software layer: AI Mantra",
+          "text": "Projects need people, people need management, and management needs one connected system."
+        },
+        {
+          "id": "layers",
+          "chapter": "Overview",
+          "kind": "layers",
+          "kicker": "The platform",
+          "title": "Four Layers. One Platform.",
+          "layers": [
+            {
+              "title": "Business Development & Design",
+              "text": "Track opportunities, check eligibility, move projects from bid to design.",
+              "tags": [
+                "BD Dashboard",
+                "DPR Portal",
+                "Detailed Design Portal"
+              ]
+            },
+            {
+              "title": "People Management",
+              "text": "Manage the team delivering the work, and how their time is spent.",
+              "tags": [
+                "HRMS",
+                "Timesheet"
+              ]
+            },
+            {
+              "title": "Finance Management",
+              "text": "Budget, bill and reimburse, with cost visibility on every project.",
+              "tags": [
+                "Finance Portal"
+              ]
+            },
+            {
+              "title": "Site Execution & Tracking",
+              "text": "Track daily activity, time and money on the ground, in real time.",
+              "tags": [
+                "CSMS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow-bd",
+          "chapter": "Business & Design",
+          "kind": "flow",
+          "kicker": "Layer 1 · Business development & design",
+          "title": "From First Lead to Final Design",
+          "steps": [
+            {
+              "t": "New opportunity",
+              "s": "Logged & tracked"
+            },
+            {
+              "t": "Eligibility check",
+              "s": "BD Dashboard"
+            },
+            {
+              "t": "DPR stage",
+              "s": "DPR Portal"
+            },
+            {
+              "t": "Detailed design",
+              "s": "Detailed Design Portal"
+            }
+          ],
+          "note": "Not eligible? Parked for review.",
+          "text": "Eligible projects move straight into the DPR Portal and Detailed Design Portal with zero re-entry."
+        },
+        {
+          "id": "bd",
+          "chapter": "Business & Design",
+          "kind": "module",
+          "num": "1",
+          "kicker": "Layer 1 · Business development",
+          "title": "BD Dashboard",
+          "lead": "Where every opportunity gets tracked, qualified and moved forward.",
+          "points": [
+            "Centralized log of every incoming project and opportunity",
+            "Built-in eligibility check before resources are committed",
+            "One-click handoff of eligible projects into the DPR stage",
+            "Real-time pipeline view for leadership"
+          ],
+          "image": "/work/bd-tender-dashboard.png",
+          "imageAlt": "BD Portal Tender Dashboard with the opportunity pipeline, conversion stats and an EMD tracker",
+          "caption": "Live BD Portal"
+        },
+        {
+          "id": "dpr",
+          "chapter": "Business & Design",
+          "kind": "module",
+          "num": "2",
+          "kicker": "Layer 1 · Business development",
+          "title": "DPR Portal",
+          "lead": "Turns an eligible opportunity into a structured Detailed Project Report.",
+          "points": [
+            "Structured workspace for DPR preparation and review",
+            "Tracks progress against submission deadlines",
+            "Version control across drafts and approvals",
+            "Direct handoff into Detailed Design once approved"
+          ],
+          "image": "/work/dpr-railways-project-details.png",
+          "imageAlt": "DPR Portal project details with section cost, billing progress and a payment summary",
+          "caption": "Live DPR Portal"
+        },
+        {
+          "id": "design",
+          "chapter": "Business & Design",
+          "kind": "module",
+          "num": "3",
+          "kicker": "Layer 1 · Business development",
+          "title": "Detailed Design Portal",
+          "lead": "Manages the engineering design stage from concept to final drawings.",
+          "points": [
+            "Tracks design milestones and deliverables",
+            "Centralized repository for drawings and technical documents",
+            "Built-in review and approval workflows",
+            "Visibility into design timelines across all active projects"
+          ],
+          "image": "/work/dpr-letters-register.png",
+          "imageAlt": "DPR Portal letters register, a searchable log of project documents",
+          "caption": "Document registers in the live DPR Portal"
+        },
+        {
+          "id": "people",
+          "chapter": "People",
+          "kind": "columns",
+          "kicker": "Layer 2 · People management",
+          "title": "The Team Behind Every Project",
+          "columns": [
+            {
+              "badge": "H",
+              "title": "HRMS",
+              "text": "The single record of who's on the team, their roles, and which projects they're allocated to.",
+              "points": [
+                "Employee records & roles",
+                "Project-wise allocation",
+                "Workforce planning across sites"
+              ]
+            },
+            {
+              "badge": "T",
+              "title": "Timesheet",
+              "text": "Daily hours logged against the right project, feeding straight into finance and billing.",
+              "points": [
+                "Daily time entries per project",
+                "Attendance & utilization",
+                "Manager approval workflow"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hrms",
+          "chapter": "People",
+          "kind": "module",
+          "num": "4",
+          "kicker": "Layer 2 · People management",
+          "title": "HRMS",
+          "lead": "The single record of who's on the team, and where they're deployed.",
+          "points": [
+            "Employee records, roles and project allocations in one place",
+            "Onboarding and workforce planning across projects",
+            "Visibility into team capacity and availability",
+            "Connected directly to Timesheet for accurate utilization data"
+          ],
+          "image": "/work/hrms-dashboard.png",
+          "imageAlt": "HRMS dashboard with an attendance summary, calendar and performance scores",
+          "caption": "Live HRMS"
+        },
+        {
+          "id": "timesheet",
+          "chapter": "People",
+          "kind": "module",
+          "num": "5",
+          "kicker": "Layer 2 · People management",
+          "title": "Timesheet",
+          "lead": "Daily hours, logged against the right project, every time.",
+          "points": [
+            "Simple daily time logging per employee, per project",
+            "Attendance and utilization tracking",
+            "Feeds directly into Finance for accurate billing",
+            "Manager approval workflow built in"
+          ],
+          "image": "/work/hrms-attendance.png",
+          "imageAlt": "HRMS attendance screen",
+          "caption": "Attendance in the live HRMS"
+        },
+        {
+          "id": "finance-cards",
+          "chapter": "Finance",
+          "kind": "cards",
+          "kicker": "Layer 3 · Finance management",
+          "title": "Every Rupee, Tracked",
+          "intro": "Budgeting, billing and reimbursements in one place — nothing lost to spreadsheets.",
+          "cards": [
+            {
+              "title": "Project budgeting",
+              "text": "Set and monitor budgets per project from day one."
+            },
+            {
+              "title": "Invoicing & billing",
+              "text": "Generate and track invoices across every active project."
+            },
+            {
+              "title": "Reimbursements",
+              "text": "Process and approve site and team reimbursements."
+            },
+            {
+              "title": "Cost vs. budget",
+              "text": "Real-time visibility into spend against plan, project by project."
+            }
+          ]
+        },
+        {
+          "id": "finance",
+          "chapter": "Finance",
+          "kind": "module",
+          "num": "6",
+          "kicker": "Layer 3 · Finance management",
+          "title": "Finance Portal",
+          "lead": "Every rupee tracked, from budget to reimbursement.",
+          "points": [
+            "Project-wise budgeting and cost tracking",
+            "Invoicing and billing management",
+            "Reimbursement processing and approvals",
+            "Real-time cost-vs-budget visibility across all projects"
+          ],
+          "image": "/work/dpr-project-dashboard.png",
+          "imageAlt": "DPR Portal dashboard with total budget, amount to be billed and a payment summary",
+          "caption": "Budget and payments in the live DPR Portal"
+        },
+        {
+          "id": "stakeholders",
+          "chapter": "Site",
+          "kind": "stakeholders",
+          "kicker": "Layer 4 · Site execution & tracking",
+          "title": "One System, Three Stakeholders",
+          "label": "CSMS",
+          "parties": [
+            "Government department",
+            "Consultancy firm",
+            "Site project team"
+          ],
+          "points": [
+            "Tracks daily site activity and hours worked, in real time.",
+            "Logs amounts, billing and reimbursements as they happen.",
+            "Shared access for the government department, the firm and the site team.",
+            "One shared source of truth: no disputes over what happened, or when."
+          ]
+        },
+        {
+          "id": "csms",
+          "chapter": "Site",
+          "kind": "module",
+          "num": "7",
+          "kicker": "Layer 4 · Site execution & tracking",
+          "title": "CSMS",
+          "lead": "The live pulse of every project, on the ground.",
+          "points": [
+            "Tracks daily site activity and hours worked",
+            "Logs amounts, billing and reimbursements as they happen",
+            "Shared access for the government department, the firm and the site team",
+            "One shared source of truth: no disputes over what happened and when"
+          ],
+          "parties": [
+            "Government department",
+            "Consultancy firm",
+            "Site project team"
+          ],
+          "partiesLabel": "Shared access"
+        },
+        {
+          "id": "picture",
+          "chapter": "Summary",
+          "kind": "picture",
+          "kicker": "The full picture",
+          "title": "One Flow. Total Visibility.",
+          "steps": [
+            "BD Dashboard",
+            "DPR Portal",
+            "Detailed Design",
+            "HRMS & Timesheet",
+            "Finance Portal",
+            "CSMS"
+          ],
+          "text": "Every stage feeds the next automatically — nothing re-entered, nothing lost.",
+          "tags": [
+            "Real-time tracking",
+            "Every stakeholder",
+            "One source of truth",
+            "Zero blind spots"
+          ]
+        },
+        {
+          "id": "close",
+          "chapter": "Summary",
+          "kind": "closing",
+          "kicker": "AI Mantra",
+          "title": "One system. Every stage. Total visibility.",
+          "text": "Built by CivilMantra for infrastructure consultancies — from first lead to final reimbursement.",
+          "cta": "Request a demo",
+          "ctaTo": "/contact"
         }
       ]
     },
     "industries": {
-      "eyebrow": "Industries",
-      "titleLead": "Industries",
-      "titleAccent": "We Serve",
-      "intro": "Deep domain experience in sectors where software has to work on project sites, in clinics and across large teams.",
+      "eyebrow": "Stakeholders",
+      "titleLead": "One System,",
+      "titleAccent": "Three Stakeholders",
+      "intro": "Built by CivilMantra for infrastructure consultancies that can't afford blind spots. Everyone works from the same live record.",
       "cards": [
-        {
-          "id": "health",
-          "icon": "health",
-          "title": "Healthcare & Wellness",
-          "text": "An integrated Ayurvedic marketplace, teleconsultation and personalised care plans.",
-          "chips": [
-            "Live: AyurMuni"
-          ],
-          "placeholder": false,
-          "wide": false
-        },
         {
           "id": "infra",
           "icon": "infra",
-          "title": "Infrastructure & Civil Engineering",
-          "text": "Tender intelligence, bid management and project reporting for railways, highways and ropeways.",
+          "title": "Government Departments",
+          "text": "Shared access to see daily site activity, billing and reimbursements as they happen.",
           "chips": [
-            "Consult AI",
-            "BD Portal",
-            "DPR Portal"
-          ],
-          "placeholder": false,
-          "wide": false
-        },
-        {
-          "id": "hr",
-          "icon": "hr",
-          "title": "HR & Workforce",
-          "text": "Attendance, leave, payroll and employee records for growing teams.",
-          "chips": [
-            "Live: CIPL HRMS"
+            "CSMS"
           ],
           "placeholder": false,
           "wide": false
@@ -258,60 +583,120 @@
         {
           "id": "sme",
           "icon": "sme",
-          "title": "Growing Businesses & SMEs",
-          "text": "Websites, apps and custom tools that grow with you.",
+          "title": "Consultancy Firms",
+          "text": "Business development, design, people and finance in one connected system, with a real-time pipeline view for leadership.",
           "chips": [
-            "[Add an example]"
+            "BD Dashboard",
+            "DPR Portal",
+            "Finance Portal"
           ],
-          "placeholder": true,
+          "placeholder": false,
+          "wide": false
+        },
+        {
+          "id": "hr",
+          "icon": "hr",
+          "title": "Site Project Teams",
+          "text": "Daily hours and site activity logged against the right project, in real time.",
+          "chips": [
+            "Timesheet",
+            "CSMS"
+          ],
+          "placeholder": false,
+          "wide": false
+        },
+        {
+          "id": "health",
+          "icon": "health",
+          "title": "Real-time tracking. Zero blind spots.",
+          "text": "Every stage feeds the next, every stakeholder sees the same data, and nothing is re-entered or lost between the first opportunity and the final reimbursement.",
+          "chips": [
+            "Real-time tracking",
+            "Every stakeholder",
+            "One source of truth",
+            "Zero blind spots"
+          ],
+          "placeholder": false,
           "wide": true
         }
       ]
     },
     "process": {
-      "eyebrow": "Process",
-      "title": "From first conversation to working software.",
-      "aside": "Five steps, each with something you can see and sign off before we move on.",
+      "eyebrow": "The full picture",
+      "title": "One flow. Total visibility.",
+      "aside": "BD Dashboard, DPR Portal, Detailed Design, HRMS & Timesheet, Finance Portal, CSMS. Every stage feeds the next.",
       "steps": [
         {
-          "id": "understand",
+          "id": "bd",
           "num": "01",
-          "title": "Understand",
-          "verb": "We listen first.",
-          "text": "Requirement map, scope and priorities, estimate and timeline.",
-          "outputs": []
+          "title": "BD Dashboard",
+          "verb": "Every opportunity, tracked.",
+          "text": "A centralized log of every incoming project, with a built-in eligibility check before resources are committed. Not eligible? It is parked for review.",
+          "outputs": [
+            "Opportunity log",
+            "Eligibility check",
+            "Real-time pipeline view"
+          ]
+        },
+        {
+          "id": "dpr",
+          "num": "02",
+          "title": "DPR Portal",
+          "verb": "Eligible becomes a report.",
+          "text": "An eligible opportunity moves, with its full history, into a structured workspace for preparing and reviewing the Detailed Project Report.",
+          "outputs": [
+            "DPR workspace",
+            "Deadline tracking",
+            "Version control across drafts"
+          ]
         },
         {
           "id": "design",
-          "num": "02",
-          "title": "Design",
-          "verb": "Flows first, then screens.",
-          "text": "User flows, wireframes and a clickable prototype.",
-          "outputs": []
-        },
-        {
-          "id": "develop",
           "num": "03",
-          "title": "Develop",
-          "verb": "Short, visible cycles.",
-          "text": "Regular demos on a staging site, with clean, documented code.",
-          "outputs": []
+          "title": "Detailed Design",
+          "verb": "Concept to final drawings.",
+          "text": "Once the DPR is approved, the engineering design stage is managed from concept to final drawings, with reviews and approvals built in.",
+          "outputs": [
+            "Milestones and deliverables",
+            "Drawings repository",
+            "Review and approval workflow"
+          ]
         },
         {
-          "id": "test",
+          "id": "people",
           "num": "04",
-          "title": "Test",
-          "verb": "Proven before it's public.",
-          "text": "QA across devices,testing, performance and security checks.",
-          "outputs": []
+          "title": "HRMS & Timesheet",
+          "verb": "The right people, the right hours.",
+          "text": "HRMS holds the team, roles and project allocations. Timesheet logs daily hours against the right project and feeds straight into finance and billing.",
+          "outputs": [
+            "Employee records and roles",
+            "Daily time entries per project",
+            "Manager approvals"
+          ]
         },
         {
-          "id": "deliver",
+          "id": "finance",
           "num": "05",
-          "title": "Deliver",
-          "verb": "Launch is the beginning.",
-          "text": "Handover, team training and improvements based on real use.",
-          "outputs": []
+          "title": "Finance Portal",
+          "verb": "Every rupee, tracked.",
+          "text": "Budgeting, billing and reimbursement in one place, with real-time visibility into spend against plan, project by project.",
+          "outputs": [
+            "Project budgets",
+            "Invoicing and billing",
+            "Reimbursements"
+          ]
+        },
+        {
+          "id": "csms",
+          "num": "06",
+          "title": "CSMS",
+          "verb": "The pulse of the site.",
+          "text": "Daily site activity, hours worked, amounts, billing and reimbursements are logged as they happen, with shared access for the government department, the firm and the site team.",
+          "outputs": [
+            "Daily site tracking",
+            "Billing as it happens",
+            "Shared access for all three"
+          ]
         }
       ]
     },
@@ -326,31 +711,33 @@
     },
     "difference": {
       "eyebrow": "Advantage",
-      "title": "Why Choose AiMantra",
+      "title": "Why Choose AI Mantra",
+      "marketLabel": "Separate silos",
+      "oursLabel": "With AI Mantra",
       "items": [
         {
-          "id": "process",
-          "topic": "The brief",
-          "market": "Template software that asks your team to change how the work gets done.",
-          "ours": "We learn the people, paperwork and decisions first, then build around that reality."
+          "id": "visibility",
+          "topic": "Visibility",
+          "market": "Leadership can't see, in real time, where any single project actually stands.",
+          "ours": "A real-time pipeline and project view for leadership, from the first opportunity onward."
         },
         {
-          "id": "demo",
-          "topic": "What you see",
-          "market": "Polished demos and feature lists that struggle once real users arrive.",
-          "ours": "Live products you can sign into — built to be maintained, extended and lived with."
+          "id": "handoffs",
+          "topic": "Handoffs",
+          "market": "Bid to DPR, DPR to design, design to site: every handoff depends on emails, calls and spreadsheets.",
+          "ours": "Every stage feeds the next automatically. Nothing is re-typed, re-explained or lost."
         },
         {
-          "id": "tech",
-          "topic": "Technology",
-          "market": "A fashionable stack sold as innovation, whether or not it fits the job.",
-          "ours": "React, AI and cloud only where they remove a real task — never as decoration."
+          "id": "truth",
+          "topic": "Source of truth",
+          "market": "The government department, the firm and the site team each hold a different version of the truth.",
+          "ours": "One shared source of truth, with no disputes over what happened, or when."
         },
         {
-          "id": "after",
-          "topic": "After launch",
-          "market": "Handover, then silence — until the next change request invoice.",
-          "ours": "Launch is the beginning: onboarding, support and improvements guided by real use."
+          "id": "money",
+          "topic": "Money",
+          "market": "Budgets, bills and reimbursements scattered across spreadsheets, so projects lose money quietly.",
+          "ours": "Budgeting, billing and reimbursement in one place, with cost against budget visible in real time."
         }
       ]
     },
@@ -363,28 +750,40 @@
       "titleAccent": "Questions",
       "items": [
         {
-          "q": "How much does a website or app cost?",
-          "a": "It depends on the problem, the surfaces involved and how much of the work is new versus rebuilding what you already have. After we understand the brief, you get a free proposal with a clear scope, approach and fixed quote — before any build starts."
+          "q": "Why do infrastructure consultancies lose money on projects that look profitable on paper?",
+          "a": "Because the numbers live in different places. Budgets sit in spreadsheets, hours in timesheets, bills in emails and site progress in phone calls, so overruns show up only after the money is gone. AI Mantra puts cost against budget, hours and billing on one live record, so you can catch a slipping project while there is still time to fix it."
         },
         {
-          "q": "How long does a project take?",
-          "a": "A focused website is usually measured in weeks; web applications, mobile apps and custom systems take longer because of roles, data and integrations. You see working software on a staging environment in short cycles, so the timeline stays visible and adjustable."
+          "q": "How is AI Mantra different from the separate tools we already use?",
+          "a": "Separate tools make you re-enter and re-explain the same project at every handoff. In AI Mantra each stage feeds the next automatically. A project moves, with its full history, from the BD Dashboard to the DPR Portal and then to Detailed Design. Nothing is re-typed and nothing is lost."
         },
         {
-          "q": "Who owns the code?",
-          "a": "You do. The product, source code and related intellectual property for the work we deliver transfer to you on final payment, so your team can maintain and extend it without depending on us."
+          "q": "Will it help us win more tenders?",
+          "a": "It helps you track and respond to opportunities in an organised way. The BD Dashboard gives leadership a real-time view of the tender pipeline, conversion stats and EMD tracking. That means fewer missed deadlines and a clearer view of where to put your bid effort."
         },
         {
-          "q": "Do you provide support after launch?",
-          "a": "Yes. Launch is the beginning: we handle deployment and handover, train the people who will use the product, and stay on for support and improvements guided by how it is actually used."
+          "q": "Can we get paid faster and stop chasing reimbursements?",
+          "a": "Billing is tied to real work. Timesheet hours and site activity from CSMS flow straight into the Finance Portal. Invoicing, claims, payments received and balances sit in one place, with no reconciling spreadsheets at month end. That makes claims faster to raise and easier to defend."
         },
         {
-          "q": "Do you sign an NDA?",
-          "a": "Yes. We are happy to sign a mutual NDA before you share sensitive process details, documents or product plans."
+          "q": "How do we know what is really happening on site, without calling the team?",
+          "a": "Site teams log daily hours and activity against the right project in CSMS, and the data is visible as it happens. Leadership, the finance team and the government department all see the same real-time record, so there is no waiting for a weekly report."
         },
         {
-          "q": "Do you work with clients outside Gurugram?",
-          "a": "Yes. Our studio is in Gurugram, and we work with teams across India and abroad — online by default, and in person when the project needs it."
+          "q": "Who benefits from AI Mantra, and does everyone need to use it?",
+          "a": "Three groups work from the same data: consultancy firms (leadership, BD, design and finance), site project teams, and government departments, who get shared access to site activity, billing and reimbursements. Each group sees what it needs, so no one works from a different version of the truth."
+        },
+        {
+          "q": "Do we have to adopt the whole platform at once?",
+          "a": "No. AI Mantra has seven modules across four layers: BD Dashboard, DPR Portal, Detailed Design, HRMS, Timesheet, Finance Portal and CSMS. Because the modules connect, you can start where the pain is biggest and add layers as your team is ready."
+        },
+        {
+          "q": "Is this built by people who understand infrastructure projects?",
+          "a": "Yes. AI Mantra is a CivilMantra product, built for infrastructure consultancies and used in production. It follows the way these projects actually run: opportunity, design, people, billing, site work and reimbursement."
+        },
+        {
+          "q": "How do we see it working for our own projects?",
+          "a": "Talk to us. We will walk you through the platform using screens from the live portals and map it to how your firm runs projects today. Use the Contact page to book a conversation."
         }
       ]
     },
@@ -450,8 +849,8 @@
         },
         {
           "id": "hrms",
-          "name": "CIPL HRMS",
-          "short": "CIPL HRMS",
+          "name": "HRMS",
+          "short": "HRMS",
           "sector": "HR & workforce",
           "type": "Enterprise portal · Custom software",
           "year": "Live",
@@ -472,29 +871,29 @@
           "caseStudy": "/projects/hrms",
           "desktop": "/work/hrms-dashboard.png",
           "mobile": "/work/hrms-mobile.webp",
-          "screensRatio": "1460 / 672",
+          "screensRatio": "1460 / 662",
           "screens": [
             {
               "src": "/work/hrms-dashboard.png",
-              "alt": "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
-              "ratio": "1460 / 672",
+              "alt": "HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
+              "ratio": "1460 / 662",
               "label": "Dashboard"
             },
             {
               "src": "/work/hrms-attendance.png",
-              "alt": "CIPL HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
+              "alt": "HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
               "ratio": "1501 / 672",
               "label": "Attendance"
             },
             {
               "src": "/work/hrms-tickets.png",
-              "alt": "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
-              "ratio": "1489 / 672",
+              "alt": "HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
+              "ratio": "1024 / 485",
               "label": "Tickets"
             }
           ],
-          "alt": "CIPL HRMS dashboard with attendance calendar and performance scores",
-          "mobileAlt": "CIPL HRMS sign-in on a phone"
+          "alt": "HRMS dashboard with attendance calendar and performance scores",
+          "mobileAlt": "HRMS sign-in on a phone"
         },
         {
           "id": "bd",
@@ -549,13 +948,13 @@
           "sector": "Project reporting",
           "type": "Enterprise portal · Custom software",
           "year": "Live",
-          "summary": "A project-reporting portal for infrastructure work across railways, highways and ropeways. A dashboard tracks project status, budget and payments, Railways Project Details lists each project with its LOA date, completion, cost and length, and a Letters Register keeps DPR correspondence with letter numbers, revisions and recipients.",
+          "summary": "A project-reporting portal for infrastructure work across railways, highways and ropeways. A dashboard tracks project status, budget and payments; each project opens into section details with billing progress; and an EOT Timeline records extensions of time against the LOA schedule.",
           "built": [
             "Dashboard with project status, budget and payments",
             "Overall portfolio progress",
             "Status distribution and sector budget split",
-            "Railways project details and section details",
-            "Letters register with filters"
+            "Project and section details with billing progress",
+            "EOT Timeline for extensions of time"
           ],
           "services": [
             "Custom software",
@@ -564,26 +963,27 @@
           "url": "https://www.dpr.aimantra.co/",
           "host": "dpr.aimantra.co",
           "desktop": "/work/dpr-project-dashboard.png",
-          "screensRatio": "1485 / 672",
+          "screensRatio": "1600 / 672",
           "screens": [
             {
               "src": "/work/dpr-project-dashboard.png",
-              "alt": "DPR Portal dashboard: totals for projects, completed, in progress and not started, total budget and amount to be billed, a payment summary of claimed, received, deductions and balances, overall portfolio progress, status distribution, sector budget split across highway, railway and ropeway, and a project timeline",
-              "ratio": "1485 / 672",
+              "alt": "DPR Portal dashboard: totals for projects, completed, in progress and not started, total budget and amount to be billed, payment summary, overall portfolio progress, status distribution, sector budget split and a project timeline",
+              "ratio": "1487 / 672",
               "label": "Dashboard"
             },
             {
               "src": "/work/dpr-railways-project-details.png",
-              "alt": "Railways Project Details: a table of railway projects with code, short name, project, LOA date, completion, cost in lakhs, length, sector and department, with filters for project, work type, company and date",
-              "ratio": "1513 / 672",
-              "label": "Railways Project Details",
-              "tab": "Railways Projects"
+              "alt": "DPR Portal project details for South Bypass 45m Overpass: section cost, LOA date, billing progress, and payment summary of claimed, received, deductions and balances",
+              "ratio": "1600 / 632",
+              "label": "Project Details",
+              "tab": "Project Details"
             },
             {
               "src": "/work/dpr-letters-register.png",
-              "alt": "Letters Register: DPR correspondence listed by project, section or workstage, letter number, date, revision, submitted to and description, with filters for project, section, status and date",
-              "ratio": "1485 / 672",
-              "label": "Letters Register"
+              "alt": "DPR Portal EOT Timeline for South Bypass 45m Overpass: LOA date, scheduled completion, extension-of-time records and Add EOT action",
+              "ratio": "1496 / 672",
+              "label": "EOT Timeline",
+              "tab": "EOT Timeline"
             }
           ],
           "alt": "DPR Portal dashboard showing project status, budget and payments"
@@ -635,10 +1035,11 @@
     },
     "contact": {
       "formServices": [
-        "Website Development",
-        "Web Application Development",
-        "Mobile App Development",
-        "Custom Software Development",
+        "Business Development & Design",
+        "People Management",
+        "Finance Management",
+        "Site Execution & Tracking",
+        "The full platform",
         "Other"
       ],
       "budgets": [
@@ -695,42 +1096,97 @@
         {
           "label": "Company",
           "links": [
-            { "label": "About", "to": "/about" },
-            { "label": "Services", "to": "/services" },
-            { "label": "Projects", "to": "/projects" },
-            { "label": "Career", "to": "/career" },
-            { "label": "Contact", "to": "/contact" }
+            {
+              "label": "About",
+              "to": "/about"
+            },
+            {
+              "label": "Services",
+              "to": "/services"
+            },
+            {
+              "label": "Projects",
+              "to": "/projects"
+            },
+            {
+              "label": "Career",
+              "to": "/career"
+            },
+            {
+              "label": "Contact",
+              "to": "/contact"
+            }
           ]
         },
         {
-          "label": "Services",
+          "label": "Platform",
           "links": [
-            { "label": "Website Development", "to": "/services#sv-web" },
-            { "label": "Web Applications", "to": "/services#sv-apps" },
-            { "label": "Mobile Apps", "to": "/services#sv-mobile" },
-            { "label": "Custom Software", "to": "/services#sv-software" }
+            {
+              "label": "Business Development & Design",
+              "to": "/services#sv-web"
+            },
+            {
+              "label": "People Management",
+              "to": "/services#sv-apps"
+            },
+            {
+              "label": "Finance Management",
+              "to": "/services#sv-mobile"
+            },
+            {
+              "label": "Site Execution & Tracking",
+              "to": "/services#sv-software"
+            }
           ]
         },
         {
           "label": "Work",
           "links": [
-            { "label": "AyurMuni", "to": "/projects/ayurmuni" },
-            { "label": "Consult AI", "to": "/projects/consultai" },
-            { "label": "CIPL HRMS", "to": "/projects/hrms" },
-            { "label": "BD Portal", "to": "/projects/bd" },
-            { "label": "DPR Portal", "to": "/projects/dpr" }
+            {
+              "label": "AyurMuni",
+              "to": "/projects/ayurmuni"
+            },
+            {
+              "label": "Consult AI",
+              "to": "/projects/consultai"
+            },
+            {
+              "label": "HRMS",
+              "to": "/projects/hrms"
+            },
+            {
+              "label": "BD Portal",
+              "to": "/projects/bd"
+            },
+            {
+              "label": "DPR Portal",
+              "to": "/projects/dpr"
+            }
           ]
         }
       ],
       "legal": [
-        { "label": "Privacy", "to": "/privacy" },
-        { "label": "Terms", "to": "/terms" },
-        { "label": "Cookies", "to": "/cookies" }
+        {
+          "label": "Privacy",
+          "to": "/privacy"
+        },
+        {
+          "label": "Terms",
+          "to": "/terms"
+        },
+        {
+          "label": "Cookies",
+          "to": "/cookies"
+        }
       ],
-      "ctaTitle": "Start a project",
-      "ctaText": "Bring us the problem. We'll bring the software.",
-      "ctaButton": "Get a free proposal",
-      "studioLine": "Software studio in Gurugram — websites, apps and custom systems that ship."
+      "ctaTitle": "See AI Mantra in action",
+      "ctaText": "One system. Every stage. Total visibility.",
+      "ctaButton": "Request a demo",
+      "ctaKicker": "Engage",
+      "secondaryLabel": "View work",
+      "secondaryTo": "/projects",
+      "copyrightName": "AiMantra",
+      "studioLine": "The operating system for infrastructure consultancies."
     },
     "principles": {
       "items": [
@@ -804,7 +1260,7 @@
           "id": "hr",
           "name": "HR & workforce",
           "text": "Employee records, attendance, leave and payroll for an enterprise team.",
-          "evidence": "CIPL HRMS",
+          "evidence": "HRMS",
           "projectId": "hrms",
           "image": "/work/hrms-mobile.webp",
           "position": "center 30%"
@@ -819,6 +1275,944 @@
           "position": "center 0%"
         }
       ]
+    },
+    "navbar": {
+      "links": [
+        {
+          "label": "Home",
+          "to": "/"
+        },
+        {
+          "label": "Projects",
+          "to": "/projects"
+        },
+        {
+          "label": "Career",
+          "to": "/career"
+        },
+        {
+          "label": "Contact",
+          "to": "/contact"
+        }
+      ],
+      "ctaLabel": "Request a demo",
+      "ctaTo": "/contact",
+      "menuLabel": "Menu"
+    },
+    "seo": {
+      "siteName": "AiMantra",
+      "homeTitle": "AI Mantra | The Operating System for Infrastructure Consultancies",
+      "pages": {
+        "home": {
+          "title": "",
+          "description": "AI Mantra, a CivilMantra product, is the operating system for infrastructure consultancies: business development, DPR and design, people, finance and site execution on one platform, from the first opportunity to the final reimbursement."
+        },
+        "about": {
+          "title": "About",
+          "description": "AiMantra is a software development company in Gurugram building websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HRMS portals."
+        },
+        "services": {
+          "title": "Platform",
+          "description": "The AI Mantra platform in four layers: Business Development & Design (BD Dashboard, DPR Portal, Detailed Design), People Management (HRMS, Timesheet), Finance Management (Finance Portal) and Site Execution & Tracking (CSMS)."
+        },
+        "projects": {
+          "title": "Projects",
+          "description": "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens."
+        },
+        "career": {
+          "title": "Careers",
+          "description": "Careers at AiMantra, Gurugram. Build websites, web and mobile apps and custom software used every day, from AyurMuni and Consult AI to enterprise HR, bid and reporting portals. Send a general application."
+        },
+        "contact": {
+          "title": "Contact",
+          "description": "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India."
+        },
+        "privacy": {
+          "title": "",
+          "description": ""
+        },
+        "terms": {
+          "title": "",
+          "description": ""
+        },
+        "cookies": {
+          "title": "",
+          "description": ""
+        },
+        "notFound": {
+          "title": "Page not found",
+          "description": ""
+        }
+      }
+    },
+    "homepage": {
+      "showShowreel": true,
+      "showStatement": true,
+      "showWork": true,
+      "showServices": true,
+      "showIndustries": true,
+      "showFounder": false,
+      "showDifference": true,
+      "showFaq": true
+    },
+    "servicesPage": {
+      "hero": {
+        "eyebrow": "The platform · A CivilMantra product",
+        "titleLine1": "One system. Every stage.",
+        "titleLine2": "Total",
+        "titleAccent": "visibility.",
+        "lead": "From the first opportunity to the final reimbursement: business development, design, people, finance and site execution on one connected platform for infrastructure consultancies.",
+        "ctaLabel": "Request a demo",
+        "ctaTo": "/contact",
+        "secondaryLabel": "",
+        "tags": [
+          "Real-time tracking",
+          "One source of truth",
+          "Every stakeholder"
+        ],
+        "caption": "Real screens from the live CivilMantra products."
+      },
+      "labels": {
+        "offer": "What's in it",
+        "problems": "The problems it removes",
+        "approach": "How it works",
+        "tech": "Modules & capabilities",
+        "seeProject": "See the live portal",
+        "shiftEyebrow": "The problem",
+        "shiftTitle": "From silos to one connected system.",
+        "before": "Before",
+        "after": "With AI Mantra",
+        "mobileCaption": "Phone screens captured from the live CivilMantra products: BD Portal, HRMS and Consult AI.",
+        "evidence": "In the platform"
+      },
+      "details": [
+        {
+          "id": "sv-web",
+          "num": "01",
+          "key": "web",
+          "title": "Business Development & Design",
+          "short": "BD & Design",
+          "tagline": "From first lead to final design.",
+          "card": "Track opportunities, check eligibility up front and move projects from bid to design, without re-typing anything.",
+          "tags": [
+            "BD Dashboard",
+            "DPR Portal",
+            "Detailed Design"
+          ],
+          "headline": "From first lead to final design, with nothing lost in a handoff.",
+          "intro": "BD Dashboard tracks every opportunity and flags eligibility up front. Once a project is eligible, it moves, with its full history, straight into the DPR Portal and then the Detailed Design Portal. Nothing is re-typed, re-explained, or lost in a handoff.",
+          "offer": [
+            "BD Dashboard: a centralized log of every opportunity",
+            "Built-in eligibility check before resources are committed",
+            "DPR Portal: a structured workspace for the Detailed Project Report",
+            "Deadline tracking and version control across drafts",
+            "Detailed Design Portal: milestones, drawings and deliverables",
+            "Review and approval workflows"
+          ],
+          "problems": [
+            {
+              "before": "Business development is tracked separately from design, which is tracked separately from execution.",
+              "after": "One connected flow from bid to DPR to design, on a single record."
+            },
+            {
+              "before": "Every handoff, bid to DPR and DPR to design, depends on emails, calls and spreadsheets.",
+              "after": "One-click handoff of eligible projects into the DPR stage, with their full history."
+            },
+            {
+              "before": "Leadership can't see, in real time, where any single project actually stands.",
+              "after": "A real-time pipeline view for leadership, and design timelines visible across all active projects."
+            }
+          ],
+          "approach": "Log every opportunity and check eligibility before any resources are committed. An eligible project moves into the DPR Portal and then the Detailed Design Portal. Not eligible? It is parked for review.",
+          "tech": [
+            "BD Dashboard",
+            "DPR Portal",
+            "Detailed Design Portal",
+            "Eligibility check",
+            "Version control"
+          ],
+          "proof": {
+            "id": "bd",
+            "label": "BD Portal",
+            "text": "Every bid tracked from New Tenders to Financial, with conversion stats, a trend chart and an EMD tracker."
+          }
+        },
+        {
+          "id": "sv-apps",
+          "num": "02",
+          "key": "apps",
+          "title": "People Management",
+          "short": "People",
+          "tagline": "The team behind every project.",
+          "card": "Know who is on the team, where they are deployed and how their time is spent.",
+          "tags": [
+            "HRMS",
+            "Timesheet",
+            "Allocation"
+          ],
+          "headline": "The single record of who's on the team, and where they're deployed.",
+          "intro": "HRMS holds employee records, roles and project allocations. Timesheet logs daily hours against the right project and feeds straight into finance and billing, so utilization data is always accurate.",
+          "offer": [
+            "Employee records and roles",
+            "Project-wise allocation",
+            "Onboarding and workforce planning across sites",
+            "Visibility into team capacity and availability",
+            "Simple daily time logging per employee, per project",
+            "Attendance and utilization tracking"
+          ],
+          "value": [
+            {
+              "title": "One record of the team",
+              "text": "Employee records, roles and project allocations in one place."
+            },
+            {
+              "title": "Hours that feed billing",
+              "text": "Timesheet entries go straight into finance for accurate billing."
+            },
+            {
+              "title": "Approvals built in",
+              "text": "A manager approval workflow on every timesheet."
+            }
+          ],
+          "approach": "HRMS is connected directly to Timesheet, so the people on a project and the hours they log always match.",
+          "steps": [
+            "Add the team",
+            "Allocate to projects",
+            "Log daily hours",
+            "Approve and bill"
+          ],
+          "tech": [
+            "HRMS",
+            "Timesheet",
+            "Attendance",
+            "Utilization",
+            "Manager approvals"
+          ],
+          "proof": {
+            "id": "hrms",
+            "label": "HRMS",
+            "text": "Employee records, attendance, leave and payroll workflows for the CIPL team, behind role-based access."
+          },
+          "related": [
+            {
+              "label": "BD Portal",
+              "to": "/projects#bd"
+            },
+            {
+              "label": "DPR Portal",
+              "to": "/projects#dpr"
+            }
+          ]
+        },
+        {
+          "id": "sv-mobile",
+          "num": "03",
+          "key": "mobile",
+          "title": "Finance Management",
+          "short": "Finance",
+          "tagline": "Every rupee, tracked.",
+          "card": "Budget, bill and reimburse, with cost visibility on every project.",
+          "tags": [
+            "Budgeting",
+            "Invoicing",
+            "Reimbursements"
+          ],
+          "headline": "Every rupee tracked, from budget to reimbursement.",
+          "intro": "Budgeting, billing and reimbursements in one place — nothing lost to spreadsheets.",
+          "offer": [
+            "Project-wise budgeting and cost tracking",
+            "Invoicing and billing management",
+            "Reimbursement processing and approvals",
+            "Real-time cost-vs-budget visibility across all projects"
+          ],
+          "problems": [
+            "Budgets, bills and reimbursements live in separate spreadsheets.",
+            "Hours worked don't line up with what gets billed.",
+            "Nobody sees spend against plan until the project is already over."
+          ],
+          "value": [
+            {
+              "title": "Budget from day one",
+              "text": "Set and monitor budgets per project from the start."
+            },
+            {
+              "title": "Billing from real hours",
+              "text": "Timesheet entries feed straight into invoicing."
+            },
+            {
+              "title": "Cost against plan",
+              "text": "Real-time visibility into spend against budget, project by project."
+            }
+          ],
+          "tech": [
+            "Finance Portal",
+            "Project budgeting",
+            "Invoicing & billing",
+            "Reimbursements",
+            "Cost vs. budget"
+          ],
+          "phones": [
+            {
+              "src": "/work/bd-mobile.webp",
+              "alt": "BD Portal on a phone",
+              "label": "BD Portal"
+            },
+            {
+              "src": "/work/hrms-mobile.webp",
+              "alt": "HRMS sign-in on a phone",
+              "label": "HRMS"
+            },
+            {
+              "src": "/work/consultai-mobile.webp",
+              "alt": "Consult AI on a phone",
+              "label": "Consult AI"
+            }
+          ]
+        },
+        {
+          "id": "sv-software",
+          "num": "04",
+          "key": "software",
+          "title": "Site Execution & Tracking",
+          "short": "Site & CSMS",
+          "tagline": "The live pulse of every project, on the ground.",
+          "card": "CSMS tracks daily site activity, time and money on the ground, in real time.",
+          "tags": [
+            "CSMS",
+            "Real time",
+            "Shared access"
+          ],
+          "headline": "One system, three stakeholders.",
+          "intro": "CSMS tracks daily site activity and hours worked, and logs amounts, billing and reimbursements as they happen. The government department, the consultancy firm and the site project team share the same access.",
+          "offer": [
+            "Daily site activity and hours worked",
+            "Amounts, billing and reimbursements as they happen",
+            "Shared access for the government department, the firm and the site team",
+            "One shared source of truth"
+          ],
+          "problems": [
+            "The government department, the firm and the site team each hold a different version of the truth.",
+            "Disputes over what happened on site, and when.",
+            "Site hours and money only reach the office after the fact."
+          ],
+          "value": [
+            {
+              "title": "Real-time tracking",
+              "text": "Daily activity, hours and money logged as they happen."
+            },
+            {
+              "title": "Every stakeholder",
+              "text": "Government department, consultancy firm and site team, on one system."
+            },
+            {
+              "title": "No disputes",
+              "text": "One shared record of what happened, and when."
+            }
+          ],
+          "approach": "CSMS logs activity, hours and money at the source, as they happen, and gives all three stakeholders the same live view.",
+          "tech": [
+            "CSMS",
+            "Daily site tracking",
+            "Billing & reimbursements",
+            "Shared access"
+          ],
+          "proof": {
+            "id": "dpr",
+            "label": "DPR Portal",
+            "text": "Project status, budget and payments, plus an EOT Timeline for railways, highways and ropeways."
+          },
+          "related": [
+            {
+              "label": "HRMS",
+              "to": "/projects/hrms",
+              "text": "Team records, attendance and payroll"
+            },
+            {
+              "label": "BD Portal",
+              "to": "/projects#bd",
+              "text": "The opportunity pipeline"
+            }
+          ]
+        }
+      ],
+      "process": {
+        "eyebrow": "The full picture",
+        "title": "One flow. Six stages.",
+        "aside": "Every stage feeds the next, automatically. Pick a stage to see what it does and what you get.",
+        "outputsLabel": "What you get",
+        "youLabel": "Your part",
+        "steps": [
+          {
+            "id": "bd",
+            "title": "BD Dashboard",
+            "lead": "Every opportunity, tracked.",
+            "text": "A centralized log of every incoming project, with an eligibility check built in before resources are committed. Not eligible? It is parked for review.",
+            "outputs": [
+              "Opportunity log",
+              "Eligibility check",
+              "Real-time pipeline view"
+            ],
+            "you": "Log each incoming opportunity."
+          },
+          {
+            "id": "dpr",
+            "title": "DPR Portal",
+            "lead": "Eligible becomes a report.",
+            "text": "An eligible project moves, with its full history, into a structured workspace for preparing and reviewing the Detailed Project Report.",
+            "outputs": [
+              "DPR workspace",
+              "Deadline tracking",
+              "Version control across drafts"
+            ],
+            "you": "Review and approve each draft."
+          },
+          {
+            "id": "design",
+            "title": "Detailed Design",
+            "lead": "Concept to final drawings.",
+            "text": "Once the DPR is approved, the engineering design stage is managed from concept to final drawings, with reviews and approvals built in.",
+            "outputs": [
+              "Milestones and deliverables",
+              "Drawings repository",
+              "Review and approval workflow"
+            ],
+            "you": "Review and approve the designs."
+          },
+          {
+            "id": "people",
+            "title": "HRMS & Timesheet",
+            "lead": "The right people, the right hours.",
+            "text": "HRMS holds the team, roles and project allocations. Timesheet logs daily hours against the right project and feeds straight into finance and billing.",
+            "outputs": [
+              "Employee records and roles",
+              "Daily time entries per project",
+              "Manager approvals"
+            ],
+            "you": "Allocate people and approve timesheets."
+          },
+          {
+            "id": "finance",
+            "title": "Finance Portal",
+            "lead": "Every rupee, tracked.",
+            "text": "Budgeting, billing and reimbursement in one place, with real-time visibility into spend against plan, project by project.",
+            "outputs": [
+              "Project budgets",
+              "Invoicing and billing",
+              "Reimbursements"
+            ],
+            "you": "Set budgets and approve reimbursements."
+          },
+          {
+            "id": "csms",
+            "title": "CSMS",
+            "lead": "The pulse of the site.",
+            "text": "Daily site activity, hours worked, amounts, billing and reimbursements are logged as they happen, with shared access for the government department, the firm and the site team.",
+            "outputs": [
+              "Daily site tracking",
+              "Billing as it happens",
+              "Shared access for all three"
+            ],
+            "you": "Share access with the department and the site team."
+          }
+        ]
+      },
+      "why": {
+        "eyebrow": "Why AI Mantra",
+        "title": "One system. Total visibility.",
+        "lead": "Built by CivilMantra for infrastructure consultancies that can't afford blind spots, from the first opportunity to the final reimbursement.",
+        "linkLabel": "See the live portals",
+        "pillars": [
+          {
+            "id": "innovation",
+            "title": "Real-time tracking",
+            "text": "Daily site activity, hours, amounts and billing are visible as they happen, not weeks later in a report.",
+            "proof": "CSMS logs site activity and money as it happens."
+          },
+          {
+            "id": "partner",
+            "title": "Every stakeholder",
+            "text": "The government department, the consultancy firm and the site project team all work from the same system.",
+            "proof": "Shared access in CSMS for all three."
+          },
+          {
+            "id": "quality",
+            "title": "One source of truth",
+            "text": "Every stage feeds the next automatically. Nothing is re-entered, and nothing is lost between stages.",
+            "proof": "An eligible project moves from the BD Dashboard to the DPR Portal with its full history."
+          },
+          {
+            "id": "business",
+            "title": "Zero blind spots",
+            "text": "Leadership sees the pipeline, the team, the budget and the site in one place, from the first opportunity to the final reimbursement.",
+            "proof": "The BD Dashboard gives leadership a real-time pipeline view."
+          }
+        ]
+      },
+      "tech": {
+        "eyebrow": "The modules",
+        "title": "Seven modules, one platform.",
+        "aside": "BD Dashboard, DPR Portal, Detailed Design, HRMS, Timesheet, Finance Portal and CSMS, grouped by layer.",
+        "groups": [
+          {
+            "id": "web",
+            "label": "Business Development & Design",
+            "items": [
+              {
+                "name": "BD Dashboard",
+                "mark": "BD",
+                "note": "Track and qualify every opportunity"
+              },
+              {
+                "name": "DPR Portal",
+                "mark": "DP",
+                "note": "Detailed Project Reports"
+              },
+              {
+                "name": "Detailed Design Portal",
+                "mark": "DD",
+                "note": "Design milestones and drawings"
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "label": "People Management",
+            "items": [
+              {
+                "name": "HRMS",
+                "mark": "HR",
+                "note": "Team records and project allocation"
+              },
+              {
+                "name": "Timesheet",
+                "mark": "TS",
+                "note": "Daily hours against the right project"
+              }
+            ]
+          },
+          {
+            "id": "mobile",
+            "label": "Finance Management",
+            "items": [
+              {
+                "name": "Finance Portal",
+                "mark": "FP",
+                "note": "Budgeting, billing and reimbursement"
+              },
+              {
+                "name": "Cost vs. budget",
+                "mark": "CB",
+                "note": "Real-time spend against plan"
+              }
+            ]
+          },
+          {
+            "id": "cloud",
+            "label": "Site Execution & Tracking",
+            "items": [
+              {
+                "name": "CSMS",
+                "mark": "CS",
+                "note": "Daily site activity, hours and money"
+              },
+              {
+                "name": "Shared access",
+                "mark": "SA",
+                "note": "Department, firm and site team"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "projectsPage": {
+      "hero": {
+        "eyebrow": "Projects · Selected work",
+        "titleLine1": "Ideas We Turned Into",
+        "titleAccent": "Digital Experiences.",
+        "lead": "Explore how we transform business challenges into meaningful digital products through strategy, creativity, and technology.",
+        "ctaLabel": "Start Your Project",
+        "ctaTo": "/contact",
+        "secondaryLabel": "See the work",
+        "stripHint": "Real screens from five live products"
+      },
+      "work": {
+        "eyebrow": "Featured work",
+        "titleSuffix": "Products,",
+        "titleAccent": "live today.",
+        "aside": "Every screen on this page was captured from the live product. Open a project for the full story, or visit the site itself."
+      },
+      "labels": {
+        "contribution": "AiMantra's contribution",
+        "viewProject": "View Project",
+        "workflow": "The workflow on the live product"
+      },
+      "industries": {
+        "eyebrow": "Industries",
+        "titleLead": "Different sectors,",
+        "titleAccent": "one way of working.",
+        "aside": "Each sector below links to the live work behind it.",
+        "items": [
+          {
+            "key": "healthcare",
+            "name": "Healthcare",
+            "line": "Consultations, self-assessment and care routines people can follow.",
+            "ids": [
+              "ayurmuni"
+            ]
+          },
+          {
+            "key": "business",
+            "name": "Business Management",
+            "line": "Pipelines, registers and decisions, so a team knows what to work on next.",
+            "ids": [
+              "bd"
+            ]
+          },
+          {
+            "key": "hr",
+            "name": "Human Resources",
+            "line": "Records, attendance, leave and payroll behind role-based access.",
+            "ids": [
+              "hrms"
+            ]
+          },
+          {
+            "key": "enterprise",
+            "name": "Enterprise Solutions",
+            "line": "Portals that bring a whole portfolio of projects, budgets and letters into one view.",
+            "ids": [
+              "dpr",
+              "bd",
+              "hrms"
+            ]
+          },
+          {
+            "key": "ai",
+            "name": "AI-Powered Experiences",
+            "line": "AI that reads long documents, with people reviewing what it extracts.",
+            "ids": [
+              "consultai"
+            ]
+          }
+        ]
+      }
+    },
+    "careerPage": {
+      "hero": {
+        "eyebrow": "Careers · Gurugram",
+        "titleLine1": "Build Your Future.",
+        "titleLine2": "Create What's Next.",
+        "lead": "At AiMantra, we believe great technology starts with great people. Bring your ideas, curiosity, and ambition — and build meaningful digital experiences with us.",
+        "ctaLabel": "Explore Opportunities",
+        "secondaryLabel": "Let's Connect",
+        "workLabel": "What you'd work on",
+        "workLinks": [
+          {
+            "label": "AyurMuni",
+            "to": "/projects#ayurmuni"
+          },
+          {
+            "label": "Consult AI",
+            "to": "/projects#consultai"
+          },
+          {
+            "label": "HRMS",
+            "to": "/projects/hrms"
+          },
+          {
+            "label": "BD Portal",
+            "to": "/projects#bd"
+          },
+          {
+            "label": "DPR Portal",
+            "to": "/projects#dpr"
+          }
+        ],
+        "nodes": [
+          "Curiosity",
+          "Ideas",
+          "Craft",
+          "Live in production"
+        ]
+      },
+      "why": {
+        "eyebrow": "Why work with AiMantra",
+        "title": "Real products, real users, and room to do your best work.",
+        "aside": "Six reasons, each one pointing at something you can open on this site today.",
+        "reasons": [
+          {
+            "id": "projects",
+            "title": "Meaningful Projects",
+            "text": "Work on software people use every day: an Ayurveda consultation platform, a tender-intelligence workspace for civil contractors, and the HR, bid and project-reporting portals teams sign into each morning."
+          },
+          {
+            "id": "learning",
+            "title": "Continuous Learning",
+            "text": "Every project is a new domain. Ayurveda one month, civil tenders, payroll or railway project reporting the next. You learn how a business really works, not just a new framework."
+          },
+          {
+            "id": "freedom",
+            "title": "Creative Freedom",
+            "text": "Problem before pixels. When a process doesn't fit a template, we design software that fits the process, so questioning the brief and proposing a better way is part of the job."
+          },
+          {
+            "id": "collab",
+            "title": "Collaborative Culture",
+            "text": "Strategy, design, engineering and support sit in one team, close to the people who will use the software. You hear the problem first-hand, not through layers."
+          },
+          {
+            "id": "growth",
+            "title": "Professional Growth",
+            "text": "Own a surface, ship it, and take the next one. Short, visible cycles and regular demos mean your work reaches real users, and you see what it changes."
+          },
+          {
+            "id": "innovation",
+            "title": "Innovation-Driven Environment",
+            "text": "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration."
+          }
+        ]
+      },
+      "life": {
+        "eyebrow": "Life at AiMantra",
+        "title": "How the work actually happens.",
+        "aside": "The way we work, shown through the products it has produced.",
+        "build": {
+          "kicker": "Building real-world solutions",
+          "title": "Five platforms, live in production.",
+          "text": "AyurMuni, Consult AI, HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
+          "linkLabel": "See the projects"
+        },
+        "collab": {
+          "kicker": "Team collaboration",
+          "title": "The people who'll use it are in the room.",
+          "text": "Designers and engineers sit with the people doing the work, from the first conversation to launch."
+        },
+        "learn": {
+          "kicker": "Learning & knowledge sharing",
+          "title": "Every domain gets written down.",
+          "text": "Requirement maps, user flows and documented code, so the next person can pick up where you left off.",
+          "domains": [
+            "Ayurveda & wellness",
+            "Civil tenders",
+            "HR & payroll",
+            "Railway projects",
+            "Bid pipelines",
+            "Highways & ropeways"
+          ]
+        },
+        "solve": {
+          "kicker": "Creative problem-solving",
+          "title": "An ancient framework, turned into a guided online assessment.",
+          "text": "AyurMuni turns Ayurveda's Prakriti body-type framework into something anyone can complete on a phone."
+        },
+        "innovate": {
+          "kicker": "Innovation & experimentation",
+          "title": "Prototype first, then build.",
+          "text": "Ideas are clicked through as realistic prototypes before production code, so they are tested while they are cheap to change. AI goes in only where it removes a real task."
+        }
+      },
+      "openings": {
+        "eyebrow": "Opportunities",
+        "titleOpen": "Open roles at AiMantra.",
+        "titleNone": "Opportunities at AiMantra.",
+        "loading": "Loading open roles…",
+        "emptyChip": "No current openings",
+        "emptyTitle": "We're not hiring for a specific role right now.",
+        "emptyText": "New roles appear here as soon as they open. In the meantime, if you'd like to build websites, web and mobile apps or custom software with us, send a general application and tell us what you'd bring.",
+        "emptyCta": "Send a general application",
+        "emptyLink": "See what we build"
+      },
+      "apply": {
+        "eyebrow": "General application",
+        "title": "Don't See Your Role? Let's Talk.",
+        "lead": "Tell us who you are, what you like to build and attach your resume. It goes straight to our team.",
+        "steps": [
+          {
+            "title": "Send it once.",
+            "text": "Your details and resume reach our team by email; your resume isn't published or stored on the website."
+          },
+          {
+            "title": "We read it.",
+            "text": "We look at your experience and the kind of work you want to do."
+          },
+          {
+            "title": "We get in touch",
+            "text": "if there's a fit, now or when a matching role opens."
+          }
+        ]
+      }
+    },
+    "contactPage": {
+      "hero": {
+        "eyebrow": "Contact",
+        "titleLine1": "Let’s Build Something",
+        "titleAccent": "Meaningful Together.",
+        "lead": "Every great digital experience starts with a conversation. Tell us what you’re planning, and let’s explore how Aimantra can help bring your vision to life.",
+        "ctaLabel": "Start a Conversation",
+        "chatTitle": "New conversation",
+        "chatTo": "to AiMantra",
+        "chatName": "AiMantra",
+        "chatReply": "Let’s talk it through."
+      },
+      "rail": {
+        "email": "Email",
+        "phone": "Phone",
+        "office": "Office",
+        "hours": "Hours",
+        "follow": "Follow"
+      },
+      "inquiry": {
+        "eyebrow": "Project inquiry",
+        "titleLead": "Tell us about",
+        "titleAccent": "your project.",
+        "lead": "Share as much or as little as you like. The more we know, the more useful our first conversation will be.",
+        "emailPrompt": "Prefer email? Write to"
+      },
+      "start": {
+        "eyebrow": "No brief needed",
+        "titleLead": "Not Sure Where to Start?",
+        "titleAccent": "That’s Okay.",
+        "lead": "You don’t need a finished specification to talk to us. Bring an idea, a business challenge or a technical requirement, and we’ll work out the next step together.",
+        "ctaLabel": "Start a Conversation",
+        "bringLabel": "Bring:"
+      },
+      "topics": {
+        "eyebrow": "What we can discuss",
+        "titleLead": "Five good reasons",
+        "titleAccent": "to get in touch.",
+        "centerLabel": "You + us",
+        "buttonLabel": "Discuss this with us",
+        "items": [
+          {
+            "key": "product",
+            "title": "New Product Development",
+            "line": "Turning an idea into a first release: who it’s for, what it has to do on day one and what can wait.",
+            "bring": "The problem, the people who have it, and any early sketches."
+          },
+          {
+            "key": "transformation",
+            "title": "Business Digital Transformation",
+            "line": "Moving work out of spreadsheets, email threads and paper into systems your team actually uses.",
+            "bring": "How the work runs today and where it slows down."
+          },
+          {
+            "key": "build",
+            "title": "Website and Application Development",
+            "line": "Websites, web applications and mobile apps, designed and built for the people who will use them.",
+            "bring": "The pages or screens you picture, who signs in and the must-have features."
+          },
+          {
+            "key": "improve",
+            "title": "Existing Software Improvements",
+            "line": "Making software you already run faster, clearer or easier to extend.",
+            "bring": "What works, what doesn’t and what you’d change first."
+          },
+          {
+            "key": "partner",
+            "title": "Long-Term Technology Partnerships",
+            "line": "A steady team for the product after launch: new features, support and the next phase.",
+            "bring": "Your roadmap, and how you’d like to work together."
+          }
+        ]
+      },
+      "location": {
+        "eyebrow": "Where we are",
+        "titlePrefix": "Based in",
+        "mapButton": "Load Google Map",
+        "mapsLink": "Open in Google Maps",
+        "note": "The map loads from Google only when you ask for it."
+      }
+    },
+    "legal": {
+      "eyebrow": "Legal",
+      "updatedLabel": "Last updated:",
+      "updated": "",
+      "tocLabel": "On this page",
+      "pages": [
+        {
+          "key": "privacy",
+          "title": "Privacy Policy",
+          "sections": [
+            {
+              "heading": "Information we collect",
+              "text": "We collect the details you submit through our contact, newsletter and career forms (such as name, email, phone number, company and resume files), along with basic technical data such as browser type and pages visited."
+            },
+            {
+              "heading": "How we use it",
+              "text": "We use this information to respond to enquiries, process job applications, improve our website and services, and send updates you have asked for. We do not sell your personal information."
+            },
+            {
+              "heading": "Sharing",
+              "text": "We share data only with service providers who help us operate the website and our business, or where required by law."
+            },
+            {
+              "heading": "Retention & your rights",
+              "text": "We keep information only as long as needed for the purposes above. You may request access, correction or deletion of your personal data at any time."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions about this policy? Email {email}."
+            }
+          ]
+        },
+        {
+          "key": "terms",
+          "title": "Terms of Service",
+          "sections": [
+            {
+              "heading": "Use of this website",
+              "text": "By using this website you agree to use it lawfully and not to interfere with its operation or attempt to access areas you are not authorised to use."
+            },
+            {
+              "heading": "Intellectual property",
+              "text": "All content, logos and designs on this website belong to {company} or its licensors and may not be reproduced without permission."
+            },
+            {
+              "heading": "No warranty",
+              "text": "The website and its content are provided “as is”. We make reasonable efforts to keep information accurate but do not guarantee it is complete or current."
+            },
+            {
+              "heading": "Limitation of liability",
+              "text": "To the extent permitted by law, {company} is not liable for losses arising from use of this website."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions about these terms? Email {email}."
+            }
+          ]
+        },
+        {
+          "key": "cookies",
+          "title": "Cookie Policy",
+          "sections": [
+            {
+              "heading": "What are cookies",
+              "text": "Cookies and similar technologies are small files stored on your device that help a website remember your preferences and understand how it is used."
+            },
+            {
+              "heading": "How we use them",
+              "text": "This website uses essential storage (for example to remember theme or an admin session) and Google Tag Manager / analytics cookies to understand how the site is used (pages visited, approximate location, and referral source). We do not use advertising cookies to sell ads."
+            },
+            {
+              "heading": "Managing cookies",
+              "text": "You can clear or block cookies at any time through your browser settings."
+            },
+            {
+              "heading": "Contact",
+              "text": "Questions? Email {email}."
+            }
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "eyebrow": "Error 404",
+      "title": "Page not found",
+      "text": "The page you’re looking for doesn’t exist or has been moved.",
+      "homeLabel": "Back to home",
+      "backLabel": "Go back",
+      "frameUrl": "aimantra.co/404"
     }
   }
 }

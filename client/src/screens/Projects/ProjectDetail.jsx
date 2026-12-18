@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, Maximize2 } from "lucide-react";
 import { Link } from "../../navigation";
 import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
@@ -7,9 +8,12 @@ import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import NotFound from "../NotFound";
 import { useCases, useGrace } from "./projectContent";
-import { Chips, Img, useLightbox } from "./parts";
+import { Img, useLightbox, useScrollVar } from "./parts";
+import { trackCta, trackProjectView } from "../../analytics/tracker";
+import { ProjectDetailSkeleton } from "../../ui/Skeleton";
 import "../Home/home.css";
 import "./projects.css";
+import "./projectDetail.css";
 
 export default function ProjectDetail({ id: fixedId }) {
   const params = useParams();
@@ -18,14 +22,60 @@ export default function ProjectDetail({ id: fixedId }) {
   const p = caseById[fixedId || params.id];
   if (!p) {
     // A project added in the admin arrives with the API response; wait briefly before a 404.
-    if (!fromApi && waiting) return <main id="main" className="pjd pjd--loading page-top" aria-busy="true" />;
+    if (!fromApi && waiting) return <ProjectDetailSkeleton />;
     return <NotFound />;
   }
   return <ProjectPage key={p.id} p={p} cases={cases} />;
 }
 
+/** The id of the chapter currently crossing the middle of the viewport (drives the sticky rail). */
+function useActiveChapter(ids) {
+  const key = ids.join("|");
+  const [active, setActive] = useState(ids[0] || "");
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const els = key
+      .split("|")
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!els.length) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [key]);
+  return active;
+}
+
+function renderHost(host) {
+  if (!host) return null;
+  const parts = String(host).split(".");
+  return parts.map((part, idx) => (
+    <span key={`${part}-${idx}`}>
+      {idx > 0 && (
+        <>
+          .<wbr />
+        </>
+      )}
+      {part}
+    </span>
+  ));
+}
+
 function ProjectPage({ p, cases }) {
   usePageMeta(p.name, `${p.name} by AiMantra: ${p.tagline ? `${p.tagline} ` : ""}${p.overview}`.slice(0, 300));
+  const heroRef = useRef(null);
+  useScrollVar(heroRef, { name: "--p", mode: "leave" });
+  useEffect(() => {
+    trackProjectView(p.id, p.name);
+  }, [p.id, p.name]);
+
   const at = Math.max(
     0,
     cases.findIndex((x) => x.id === p.id),
@@ -34,21 +84,42 @@ function ProjectPage({ p, cases }) {
   const gallery = galleryFor(p);
   const { open, node } = useLightbox(gallery);
 
+  const chapters = useMemo(
+    () =>
+      [
+        ["overview", "Overview", p.overview],
+        ["challenge", "The challenge", p.challenge],
+        ["approach", "Our approach", p.approach],
+        ["solution", "The solution", p.solution],
+      ]
+        .filter(([, , text]) => text)
+        .map(([key, title, text]) => ({ key, title, text, id: `pjd-${key}` })),
+    [p.overview, p.challenge, p.approach, p.solution],
+  );
+  const active = useActiveChapter(chapters.map((c) => c.id));
+  const phoneInGallery = Boolean(p.screens && p.phone);
+  const index = String(at + 1).padStart(2, "0");
+
   return (
     <main id="main" className="pjd">
       {/* Hero */}
-      <section className="pjd-hero page-top" aria-labelledby="pjd-title">
+      <section ref={heroRef} className="pjd-hero page-top" aria-labelledby="pjd-title">
         <div className="pjx-hero__bg" aria-hidden="true" />
+        <div className="pjd-hero__glow" aria-hidden="true" />
         <div className="wrap">
           <nav className="pjd-crumb enter" style={{ "--e": 0 }} aria-label="Breadcrumb">
-            <Link to="/projects">Projects</Link>
+            <Link to="/projects" className="pjd-crumb__back">
+              <ArrowLeft size={14} aria-hidden="true" />
+              All projects
+            </Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{p.name}</span>
           </nav>
+
           <div className="pjd-hero__grid">
-            <div>
+            <div className="pjd-hero__copy">
               <div className="enter" style={{ "--e": 0 }}>
-                <Eyebrow index={String(at + 1).padStart(2, "0")}>{p.industry}</Eyebrow>
+                <Eyebrow index={index}>{p.industry}</Eyebrow>
               </div>
               <h1 id="pjd-title" className="pjd-hero__title">
                 <span className="line-mask">
@@ -62,105 +133,149 @@ function ProjectPage({ p, cases }) {
               )}
               <div className="pjd-hero__ctas enter" style={{ "--e": 2 }}>
                 {p.url && <ButtonLink href={p.url}>Visit live site</ButtonLink>}
-                <ButtonLink to="/contact" variant="ghost">
-                  Start Your Project
+                <ButtonLink to="/contact" variant="ghost" onClick={() => trackCta("Start your project", "project_hero")}>
+                  Start your project
                 </ButtonLink>
               </div>
             </div>
-            <dl className="pjd-facts enter" style={{ "--e": 2 }}>
-              <div>
-                <dt>Sector</dt>
-                <dd>{p.sector}</dd>
-              </div>
-              <div>
-                <dt>Type</dt>
-                <dd>{p.type}</dd>
-              </div>
-              <div>
-                <dt>AiMantra's contribution</dt>
-                <dd>{p.services.join(", ")}</dd>
-              </div>
-              <div>
-                <dt>Status</dt>
-                <dd>
-                  <span className="pjd-live" aria-hidden="true" />
-                  Live at{" "}
+
+            <aside className="pjd-card enter" style={{ "--e": 2 }} aria-label="Project facts">
+              <div className="pjd-card__status">
+                <span className="pjd-live" aria-hidden="true" />
+                <span>Live in production</span>
+                {p.url && (
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
-                    {p.host}
+                    {renderHost(p.host)}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
-                </dd>
+                )}
               </div>
-              {p.note && (
-                <div>
-                  <dt>Note</dt>
-                  <dd>{p.note}</dd>
+              <dl>
+                {p.sector && (
+                  <div>
+                    <dt>Sector</dt>
+                    <dd>{p.sector}</dd>
+                  </div>
+                )}
+                {p.type && (
+                  <div>
+                    <dt>Type</dt>
+                    <dd>{p.type}</dd>
+                  </div>
+                )}
+                {p.services?.length > 0 && (
+                  <div>
+                    <dt>AiMantra's contribution</dt>
+                    <dd>
+                      <ul className="pjd-tags">
+                        {p.services.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </aside>
+          </div>
+
+          <div className="pjd-hero__media enter" style={{ "--e": 3 }}>
+            <div className="pjd-hero__lift">
+              {p.screens ? (
+                <ScreenSwitcher
+                  url={p.host}
+                  screens={p.screens}
+                  ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
+                  label={`${p.name} screens`}
+                />
+              ) : (
+                <div className={`pjd-hero__stage${p.phone ? " has-phone" : ""}`}>
+                  <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light eager />
+                  {p.phone && <PhoneFrame src={p.phone.src} alt={p.phone.alt} className="pjd-hero__phone" eager />}
                 </div>
               )}
-            </dl>
-          </div>
-          <div className="pjd-hero__media enter" style={{ "--e": 3 }}>
-            {p.screens ? (
-              <ScreenSwitcher
-                url={p.host}
-                screens={p.screens}
-                ratio={`${p.screens[0].w} / ${p.screens[0].h}`}
-                label={`${p.name} screens`}
-              />
-            ) : (
-              <div className={`pjd-hero__stage${p.phone ? " has-phone" : ""}`}>
-                <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light eager />
-                {p.phone && <PhoneFrame src={p.phone.src} alt={p.phone.alt} className="pjd-hero__phone" eager />}
-              </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Story */}
-      <section className="section pjd-story" aria-label="Project story">
-        <div className={`wrap${p.screens && p.phone ? " pjd-story--phone" : ""}`}>
-          {p.screens && p.phone && (
-            <Reveal className="pjd-story__phone">
-              <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
-            </Reveal>
-          )}
-          {[
-            ["Overview", p.overview],
-            ["The challenge", p.challenge],
-            ["Our approach", p.approach],
-            ["The solution", p.solution],
-          ]
-            .filter(([, text]) => text)
-            .map(([title, text], i) => (
-              <Reveal key={title} className="pjd-chapter">
-                <span className="pjd-chapter__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h2 className="pjd-chapter__title">{title}</h2>
-                <p className="pjd-chapter__text">{text}</p>
-              </Reveal>
-            ))}
-          {p.privateNote && <p className="pjx-case__private pjd-private">{p.privateNote}</p>}
-        </div>
-      </section>
+      {chapters.length > 0 && (
+        <section className="section pjd-story" aria-label="Project story">
+          <div className="wrap pjd-story__grid">
+            <aside className="pjd-rail" aria-label="Case study sections">
+              <div className="pjd-rail__inner">
+                <span className="pjx-mini">Case study</span>
+                <p className="pjd-rail__name">{p.name}</p>
+                <ol>
+                  {chapters.map((c, i) => (
+                    <li key={c.id}>
+                      <a href={`#${c.id}`} className={active === c.id ? "is-active" : undefined} aria-current={active === c.id ? "location" : undefined}>
+                        <b>{String(i + 1).padStart(2, "0")}</b>
+                        {c.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                {p.url && (
+                  <a className="pjd-rail__visit" href={p.url} target="_blank" rel="noopener noreferrer">
+                    <span>
+                      Visit {renderHost(p.host)}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
+            </aside>
+
+            <div className="pjd-chapters">
+              {chapters.map((c, i) => (
+                <Reveal
+                  as="article"
+                  key={c.id}
+                  id={c.id}
+                  className={`pjd-chapter${i === 0 ? " is-lead" : ""}`}
+                >
+                  <header className="pjd-chapter__head">
+                    <span className="pjd-chapter__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="pjd-chapter__title">{c.title}</h2>
+                  </header>
+                  <p className="pjd-chapter__text">{c.text}</p>
+                </Reveal>
+              ))}
+              {p.privateNote && <p className="pjx-case__private pjd-private">{p.privateNote}</p>}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* What we built */}
       {p.built.length > 0 && (
         <section className="section pjd-built" aria-labelledby="pjd-built-title">
           <div className="wrap">
-            <div className="pjd-built__head">
-              <Reveal>
-                <Eyebrow>What we built</Eyebrow>
-              </Reveal>
-              <Reveal delay={1} as="h2" id="pjd-built-title" className="pjx-h2">
-                Inside <em>{p.short || p.name}</em>
+            <div className="pjd-head">
+              <div className="pjd-head__title">
+                <Reveal>
+                  <Eyebrow>What we built</Eyebrow>
+                </Reveal>
+                <Reveal delay={1} as="h2" id="pjd-built-title" className="pjx-h2">
+                  Inside <em>{p.short || p.name}</em>
+                </Reveal>
+              </div>
+              <Reveal delay={2} as="p" className="pjd-head__aside">
+                <b>{String(p.built.length).padStart(2, "0")}</b>
+                {p.built.length === 1 ? "capability" : "capabilities"}
               </Reveal>
             </div>
             <ol className="pjd-built__list">
               {p.built.map((b, i) => (
-                <Reveal as="li" key={b} delay={i % 3}>
-                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  {b}
+                <Reveal as="li" key={b} delay={i % 3} className="pjd-built__item card-fx">
+                  <span className="pjd-built__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="pjd-built__t">{b}</span>
                 </Reveal>
               ))}
             </ol>
@@ -168,28 +283,64 @@ function ProjectPage({ p, cases }) {
         </section>
       )}
 
+      {(p.reel || p.preview) && <Motion p={p} />}
+
       {/* Screens */}
       {(gallery.length > 0 || p.workflow) && (
         <section className="section pjd-screens" aria-labelledby="pjd-screens-title">
           <div className="wrap">
-            <div className="pjd-built__head">
-              <Reveal>
-                <Eyebrow>Screens</Eyebrow>
-              </Reveal>
-              <Reveal delay={1} as="h2" id="pjd-screens-title" className="pjx-h2">
-                Captured from <em>the live product.</em>
-              </Reveal>
-            </div>
-            <ul className="pjd-gallery">
-              {gallery.map((g, i) => (
-                <Reveal as="li" key={g.src} delay={i % 2}>
-                  <button type="button" className="pjd-shot" onClick={() => open(i)} aria-label={`Enlarge: ${g.label}`}>
-                    <Img src={g.src} w={g.w} h={g.h} alt={g.alt} />
-                  </button>
-                  <span className="pjd-shot__label">{g.label}</span>
+            <div className="pjd-head">
+              <div className="pjd-head__title">
+                <Reveal>
+                  <Eyebrow>Screens</Eyebrow>
                 </Reveal>
-              ))}
-            </ul>
+                <Reveal delay={1} as="h2" id="pjd-screens-title" className="pjx-h2">
+                  Captured from <em>the live product.</em>
+                </Reveal>
+              </div>
+              {gallery.length > 0 && (
+                <Reveal delay={2} as="p" className="pjd-head__aside">
+                  Select any screen to enlarge it.
+                </Reveal>
+              )}
+            </div>
+
+            <div className={`pjd-screens__grid${phoneInGallery ? " has-phone" : ""}${phoneInGallery && gallery.length <= 2 ? " has-stacked" : ""}`}>
+              {gallery.length > 0 && (
+                <ul className={`pjd-gallery${phoneInGallery && gallery.length <= 2 ? " is-stacked" : ""}`}>
+                  {gallery.map((g, i) => (
+                    <Reveal as="li" key={g.src} delay={i % 2} className={i === 0 && gallery.length > 2 ? "is-wide" : undefined}>
+                      <button type="button" className="pjd-shot" onClick={() => open(i)} aria-label={`Enlarge: ${g.label}`}>
+                        <span className="pjd-shot__bar" aria-hidden="true">
+                          <span className="pjd-shot__dots">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <em>{g.label}</em>
+                        </span>
+                        <span className="pjd-shot__media">
+                          <Img src={g.src} w={g.w} h={g.h} alt={g.alt} />
+                        </span>
+                        <span className="pjd-shot__zoom" aria-hidden="true">
+                          <Maximize2 size={14} />
+                          Enlarge
+                        </span>
+                      </button>
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+              {phoneInGallery && (
+                <Reveal className="pjd-phone" delay={1}>
+                  <div className="pjd-phone__stage">
+                    <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
+                  </div>
+                  <span className="pjd-phone__label">On a phone</span>
+                </Reveal>
+              )}
+            </div>
+
             {p.workflow && (
               <Reveal className="pjd-flow">
                 <span className="pjx-mini">Workflow</span>
@@ -201,32 +352,41 @@ function ProjectPage({ p, cases }) {
         </section>
       )}
 
-      {(p.reel || p.preview) && <Motion p={p} />}
-
-      {/* Tech + live link */}
-      <section className="section pjd-tech" aria-labelledby="pjd-tech-title">
-        <div className="wrap">
-          <div className="pjd-tech__grid">
-            {p.stack?.length > 0 && (
-              <Reveal>
-                <h2 id="pjd-tech-title" className="pjx-mini">
-                  Front-end technology
-                </h2>
-                <Chips items={p.stack} className="pjx-chips--lg" />
-                <p className="pjd-tech__note">Detected from the live site's public front-end code.</p>
-              </Reveal>
-            )}
-            {p.url && (
-              <Reveal delay={1} className="pjd-visit">
-                <span className="pjx-mini">See it for yourself</span>
-                <a className="pjd-visit__link" href={p.url} target="_blank" rel="noopener noreferrer">
-                  {p.host}
-                  <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </Reveal>
-            )}
+      {/* Live link + CTA */}
+      <section className="section pjd-final tone-deep grain" data-tone="dark" aria-labelledby="pjd-final-title">
+        <div className="pjd-final__glow" aria-hidden="true" />
+        <div className="wrap pjd-final__inner">
+          <div className="pjd-final__copy">
+            <Reveal>
+              <Eyebrow>Your turn</Eyebrow>
+            </Reveal>
+            <Reveal delay={1} as="h2" id="pjd-final-title" className="pjd-final__title">
+              Have something like <em>{p.short || p.name}</em> in mind?
+            </Reveal>
+            <Reveal delay={2} className="pjd-final__ctas">
+              <ButtonLink to="/contact" onClick={() => trackCta("Start your project", "project_footer")}>
+                Start your project
+              </ButtonLink>
+              <ButtonLink to="/projects" variant="ghost">
+                All projects
+              </ButtonLink>
+            </Reveal>
           </div>
+
+          {p.url && (
+            <div className="pjd-final__side">
+              <Reveal delay={1} as="a" className="pjd-visit" href={p.url} target="_blank" rel="noopener noreferrer">
+                <span className="pjd-visit__text">
+                  <span className="pjx-mini">See it for yourself</span>
+                  <span className="pjd-visit__host">{renderHost(p.host)}</span>
+                </span>
+                <span className="pjd-visit__go" aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </Reveal>
+            </div>
+          )}
         </div>
       </section>
 
@@ -234,11 +394,14 @@ function ProjectPage({ p, cases }) {
       <section className="pjd-next" aria-label="Next project">
         <div className="wrap">
           {next && (
-            <Link className="pjd-next__card zoom" to={`/projects/${next.id}`}>
+            <Link className="pjd-next__card" to={`/projects/${next.id}`}>
               <span className="pjd-next__copy">
                 <span className="pjx-mini">Next project</span>
                 <span className="pjd-next__name">{next.name}</span>
                 <span className="pjd-next__ind">{next.industry}</span>
+                <span className="pjd-next__go" aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
               </span>
               <span className="pjd-next__img">
                 <Img src={next.hero.src} w={next.hero.w} h={next.hero.h} alt="" />
@@ -259,7 +422,7 @@ function ProjectPage({ p, cases }) {
 function galleryFor(p) {
   // The hero already shows the main screen, so the gallery starts with the rest.
   if (p.gallery) return p.gallery.filter((g) => g.src !== p.hero.src && g.src !== p.workflow?.src);
-  const list = [...p.screens];
+  const list = [...(p.screens || [])];
   if (p.extra) list.push(p.extra);
   return list;
 }
@@ -268,15 +431,18 @@ function galleryFor(p) {
 function Motion({ p }) {
   const [live, setLive] = useState(false);
   return (
-    <section className="section pjd-motion tone-crimson" data-tone="dark" aria-labelledby="pjd-motion-title">
-      <div className="wrap">
-        <div className="pjd-built__head">
-          <Reveal>
-            <Eyebrow>Screen recording</Eyebrow>
-          </Reveal>
-          <Reveal delay={1} as="h2" id="pjd-motion-title" className="pjx-h2">
-            See it <em>in motion.</em>
-          </Reveal>
+    <section className="section pjd-motion tone-crimson grain" data-tone="dark" aria-labelledby="pjd-motion-title">
+      <div className="pjd-motion__glow" aria-hidden="true" />
+      <div className="wrap pjd-motion__inner">
+        <div className="pjd-head">
+          <div className="pjd-head__title">
+            <Reveal>
+              <Eyebrow>Screen recording</Eyebrow>
+            </Reveal>
+            <Reveal delay={1} as="h2" id="pjd-motion-title" className="pjx-h2">
+              See it <em>in motion.</em>
+            </Reveal>
+          </div>
         </div>
         <Reveal mask className="pjd-motion__frame">
           {live ? (
@@ -297,9 +463,9 @@ function Motion({ p }) {
                 referrerPolicy="no-referrer"
               />
             </figure>
-          ) : (
+          ) : p.reel ? (
             <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} />
-          )}
+          ) : null}
         </Reveal>
         {p.preview && (
           <div className="pjd-motion__bar">

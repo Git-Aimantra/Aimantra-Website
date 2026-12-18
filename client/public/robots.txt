@@ -1,3 +1,7 @@
 User-agent: *
+Allow: /
 Disallow: /admin
 Disallow: /admin-login
+Disallow: /admin/
+
+Sitemap: https://aimantra-website-coral.vercel.app/sitemap.xml

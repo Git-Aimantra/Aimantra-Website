@@ -19,6 +19,7 @@ import {
 } from "../screens/Contact/contactData";
 import { SERVICE_DETAILS } from "../screens/Services/serviceContent";
 import {
+  DECK,
   DIFFERENCE_HEAD,
   FAQ,
   FOOTER,
@@ -31,6 +32,7 @@ import {
   SERVICES_OVERVIEW_HEAD,
   STATEMENT,
 } from "./sections";
+import { CAREER_PAGE, CONTACT_PAGE, HOMEPAGE, LEGAL, NAVBAR, NOT_FOUND, PROJECTS_PAGE, SEO, SERVICES_PAGE } from "./pages";
 
 export const DEFAULT_SECTIONS = {
   site: {
@@ -57,6 +59,7 @@ export const DEFAULT_SECTIONS = {
       previewAlt: SERVICE_PREVIEWS[s.id] ? SERVICE_PREVIEWS[s.id].alt : "",
     })),
   },
+  deck: DECK,
   industries: HOME_INDUSTRIES,
   process: { ...PROCESS_HEAD, steps: PROCESS },
   founder: { ...FOUNDER_EXTRA, ...CEO },
@@ -75,4 +78,13 @@ export const DEFAULT_SECTIONS = {
   principles: { items: PRINCIPLES },
   strengths: { items: STRENGTHS },
   industryEvidence: { items: INDUSTRIES },
+  navbar: NAVBAR,
+  seo: SEO,
+  homepage: HOMEPAGE,
+  servicesPage: SERVICES_PAGE,
+  projectsPage: PROJECTS_PAGE,
+  careerPage: CAREER_PAGE,
+  contactPage: CONTACT_PAGE,
+  legal: LEGAL,
+  notFound: NOT_FOUND,
 };
