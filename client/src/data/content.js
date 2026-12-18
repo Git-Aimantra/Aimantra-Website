@@ -26,7 +26,16 @@ function merge(api) {
   const out = { ...DEFAULT_SECTIONS };
   if (isObj(api)) {
     Object.keys(DEFAULT_SECTIONS).forEach((k) => {
-      if (isObj(api[k])) out[k] = { ...DEFAULT_SECTIONS[k], ...api[k] };
+      if (!isObj(api[k])) return;
+      const base = DEFAULT_SECTIONS[k];
+      const merged = { ...base, ...api[k] };
+      // Empty arrays from the API/DB must not wipe hardcoded list defaults (e.g. FAQ items).
+      Object.keys(base).forEach((field) => {
+        if (Array.isArray(base[field]) && Array.isArray(merged[field]) && merged[field].length === 0) {
+          merged[field] = base[field];
+        }
+      });
+      out[k] = merged;
     });
   }
   // Media paths in the content (/work/..., /media/...) point at AWS S3 when REACT_APP_ASSET_BASE_URL is set.

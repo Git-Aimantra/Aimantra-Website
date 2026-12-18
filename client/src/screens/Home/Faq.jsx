@@ -1,17 +1,22 @@
 import { useState } from "react";
 import Reveal from "../../ui/Reveal";
 import { TextLink } from "../../ui/kit";
-import { useSection } from "../../data/content";
+import { DEFAULT_SECTIONS, useSection } from "../../data/content";
 
 /* Homepage "08 / FAQ" section, last on the homepage. */
-/* Heading and questions: Admin -> Content -> FAQ (defaults in data/sections.js). */
+/* Heading and questions: Admin -> Content -> FAQ; hardcoded fallback in data/sections.js. */
+
+const FAQ_DEFAULTS = DEFAULT_SECTIONS.faq || {};
 
 export default function Faq({ index = "08" }) {
   // Only one item open at a time; the first is open by default. null = all closed.
   const [open, setOpen] = useState(0);
   const content = useSection("faq");
-  const FAQS = content.items || [];
-  const lines = content.titleLines || [];
+  // If the API is down or DB FAQ items are empty, keep the bundled questions visible.
+  const FAQS = content.items?.length ? content.items : FAQ_DEFAULTS.items || [];
+  const lines = content.titleLines?.length ? content.titleLines : FAQ_DEFAULTS.titleLines || [];
+  const eyebrow = content.eyebrow || FAQ_DEFAULTS.eyebrow;
+  const titleAccent = content.titleAccent || FAQ_DEFAULTS.titleAccent;
 
   return (
     <section id="faq" className="section faqh" aria-labelledby="faq-title">
@@ -22,7 +27,7 @@ export default function Faq({ index = "08" }) {
             <span className="faqh__rule" aria-hidden="true" />
             <b>{index}</b>
             <span aria-hidden="true">/</span>
-            <span>{content.eyebrow}</span>
+            <span>{eyebrow}</span>
           </Reveal>
           <Reveal delay={1} as="h2" id="faq-title" className="t-h2 faqh__title">
             {lines.map((line, i) => (
@@ -31,7 +36,7 @@ export default function Faq({ index = "08" }) {
                 <br />
               </span>
             ))}
-            <span className="faqh__accent">{content.titleAccent}</span>
+            <span className="faqh__accent">{titleAccent}</span>
           </Reveal>
           <Reveal delay={2} className="faqh__lead">
             <p>Straight answers on margins, tenders, billing and site visibility, the questions consultancy leaders ask before they switch.</p>
