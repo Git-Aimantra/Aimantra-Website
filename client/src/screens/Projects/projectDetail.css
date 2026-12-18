@@ -43,6 +43,8 @@
 /* ---------- Hero ---------- */
 .pjd-hero {
   --p: 0;
+  position: relative;
+  overflow-x: clip;
   padding-bottom: clamp(56px, 6vw, 104px);
 }
 .pjd-hero__glow {
@@ -954,6 +956,14 @@ html[data-theme="dark"] .pjd-card {
   }
 }
 @media (max-width: 640px) {
+  .pjd-hero__stage,
+  .pjd-hero__copy,
+  .pjd-card,
+  .pjd-screens__grid,
+  .pjd-final__inner {
+    max-width: 100%;
+    min-width: 0;
+  }
   .pjd-hero__stage .pjd-hero__phone {
     width: clamp(96px, 28%, 140px);
   }
@@ -966,6 +976,11 @@ html[data-theme="dark"] .pjd-card {
   }
   .pjd-gallery {
     columns: 1;
+  }
+  .pjd-hero__ctas,
+  .pjd-final__ctas {
+    flex-direction: column;
+    align-items: stretch;
   }
   .pjd-hero__ctas .btn,
   .pjd-final__ctas .btn {

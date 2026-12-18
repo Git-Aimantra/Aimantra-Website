@@ -220,8 +220,10 @@ html[data-theme="dark"] .row-fx::after {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  padding-right: 0.14em;
+  margin-right: -0.14em;
 }
 .line-mask > span {
   display: inline-block;

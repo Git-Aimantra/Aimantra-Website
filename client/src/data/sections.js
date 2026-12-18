@@ -7,8 +7,16 @@
 export const HERO = {
   liveLabel: "Live in production",
   film: {
+    /* Desktop (>1024): landscape cover framing */
     webm: "",
     mp4: "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+    /* Tablet (768–1024): same composition until a tablet-framed encode exists */
+    webmTablet: "",
+    mp4Tablet: "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+    /* Mobile (≤767): same composition until a portrait-framed encode exists */
+    webmMobile: "",
+    mp4Mobile: "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+    /* Legacy aliases (fallbacks used by older CMS saves) */
     webmSmall: "",
     mp4Small: "/media/aimantra-spark-hero-1080p-enhanced.mp4",
     posterAvif: "/media/spark-hero-poster.avif",

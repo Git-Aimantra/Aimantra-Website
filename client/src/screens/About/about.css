@@ -763,6 +763,11 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   .ab-hero__founder {
     padding: 5px 12px 5px 5px;
     gap: 8px;
+    max-width: 100%;
+  }
+  .ab-hero__founder figcaption {
+    white-space: normal;
+    min-width: 0;
   }
   .ab-hero__founder img {
     width: 36px;
@@ -788,6 +793,9 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   }
   .ab-index__thumb {
     width: 72px;
+  }
+  .ab-hero__visual {
+    max-width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

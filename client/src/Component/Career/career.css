@@ -414,6 +414,8 @@ html[data-theme="dark"] .crx-node {
 .crx-tile {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 10px;
   align-content: start;
   padding: clamp(20px, 2.2vw, 30px);
@@ -456,10 +458,14 @@ html[data-theme="dark"] .crx-node {
 }
 .crx-tile__text {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   gap: 10px;
   justify-items: start;
 }
 .crx-tile__media {
+  min-width: 0;
+  max-width: 100%;
   align-self: end;
   margin-top: 12px;
 }
@@ -1126,6 +1132,9 @@ html[data-theme="dark"] .crx-err {
 }
 
 @media (max-width: 900px) {
+  .crx-job__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .crx-why__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1178,6 +1187,17 @@ html[data-theme="dark"] .crx-err {
   .crx-job__cta .btn,
   .crx-form__submit {
     width: 100%;
+    min-width: 0;
+  }
+  .crx-mosaic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crx-tile--build,
+  .crx-tile--collab,
+  .crx-tile--learn,
+  .crx-tile--solve,
+  .crx-tile--innovate {
+    grid-column: 1 / -1;
   }
   .crx-node {
     font-size: 11px;
@@ -1188,8 +1208,15 @@ html[data-theme="dark"] .crx-err {
     height: 18px;
     font-size: 9px;
   }
+  .crx-node--1 {
+    left: 2%;
+    transform: translate(0, -50%);
+  }
   .crx-node--4 {
     left: 78%;
+  }
+  .crx-why__body {
+    padding-left: 0;
   }
   .crx-tile--solve {
     grid-template-columns: 76px minmax(0, 1fr);

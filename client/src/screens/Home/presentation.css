@@ -179,8 +179,9 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  overflow-x: clip;
 }
 
 .dk:fullscreen::before {
@@ -188,7 +189,7 @@ html:not([data-theme="dark"]) .dk__lg--dark {
 }
 
 .dk:fullscreen .dk__slide {
-  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100%, calc(100dvh * 16 / 9));
   font-size: clamp(11px, min(1.45cqw, 2.55vh), 34px);
 }
 
@@ -1458,6 +1459,25 @@ html:not([data-theme="dark"]) .dk__lg--dark {
 @media (max-width: 639px) {
   .dk {
     border-radius: 20px;
+    max-width: 100%;
+  }
+
+  .dkc {
+    max-width: 100%;
+  }
+
+  .dkc__tab {
+    min-width: 108px;
+  }
+
+  .dk__grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dk__grid--2,
+  .dk__split,
+  .dk__split--module {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dk__nav {
