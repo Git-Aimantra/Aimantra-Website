@@ -824,8 +824,8 @@ html[data-theme="dark"] .pjd-card {
 }
 .pjd-next__card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  display: block;
+  min-height: clamp(280px, 36vw, 420px);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 28px;
@@ -847,12 +847,22 @@ html[data-theme="dark"] .pjd-card {
 }
 .pjd-next__copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
+  width: min(100%, 34rem);
+  min-height: inherit;
   padding: clamp(28px, 4.6vw, 68px);
+  /* Soft wash so the screenshot never hard-cuts against the copy. */
+  background: linear-gradient(
+    90deg,
+    var(--paper-2) 0%,
+    var(--paper-2) 48%,
+    color-mix(in srgb, var(--paper-2) 70%, transparent) 68%,
+    transparent 100%
+  );
 }
 .pjd-next__name {
   font-size: clamp(2rem, 1.3rem + 2.5vw, 3.5rem);
@@ -881,18 +891,25 @@ html[data-theme="dark"] .pjd-card {
   transform: translate(4px, -4px);
 }
 .pjd-next__img {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
-  min-height: 300px;
   overflow: hidden;
-  background: #fff;
+  background: var(--paper-2);
 }
 .pjd-next__img::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--paper-2) 0%, transparent 30%);
+  background: linear-gradient(
+    90deg,
+    var(--paper-2) 0%,
+    color-mix(in srgb, var(--paper-2) 55%, transparent) 34%,
+    transparent 58%
+  );
 }
 .pjd-next__img img {
   position: absolute;
@@ -900,12 +917,12 @@ html[data-theme="dark"] .pjd-card {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
+  object-position: 62% top;
   transition: transform 1.3s var(--ease-emph);
 }
 .pjd-next__card:hover .pjd-next__img img,
 .pjd-next__card:focus-visible .pjd-next__img img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 .pjd-next__all {
   margin: 18px 0 0;
@@ -950,19 +967,32 @@ html[data-theme="dark"] .pjd-card {
     width: min(100%, 300px);
     margin-inline: auto;
   }
-  .pjd-final__inner,
-  .pjd-next__card {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .pjd-final__inner {
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
-  .pjd-next__img {
+  .pjd-next__card {
     min-height: 0;
-    aspect-ratio: 16 / 10;
+  }
+  .pjd-next__copy {
+    width: 100%;
+    min-height: 0;
+    padding-bottom: clamp(160px, 48vw, 280px);
+    background: linear-gradient(
+      180deg,
+      var(--paper-2) 0%,
+      var(--paper-2) 38%,
+      transparent 100%
+    );
+  }
+  .pjd-next__img {
+    position: absolute;
   }
   .pjd-next__img::after {
-    background: linear-gradient(180deg, var(--paper-2) 0%, transparent 28%);
+    background: linear-gradient(180deg, var(--paper-2) 0%, transparent 42%);
+  }
+  .pjd-next__img img {
+    object-position: center top;
   }
 }
 @media (max-width: 640px) {
