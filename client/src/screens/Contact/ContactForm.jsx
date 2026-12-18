@@ -3,6 +3,7 @@ import { Arrow } from "../../ui/kit";
 import { BUDGETS as DEFAULT_BUDGETS, SERVICES as DEFAULT_SERVICES, TIMELINES as DEFAULT_TIMELINES } from "./contactData";
 import { useSection } from "../../data/content";
 import { mailtoHref, submitInquiry } from "./contactApi";
+import { trackContactFail, trackContactStart, trackContactSuccess } from "../../analytics/tracker";
 
 const EMPTY = {
   name: "",
@@ -64,6 +65,7 @@ export default function ContactForm({ siteEmail, prefill }) {
   const [failure, setFailure] = useState(null);
   const [sent, setSent] = useState(null);
   const startedAt = useRef(Date.now());
+  const startedTracked = useRef(false);
   const refs = useRef({});
   const doneRef = useRef(null);
   const failRef = useRef(null);
@@ -90,6 +92,10 @@ export default function ContactForm({ siteEmail, prefill }) {
 
   const onChange = (e) => {
     const { name, value } = e.target;
+    if (!startedTracked.current && name !== "website" && String(value || "").trim()) {
+      startedTracked.current = true;
+      trackContactStart();
+    }
     setValues((v) => ({ ...v, [name]: value }));
     if (serverErrors[name]) {
       setServerErrors((s) => {
@@ -143,8 +149,11 @@ export default function ContactForm({ siteEmail, prefill }) {
     setSending(true);
     try {
       const data = await submitInquiry(values, { elapsedMs: elapsed });
+      // Only after the API confirms success — failed submits are not leads.
+      trackContactSuccess({ source: values.service || "website" });
       setSent({ id: data?.id, first: values.name.trim().split(/\s+/)[0], email: values.email.trim() });
     } catch (err) {
+      trackContactFail(err.kind || "failed");
       const fields = {};
       Object.entries(err.fields || {}).forEach(([k, msg]) => {
         if (SERVER_FIELD[k]) fields[SERVER_FIELD[k]] = msg;
@@ -166,6 +175,7 @@ export default function ContactForm({ siteEmail, prefill }) {
     setFailure(null);
     setSent(null);
     startedAt.current = Date.now();
+    startedTracked.current = false;
     window.setTimeout(() => refs.current.name?.focus(), 0);
   };
 

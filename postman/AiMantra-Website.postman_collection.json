@@ -617,7 +617,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"Thanks for reaching out to AiMantra\",\n      \"heading\": \"We received your message\",\n      \"body\": \"Hi {{name}},\\n\\nThanks for contacting AiMantra. Our team will get back to you shortly.\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"New enquiry from {{name}}\"\n    }\n  }\n}"
+                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"We received your message, {{firstName}} — AiMantra\",\n      \"heading\": \"Thank you for writing to AiMantra\",\n      \"body\": \"Hi {{firstName}},\\n\\nThank you for contacting AiMantra. This is an automatic reply to confirm that we have received your message.\\n\\n{{message}}\\n\\nWarm regards,\\nTeam AiMantra\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"[AiMantra] New enquiry from {{name}}{{company}}\"\n    }\n  }\n}"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/api/admin/settings/mail/preview",
@@ -639,7 +639,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"Thanks for reaching out to AiMantra\",\n      \"heading\": \"We received your message\",\n      \"body\": \"Hi {{name}},\\n\\nThanks for contacting AiMantra. Our team will get back to you shortly.\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"New enquiry from {{name}}\"\n    }\n  }\n}"
+                  "raw": "{\n  \"templates\": {\n    \"autoReply\": {\n      \"enabled\": true,\n      \"subject\": \"We received your message, {{firstName}} — AiMantra\",\n      \"heading\": \"Thank you for writing to AiMantra\",\n      \"body\": \"Hi {{firstName}},\\n\\nThank you for contacting AiMantra. This is an automatic reply to confirm that we have received your message.\\n\\n{{message}}\\n\\nWarm regards,\\nTeam AiMantra\"\n    },\n    \"adminNotify\": {\n      \"subject\": \"[AiMantra] New enquiry from {{name}}{{company}}\"\n    }\n  }\n}"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/api/admin/settings/mail",

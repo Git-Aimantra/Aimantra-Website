@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { adminApi, errorMessage } from "../adminApi";
 import { AdminThemeToggle, BrandLogo, useAuth } from "../AdminApp";
 
@@ -9,6 +10,7 @@ export default function Login() {
   const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -18,7 +20,7 @@ export default function Login() {
     e.preventDefault();
     setError("");
     if (!email.trim() || !password) {
-      setError("Enter your email and password.");
+      setError("Enter both your email and password.");
       return;
     }
     setBusy(true);
@@ -39,25 +41,37 @@ export default function Login() {
       <form className="adm-card adm-login__card" onSubmit={submit} noValidate>
         <div className="adm-brand adm-brand--center">
           <BrandLogo className="adm-brand__lockup--login" />
-          <span className="adm-brand__tag">Admin</span>
+          <span className="adm-brand__tag">Superadmin</span>
         </div>
         <h1 className="adm-h1">Admin login</h1>
-        <p className="adm-sub">Sign in to edit the website and read enquiries.</p>
+        <p className="adm-sub">Sign in to update website content, upload images, and review enquiries.</p>
         <label className="adm-field">
           <span className="adm-label">Email</span>
           <input className="adm-input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </label>
-        <label className="adm-field">
-          <span className="adm-label">Password</span>
-          <input
-            className="adm-input"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </label>
+        <div className="adm-field">
+          <label className="adm-label" htmlFor="adm-login-pw">Password</label>
+          <div className="adm-pw-wrap">
+            <input
+              id="adm-login-pw"
+              className="adm-input"
+              type={showPw ? "text" : "password"}
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="adm-pw-toggle"
+              onClick={() => setShowPw((s) => !s)}
+              aria-label={showPw ? "Hide password" : "Show password"}
+              title={showPw ? "Hide password" : "Show password"}
+            >
+              {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+        </div>
         {error && (
           <p className="adm-error" role="alert">
             {error}

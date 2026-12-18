@@ -70,6 +70,7 @@ export default function Leadership({ index = "06", link = true }) {
       <div className="wrap lead__grid">
         <Reveal mask className="lead__photo">
           <figure ref={frame} className="lead__frame">
+            <span className="lead__plate" aria-hidden="true" />
             <span className="lead__rule" aria-hidden="true" />
             <div className="lead__img">
               {failed ? (
@@ -91,6 +92,10 @@ export default function Leadership({ index = "06", link = true }) {
               )}
               <span className="lead__vignette" aria-hidden="true" />
             </div>
+            <figcaption className="lead__caption">
+              <span className="lead__caption-name">{CEO.name}</span>
+              <span className="lead__caption-role">{CEO.role}</span>
+            </figcaption>
           </figure>
         </Reveal>
 
@@ -106,6 +111,9 @@ export default function Leadership({ index = "06", link = true }) {
           </Reveal>
           <Reveal delay={2}>
             <blockquote className="lead__quote">
+              <span className="lead__mark" aria-hidden="true">
+                “
+              </span>
               <p>
                 <QuoteText text={CEO.quote} emphasis={founder.emphasis} />
               </p>

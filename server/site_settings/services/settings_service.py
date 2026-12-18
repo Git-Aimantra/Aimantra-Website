@@ -6,14 +6,26 @@ from site_settings.models import Setting
 DEFAULT_MAIL = {
     "autoReply": {
         "enabled": True,
-        "subject": "Thanks for contacting AiMantra, {{firstName}}",
-        "heading": "We've received your message",
+        "subject": "We received your message, {{firstName}} — AiMantra",
+        "heading": "Thank you for writing to AiMantra",
         "body": (
-            "Hi {{firstName}},\n\nThank you for reaching out to AiMantra. Your enquiry has reached our team and we'll get back "
-            "to you by email or phone shortly.\n\nFor reference, here is what you sent:\n\n{{message}}\n\nWarm regards,\nTeam AiMantra"
+            "Hi {{firstName}},\n\n"
+            "Thank you for contacting AiMantra. This is an automatic reply to confirm that we have received your message "
+            "and that it is with our team.\n\n"
+            "Someone from AiMantra will get back to you by email or phone as soon as possible — usually within one business day.\n\n"
+            "Here is a copy of what you sent, for your records:\n\n"
+            "{{message}}\n\n"
+            "If anything is urgent, you can also reach us directly:\n"
+            "Email: {{siteEmail}}\n"
+            "Phone: {{sitePhone}}\n\n"
+            "Warm regards,\n"
+            "Team AiMantra\n"
+            "The Operating System for Infrastructure Consultancies"
         ),
     },
-    "adminNotify": {"subject": "New website enquiry from {{name}}"},
+    "adminNotify": {
+        "subject": "[AiMantra] New enquiry from {{name}}{{company}}",
+    },
 }
 
 

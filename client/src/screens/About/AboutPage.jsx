@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Eyebrow, TextLink, Arrow, usePageMeta } from "../../ui/kit";
+import { trackCta } from "../../analytics/tracker";
 import Reveal from "../../ui/Reveal";
 import ScrollWords from "../../ui/ScrollWords";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
@@ -61,7 +62,9 @@ function Hero() {
             starts working with it.
           </p>
           <div className="ab-hero__ctas enter" style={{ "--e": 2 }}>
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
+            <ButtonLink to="/contact" onClick={() => trackCta("Let's Discuss Your Project", "about_hero")}>
+              Let's Discuss Your Project
+            </ButtonLink>
             <a className="btn btn--ghost ab-hero__story" href="#ab-story-title">
               Our story
               <span className="btn__arrow" aria-hidden="true">

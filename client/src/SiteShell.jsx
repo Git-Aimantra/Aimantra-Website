@@ -7,6 +7,7 @@ import { Routes, Route, Navigate, useLocation as useRRLocation, useNavigationTyp
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
+import AnalyticsProvider from "./analytics/AnalyticsProvider";
 import { PageSkeleton } from "./ui/Skeleton";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
@@ -213,7 +214,9 @@ function Shell() {
 export function Providers({ children }) {
   return (
     <ThemeProvider>
-      <Shell />
+      <AnalyticsProvider>
+        <Shell />
+      </AnalyticsProvider>
     </ThemeProvider>
   );
 }

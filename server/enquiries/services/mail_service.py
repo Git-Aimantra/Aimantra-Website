@@ -60,15 +60,38 @@ def template_values(enquiry, site):
     }
 
 
+def mail_logo_url():
+    """
+    Same horizontal logo as the website nav. Prefer a public https URL so Gmail/Outlook can load it
+    (S3 site assets, optional MAIL_LOGO_URL, or the live PUBLIC_SITE_URL).
+    """
+    override = (getattr(settings, "MAIL_LOGO_URL", None) or "").strip()
+    if override.startswith("https://"):
+        return override
+    bucket = getattr(settings, "AWS_STORAGE_BUCKET_NAME", "") or ""
+    domain = getattr(settings, "AWS_S3_CUSTOM_DOMAIN", "") or ""
+    if bucket and domain:
+        return f"https://{domain}/site/logo-horizontal.png"
+    site = (settings.PUBLIC_SITE_URL or "").rstrip("/")
+    if site.startswith("https://"):
+        return f"{site}/logo-horizontal.png"
+    return ""
+
+
 def branded_html(heading, body_html, site):
     """The branded email shell (table layout, so it renders in Gmail and Outlook)."""
-    if settings.PUBLIC_SITE_URL.startswith("https://"):
+    logo_src = mail_logo_url()
+    if logo_src:
         logo = (
-            f'<img src="{escape(settings.PUBLIC_SITE_URL)}/logo-horizontal.png" width="168" alt="AiMantra" '
-            'style="display:block;border:0;height:auto;max-width:168px;">'
+            f'<a href="{escape((settings.PUBLIC_SITE_URL or "https://aimantra.co").rstrip("/"))}" style="text-decoration:none;">'
+            f'<img src="{escape(logo_src)}" width="168" height="31" alt="AiMantra" '
+            'style="display:block;border:0;height:auto;max-width:168px;width:168px;"></a>'
         )
     else:
-        logo = '<span style="font-size:22px;font-weight:700;letter-spacing:.04em;color:#ffffff;"><span style="color:#f06a6e;">Ai</span>MANTRA</span>'
+        logo = (
+            '<span style="font-size:22px;font-weight:700;letter-spacing:.04em;color:#ffffff;">'
+            '<span style="color:#f06a6e;">Ai</span>MANTRA</span>'
+        )
     contact = " &middot; ".join(escape(site[k]) for k in ("email", "phone", "address") if site.get(k))
     title = f'<h1 style="margin:0 0 18px;font-size:22px;line-height:1.3;color:#0e1a2e;">{escape(heading)}</h1>' if heading else ""
     return (
@@ -99,7 +122,9 @@ def render_auto_reply(template, enquiry, site):
 
 def render_admin_notify(template, enquiry, site):
     values = template_values(enquiry, site)
-    details = [("Name", enquiry["name"]), ("Email", enquiry["email"]), ("Company", enquiry["company"]), ("Phone", enquiry["phone"]), ("Type", enquiry["type"])]
+    # So "{{company}}" in the subject can read as " · Acme" or disappear when empty.
+    values["company"] = f" · {enquiry['company']}" if enquiry.get("company") else ""
+    details = [("Name", enquiry["name"]), ("Email", enquiry["email"]), ("Company", enquiry.get("company") or ""), ("Phone", enquiry["phone"]), ("Type", enquiry["type"])]
     details = [(label, value) for label, value in details if value]
     rows = "".join(
         f'<tr><td style="padding:6px 12px 6px 0;color:#7a869c;font-size:13px;vertical-align:top;">{label}</td>'
@@ -108,19 +133,22 @@ def render_admin_notify(template, enquiry, site):
     )
     admin_url = f"{settings.PUBLIC_SITE_URL}/admin/enquiries/{enquiry['id']}"
     body_html = (
+        '<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#33415c;">'
+        "A new message arrived from the AiMantra website contact form.</p>"
         f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;">{rows}</table>'
+        '<p style="margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a869c;">Message</p>'
         + text_to_html(enquiry["message"])
         + f'<p style="margin:8px 0 18px;"><a href="{escape(admin_url)}" style="display:inline-block;background:#0e1a2e;color:#ffffff;'
         'text-decoration:none;padding:10px 16px;border-radius:8px;font-size:14px;">Open in admin</a></p>'
     )
     text = "\n".join(
-        ["New enquiry from the website", ""]
+        ["New enquiry from the AiMantra website", ""]
         + [f"{label}: {value}" for label, value in details if label != "Type"]
-        + ["", enquiry["message"], "", admin_url]
+        + ["", "Message:", enquiry["message"], "", admin_url]
     )
     return {
-        "subject": subject_line(template["subject"], values),
-        "html": branded_html("New enquiry from the website", body_html, site),
+        "subject": subject_line(template.get("subject") or "New website enquiry from {{name}}", values),
+        "html": branded_html("New website enquiry", body_html, site),
         "text": text,
     }
 

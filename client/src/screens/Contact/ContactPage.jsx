@@ -90,7 +90,11 @@ function Hero({ site, phone }) {
               {h.ctaLabel}
               <Arrow />
             </a>
-            {site.email && <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>}
+            {site.email && (
+              <TextLink href={`mailto:${site.email}`} data-track-loc="contact_hero">
+                {site.email}
+              </TextLink>
+            )}
           </div>
         </div>
         <Conversation />
@@ -156,7 +160,7 @@ function ContactRail({ site, phone }) {
             <Mail size={18} aria-hidden="true" />
             <span className="ctx-rail__label">{R.email}</span>
             <span className="ctx-rail__value">
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`} data-track-loc="contact_rail">{site.email}</a>
               {typeof navigator !== "undefined" && navigator.clipboard && (
                 <button type="button" className="ctx-copy" onClick={copy} aria-label={copied ? "Email copied" : "Copy email address"}>
                   {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
@@ -174,7 +178,7 @@ function ContactRail({ site, phone }) {
             <Phone size={18} aria-hidden="true" />
             <span className="ctx-rail__label">{R.phone}</span>
             <span className="ctx-rail__value">
-              <a href={`tel:${phone.href}`}>{phone.label}</a>
+              <a href={`tel:${phone.href}`} data-track-loc="contact_rail">{phone.label}</a>
             </span>
           </li>
         )}
@@ -245,7 +249,7 @@ function Inquiry({ site, prefill }) {
           </ol>
           {site.email && (
             <Reveal delay={4} as="p" className="ctx-inq__alt">
-              {Q.emailPrompt} <a href={`mailto:${site.email}`}>{site.email}</a>
+              {Q.emailPrompt} <a href={`mailto:${site.email}`} data-track-loc="contact_faq">{site.email}</a>
             </Reveal>
           )}
         </div>

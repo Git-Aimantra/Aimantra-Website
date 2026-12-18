@@ -16,7 +16,7 @@ class Uploads(AdminAPIView):
         file = serializer.validated_data["file"]
         key, url = put_file(file, "public", serializer.validated_data["dir"])
         media = Media.objects.create(storage_key=key, url=url, filename=file.name[:200], mime=file.content_type, size=file.size)
-        return Response({"id": media.id, "url": media.url, "key": media.storage_key, "filename": media.filename, "size": media.size}, status=201)
+        return Response({"id": media.id, "url": media.url, "key": media.storage_key, "filename": media.filename, "mime": media.mime, "size": media.size, "createdAt": media.created_at}, status=201)
 
 
 class MediaList(AdminAPIView):

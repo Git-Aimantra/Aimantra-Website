@@ -1,20 +1,37 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronRight, Copy, ImagePlus, Images, Plus, Trash2, Upload, X } from "lucide-react";
-import { adminApi, errorMessage } from "../adminApi";
-import { AdminMediaSkeleton, useToast } from "../ui";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronRight,
+  Copy,
+  Film,
+  ImagePlus,
+  Images,
+  Link2,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+  X,
+} from "lucide-react";
+import { adminApi, errorMessage, formatBytes, formatDate } from "../adminApi";
+import { useToast } from "../ui";
 import { FIELD_HINTS } from "./sectionMeta";
 import { asset } from "../../ui/asset";
 
 /*
- * Recursive form for a section's JSON. Text, numbers, switches, images, lists
- * of text and lists of items (add / duplicate / remove / reorder) are rendered
- * from the data itself; sectionMeta adds labels, hints, selects and templates.
- * Every field shows a hint: its own, a generic one for its name, or a fallback.
+ * Recursive form for a section's JSON. Text, numbers, switches, images, videos,
+ * lists of text and lists of items (add / duplicate / remove / reorder) are
+ * rendered from the data itself; sectionMeta adds labels, hints, selects and templates.
  */
 
 const IMAGE_KEYS = /^(image|src|poster|desktop|mobile|previewImage|workflow|posterJpg|posterSmall|posterSmallJpg|posterAvif)$/;
 const IMAGE_EXT = /\.(png|jpe?g|webp|avif|gif|svg)(\?.*)?$/i;
 const MEDIA_EXT = /\.(mp4|webm|mov)(\?.*)?$/i;
+const ALLOWED_IMAGE_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
+const MAX_UPLOAD_MB = 4;
+const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
+
 const LONG_KEYS = new Set([
   "text", "summary", "body", "quote", "intro", "a", "line", "bring", "card", "description", "lead",
   "aside", "market", "ours", "alt", "mobileAlt", "caption", "overview", "previewAlt", "ctaText", "proof", "approach",
@@ -79,49 +96,166 @@ export function fieldMeta(meta, pattern) {
 function hintFor(m, name, kind, sectionLabel) {
   if (m.hint) return m.hint;
   if (FIELD_HINTS[name]) return FIELD_HINTS[name];
-  if (kind === "boolean") return "Tick to switch this on.";
-  if (kind === "number") return "A number.";
+  if (kind === "boolean") return "Switch on to show or enable this option.";
+  if (kind === "number") return "Enter a number.";
   return sectionLabel ? "Shown in “" + sectionLabel + "”." : "";
+}
+
+function validateImageFile(file) {
+  if (!file) return "Choose an image file to upload.";
+  if (file.type && !ALLOWED_IMAGE_MIME.has(file.type)) {
+    return "Unsupported file type. Please use JPG, PNG, WebP, AVIF, or GIF.";
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return "That file is " + formatBytes(file.size) + ". Maximum allowed size is " + MAX_UPLOAD_MB + " MB.";
+  }
+  return "";
+}
+
+function singularLabel(label) {
+  const clean = String(label || "item").trim();
+  if (!clean) return "item";
+  const lower = clean.toLowerCase();
+  if (lower.endsWith("ies")) return lower.slice(0, -3) + "y";
+  if (lower.endsWith("ses") || lower.endsWith("ches") || lower.endsWith("shes")) return lower.slice(0, -2);
+  if (lower.endsWith("s") && !lower.endsWith("ss")) return lower.slice(0, -1);
+  return lower;
 }
 
 const preview = (src) => asset(src);
 
-function MediaLibrary({ onPick, onClose }) {
+function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef(null);
+  const { push } = useToast();
+
   useEffect(() => {
     adminApi
       .media()
       .then((rows) => setItems(rows.filter((r) => /^image\//.test(r.mime || ""))))
-      .catch((err) => setError(errorMessage(err, "Couldn't load your uploads.")));
+      .catch((err) => setError(errorMessage(err, "Couldn't load your uploaded images.")));
   }, []);
+
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  async function uploadInsideModal(file) {
+    if (!file) return;
+    const problem = validateImageFile(file);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setError("");
+    setUploading(true);
+    try {
+      const res = await adminApi.upload(file, undefined, uploadDir);
+      const entry = {
+        id: res.id || Date.now(),
+        url: res.url,
+        filename: res.filename || file.name,
+        mime: res.mime || file.type,
+        size: res.size || file.size,
+        createdAt: res.createdAt || new Date().toISOString(),
+      };
+      setItems((prev) => [entry, ...(prev || [])]);
+      push("Image uploaded and added to your media library.");
+      onPick(res.url);
+    } catch (err) {
+      setError(errorMessage(err, "Upload failed."));
+    }
+    setUploading(false);
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
+  const filtered = useMemo(() => {
+    if (!items) return [];
+    const needle = query.trim().toLowerCase();
+    if (!needle) return items;
+    return items.filter((m) => (m.filename || "").toLowerCase().includes(needle) || (m.url || "").toLowerCase().includes(needle));
+  }, [items, query]);
+
   return (
-    <div className="adm-modal" role="dialog" aria-modal="true" aria-label="Choose an uploaded image" onClick={onClose}>
-      <div className="adm-modal__card" onClick={(e) => e.stopPropagation()}>
+    <div className="adm-modal" role="dialog" aria-modal="true" aria-label="Media library" onClick={onClose}>
+      <div className="adm-modal__card adm-modal__card--wide" onClick={(e) => e.stopPropagation()}>
         <div className="adm-modal__head">
-          <h2 className="adm-h2">Your uploaded images</h2>
+          <div>
+            <h2 className="adm-h2">Media library</h2>
+            <p className="adm-hint">Pick any previously uploaded image, or upload a new one.</p>
+          </div>
           <button type="button" className="adm-icon-btn" onClick={onClose} aria-label="Close">
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
-        {error && <p className="adm-error">{error}</p>}
-        {!items && !error && <AdminMediaSkeleton count={6} />}
-        {items && !items.length && <p className="adm-muted">Nothing uploaded yet. Use “Upload image” to add one.</p>}
-        {items && items.length > 0 && (
+
+        <div className="adm-lib-bar">
+          <div className="adm-lib-search">
+            <Search size={14} aria-hidden="true" />
+            <input
+              className="adm-input"
+              type="search"
+              placeholder="Search uploaded images by filename…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search uploaded images"
+            />
+          </div>
+          <button
+            type="button"
+            className="adm-btn adm-btn--primary adm-btn--sm"
+            onClick={() => fileRef.current && fileRef.current.click()}
+            disabled={uploading}
+          >
+            <Upload size={14} aria-hidden="true" /> {uploading ? "Uploading…" : "Upload new"}
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            hidden
+            onChange={(e) => uploadInsideModal(e.target.files[0])}
+          />
+        </div>
+
+        {error && <p className="adm-error" role="alert">{error}</p>}
+        {!items && !error && <p className="adm-muted">Loading your uploads…</p>}
+        {items && !items.length && (
+          <div className="adm-lib-empty">
+            <ImagePlus size={26} aria-hidden="true" />
+            <p>No images uploaded yet.</p>
+            <p className="adm-hint">Click “Upload new” above to upload your first image (JPG, PNG, WebP, AVIF, or GIF up to {MAX_UPLOAD_MB} MB).</p>
+          </div>
+        )}
+        {items && items.length > 0 && filtered.length === 0 && (
+          <p className="adm-muted">No uploaded image matches “{query}”.</p>
+        )}
+        {filtered.length > 0 && (
           <ul className="adm-library">
-            {items.map((m) => (
-              <li key={m.id}>
-                <button type="button" onClick={() => onPick(m.url)} title={m.filename}>
-                  <img src={preview(m.url)} alt="" loading="lazy" />
-                  <span>{m.filename}</span>
-                </button>
-              </li>
-            ))}
+            {filtered.map((m) => {
+              const selected = currentUrl && m.url === currentUrl;
+              return (
+                <li key={m.id}>
+                  <button
+                    type="button"
+                    className={selected ? "is-selected" : ""}
+                    onClick={() => onPick(m.url)}
+                    title={m.filename}
+                  >
+                    <img src={preview(m.url)} alt={m.filename || ""} loading="lazy" />
+                    <span className="adm-library__name">{m.filename}</span>
+                    <span className="adm-library__meta">
+                      {[formatBytes(m.size), m.createdAt ? formatDate(m.createdAt).replace(/,.*$/, "") : ""].filter(Boolean).join(" · ")}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
@@ -129,52 +263,235 @@ function MediaLibrary({ onPick, onClose }) {
   );
 }
 
-function ImageInput({ id, value, onChange, describedBy }) {
+function ImageInput({ id, value, onChange, describedBy, uploadDir }) {
   const fileRef = useRef(null);
   const [progress, setProgress] = useState(null);
+  const [uploadError, setUploadError] = useState("");
+  const [dragging, setDragging] = useState(false);
   const [library, setLibrary] = useState(false);
+  const [imgState, setImgState] = useState({ ok: false, failed: false, dims: "" });
+  const [showUrl, setShowUrl] = useState(false);
   const { push } = useToast();
+
+  useEffect(() => {
+    setImgState({ ok: false, failed: false, dims: "" });
+  }, [value]);
+
   async function upload(file) {
     if (!file) return;
-    setProgress(0);
+    const problem = validateImageFile(file);
+    if (problem) {
+      setUploadError(problem);
+      push(problem, "error");
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
+    setUploadError("");
+    setProgress(5);
     try {
-      const res = await adminApi.upload(file, setProgress);
+      const res = await adminApi.upload(file, (pct) => setProgress(Math.max(5, pct)), uploadDir);
       onChange(res.url);
-      push("Image uploaded. Press Save to publish it.");
+      push("Image uploaded. Click “Save changes” below to publish it on the website.");
     } catch (err) {
-      push(errorMessage(err, "Upload failed."), "error");
+      const msg = errorMessage(err, "Upload failed. Please try again.");
+      setUploadError(msg);
+      push(msg, "error");
     }
     setProgress(null);
     if (fileRef.current) fileRef.current.value = "";
   }
-  const isImg = value && IMAGE_EXT.test(value.split("?")[0]);
+
+  function handleDrop(e) {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) upload(file);
+  }
+
+  const hasValue = Boolean(value && String(value).trim());
+  const fileName = hasValue ? String(value).split("?")[0].split("/").pop() : "";
+
   return (
-    <div className="adm-image">
+    <div
+      className={"adm-image adm-image--drop" + (dragging ? " is-dragging" : "")}
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!dragging) setDragging(true);
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false);
+      }}
+      onDrop={handleDrop}
+    >
       <div className="adm-image__thumb">
-        {isImg ? <img src={preview(value)} alt="" /> : <ImagePlus size={22} aria-hidden="true" className="adm-muted" />}
+        {hasValue && !imgState.failed ? (
+          <img
+            src={preview(value)}
+            alt=""
+            onLoad={(e) =>
+              setImgState({
+                ok: true,
+                failed: false,
+                dims: e.currentTarget.naturalWidth ? e.currentTarget.naturalWidth + " × " + e.currentTarget.naturalHeight + " px" : "",
+              })
+            }
+            onError={() => setImgState({ ok: false, failed: true, dims: "" })}
+          />
+        ) : (
+          <div className="adm-image__empty">
+            <ImagePlus size={22} aria-hidden="true" />
+            <span>{imgState.failed ? "Preview unavailable" : "No image"}</span>
+          </div>
+        )}
       </div>
+
       <div className="adm-image__ctl">
-        <input id={id} className="adm-input" value={value || ""} onChange={(e) => onChange(e.target.value)} placeholder="/media/photo.webp or https://…" aria-describedby={describedBy} />
-        <div className="adm-row">
-          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => fileRef.current && fileRef.current.click()} disabled={progress !== null}>
-            <Upload size={14} aria-hidden="true" /> {progress !== null ? "Uploading " + progress + "%" : "Upload image"}
-          </button>
-          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setLibrary(true)}>
-            <Images size={14} aria-hidden="true" /> Choose uploaded
-          </button>
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden onChange={(e) => upload(e.target.files[0])} />
+        <div className="adm-image__info">
+          {hasValue ? (
+            <>
+              <span className="adm-image__file" title={value}>{fileName || value}</span>
+              {imgState.dims && <span className="adm-pill">{imgState.dims}</span>}
+              {imgState.failed && <span className="adm-badge adm-badge--warn">Couldn't load preview</span>}
+            </>
+          ) : (
+            <span className="adm-muted adm-small">Drop an image here or click “Upload image” below.</span>
+          )}
         </div>
+
+        <div className="adm-row">
+          <button
+            type="button"
+            className="adm-btn adm-btn--primary adm-btn--sm"
+            onClick={() => fileRef.current && fileRef.current.click()}
+            disabled={progress !== null}
+          >
+            <Upload size={14} aria-hidden="true" />{" "}
+            {progress !== null ? "Uploading " + progress + "%" : hasValue ? "Replace image" : "Upload image"}
+          </button>
+          <button
+            type="button"
+            className="adm-btn adm-btn--ghost adm-btn--sm"
+            onClick={() => setLibrary(true)}
+            disabled={progress !== null}
+          >
+            <Images size={14} aria-hidden="true" /> Choose from library
+          </button>
+          {hasValue && (
+            <button
+              type="button"
+              className="adm-btn adm-btn--ghost adm-btn--sm"
+              onClick={() => {
+                onChange("");
+                setUploadError("");
+              }}
+              disabled={progress !== null}
+            >
+              <Trash2 size={14} aria-hidden="true" /> Remove
+            </button>
+          )}
+          <button
+            type="button"
+            className="adm-link adm-small adm-image__url-toggle"
+            onClick={() => setShowUrl((s) => !s)}
+          >
+            <Link2 size={13} aria-hidden="true" /> {showUrl ? "Hide link" : "Paste URL"}
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+            hidden
+            onChange={(e) => upload(e.target.files[0])}
+          />
+        </div>
+
+        {progress !== null && (
+          <div className="adm-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="adm-progress__bar" style={{ width: progress + "%" }} />
+          </div>
+        )}
+
+        {uploadError && (
+          <p className="adm-error adm-small" role="alert">
+            {uploadError}
+          </p>
+        )}
+
+        <span className="adm-hint">JPG, PNG, WebP, AVIF or GIF · Max {MAX_UPLOAD_MB} MB · Drag &amp; drop supported</span>
+
+        {showUrl && (
+          <input
+            id={id}
+            className="adm-input adm-image__url-input"
+            value={value || ""}
+            onChange={(e) => {
+              setUploadError("");
+              onChange(e.target.value);
+            }}
+            placeholder="/api/uploads/… or https://…"
+            aria-label="Image URL or path"
+            aria-describedby={describedBy}
+          />
+        )}
       </div>
+
       {library && (
         <MediaLibrary
+          currentUrl={value}
+          uploadDir={uploadDir}
           onClose={() => setLibrary(false)}
           onPick={(url) => {
             onChange(url);
+            setUploadError("");
             setLibrary(false);
-            push("Image chosen. Press Save to publish it.");
+            push("Image selected. Click “Save changes” below to publish it.");
           }}
         />
       )}
+    </div>
+  );
+}
+
+function VideoInput({ id, value, onChange, describedBy }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [value]);
+  const hasValue = Boolean(value && String(value).trim());
+
+  return (
+    <div className="adm-video">
+      <div className="adm-video__preview">
+        {hasValue && !failed ? (
+          <video
+            key={value}
+            src={preview(value)}
+            controls
+            muted
+            playsInline
+            preload="metadata"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <div className="adm-image__empty">
+            <Film size={22} aria-hidden="true" />
+            <span>{failed ? "Video preview unavailable" : "No video set"}</span>
+          </div>
+        )}
+      </div>
+      <div className="adm-video__ctl">
+        <input
+          id={id}
+          className="adm-input"
+          value={value || ""}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="/media/video.mp4 or https://…"
+          aria-describedby={describedBy}
+        />
+        {hasValue && (
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onChange("")}>
+            <Trash2 size={14} aria-hidden="true" /> Clear video
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -188,7 +505,7 @@ function Hint({ id, text }) {
   );
 }
 
-function Primitive({ name, value, onChange, pattern, meta, label }) {
+function Primitive({ name, value, onChange, pattern, meta, label, sectionKey }) {
   const m = fieldMeta(meta, pattern);
   const id = "f-" + pattern.replace(/[^a-z0-9]+/gi, "-") + "-" + Math.abs(hash(name));
   const hintId = id + "-hint";
@@ -238,14 +555,29 @@ function Primitive({ name, value, onChange, pattern, meta, label }) {
     );
   }
   const str = value == null ? "" : String(value);
-  const isImage = m.type === "image" || (m.type !== "media" && (IMAGE_KEYS.test(name) || IMAGE_EXT.test(str)) && !MEDIA_EXT.test(str));
+  const isVideo = m.type === "media" || (!m.type && MEDIA_EXT.test(str));
+  if (isVideo) {
+    return (
+      <div className="adm-field">
+        <label className="adm-label" htmlFor={id}>
+          {text}
+        </label>
+        <VideoInput id={id} value={str} onChange={onChange} describedBy={hintId} />
+        <Hint id={hintId} text={hint} />
+      </div>
+    );
+  }
+  const explicitNonImage = m.type && m.type !== "image";
+  const isImage =
+    m.type === "image" ||
+    (!explicitNonImage && !pattern.startsWith("labels.") && (IMAGE_KEYS.test(name) || IMAGE_EXT.test(str)) && !MEDIA_EXT.test(str));
   if (isImage) {
     return (
       <div className="adm-field">
         <label className="adm-label" htmlFor={id}>
           {text}
         </label>
-        <ImageInput id={id} value={str} onChange={onChange} describedBy={hintId} />
+        <ImageInput id={id} value={str} onChange={onChange} describedBy={hintId} uploadDir={sectionKey || "media"} />
         <Hint id={hintId} text={hint} />
       </div>
     );
@@ -316,13 +648,15 @@ const itemTitle = (item, i) => {
   return "Item " + (i + 1);
 };
 
-function ListField({ name, value, onChange, pattern, meta, label, topId }) {
+function ListField({ name, value, onChange, pattern, meta, label, topId, sectionKey }) {
   const m = fieldMeta(meta, pattern);
   const template = (meta.templates || {})[pattern];
   const isStrings = value.length ? value.every((v) => typeof v === "string") : template === undefined || typeof template === "string";
   const text = label || m.label || human(name);
-  const hint = m.hint || FIELD_HINTS[name] || (isStrings ? "One entry per line. Use the arrows to change the order." : "Click an item to open it. Use the arrows to change the order.");
+  const hint = m.hint || FIELD_HINTS[name] || (isStrings ? "One entry per line. Use the arrows to change the order." : "Click any item below to expand and edit it. Use the arrows to reorder.");
   const [fresh, setFresh] = useState(null);
+  const [expandAll, setExpandAll] = useState(null);
+  const addNoun = m.itemLabel || singularLabel(text);
 
   const onMove = (from, to) => to >= 0 && to < value.length && onChange(move(value, from, to));
   const onRemove = (i) => {
@@ -350,7 +684,20 @@ function ListField({ name, value, onChange, pattern, meta, label, topId }) {
       <legend className="adm-label">
         {text} <span className="adm-pill">{value.length}</span>
       </legend>
-      <p className="adm-hint adm-hint--block">{hint}</p>
+      <div className="adm-list-bar">
+        <p className="adm-hint adm-hint--block">{hint}</p>
+        {!isStrings && value.length > 1 && (
+          <div className="adm-row">
+            <button type="button" className="adm-link adm-small" onClick={() => setExpandAll((c) => (c === true ? null : true))}>
+              Expand all
+            </button>
+            <span className="adm-muted">·</span>
+            <button type="button" className="adm-link adm-small" onClick={() => setExpandAll((c) => (c === false ? null : false))}>
+              Collapse all
+            </button>
+          </div>
+        )}
+      </div>
       {isStrings ? (
         <ul className="adm-strings">
           {value.map((v, i) => (
@@ -361,33 +708,41 @@ function ListField({ name, value, onChange, pattern, meta, label, topId }) {
           ))}
         </ul>
       ) : (
-        <ol className="adm-items">
-          {value.map((item, i) => (
-            <li key={uid(item) || i} className="adm-item">
-              <details open={item === fresh || value.length === 1}>
+        <div className="adm-items">
+          {value.map((item, i) => {
+            const title = itemTitle(item, i);
+            const openDefault = expandAll !== null ? expandAll : value.length <= 2 || item === fresh;
+            return (
+              <details key={(uid(item) || i) + "-" + String(expandAll)} className="adm-item" open={openDefault}>
                 <summary className="adm-item__head">
                   <ChevronRight size={16} className="adm-item__chev" aria-hidden="true" />
-                  <span className="adm-item__title">
-                    <span className="adm-item__num">{String(i + 1).padStart(2, "0")}</span> {itemTitle(item, i)}
-                  </span>
-                  <ItemTools i={i} n={value.length} onMove={onMove} onRemove={onRemove} onDuplicate={onDuplicate} label={itemTitle(item, i)} />
+                  <span className="adm-item__num">#{i + 1}</span>
+                  <span className="adm-item__title">{title}</span>
+                  <ItemTools i={i} n={value.length} onMove={onMove} onRemove={onRemove} onDuplicate={onDuplicate} label={title} />
                 </summary>
                 <div className="adm-item__body">
-                  <Node value={item} onChange={(v) => onChange(value.map((x, j) => (j === i ? v : x)))} pattern={pattern + "[]"} meta={meta} name={name} />
+                  <Node
+                    value={item}
+                    onChange={(nv) => onChange(value.map((x, j) => (j === i ? nv : x)))}
+                    pattern={pattern + "[]"}
+                    meta={meta}
+                    name={name}
+                    sectionKey={sectionKey}
+                  />
                 </div>
               </details>
-            </li>
-          ))}
-        </ol>
+            );
+          })}
+        </div>
       )}
-      <button type="button" className="adm-btn adm-btn--soft adm-btn--sm" onClick={add}>
-        <Plus size={14} aria-hidden="true" /> Add {isStrings ? "line" : "item"}
+      <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={add}>
+        <Plus size={14} aria-hidden="true" /> Add {addNoun}
       </button>
     </fieldset>
   );
 }
 
-function ObjectField({ value, onChange, pattern, meta, top }) {
+function ObjectField({ value, onChange, pattern, meta, top, sectionKey }) {
   return (
     <div className="adm-fields">
       {Object.keys(value).map((k) => {
@@ -405,14 +760,14 @@ function ObjectField({ value, onChange, pattern, meta, top }) {
                 <span className="adm-label">{m.label || human(k)}</span>
               </summary>
               {m.hint && <p className="adm-hint adm-hint--block">{m.hint}</p>}
-              <ObjectField value={v} onChange={set} pattern={childPattern} meta={meta} />
+              <ObjectField value={v} onChange={set} pattern={childPattern} meta={meta} sectionKey={sectionKey} />
             </details>
           );
         }
-        if (kind === "array") return <ListField key={k} name={k} value={v} onChange={set} pattern={childPattern} meta={meta} topId={topId} />;
+        if (kind === "array") return <ListField key={k} name={k} value={v} onChange={set} pattern={childPattern} meta={meta} topId={topId} sectionKey={sectionKey} />;
         return (
           <div key={k} id={topId}>
-            <Primitive name={k} value={v} onChange={set} pattern={childPattern} meta={meta} />
+            <Primitive name={k} value={v} onChange={set} pattern={childPattern} meta={meta} sectionKey={sectionKey} />
           </div>
         );
       })}
@@ -420,13 +775,13 @@ function ObjectField({ value, onChange, pattern, meta, top }) {
   );
 }
 
-function Node({ value, onChange, pattern, meta, name }) {
+function Node({ value, onChange, pattern, meta, name, sectionKey }) {
   const kind = kindOf(value);
-  if (kind === "object") return <ObjectField value={value} onChange={onChange} pattern={pattern} meta={meta} />;
-  if (kind === "array") return <ListField name={name} value={value} onChange={onChange} pattern={pattern} meta={meta} />;
-  return <Primitive name={name} value={value} onChange={onChange} pattern={pattern} meta={meta} />;
+  if (kind === "object") return <ObjectField value={value} onChange={onChange} pattern={pattern} meta={meta} sectionKey={sectionKey} />;
+  if (kind === "array") return <ListField name={name} value={value} onChange={onChange} pattern={pattern} meta={meta} sectionKey={sectionKey} />;
+  return <Primitive name={name} value={value} onChange={onChange} pattern={pattern} meta={meta} sectionKey={sectionKey} />;
 }
 
-export default function FieldEditor({ value, onChange, meta }) {
-  return <ObjectField value={value || {}} onChange={onChange} pattern="" meta={meta} top />;
+export default function FieldEditor({ value, onChange, meta, sectionKey }) {
+  return <ObjectField value={value || {}} onChange={onChange} pattern="" meta={meta} top sectionKey={sectionKey} />;
 }

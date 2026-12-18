@@ -4,6 +4,7 @@ import { Arrow } from "../../ui/kit";
 import { EXPERIENCE_OPTIONS as DEFAULT_EXPERIENCE, POSITION_OPTIONS as DEFAULT_POSITIONS } from "../../data/careers";
 import { useSection } from "../../data/content";
 import { RESUME_EXTENSIONS, RESUME_MAX_BYTES, submitCareerApplication } from "./careersApi";
+import { trackCareerSuccess } from "../../analytics/tracker";
 
 const EMPTY = {
   fullName: "",
@@ -188,6 +189,7 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
     setProgress(0);
     try {
       await submitCareerApplication(values, { onProgress: setProgress });
+      trackCareerSuccess({ role: values.position || "general" });
       setStatus("success");
     } catch (ex) {
       if (ex.kind === "invalid" && ex.fields) {

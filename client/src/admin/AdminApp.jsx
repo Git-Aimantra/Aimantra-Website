@@ -2,7 +2,7 @@ import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useS
 import { asset } from "../ui/asset";
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { adminApi, setUnauthorizedHandler } from "./adminApi";
-import { ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
+import { BarChart3, ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
 import { useTheme } from "../theme/ThemeContext";
 import { AdminPageSkeleton, AdminShellSkeleton, ToastProvider } from "./ui";
 import { GROUP_ORDER, SECTION_KEYS, sectionInfo } from "./editor/sectionMeta";
@@ -17,6 +17,7 @@ const EnquiryDetail = lazy(() => import("./pages/EnquiryDetail"));
 const Applications = lazy(() => import("./pages/Applications"));
 const MailSettings = lazy(() => import("./pages/MailSettings"));
 const Password = lazy(() => import("./pages/Password"));
+const Analytics = lazy(() => import("./pages/Analytics"));
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -34,6 +35,7 @@ export function BrandLogo({ className = "", alt = "AiMantra" }) {
 
 const MAIN_NAV = [
   { to: "/admin", label: "Dashboard", end: true, Icon: LayoutDashboard },
+  { to: "/admin/analytics", label: "Analytics", end: true, Icon: BarChart3 },
   { to: "/admin/content", label: "All content", end: true, Icon: FileText },
 ];
 const INBOX_NAV = [
@@ -221,6 +223,7 @@ export default function AdminApp() {
             <Routes>
               <Route path="login" element={<Login />} />
               <Route index element={<Protected><Dashboard /></Protected>} />
+              <Route path="analytics" element={<Protected><Analytics /></Protected>} />
               <Route path="content" element={<Protected><ContentList /></Protected>} />
               <Route path="content/:key" element={<Protected><ContentEditor /></Protected>} />
               <Route path="enquiries" element={<Protected><Enquiries /></Protected>} />

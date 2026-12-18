@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
@@ -9,6 +9,7 @@ import { SERVICE_DETAILS } from "./serviceContent";
 import { useSection } from "../../data/content";
 import { SERVICES_PAGE } from "../../data/pages";
 import { LineIcon } from "./ServiceArt";
+import { trackCta, trackServiceView } from "../../analytics/tracker";
 import "../Home/home.css";
 import "./services.css";
 
@@ -37,6 +38,14 @@ export default function ServicesPage() {
   usePageMeta("Platform", DESCRIPTION, "services");
   const { details } = useServicesPage();
   const [WEB, APPS, MOBILE, SOFTWARE] = details;
+  const trackedKey = details.map((s) => `${s?.id || s?.key || ""}:${s?.title || s?.name || ""}`).join("|");
+  useEffect(() => {
+    if (!trackedKey) return;
+    trackedKey.split("|").forEach((entry) => {
+      const [id, title] = entry.split(":");
+      if (id) trackServiceView(id, title || id);
+    });
+  }, [trackedKey]);
   return (
     <main id="main" className="svx">
       <Hero />
@@ -76,7 +85,9 @@ function Hero() {
             {h.lead}
           </p>
           <div className="svx-hero__ctas enter" style={{ "--e": 2 }}>
-            <ButtonLink to={h.ctaTo || "/contact"}>{h.ctaLabel}</ButtonLink>
+            <ButtonLink to={h.ctaTo || "/contact"} onClick={() => trackCta(h.ctaLabel || "Services CTA", "services_hero")}>
+              {h.ctaLabel}
+            </ButtonLink>
             <a className="btn btn--ghost" href="#svx-overview">
               {h.secondaryLabel}
             </a>

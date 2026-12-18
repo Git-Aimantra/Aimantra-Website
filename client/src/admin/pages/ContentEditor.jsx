@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Braces, ChevronRight, ExternalLink, History, RotateCcw } from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
@@ -41,7 +41,7 @@ function HistoryMenu({ sectionKey, onLoad }) {
     adminApi
       .revisions(sectionKey)
       .then(setRows)
-      .catch((err) => setError(errorMessage(err, "Couldn't load the history.")));
+      .catch((err) => setError(errorMessage(err, "Couldn't load previous versions.")));
     const close = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
@@ -49,18 +49,18 @@ function HistoryMenu({ sectionKey, onLoad }) {
   return (
     <div className="adm-menu-wrap" ref={ref}>
       <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <History size={14} aria-hidden="true" /> History
+        <History size={14} aria-hidden="true" /> Previous versions
       </button>
       {open && (
         <div className="adm-pop" role="menu">
-          <p className="adm-pop__title">Earlier saved versions</p>
-          <p className="adm-hint">Pick one to load it into the form. Nothing changes on the site until you press Save.</p>
+          <p className="adm-pop__title">Version history</p>
+          <p className="adm-hint">Click any earlier save to load it into the form so you can inspect it. Nothing changes on the live site until you press “Save changes”.</p>
           {error && <p className="adm-error">{error}</p>}
           {!rows && !error && <AdminListSkeleton rows={4} />}
           {rows && !rows.length && <p className="adm-muted adm-small">No earlier versions yet. One is kept each time you save.</p>}
           {rows && rows.length > 0 && (
             <ul className="adm-pop__list">
-              {rows.map((r) => (
+              {rows.map((r, idx) => (
                 <li key={r.id}>
                   <button
                     type="button"
@@ -70,7 +70,8 @@ function HistoryMenu({ sectionKey, onLoad }) {
                       onLoad(r);
                     }}
                   >
-                    {formatDate(r.createdAt)}
+                    <span>{formatDate(r.createdAt)}</span>
+                    {idx === 0 && <span className="adm-pill">Latest backup</span>}
                   </button>
                 </li>
               ))}
@@ -210,7 +211,7 @@ export default function ContentEditor() {
     setDraft(clone(defaults));
     setJsonText(JSON.stringify(defaults, null, 2));
     setMode("form");
-    push("Original content loaded. Press Save to publish it, or Discard to cancel.");
+    push("Original content loaded into the form. Press “Save changes” to publish it, or Discard to cancel.");
   }
 
   async function loadRevision(r) {
@@ -221,7 +222,7 @@ export default function ContentEditor() {
       setDraft(clone(data));
       setJsonText(JSON.stringify(data, null, 2));
       setMode("form");
-      push("Version from " + formatDate(r.createdAt) + " loaded. Press Save to make it live.");
+      push("Version from " + formatDate(r.createdAt) + " loaded. Press “Save changes” to make it live.");
     } catch (err) {
       push(errorMessage(err, "Couldn't load that version."), "error");
     }
@@ -236,9 +237,11 @@ export default function ContentEditor() {
   return (
     <div className="adm-editor-page">
       <nav className="adm-crumbs" aria-label="Breadcrumb">
-        <Link to="/admin/content">Content</Link>
+        <Link to="/admin/content">Website content</Link>
         <ChevronRight size={14} aria-hidden="true" />
         <span>{info.group}</span>
+        <ChevronRight size={14} aria-hidden="true" />
+        <span>{info.label}</span>
       </nav>
       <header className="adm-head adm-head--editor">
         <div>
@@ -246,7 +249,12 @@ export default function ContentEditor() {
           {info.description && <p className="adm-sub">{info.description}</p>}
           <p className="adm-meta">
             <SaveStatus status={status} />
-            <span className="adm-muted adm-small">{updatedAt ? "Last saved " + formatDate(updatedAt) : "Never edited: the site shows the original content."}</span>
+            <span className="adm-muted adm-small">
+              {updatedAt ? "Last saved " + formatDate(updatedAt) : "Using original website content"}
+            </span>
+            {info.viewPath && (
+              <span className="adm-pill">Page: {info.viewPath}</span>
+            )}
           </p>
         </div>
         <div className="adm-head__actions">
@@ -254,11 +262,11 @@ export default function ContentEditor() {
             <ExternalLink size={14} aria-hidden="true" /> View on site
           </a>
           <HistoryMenu sectionKey={key} onLoad={loadRevision} />
-          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={switchMode} title="For advanced users">
-            <Braces size={14} aria-hidden="true" /> {mode === "form" ? "Edit as JSON" : "Back to form"}
-          </button>
           <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={restoreDefaults} disabled={!defaults}>
-            <RotateCcw size={14} aria-hidden="true" /> Original
+            <RotateCcw size={14} aria-hidden="true" /> Reset to original
+          </button>
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={switchMode} title="For advanced users">
+            <Braces size={14} aria-hidden="true" /> {mode === "form" ? "Advanced (JSON)" : "Back to form"}
           </button>
         </div>
       </header>
@@ -298,7 +306,7 @@ export default function ContentEditor() {
 
       <div className="adm-card adm-editor">
         {mode === "form" ? (
-          <FieldEditor value={draft} onChange={setDraft} meta={info} />
+          <FieldEditor value={draft} onChange={setDraft} meta={info} sectionKey={key} />
         ) : (
           <>
             <p className="adm-hint adm-hint--block">Advanced: the raw content of this section. Keep the same structure; the server refuses changes that would break the site.</p>
@@ -311,7 +319,13 @@ export default function ContentEditor() {
       <div className={"adm-savebar is-" + status} role="region" aria-label="Save changes">
         <span className="adm-savebar__msg">
           <SaveStatus status={status} />
-          <span className="adm-savebar__help">{dirty ? "Press Save to publish (Ctrl+S)." : "Edit any field above; your changes are kept until you save."}</span>
+          <span className="adm-savebar__help">
+            {dirty
+              ? "You have unsaved edits. Press “Save changes” (or Ctrl+S) to publish them."
+              : justSaved
+              ? "Saved — your updates are live on the website."
+              : "Edit any field above; nothing goes live until you press Save."}
+          </span>
         </span>
         <div className="adm-row">
           <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={discard} disabled={!dirty || busy}>
