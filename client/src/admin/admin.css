@@ -26,6 +26,8 @@ html.adm-root body {
   color: var(--adm-text);
   background: var(--adm-bg);
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
 }
 .adm *,
 .adm-login * {
@@ -206,12 +208,23 @@ html.adm-root body {
 }
 .adm-card__head .adm-h2 {
   margin: 0;
+  min-width: 0;
 }
 .adm-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 18px;
+}
+@media (max-width: 1120px) {
+  .adm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 479px) {
+  .adm-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .adm-stat {
   display: flex;
@@ -238,12 +251,12 @@ a.adm-stat:hover {
 }
 .adm-grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 18px;
   align-items: start;
 }
 .adm-grid2--wide {
-  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  grid-template-columns: minmax(0, 3fr) minmax(min(100%, 280px), 2fr);
 }
 .adm-notice {
   margin-bottom: 18px;
@@ -345,7 +358,7 @@ a.adm-stat:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 12px;
 }
 .adm-tile {
@@ -459,8 +472,13 @@ a.adm-stat:hover {
 .adm-search {
   display: flex;
   gap: 8px;
-  flex: 1 1 320px;
+  flex: 1 1 min(320px, 100%);
+  min-width: 0;
   max-width: 480px;
+}
+.adm-search .adm-input {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 /* Applications */
@@ -787,6 +805,8 @@ select.adm-input {
 }
 .adm-json {
   min-height: 60vh;
+  max-width: 100%;
+  overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 13px;
   line-height: 1.5;
@@ -1310,7 +1330,7 @@ html.adm-root body {
   margin: 0;
 }
 .adm-tiles {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 14px;
 }
 .adm-tile {
@@ -1764,12 +1784,18 @@ details[open] > summary > .adm-item__chev {
     align-items: stretch;
     justify-content: flex-start;
     padding: 18px 14px 14px;
-    transform: translateX(-102%);
-    transition: transform 0.22s ease;
-    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5);
+    transform: translateX(-104%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
   }
   .adm-shell.is-open .adm-side {
     transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5);
+    transition: transform 0.22s ease, visibility 0s;
   }
   .adm-nav,
   .adm-side__foot,
@@ -1794,6 +1820,54 @@ details[open] > summary > .adm-item__chev {
 @media (max-width: 600px) {
   .adm-h1 {
     font-size: 23px;
+  }
+  .adm-card__head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .adm-card__head .adm-h2 {
+    flex: 1 1 auto;
+  }
+  .adm-status {
+    flex: none;
+  }
+  .adm-brand__lockup img,
+  .adm-brand__lockup--top img,
+  .adm-brand__lockup--login img {
+    width: min(148px, 56vw);
+    max-width: 100%;
+    height: auto;
+  }
+  .adm-login {
+    padding: 16px 12px;
+  }
+  .adm-table {
+    min-width: 480px;
+  }
+  .adm-table th,
+  .adm-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .adm-search {
+    flex-wrap: wrap;
+  }
+  .adm-search .adm-input {
+    flex: 1 1 100%;
+  }
+  .adm-search .adm-btn {
+    width: 100%;
+  }
+  .adm-topbar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .adm-topbar .adm-brand__tag {
+    display: none;
+  }
+  .adm-head {
+    flex-wrap: wrap;
+    gap: 12px;
   }
   .adm-head__actions {
     width: 100%;

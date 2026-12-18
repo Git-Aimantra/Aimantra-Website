@@ -6,16 +6,22 @@ import { HERO } from "../../data/sections";
 
 /**
  * Full-bleed cinematic background for the home hero.
- * Film: "aimantra-spark-hero-1080p-enhanced" (enhanced 1080p MP4 with music),
- * with posters taken from the spark-hero first frame.
  *
- * - Phones (<768px), reduced motion, Save-Data and slow connections get the still poster only.
- * - Autoplay starts muted (browser policy); a Sound control unlocks audio after a gesture.
- * - The film fades in from the poster once it can play, and pauses when it is
- *   off-screen or the tab is hidden.
+ * Responsive film slots (one <video> at a time — never two playing):
+ *   desktop  (>1024px)  — landscape cover framing (existing look)
+ *   tablet   (768–1024) — full-frame contain, lighter encode when set
+ *   mobile   (≤767px)   — full-frame contain, mobile encode when set
+ *
+ * Reduced motion / Save-Data / slow 2G–3G: still poster only.
+ * Autoplay starts muted; the Sound control unlocks audio after a gesture.
  */
-/* Film sources and posters: Admin -> Content -> Hero (defaults in data/sections.js). */
 const FALLBACK_FILM = HERO.film;
+
+const MQ = {
+  mobile: "(max-width: 767px)",
+  tablet: "(min-width: 768px) and (max-width: 1024px)",
+};
+
 const hasPoster = (film) =>
   Boolean(film.posterAvif || film.poster || film.posterJpg || film.posterSmall || film.posterSmallJpg);
 
@@ -23,33 +29,84 @@ function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
 }
 
-function wantsStill(film) {
+function wantsStill() {
   if (typeof window === "undefined") return false;
   if (prefersReducedMotion()) return true;
   const c = connection();
   if (c?.saveData) return true;
   if (/(^|-)(2g|3g)$/.test(c?.effectiveType || "")) return true;
-  if (hasPoster(film) && !window.matchMedia?.("(min-width: 768px)").matches) return true;
   return false;
 }
 
-// Tablets and small laptops get the lighter 720p encodes.
-function wantsSmall() {
-  if (typeof window === "undefined") return false;
-  return window.innerWidth * (window.devicePixelRatio || 1) < 1100;
+function filmSlot() {
+  if (typeof window === "undefined") return "desktop";
+  if (window.matchMedia(MQ.mobile).matches) return "mobile";
+  if (window.matchMedia(MQ.tablet).matches) return "tablet";
+  return "desktop";
+}
+
+/** Resolve the single encode pair for the active slot (fallback chain). */
+function pickSources(film, slot) {
+  if (slot === "mobile") {
+    return {
+      webm: film.webmMobile || film.webmSmall || film.webm || "",
+      mp4: film.mp4Mobile || film.mp4Small || film.mp4 || "",
+    };
+  }
+  if (slot === "tablet") {
+    return {
+      webm: film.webmTablet || film.webmSmall || film.webm || "",
+      mp4: film.mp4Tablet || film.mp4Small || film.mp4 || "",
+    };
+  }
+  return {
+    webm: film.webm || "",
+    mp4: film.mp4 || "",
+  };
 }
 
 export default function HeroFilm({ children }) {
   const FILM = { ...FALLBACK_FILM, ...(useSection("hero").film || {}) };
   const video = useRef(null);
-  const [still] = useState(() => wantsStill(FILM));
-  const [small] = useState(wantsSmall);
+  const [still] = useState(() => wantsStill());
+  const [slot, setSlot] = useState(() => filmSlot());
   const [ready, setReady] = useState(false);
   // Always start muted — browsers block unmuted autoplay until a click.
   const [wantSound, setWantSound] = useState(false);
 
-  const webmSrc = small ? FILM.webmSmall : FILM.webm;
-  const mp4Src = small ? FILM.mp4Small : FILM.mp4;
+  const { webm: webmSrc, mp4: mp4Src } = pickSources(FILM, slot);
+  const sourceKey = `${slot}|${webmSrc}|${mp4Src}`;
+
+  // Keep the active slot in sync with the viewport (debounced via rAF).
+  useEffect(() => {
+    if (still || typeof window === "undefined" || !window.matchMedia) return undefined;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const next = filmSlot();
+      setSlot((cur) => (cur === next ? cur : next));
+    };
+    const onChange = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    const mobileMq = window.matchMedia(MQ.mobile);
+    const tabletMq = window.matchMedia(MQ.tablet);
+    sync();
+    mobileMq.addEventListener?.("change", onChange);
+    tabletMq.addEventListener?.("change", onChange);
+    window.addEventListener("resize", onChange);
+    return () => {
+      mobileMq.removeEventListener?.("change", onChange);
+      tabletMq.removeEventListener?.("change", onChange);
+      window.removeEventListener("resize", onChange);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [still]);
+
+  // When the slot/source changes, reload the single <video> (no parallel playback).
+  useEffect(() => {
+    setReady(false);
+  }, [sourceKey]);
 
   useEffect(() => {
     const v = video.current;
@@ -68,7 +125,6 @@ export default function HeroFilm({ children }) {
       const p = v.play?.();
       if (p && p.catch) {
         p.catch(() => {
-          // Unmuted autoplay blocked — fall back to muted so the film still runs.
           if (wantSound) {
             v.muted = true;
             v.play?.()?.catch?.(() => {});
@@ -87,12 +143,14 @@ export default function HeroFilm({ children }) {
     v.addEventListener("playing", onReady);
 
     applyMute();
-    if (v.readyState >= 2) {
-      onReady();
-    } else {
-      if (v.networkState === 0) v.load?.();
-      play();
+    // Force the browser to pick up new <source> children after a slot swap.
+    try {
+      v.load?.();
+    } catch (e) {
+      /* ignore */
     }
+    if (v.readyState >= 2) onReady();
+    else play();
 
     let io = null;
     if (typeof IntersectionObserver !== "undefined") {
@@ -117,7 +175,7 @@ export default function HeroFilm({ children }) {
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [still, webmSrc, mp4Src, wantSound]);
+  }, [still, sourceKey, wantSound]);
 
   const toggleSound = () => {
     const next = !wantSound;
@@ -137,28 +195,40 @@ export default function HeroFilm({ children }) {
 
   return (
     <>
-      <div className="film" aria-hidden="true">
+      <div className="film" aria-hidden="true" data-film-slot={slot}>
         <div className="film__media">
           {hasPoster(FILM) && (
             <picture>
-              {FILM.posterSmall && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmall)} type="image/webp" />}
-              {FILM.posterSmallJpg && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmallJpg)} type="image/jpeg" />}
+              {FILM.posterSmall && (
+                <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmall)} type="image/webp" />
+              )}
+              {FILM.posterSmallJpg && (
+                <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmallJpg)} type="image/jpeg" />
+              )}
               {FILM.posterAvif && <source srcSet={pub(FILM.posterAvif)} type="image/avif" />}
               {FILM.poster && <source srcSet={pub(FILM.poster)} type="image/webp" />}
               {(FILM.posterJpg || FILM.poster) && (
-                <img className="film__poster" src={pub(FILM.posterJpg || FILM.poster)} alt="" fetchpriority="high" decoding="async" />
+                <img
+                  className="film__poster"
+                  src={pub(FILM.posterJpg || FILM.poster)}
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                />
               )}
             </picture>
           )}
-          {!still && (
+          {!still && (webmSrc || mp4Src) && (
             <video
+              key={sourceKey}
               ref={video}
               className={`film__video${ready ? " is-ready" : ""}`}
+              data-film-src={mp4Src || webmSrc}
               muted={!wantSound}
               loop
               playsInline
               autoPlay
-              preload="auto"
+              preload="metadata"
               disablePictureInPicture
             >
               {webmSrc && <source src={pub(webmSrc)} type="video/webm" />}

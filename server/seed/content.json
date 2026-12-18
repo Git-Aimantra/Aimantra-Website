@@ -21,6 +21,10 @@
       "film": {
         "webm": "",
         "mp4": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmTablet": "",
+        "mp4Tablet": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
+        "webmMobile": "",
+        "mp4Mobile": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
         "webmSmall": "",
         "mp4Small": "/media/aimantra-spark-hero-1080p-enhanced.mp4",
         "posterAvif": "/media/spark-hero-poster.avif",

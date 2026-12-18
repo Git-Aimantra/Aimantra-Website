@@ -143,6 +143,82 @@
   object-position: 62% 50%;
 }
 
+/*
+ * Tablet + mobile: hero height = 16:9 film (no 100vh letterbox).
+ * Film is full-bleed under the foot so Live/Sound sit on top of the video.
+ * Desktop rules above stay unchanged.
+ */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    width: 100%;
+    /* Intrinsic landscape encode is 1920×1080. */
+    aspect-ratio: 16 / 9;
+    padding-top: 0;
+    padding-bottom: 0;
+    justify-content: flex-end;
+  }
+
+  .film {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: auto;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .film__media {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    transform-origin: center center;
+    opacity: 1;
+    will-change: auto;
+    animation: none;
+  }
+
+  .film__poster,
+  .film__video {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    transform: none;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .film__shade {
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.28) 0%,
+      rgb(0 0 0 / 0.12) 40%,
+      rgb(0 0 0 / 0.04) 62%,
+      rgb(0 0 0 / 0) 78%
+    );
+  }
+
+  /* Foot overlays the film (rules reinforced after base .hero__foot below). */
+  .hero__foot-in {
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .film__poster,
+  .film__video {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .hero__foot-in {
+    min-height: 52px;
+  }
+}
+
 .film__video {
   opacity: 0;
   transition: opacity 1.8s var(--ease-out);
@@ -321,6 +397,17 @@
   color: rgb(var(--white-rgb) / 0.94);
   border-color: rgb(var(--white-rgb) / 0.28);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
+}
+
+/* Tablet/mobile: keep Live/Sound over the film (no solid navy strip). */
+@media (max-width: 1024px) {
+  .hero__foot {
+    z-index: 1;
+    margin-top: 0;
+    flex: none;
+    border-top-color: rgb(var(--white-rgb) / 0.1);
+    background: transparent;
+  }
 }
 
 .hero__proof {
@@ -2019,20 +2106,6 @@ html[data-theme="dark"] .lead__link:hover {
 }
 
 @media (max-width: 720px) {
-  .lead__facts li {
-    padding-right: 12px;
-  }
-
-  .lead__facts li + li {
-    padding-left: 12px;
-  }
-
-  .lead__rule {
-    left: -8px;
-  }
-}
-
-@media (max-width: 480px) {
   .lead__facts {
     grid-template-columns: 1fr;
   }
@@ -2347,6 +2420,12 @@ html[data-theme="dark"] .lead__link:hover {
     display: block;
   }
 
+  .svx__tag {
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .svx__item.is-on .svx__detail {
     padding-bottom: 18px;
   }
@@ -2355,13 +2434,26 @@ html[data-theme="dark"] .lead__link:hover {
     padding-left: 0;
   }
 
+  /* Single column: a 12-track grid with 32px gaps collapses to 0px tracks under
+     ~360px and forces children wider than the viewport (gap × 11 ≈ 352px). */
+  .lead__grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
   .lead__photo,
   .lead__copy {
     grid-column: 1 / -1;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .lead__photo {
-    max-width: 380px;
+    max-width: min(380px, 100%);
+  }
+
+  .lead__rule {
+    left: 0;
   }
 
   .lead__copy {
@@ -2384,63 +2476,7 @@ html[data-theme="dark"] .lead__link:hover {
   }
 }
 
-@media (max-width: 560px) {
-
-  .film__poster,
-  .film__video {
-    object-position: 68% 50%;
-  }
-
-  .film__media {
-    transform: translate3d(0, calc(var(--hp) * 10%), 0) scale(calc(1.04 - var(--hp) * 0.03));
-    transform-origin: 70% 40%;
-  }
-
-  .film__sound {
-    padding: 6px 10px 6px 8px;
-    font-size: 11px;
-  }
-
-  .hero__stage {
-    transform: rotateX(calc((1 - var(--p)) * 8deg)) scale(calc(0.96 + var(--p) * 0.04));
-  }
-
-  .hero__phone {
-    width: 28%;
-    right: 2%;
-    bottom: -10%;
-  }
-
-  .hero__title {
-    max-width: none;
-  }
-
-  .hero__lead {
-    max-width: none;
-  }
-
-  .hero__ctas {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero__ctas .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .hero__foot-in {
-    min-height: 56px;
-    gap: 12px;
-  }
-
-  .spread__phone {
-    width: 28%;
-    right: 4%;
-    bottom: 0;
-  }
-
+@media (max-width: 720px) {
   .caps__cols {
     display: none;
   }
@@ -2469,6 +2505,63 @@ html[data-theme="dark"] .lead__link:hover {
     content: "We give";
     color: var(--brand-text);
   }
+}
+
+@media (max-width: 430px) {
+  .hero__ctas {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .film__sound {
+    padding: 6px 10px 6px 8px;
+    font-size: 11px;
+  }
+
+  .svx__btn {
+    grid-template-columns: 44px minmax(0, 1fr) 24px;
+  }
+
+  .svx__tag {
+    display: none;
+  }
+
+  .hero__stage {
+    transform: rotateX(calc((1 - var(--p)) * 8deg)) scale(calc(0.96 + var(--p) * 0.04));
+  }
+
+  .hero__phone {
+    width: 28%;
+    right: 2%;
+    bottom: -10%;
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+
+  .hero__lead {
+    max-width: none;
+  }
+
+  .hero__foot-in {
+    min-height: 56px;
+    gap: 12px;
+  }
+
+  .spread__phone {
+    width: 28%;
+    right: 4%;
+    bottom: 0;
+  }
 
   .frame__bar {
     height: 28px;
@@ -2476,6 +2569,15 @@ html[data-theme="dark"] .lead__link:hover {
 
   .frame__url {
     font-size: 10px;
+  }
+
+  .dkc {
+    margin-inline: calc(var(--gutter) * -0.35);
+    padding-inline: calc(var(--gutter) * 0.35);
+  }
+
+  .lead__facts {
+    gap: 12px;
   }
 }
 
