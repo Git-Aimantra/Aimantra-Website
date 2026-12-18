@@ -2,7 +2,8 @@ import HomeHero from "../../screens/Home/HomeHero";
 import Statement from "../../screens/Home/Statement";
 import Work from "../../screens/Home/Work";
 import ServicesOverview from "../../screens/Services/ServicesOverview";
-import Industries from "../../screens/Home/Industries";import Leadership from "../../screens/Home/Leadership";
+import Industries from "../../screens/Home/Industries";
+// import Leadership from "../../screens/Home/Leadership"; // Founder & CMD section — temporarily off
 import Capabilities from "../../screens/Home/Capabilities";
 import Faq from "../../screens/Home/Faq";
 import { usePageMeta } from "../../ui/kit";
@@ -16,7 +17,7 @@ const DESCRIPTION =
 const BLOCKS = [
   { flag: "showServices", C: ServicesOverview },
   { flag: "showIndustries", C: Industries },
-  { flag: "showFounder", C: Leadership },
+  // { flag: "showFounder", C: Leadership }, // Founder & CMD section — temporarily off
   { flag: "showDifference", C: Capabilities },
   { flag: "showFaq", C: Faq },
 ];
