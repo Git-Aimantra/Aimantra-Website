@@ -325,7 +325,7 @@ export const DECK = {
         { t: "New opportunity", s: "Logged & tracked" },
         { t: "Eligibility check", s: "BD Dashboard" },
         { t: "DPR stage", s: "DPR Portal" },
-        { t: "Detailed design", s: "Detailed Design Portal" },
+        { t: "Detailed Design", s: "Detailed Design Portal" },
       ],
       note: "Not eligible? Parked for review.",
       text: "Eligible projects move straight into the DPR Portal and Detailed Design Portal with zero re-entry.",
