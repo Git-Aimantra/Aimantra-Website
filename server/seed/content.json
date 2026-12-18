@@ -168,7 +168,7 @@
           "image": "/work/hrms-desktop.webp",
           "url": "cipl.aimantrahrms.com",
           "previewImage": "/work/hrms-dashboard.png",
-          "previewAlt": "CIPL HRMS dashboard: attendance summary, calendar and performance scores"
+          "previewAlt": "HRMS dashboard: attendance summary, calendar and performance scores"
         },
         {
           "id": "sv-mobile",
@@ -219,7 +219,7 @@
           "id": "cover",
           "chapter": "Overview",
           "kind": "cover",
-          "kicker": "A CivilMantra product",
+          "kicker": "",
           "title": "AI MANTRA",
           "subtitle": "The Operating System for Infrastructure Consultancies",
           "note": "Consultancy Management System · From First Opportunity to Final Reimbursement"
@@ -424,8 +424,8 @@
             "Connected directly to Timesheet for accurate utilization data"
           ],
           "image": "/work/hrms-dashboard.png",
-          "imageAlt": "CIPL HRMS dashboard with an attendance summary, calendar and performance scores",
-          "caption": "Live CIPL HRMS"
+          "imageAlt": "HRMS dashboard with an attendance summary, calendar and performance scores",
+          "caption": "Live HRMS"
         },
         {
           "id": "timesheet",
@@ -442,8 +442,8 @@
             "Manager approval workflow built in"
           ],
           "image": "/work/hrms-attendance.png",
-          "imageAlt": "CIPL HRMS attendance screen",
-          "caption": "Attendance in the live CIPL HRMS"
+          "imageAlt": "HRMS attendance screen",
+          "caption": "Attendance in the live HRMS"
         },
         {
           "id": "finance-cards",
@@ -849,8 +849,8 @@
         },
         {
           "id": "hrms",
-          "name": "CIPL HRMS",
-          "short": "CIPL HRMS",
+          "name": "HRMS",
+          "short": "HRMS",
           "sector": "HR & workforce",
           "type": "Enterprise portal · Custom software",
           "year": "Live",
@@ -875,25 +875,25 @@
           "screens": [
             {
               "src": "/work/hrms-dashboard.png",
-              "alt": "CIPL HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
+              "alt": "HRMS dashboard: attendance summary, December calendar, today's check-in and star performance scores",
               "ratio": "1460 / 662",
               "label": "Dashboard"
             },
             {
               "src": "/work/hrms-attendance.png",
-              "alt": "CIPL HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
+              "alt": "HRMS My Attendance: on-time and present totals, behaviour overview and attendance history filters",
               "ratio": "1501 / 672",
               "label": "Attendance"
             },
             {
               "src": "/work/hrms-tickets.png",
-              "alt": "CIPL HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
+              "alt": "HRMS Raise a Ticket Request: title, ticket for, description and screenshot attachment on My Tickets",
               "ratio": "1024 / 485",
               "label": "Tickets"
             }
           ],
-          "alt": "CIPL HRMS dashboard with attendance calendar and performance scores",
-          "mobileAlt": "CIPL HRMS sign-in on a phone"
+          "alt": "HRMS dashboard with attendance calendar and performance scores",
+          "mobileAlt": "HRMS sign-in on a phone"
         },
         {
           "id": "bd",
@@ -1151,7 +1151,7 @@
               "to": "/projects/consultai"
             },
             {
-              "label": "CIPL HRMS",
+              "label": "HRMS",
               "to": "/projects/hrms"
             },
             {
@@ -1186,7 +1186,7 @@
       "secondaryLabel": "View work",
       "secondaryTo": "/projects",
       "copyrightName": "AiMantra",
-      "studioLine": "The operating system for infrastructure consultancies. A CivilMantra product."
+      "studioLine": "The operating system for infrastructure consultancies."
     },
     "principles": {
       "items": [
@@ -1260,7 +1260,7 @@
           "id": "hr",
           "name": "HR & workforce",
           "text": "Employee records, attendance, leave and payroll for an enterprise team.",
-          "evidence": "CIPL HRMS",
+          "evidence": "HRMS",
           "projectId": "hrms",
           "image": "/work/hrms-mobile.webp",
           "position": "center 30%"
@@ -1317,7 +1317,7 @@
         },
         "projects": {
           "title": "Projects",
-          "description": "AiMantra's work: AyurMuni, the Business Development Portal, CIPL HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens."
+          "description": "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens."
         },
         "career": {
           "title": "Careers",
@@ -1364,7 +1364,7 @@
         "lead": "From the first opportunity to the final reimbursement: business development, design, people, finance and site execution on one connected platform for infrastructure consultancies.",
         "ctaLabel": "Request a demo",
         "ctaTo": "/contact",
-        "secondaryLabel": "Explore the platform",
+        "secondaryLabel": "",
         "tags": [
           "Real-time tracking",
           "One source of truth",
@@ -1382,7 +1382,7 @@
         "shiftTitle": "From silos to one connected system.",
         "before": "Before",
         "after": "With AI Mantra",
-        "mobileCaption": "Phone screens captured from the live CivilMantra products: BD Portal, CIPL HRMS and Consult AI.",
+        "mobileCaption": "Phone screens captured from the live CivilMantra products: BD Portal, HRMS and Consult AI.",
         "evidence": "In the platform"
       },
       "details": [
@@ -1490,7 +1490,7 @@
           ],
           "proof": {
             "id": "hrms",
-            "label": "CIPL HRMS",
+            "label": "HRMS",
             "text": "Employee records, attendance, leave and payroll workflows for the CIPL team, behind role-based access."
           },
           "related": [
@@ -1559,8 +1559,8 @@
             },
             {
               "src": "/work/hrms-mobile.webp",
-              "alt": "CIPL HRMS sign-in on a phone",
-              "label": "CIPL HRMS"
+              "alt": "HRMS sign-in on a phone",
+              "label": "HRMS"
             },
             {
               "src": "/work/consultai-mobile.webp",
@@ -1623,7 +1623,7 @@
           },
           "related": [
             {
-              "label": "CIPL HRMS",
+              "label": "HRMS",
               "to": "/projects/hrms",
               "text": "Team records, attendance and payroll"
             },
@@ -1917,7 +1917,7 @@
             "to": "/projects#consultai"
           },
           {
-            "label": "CIPL HRMS",
+            "label": "HRMS",
             "to": "/projects/hrms"
           },
           {
@@ -1980,7 +1980,7 @@
         "build": {
           "kicker": "Building real-world solutions",
           "title": "Five platforms, live in production.",
-          "text": "AyurMuni, Consult AI, CIPL HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
+          "text": "AyurMuni, Consult AI, HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
           "linkLabel": "See the projects"
         },
         "collab": {

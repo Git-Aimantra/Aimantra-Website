@@ -7,6 +7,7 @@ import { useTheme } from "../../theme/ThemeContext";
 import { useCmsSite, useSection } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
 import { trackCta, trackNav } from "../../analytics/tracker";
+import { goToForm } from "../../screens/Contact/contactData";
 import "./navbar.css";
 
 /* Fallback only: the live links come from Admin -> Content -> Navigation. */
@@ -54,6 +55,7 @@ export function Navbar() {
   const NAV = (Array.isArray(navContent.links) && navContent.links.length ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
   const ctaLabel = navContent.ctaLabel || "Request a demo";
   const ctaTo = navContent.ctaTo || "/contact";
+  const ctaTarget = ctaTo === "/contact" ? "/contact#inquiry" : ctaTo;
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -200,7 +202,12 @@ export function Navbar() {
     setOpen(false);
     if (kind === "cta") trackCta(label || "Request a demo", "navbar");
     else trackNav(label || to, to);
-    if (to === pathname) {
+    const [toPath, toHash] = String(to || "/").split("#");
+    if ((toPath || "/") === pathname) {
+      if (toHash === "inquiry") {
+        goToForm(event);
+        return;
+      }
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -251,7 +258,7 @@ export function Navbar() {
 
           <div className="nav__end">
             <ThemeToggle className="nav__theme" />
-            <Link className="nav__cta" to={ctaTo} onClick={onNav(ctaTo, ctaLabel, "cta")}>
+            <Link className="nav__cta" to={ctaTarget} onClick={onNav(ctaTarget, ctaLabel, "cta")}>
               <span className="nav__cta-label">{ctaLabel}</span>
               <span className="nav__cta-icon" aria-hidden="true">
                 <Arrow size={14} />
@@ -314,7 +321,7 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="sheet__foot wrap" style={{ "--i": NAV.length }}>
-          <Link className="sheet__cta" to={ctaTo} onClick={onNav(ctaTo, ctaLabel, "cta")} tabIndex={open ? 0 : -1}>
+          <Link className="sheet__cta" to={ctaTarget} onClick={onNav(ctaTarget, ctaLabel, "cta")} tabIndex={open ? 0 : -1}>
             {ctaLabel} <Arrow size={16} />
           </Link>
           <div className="sheet__meta">

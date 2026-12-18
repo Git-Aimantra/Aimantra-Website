@@ -8,6 +8,9 @@
 .ctx {
   font-family: var(--font-sans);
 }
+.ctx section[id] {
+  scroll-margin-top: calc(var(--nav-h) - 8px);
+}
 
 .ctx-h2 {
   margin: 0;
@@ -838,12 +841,27 @@ html[data-theme="dark"] .ctx-fail strong {
   font-weight: 600;
   letter-spacing: 0.04em;
 }
+.ctx-topics__stack {
+  display: grid;
+}
 .ctx-topics__copy {
+  grid-area: 1 / 1;
   display: grid;
   gap: 10px;
   align-content: start;
   justify-items: start;
-  animation: ctx-pop 0.55s var(--ease-emph) both;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0s linear 0.25s;
+}
+.ctx-topics__copy.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0s;
 }
 .ctx-topics__index {
   font-size: var(--fs-micro);
@@ -1112,9 +1130,11 @@ html[data-theme="dark"] .ctx-fail strong {
   }
   .ctx-bub,
   .ctx-typing,
-  .ctx-topics__copy,
   .ctx-err {
     animation: none;
+  }
+  .ctx-topics__copy {
+    transition: none;
   }
   .ctx-typing i,
   .ctx-map__pin::after {

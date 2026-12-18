@@ -456,7 +456,7 @@ const META = {
       "hero.workLinks": { label: "‘What you'd work on’ links" },
       "hero.nodes": { label: "Words on the picture", hint: "Four short words along the path." },
       why: { label: "Why work with us" },
-      "why.reasons[].id": { label: "Picture", type: "select", options: [["projects", "AyurMuni site"], ["learning", "Consult AI workflow"], ["freedom", "AyurMuni on a phone"], ["collab", "CIPL HRMS screens"], ["growth", "BD Portal dashboard"], ["innovation", "Consult AI landing page"]] },
+      "why.reasons[].id": { label: "Picture", type: "select", options: [["projects", "AyurMuni site"], ["learning", "Consult AI workflow"], ["freedom", "AyurMuni on a phone"], ["collab", "HRMS screens"], ["growth", "BD Portal dashboard"], ["innovation", "Consult AI landing page"]] },
       life: { label: "Life at AiMantra tiles" },
       openings: { label: "Open roles block" },
       "openings.emptyText": { type: "textarea" },

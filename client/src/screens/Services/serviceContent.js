@@ -74,7 +74,7 @@ export const SERVICE_DETAILS = [
       "HRMS is connected directly to Timesheet, so the people on a project and the hours they log always match.",
     steps: ["Add the team", "Allocate to projects", "Log daily hours", "Approve and bill"],
     tech: ["HRMS", "Timesheet", "Attendance", "Utilization", "Manager approvals"],
-    proof: { id: "hrms", label: "CIPL HRMS", text: "Employee records, attendance, leave and payroll workflows for the CIPL team, behind role-based access." },
+    proof: { id: "hrms", label: "HRMS", text: "Employee records, attendance, leave and payroll workflows for the CIPL team, behind role-based access." },
     related: [
       { label: "BD Portal", to: "/projects#bd" },
       { label: "DPR Portal", to: "/projects#dpr" },
@@ -111,7 +111,7 @@ export const SERVICE_DETAILS = [
     tech: ["Finance Portal", "Project budgeting", "Invoicing & billing", "Reimbursements", "Cost vs. budget"],
     phones: [
       { src: "/work/bd-mobile.webp", alt: "BD Portal on a phone", label: "BD Portal" },
-      { src: "/work/hrms-mobile.webp", alt: "CIPL HRMS sign-in on a phone", label: "CIPL HRMS" },
+      { src: "/work/hrms-mobile.webp", alt: "HRMS sign-in on a phone", label: "HRMS" },
       { src: "/work/consultai-mobile.webp", alt: "Consult AI on a phone", label: "Consult AI" },
     ],
   },
@@ -148,7 +148,7 @@ export const SERVICE_DETAILS = [
     tech: ["CSMS", "Daily site tracking", "Billing & reimbursements", "Shared access"],
     proof: { id: "dpr", label: "DPR Portal", text: "Project status, budget and payments, plus an EOT Timeline for railways, highways and ropeways." },
     related: [
-      { label: "CIPL HRMS", to: "/projects/hrms", text: "Team records, attendance and payroll" },
+      { label: "HRMS", to: "/projects/hrms", text: "Team records, attendance and payroll" },
       { label: "BD Portal", to: "/projects#bd", text: "The opportunity pipeline" },
     ],
   },
