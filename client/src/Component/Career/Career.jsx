@@ -7,7 +7,8 @@ import { OpeningsSkeleton } from "../../ui/Skeleton";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
-import { useCmsCareers, useCmsSite, useSection } from "../../data/cms";
+import { useCmsCareers, useSection } from "../../data/cms";
+// import { useCmsSite } from "../../data/cms"; // Founder & CMD block — temporarily off
 import { CAREER_PAGE } from "../../data/pages";
 import JobCard from "./JobCard";
 import ApplicationForm from "./ApplicationForm";
@@ -258,7 +259,7 @@ function WhySection() {
 
 /* ---------- 3. Life at AiMantra: navy mosaic ---------- */
 function LifeSection() {
-  const CEO = useCmsSite().ceo;
+  // const CEO = useCmsSite().ceo; // Founder & CMD block — temporarily off
   const { life: L } = useCareerPage();
   return (
     <section id="life" className="section crx-life tone-deep grain" data-tone="dark" aria-labelledby="crx-life-title">
@@ -337,6 +338,7 @@ function LifeSection() {
           </Reveal>
         </div>
 
+        {/* Founder & CMD block — temporarily off
         <Reveal className="crx-founder">
           <img className="crx-founder__img" src={pub(CEO.image)} alt={`${CEO.name}, ${CEO.role}`} loading="lazy" decoding="async" width="954" height="960" />
           <blockquote>
@@ -346,6 +348,7 @@ function LifeSection() {
             </footer>
           </blockquote>
         </Reveal>
+        */}
       </div>
     </section>
   );

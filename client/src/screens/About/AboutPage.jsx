@@ -4,10 +4,10 @@ import { trackCta } from "../../analytics/tracker";
 import Reveal from "../../ui/Reveal";
 import ScrollWords from "../../ui/ScrollWords";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
-import { useCmsBlock, useCmsProjectMap, useCmsServices, useCmsSite } from "../../data/cms";
+import { useCmsBlock, useCmsProjectMap, useCmsServices } from "../../data/cms";
 import { Link } from "../../navigation";
-import Process from "../Home/Process";
-import Leadership from "../Home/Leadership";
+// import Process from "../Home/Process";
+// import Leadership from "../Home/Leadership"; // Founder & CMD section — temporarily off
 import "../Home/home.css";
 import "./about.css";
 
@@ -34,9 +34,8 @@ const LIVE_PRODUCTS = [
 
 /* Hero: same language as the Services and Careers heroes. One thread, drawn once,
    links the company's method (understand the work, then build software that fits it)
-   to real product screens and the founder. */
+   to real product screens. */
 function Hero() {
-  const CEO = useCmsSite().ceo;
   return (
     <section className="ab-hero page-top" aria-labelledby="ab-title">
       <div className="ab-hero__bg" aria-hidden="true" />
@@ -120,6 +119,7 @@ function Hero() {
           </span>
 
         </div>
+          {/* Founder & CMD byline — temporarily off
           <div className="ab-hero__byline">
             <figure className="ab-hero__founder">
               <img
@@ -136,6 +136,7 @@ function Hero() {
               </figcaption>
             </figure>
           </div>
+          */}
         </div>
       </div>
     </section>

@@ -1351,7 +1351,7 @@
       "showWork": true,
       "showServices": true,
       "showIndustries": true,
-      "showFounder": true,
+      "showFounder": false,
       "showDifference": true,
       "showFaq": true
     },

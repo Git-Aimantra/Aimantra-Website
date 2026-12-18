@@ -358,7 +358,7 @@ export const HOMEPAGE = {
   showWork: true,
   showServices: true,
   showIndustries: true,
-  showFounder: true,
+  showFounder: false, // Founder & CMD section — temporarily off
   showDifference: true,
   showFaq: true,
 };
