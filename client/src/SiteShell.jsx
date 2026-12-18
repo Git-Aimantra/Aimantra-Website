@@ -3,11 +3,12 @@
 import { useEffect, useRef, lazy, Suspense } from "react";
 import { scrollToElement } from "./ui/observe";
 import { startMotion } from "./ui/motion";
-import { Routes, Route, Navigate, useLocation as useRRLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation as useRRLocation, useNavigationType } from "react-router-dom";
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
 import AnalyticsProvider from "./analytics/AnalyticsProvider";
+import { PageSkeleton } from "./ui/Skeleton";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
@@ -21,13 +22,69 @@ const AdminApp          = lazy(() => import("./admin/AdminApp"));
 const NotFound          = lazy(() => import("./screens/NotFound"));
 const Legal             = lazy(() => import("./screens/Legal"));
 
-function ScrollToTop() {
-  const { pathname, hash } = useRRLocation();
+const scrollKey = (pathname, search) => `am_scroll:${pathname}${search || ""}`;
+
+function readSavedScroll(key) {
+  try {
+    const n = Number(window.sessionStorage.getItem(key));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeSavedScroll(key, y) {
+  try {
+    window.sessionStorage.setItem(key, String(Math.max(0, Math.round(y))));
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+function ScrollManager() {
+  const { pathname, search, hash } = useRRLocation();
+  const navType = useNavigationType();
   const lastPath = useRef(pathname);
+  const isInitial = useRef(true);
+  const restoring = useRef(false);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  useEffect(() => {
+    const key = scrollKey(pathname, search);
+    let raf = 0;
+    const persist = () => {
+      raf = 0;
+      if (restoring.current || document.querySelector(".page-skel, .adm-skel")) return;
+      writeSavedScroll(key, window.scrollY);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(persist);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", persist);
+    window.addEventListener("beforeunload", persist);
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      persist();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", persist);
+      window.removeEventListener("beforeunload", persist);
+    };
+  }, [pathname, search]);
+
   useEffect(() => {
     const samePage = lastPath.current === pathname;
+    const initial = isInitial.current;
     lastPath.current = pathname;
+    isInitial.current = false;
+
     if (hash) {
+      restoring.current = false;
       // Lazy routes paint a moment later, so look for the target for up to ~2s.
       let tries = 0;
       let timer = 0;
@@ -51,9 +108,64 @@ function ScrollToTop() {
         undo();
       };
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
-    return undefined;
-  }, [pathname, hash]);
+
+    const shouldRestore = initial || navType === "POP";
+    const targetY = shouldRestore ? readSavedScroll(scrollKey(pathname, search)) : 0;
+
+    if (!shouldRestore || targetY <= 0) {
+      restoring.current = false;
+      if (!initial) window.scrollTo({ top: 0, behavior: "instant" });
+      return undefined;
+    }
+
+    restoring.current = true;
+    let cancelled = false;
+    let tries = 0;
+    const timers = [];
+    const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const cancel = () => {
+      cancelled = true;
+      restoring.current = false;
+    };
+    userEvents.forEach((ev) => window.addEventListener(ev, cancel, { passive: true, once: true }));
+
+    const attempt = () => {
+      if (cancelled) return;
+      const skel = document.querySelector(".page-skel, .adm-skel");
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!skel && (maxY >= targetY - 4 || tries >= 30)) {
+        window.scrollTo({ top: Math.min(targetY, maxY), behavior: "instant" });
+        if (maxY >= targetY - 4 || tries >= 40) {
+          // One extra settle pass for late-sizing images, then unlock scroll saving.
+          timers.push(
+            window.setTimeout(() => {
+              if (!cancelled) {
+                const nextMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                window.scrollTo({ top: Math.min(targetY, nextMax), behavior: "instant" });
+              }
+              restoring.current = false;
+            }, 180)
+          );
+          return;
+        }
+      }
+      if (tries++ < 60) {
+        timers.push(window.setTimeout(attempt, 50));
+      } else {
+        restoring.current = false;
+      }
+    };
+
+    attempt();
+
+    return () => {
+      cancelled = true;
+      restoring.current = false;
+      timers.forEach(window.clearTimeout);
+      userEvents.forEach((ev) => window.removeEventListener(ev, cancel));
+    };
+  }, [pathname, search, hash, navType]);
+
   return null;
 }
 
@@ -71,9 +183,9 @@ function Shell() {
         Skip to content
       </a>
       <div className="site">
-        <ScrollToTop />
+        <ScrollManager />
         {!hideLayout && <Navbar />}
-        <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
+        <Suspense fallback={<PageSkeleton />}>
           <div className="route-fx" key={routeKey}>
           <Routes>
             <Route path="/"             element={<Landing />} />

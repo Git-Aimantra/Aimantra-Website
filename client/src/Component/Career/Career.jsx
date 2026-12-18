@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import { OpeningsSkeleton } from "../../ui/Skeleton";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
@@ -376,9 +377,7 @@ function Openings({ openings, loading, hasOpenings, onApply }) {
         </header>
 
         {loading && !hasOpenings ? (
-          <p className="crx-open__loading t-soft" role="status">
-            {O.loading}
-          </p>
+          <OpeningsSkeleton />
         ) : hasOpenings ? (
           <div className="crx-jobs">
             {openings.map((job, i) => (

@@ -10,6 +10,7 @@ import NotFound from "../NotFound";
 import { useCases, useGrace } from "./projectContent";
 import { Chips, Img, useLightbox, useScrollVar } from "./parts";
 import { trackCta, trackProjectView } from "../../analytics/tracker";
+import { ProjectDetailSkeleton } from "../../ui/Skeleton";
 import "../Home/home.css";
 import "./projects.css";
 import "./projectDetail.css";
@@ -21,7 +22,7 @@ export default function ProjectDetail({ id: fixedId }) {
   const p = caseById[fixedId || params.id];
   if (!p) {
     // A project added in the admin arrives with the API response; wait briefly before a 404.
-    if (!fromApi && waiting) return <main id="main" className="pjd pjd--loading page-top" aria-busy="true" />;
+    if (!fromApi && waiting) return <ProjectDetailSkeleton />;
     return <NotFound />;
   }
   return <ProjectPage key={p.id} p={p} cases={cases} />;

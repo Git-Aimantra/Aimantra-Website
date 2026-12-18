@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink, PencilLine, X } from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
 import { Badge, ErrorNote, PageHead, Spinner } from "../ui";
+import { AdminContentListSkeleton, ErrorNote, PageHead } from "../ui";
 import { GROUP_INFO, GROUP_ORDER, orderedKeys, sectionInfo } from "../editor/sectionMeta";
 import { SectionIcon } from "../icons";
 
@@ -20,7 +21,7 @@ export default function ContentList() {
   }, []);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!rows) return <Spinner />;
+  if (!rows) return <AdminContentListSkeleton />;
 
   const byKey = Object.fromEntries(rows.map((r) => [r.key, r]));
   const editedCount = rows.filter((r) => r.edited).length;

@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { useSection } from "../../data/content";
 import { asset } from "../../ui/asset";
@@ -327,7 +327,7 @@ export default function DeckPlayer() {
   const chapters = useMemo(() => {
     const out = [];
     slides.forEach((sl, n) => {
-      const label = sl.chapter || "";
+      const label = sl.chapter === "Business & design" ? "Business & Design" : sl.chapter || "";
       const prev = out[out.length - 1];
       if (prev && prev.label === label) prev.end = n;
       else out.push({ label, start: n, end: n });

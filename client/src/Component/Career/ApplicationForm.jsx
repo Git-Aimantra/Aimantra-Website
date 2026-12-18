@@ -158,6 +158,7 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
   };
 
   const clearFile = () => {
+    if (!values.resume) return;
     pickFile(null);
     if (fileRef.current) fileRef.current.value = "";
     fileRef.current?.focus();
@@ -462,11 +463,16 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
               </span>
             )}
           </label>
-          {values.resume && (
-            <button type="button" className="crx-drop__clear" onClick={clearFile}>
-              Remove file
+          <div className="crx-drop__actions">
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm crx-drop__clear"
+              onClick={clearFile}
+              disabled={!values.resume || sending}
+            >
+              Remove
             </button>
-          )}
+          </div>
           {values.resume && (
             <span className="sr-only" id={id("resume-hint")}>
               PDF, DOC or DOCX, up to 5 MB

@@ -14,7 +14,7 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
-import { Badge, ErrorNote, MailBadge, PageHead, Spinner } from "../ui";
+import { AdminDashboardSkeleton, Badge, ErrorNote, MailBadge, PageHead } from "../ui";
 
 const QUICK_ACTIONS = [
   { to: "/admin/analytics", title: "Analytics", desc: "Visitors, traffic sources, devices, and conversion events.", Icon: BarChart3 },
@@ -56,7 +56,7 @@ export default function Dashboard() {
   }, []);
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!data) return <Spinner />;
+  if (!data) return <AdminDashboardSkeleton />;
   const { enquiries, applications, recent, mail, content, storage } = data;
 
   return (

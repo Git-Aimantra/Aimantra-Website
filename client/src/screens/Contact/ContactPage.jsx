@@ -394,6 +394,7 @@ function Topics({ onDiscuss }) {
 /* ---------- Location: static preview, Google Maps only on request ---------- */
 function Location({ site }) {
   const [live, setLive] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
   const { location: LC } = useContactPage();
   if (!site.address) return null;
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
@@ -402,13 +403,17 @@ function Location({ site }) {
       <div className="wrap ctx-loc__grid">
         <Reveal mask className="ctx-map">
           {live ? (
-            <iframe
-              className="ctx-map__frame"
-              src={embed}
-              title={`Map of ${site.address}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <>
+              {!mapLoaded && <span className="skel ctx-map__skel" aria-hidden="true" />}
+              <iframe
+                className="ctx-map__frame"
+                src={embed}
+                title={`Map of ${site.address}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                onLoad={() => setMapLoaded(true)}
+              />
+            </>
           ) : (
             <div className="ctx-map__preview">
               <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
