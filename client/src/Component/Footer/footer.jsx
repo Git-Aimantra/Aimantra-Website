@@ -1,9 +1,12 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { asset } from "../../ui/asset";
-import { Link } from "../../navigation";
+import { Link, useLocation } from "../../navigation";
 import { useCmsSite, useSection } from "../../data/cms";
 import { FOOTER as FOOTER_DEFAULT } from "../../data/sections";
 import { Arrow } from "../../ui/kit";
+import { goToForm } from "../../screens/Contact/contactData";
+import { scrollToElement } from "../../ui/observe";
+import { trackCta } from "../../analytics/tracker";
 import "./footer.css";
 
 /* Link groups, legal links and CTA: Admin -> Content -> Footer (defaults in data/sections.js). */
@@ -16,6 +19,7 @@ function resolveGroups(groups) {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
   const site = useCmsSite();
   const content = useSection("footer");
   const GROUPS = resolveGroups(content.groups);
@@ -30,7 +34,11 @@ export default function Footer() {
 
   const studioLine =
     content.studioLine ||
-    "The operating system for infrastructure consultancies. A CivilMantra product.";
+    "The operating system for infrastructure consultancies.";
+  const secondaryTarget =
+    (content.secondaryTo || "/projects") === "/projects"
+      ? "/projects#work"
+      : content.secondaryTo;
 
   return (
     <footer className="footer tone-deep grain" data-tone="dark">
@@ -114,11 +122,31 @@ export default function Footer() {
             <h2 className="footer__cta-title">{content.ctaTitle}</h2>
             <p className="footer__cta-text">{content.ctaText}</p>
             <div className="footer__cta-actions">
-              <Link className="btn btn--sm" to="/contact">
+              <Link
+                className="btn btn--sm"
+                to="/contact#inquiry"
+                onClick={(e) => {
+                  trackCta(content.ctaButton || "Request a demo", "footer");
+                  if (pathname === "/contact") goToForm(e);
+                }}
+              >
                 {content.ctaButton} <Arrow size={15} />
               </Link>
               {content.secondaryLabel && (
-                <Link className="footer__ghost" to={content.secondaryTo || "/projects"}>
+                <Link
+                  className="footer__ghost"
+                  to={secondaryTarget}
+                  onClick={(e) => {
+                    trackCta(content.secondaryLabel, "footer");
+                    const [toPath, toHash] = String(secondaryTarget).split("#");
+                    if ((toPath || "/") === pathname) {
+                      e.preventDefault();
+                      const el = toHash ? document.getElementById(toHash) : null;
+                      if (el) scrollToElement(el, true);
+                      else window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
                   {content.secondaryLabel}
                 </Link>
               )}

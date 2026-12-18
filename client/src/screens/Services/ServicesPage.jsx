@@ -85,12 +85,9 @@ function Hero() {
             {h.lead}
           </p>
           <div className="svx-hero__ctas enter" style={{ "--e": 2 }}>
-            <ButtonLink to={h.ctaTo || "/contact"} onClick={() => trackCta(h.ctaLabel || "Services CTA", "services_hero")}>
+            <ButtonLink to={(h.ctaTo || "/contact") === "/contact" ? "/contact#inquiry" : h.ctaTo} onClick={() => trackCta(h.ctaLabel || "Services CTA", "services_hero")}>
               {h.ctaLabel}
             </ButtonLink>
-            <a className="btn btn--ghost" href="#svx-overview">
-              {h.secondaryLabel}
-            </a>
           </div>
           <ul className="svx-hero__index enter" style={{ "--e": 3 }} aria-label="The four platform layers">
             {details.map((s) => (

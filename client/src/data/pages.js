@@ -42,7 +42,7 @@ export const SEO = {
     projects: {
       title: "Projects",
       description:
-        "AiMantra's work: AyurMuni, the Business Development Portal, CIPL HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens.",
+        "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens.",
     },
     career: {
       title: "Careers",
@@ -71,7 +71,7 @@ export const SERVICES_PAGE = {
       "From the first opportunity to the final reimbursement: business development, design, people, finance and site execution on one connected platform for infrastructure consultancies.",
     ctaLabel: "Request a demo",
     ctaTo: "/contact",
-    secondaryLabel: "Explore the platform",
+    secondaryLabel: "",
     tags: ["Real-time tracking", "One source of truth", "Every stakeholder"],
     caption: "Real screens from the live CivilMantra products.",
   },
@@ -85,7 +85,7 @@ export const SERVICES_PAGE = {
     shiftTitle: "From silos to one connected system.",
     before: "Before",
     after: "With AI Mantra",
-    mobileCaption: "Phone screens captured from the live CivilMantra products: BD Portal, CIPL HRMS and Consult AI.",
+    mobileCaption: "Phone screens captured from the live CivilMantra products: BD Portal, HRMS and Consult AI.",
     evidence: "In the platform",
   },
   details: SERVICE_DETAILS,
@@ -165,7 +165,7 @@ export const CAREER_PAGE = {
     workLinks: [
       { label: "AyurMuni", to: "/projects#ayurmuni" },
       { label: "Consult AI", to: "/projects#consultai" },
-      { label: "CIPL HRMS", to: "/projects/hrms" },
+      { label: "HRMS", to: "/projects/hrms" },
       { label: "BD Portal", to: "/projects#bd" },
       { label: "DPR Portal", to: "/projects#dpr" },
     ],
@@ -215,7 +215,7 @@ export const CAREER_PAGE = {
     build: {
       kicker: "Building real-world solutions",
       title: "Five platforms, live in production.",
-      text: "AyurMuni, Consult AI, CIPL HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
+      text: "AyurMuni, Consult AI, HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
       linkLabel: "See the projects",
     },
     collab: {

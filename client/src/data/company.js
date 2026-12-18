@@ -75,7 +75,7 @@ export const INDUSTRIES = [
     id: "hr",
     name: "HR & workforce",
     text: "Employee records, attendance, leave and payroll for an enterprise team.",
-    evidence: "CIPL HRMS",
+    evidence: "HRMS",
     projectId: "hrms",
     image: "/work/hrms-mobile.webp",
     position: "center 30%",

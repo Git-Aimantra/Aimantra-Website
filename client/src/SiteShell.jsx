@@ -42,7 +42,7 @@ function writeSavedScroll(key, y) {
 }
 
 function ScrollManager() {
-  const { pathname, search, hash } = useRRLocation();
+  const { pathname, search, hash, key: locKey } = useRRLocation();
   const navType = useNavigationType();
   const lastPath = useRef(pathname);
   const isInitial = useRef(true);
@@ -164,7 +164,7 @@ function ScrollManager() {
       timers.forEach(window.clearTimeout);
       userEvents.forEach((ev) => window.removeEventListener(ev, cancel));
     };
-  }, [pathname, search, hash, navType]);
+  }, [pathname, search, hash, navType, locKey]);
 
   return null;
 }

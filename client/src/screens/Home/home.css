@@ -69,6 +69,12 @@
     grid-column: 1 / -1;
     grid-row: auto;
   }
+
+  .home .portals__aside {
+    justify-self: start;
+    justify-items: start;
+    text-align: left;
+  }
 }
 
 .home .statement {
@@ -78,6 +84,7 @@
 
 .home .work {
   padding-top: clamp(16px, 2vw, 32px);
+  padding-bottom: clamp(28px, 3.2vw, 48px);
 }
 
 .home .spread {
@@ -1069,10 +1076,19 @@ html[data-theme="dark"] .spread__aura-inner {
   grid-column: 8 / -1;
   grid-row: 1 / span 2;
   align-self: end;
+  justify-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  text-align: right;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.6;
   max-width: 44ch;
+}
+
+.portals__aside p {
+  margin: 0;
 }
 
 .portals__grid {
@@ -1176,11 +1192,6 @@ html[data-theme="dark"] .spread__aura-inner {
   padding-top: 16px;
   border-top: 1px solid var(--line);
   font-size: 14.5px;
-}
-
-.work__more {
-  margin-top: clamp(28px, 3vw, 40px);
-  padding-top: 8px;
 }
 
 .spread--screens {
@@ -2587,6 +2598,12 @@ html[data-theme="dark"] .lead__link:hover {
   .portals__aside {
     grid-column: 1 / -1;
     grid-row: auto;
+  }
+
+  .portals__aside {
+    justify-self: start;
+    justify-items: start;
+    text-align: left;
   }
 
   .portals__grid {

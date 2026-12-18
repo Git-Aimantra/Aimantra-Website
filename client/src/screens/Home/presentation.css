@@ -1779,6 +1779,13 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   }
 }
 
+/* Full-screen toggle is desktop-only; hide on phones and iPads/tablets. */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  .dk__full {
+    display: none;
+  }
+}
+
 /* ---------- play / pause + the running timer on the active slide dot ---------- */
 .dk__play {
   flex: none;

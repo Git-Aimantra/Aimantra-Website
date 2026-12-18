@@ -338,16 +338,22 @@ html[data-theme="dark"] .pjd-card {
   color: var(--num);
 }
 .pjd-rail__visit {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
+  max-width: 100%;
   margin-top: 22px;
   padding-left: 19px;
   font-size: 0.88rem;
   font-weight: 500;
+  line-height: 1.45;
   color: var(--brand-text);
   text-decoration: none;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.pjd-rail__visit svg {
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: -2px;
 }
 .pjd-rail__visit:hover,
 .pjd-rail__visit:focus-visible {
@@ -404,26 +410,6 @@ html[data-theme="dark"] .pjd-card {
   letter-spacing: -0.012em;
   color: var(--ink);
 }
-/* "The solution" is a dark feature panel (class tone-deep re-points the tokens). */
-.pjd-chapter.is-solution {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(26px, 3.2vw, 46px);
-  border: 1px solid rgb(var(--white-rgb) / 0.12);
-  border-radius: 26px;
-  background:
-    radial-gradient(70% 90% at 100% 0%, rgb(var(--blue-rgb) / 0.38), transparent 62%),
-    radial-gradient(50% 70% at 0% 100%, rgb(var(--crimson-rgb) / 0.2), transparent 66%),
-    var(--st-1);
-  box-shadow: var(--shadow-lift);
-}
-.pjd-chapter.is-solution .pjd-chapter__text {
-  max-width: 34em;
-  color: var(--ink);
-  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
-  line-height: 1.65;
-}
 .pjd-private {
   max-width: 40em;
 }
@@ -443,12 +429,12 @@ html[data-theme="dark"] .pjd-card {
 .pjd-built__item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 30px;
-  min-height: 150px;
-  padding: 22px 24px 24px;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 0;
+  padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--surface);
 }
 .pjd-built__item::before {
@@ -544,6 +530,10 @@ html[data-theme="dark"] .pjd-card {
 .pjd-screens__grid.has-phone {
   grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 264px);
 }
+.pjd-screens__grid.has-phone.has-stacked {
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  align-items: stretch;
+}
 .pjd-gallery {
   columns: 2;
   column-gap: clamp(16px, 2vw, 28px);
@@ -551,9 +541,17 @@ html[data-theme="dark"] .pjd-card {
   padding: 0;
   list-style: none;
 }
+.pjd-gallery.is-stacked {
+  columns: 1;
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
 .pjd-gallery li {
   break-inside: avoid;
   margin-bottom: clamp(16px, 2vw, 28px);
+}
+.pjd-gallery.is-stacked li {
+  margin-bottom: 0;
 }
 .pjd-gallery li.is-wide {
   column-span: all;
@@ -675,6 +673,13 @@ html[data-theme="dark"] .pjd-card {
 .pjd-phone__stage {
   width: min(100%, 200px);
 }
+.pjd-screens__grid.has-phone.has-stacked .pjd-phone {
+  position: static;
+  align-content: center;
+}
+.pjd-screens__grid.has-phone.has-stacked .pjd-phone__stage {
+  width: min(100%, 240px);
+}
 .pjd-phone__label {
   font-size: var(--fs-micro);
   font-weight: 600;
@@ -781,16 +786,19 @@ html[data-theme="dark"] .pjd-card {
 }
 .pjd-visit__text {
   display: grid;
+  flex: 1 1 auto;
   min-width: 0;
 }
 .pjd-visit__text .pjx-mini {
   margin-bottom: 6px;
 }
 .pjd-visit__host {
-  font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  font-size: clamp(1rem, 0.82rem + 0.65vw, 1.32rem);
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: var(--ls-heading);
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .pjd-visit__go {
   display: grid;
@@ -932,8 +940,10 @@ html[data-theme="dark"] .pjd-card {
   .pjd-built__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pjd-screens__grid.has-phone {
+  .pjd-screens__grid.has-phone,
+  .pjd-screens__grid.has-phone.has-stacked {
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
   .pjd-phone {
     position: static;
@@ -972,7 +982,7 @@ html[data-theme="dark"] .pjd-card {
   }
   .pjd-built__item {
     min-height: 0;
-    gap: 22px;
+    gap: 12px;
   }
   .pjd-gallery {
     columns: 1;

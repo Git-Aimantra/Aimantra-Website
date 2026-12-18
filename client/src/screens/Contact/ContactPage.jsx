@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { useLocation } from "../../navigation";
 import { useCmsSite } from "../../data/cms";
 import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
@@ -36,9 +37,19 @@ const DESCRIPTION =
 
 export default function ContactPage() {
   usePageMeta("Contact", DESCRIPTION, "contact");
+  const { hash } = useLocation();
   const site = useCmsSite();
   const phone = verifiedPhone(site);
   const [prefill, setPrefill] = useState(null);
+
+  useEffect(() => {
+    if (hash !== "#inquiry") return undefined;
+    const t = window.setTimeout(() => {
+      const first = document.getElementById("ctx-name") || document.getElementById("ctx-done");
+      first?.focus({ preventScroll: true });
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, [hash]);
 
   const discuss = (topic) => (e) => {
     setPrefill({ key: `${topic.key}-${Date.now()}`, text: `I'd like to talk about ${topic.title.toLowerCase()}. ` });
@@ -350,7 +361,9 @@ function Topics({ onDiscuss }) {
                 tabIndex={i === active ? 0 : -1}
                 className={`ctx-topic${i === active ? " is-active" : ""}`}
                 onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") setActive(i);
+                }}
               >
                 <span className="ctx-topic__num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ctx-topic__title">{x.title}</span>
@@ -372,17 +385,35 @@ function Topics({ onDiscuss }) {
                 {TP.centerLabel}
               </text>
             </svg>
-            <div className="ctx-topics__copy" key={t.key}>
-              <span className="ctx-topics__index">{String(active + 1).padStart(2, "0")} / {String(TOPICS.length).padStart(2, "0")}</span>
-              <h3 className="ctx-topics__title">{t.title}</h3>
-              <p className="ctx-topics__line">{t.line}</p>
-              <p className="ctx-topics__bring">
-                <span>{S.bringLabel}</span> {t.bring}
-              </p>
-              <a className="btn btn--sm" href="#inquiry" onClick={onDiscuss(t)}>
-                {TP.buttonLabel}
-                <Arrow />
-              </a>
+            <div className="ctx-topics__stack">
+              {TOPICS.map((item, idx) => {
+                const on = idx === active;
+                return (
+                  <div
+                    key={item.key}
+                    className={`ctx-topics__copy${on ? " is-on" : ""}`}
+                    aria-hidden={!on}
+                  >
+                    <span className="ctx-topics__index">
+                      {String(idx + 1).padStart(2, "0")} / {String(TOPICS.length).padStart(2, "0")}
+                    </span>
+                    <h3 className="ctx-topics__title">{item.title}</h3>
+                    <p className="ctx-topics__line">{item.line}</p>
+                    <p className="ctx-topics__bring">
+                      <span>{S.bringLabel}</span> {item.bring}
+                    </p>
+                    <a
+                      className="btn btn--sm"
+                      href="#inquiry"
+                      tabIndex={on ? undefined : -1}
+                      onClick={onDiscuss(item)}
+                    >
+                      {TP.buttonLabel}
+                      <Arrow />
+                    </a>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Reveal>
