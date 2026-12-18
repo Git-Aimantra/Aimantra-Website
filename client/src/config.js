@@ -3,9 +3,9 @@
 
 export const SITE = {
   name: "AI Mantra",
-  email: process.env.REACT_APP_CONTACT_EMAIL || "info@aimantrahrms.com",
-  phone: process.env.REACT_APP_CONTACT_PHONE || "+91 98765 43210",
-  phoneHref: (process.env.REACT_APP_CONTACT_PHONE || "+919876543210").replace(/[^+\d]/g, ""),
+  email: process.env.REACT_APP_CONTACT_EMAIL || "services@aimantra.co",
+  phone: process.env.REACT_APP_CONTACT_PHONE || "+91 88002 42621",
+  phoneHref: (process.env.REACT_APP_CONTACT_PHONE || "+91 88002 42621").replace(/[^+\d]/g, ""),
   address: "Gurugram, Haryana, India",
   mapsUrl:
     process.env.REACT_APP_MAPS_URL ||
