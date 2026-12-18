@@ -9,9 +9,11 @@
  * The `sources` field on each project records where its copy came from.
  */
 import { useEffect, useState } from "react";
-import { byId } from "../../data/work";
+import { mapAssets } from "../../ui/asset";
+import { byId as STATIC_BY_ID } from "../../data/work";
 import { useCmsProjectMap } from "../../data/cms";
 
+const byId = mapAssets(STATIC_BY_ID);
 const c = (name) => `/work/cases/${name}`;
 
 /*
@@ -270,6 +272,8 @@ export const INDUSTRIES = [
 ];
 
 const DEF_IDS = new Set(DEFS.map((d) => d.id));
+/** Detail-layer media paths → AWS when REACT_APP_ASSET_BASE_URL is set. */
+const DETAIL = mapAssets(DEFS);
 const list = (v) =>
   Array.isArray(v)
     ? v
@@ -333,7 +337,7 @@ function generic(p) {
 /** Featured projects: CMS text + detail layer. Extra CMS projects are appended. */
 export function useCases() {
   const { projects, byId: cms, fromApi } = useCmsProjectMap();
-  const known = DEFS.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));
+  const known = DETAIL.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));
   const extras = fromApi ? projects.filter((p) => p && p.id && !DEF_IDS.has(p.id) && p.desktop).map(generic) : [];
   const cases = [...known, ...extras];
   const caseById = {};

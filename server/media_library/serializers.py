@@ -24,7 +24,9 @@ class UploadSerializer(serializers.Serializer):
         if file.content_type not in IMAGE_TYPES:
             raise serializers.ValidationError("Use JPG, PNG, WebP, AVIF or GIF.")
         if file.size > settings.MAX_UPLOAD_BYTES:
-            raise serializers.ValidationError("File is too large.")
+            max_mb = max(1, round(settings.MAX_UPLOAD_BYTES / (1024 * 1024), 1))
+            mb_label = int(max_mb) if max_mb == int(max_mb) else max_mb
+            raise serializers.ValidationError(f"File is too large. Maximum size is {mb_label} MB.")
         return file
 
 

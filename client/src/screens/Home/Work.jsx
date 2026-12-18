@@ -4,7 +4,10 @@ import Reveal from "../../ui/Reveal";
 import { BrowserFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { observe, prefersReducedMotion } from "../../ui/observe";
-import { byId } from "../../data/work";
+import { mapAssets } from "../../ui/asset";
+import { byId as STATIC_BY_ID } from "../../data/work";
+
+const byId = mapAssets(STATIC_BY_ID);
 
 /** Thin crimson→blue border; spin starts when this preview enters view. */
 function AuraFrame({ children }) {

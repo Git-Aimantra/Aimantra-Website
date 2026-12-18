@@ -2,10 +2,13 @@
  * CMS hooks used across the site. They all read the one content store
  * (GET /api/content), falling back to the bundled defaults when the API is down.
  */
+import { mapAssets } from "../ui/asset";
 import { DEFAULT_SECTIONS, useContent, useSection } from "./content";
 import { byId as STATIC_BY_ID } from "./work";
 
 const list = (v, fallback = []) => (Array.isArray(v) ? v : fallback);
+// Static work catalogue paths → AWS when REACT_APP_ASSET_BASE_URL is set.
+const STATIC_BY_ID_ASSETS = mapAssets(STATIC_BY_ID);
 
 export function useCmsProjects() {
   const { sections, fromApi } = useContent();
@@ -15,7 +18,7 @@ export function useCmsProjects() {
 export function useCmsProjectMap() {
   const { data: projects, fromApi } = useCmsProjects();
   const byId = Object.fromEntries(projects.filter(Boolean).map((p) => [p.id, p]));
-  return { projects, byId: fromApi ? byId : { ...STATIC_BY_ID, ...byId }, fromApi };
+  return { projects, byId: fromApi ? byId : { ...STATIC_BY_ID_ASSETS, ...byId }, fromApi };
 }
 
 export function useCmsServices() {

@@ -64,9 +64,11 @@ export const adminApi = {
   revisions: (key) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions")),
   revision: (key, id) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions/" + id)),
   media: () => data(api.get("/media")),
-  upload(file, onProgress) {
+  upload(file, onProgress, dir) {
     const form = new FormData();
     form.append("file", file);
+    const cleanDir = dir ? String(dir).replace(/[^A-Za-z0-9_/-]/g, "").replace(/^\/+|\/+$/g, "") : "";
+    if (cleanDir && !cleanDir.startsWith("private")) form.append("dir", cleanDir);
     return data(
       api.post("/uploads", form, {
         timeout: 60000,
@@ -98,4 +100,12 @@ export function formatDate(value) {
   } catch {
     return String(value);
   }
+}
+
+export function formatBytes(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return Math.round(n / 102.4) / 10 + " KB";
+  return Math.round(n / (1024 * 102.4)) / 10 + " MB";
 }

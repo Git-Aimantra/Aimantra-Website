@@ -55,7 +55,10 @@ export default function MailSettings() {
 
   return (
     <>
-      <PageHead title="Mail templates" sub="The automatic thank-you sent to visitors, and the subject of your notification email." />
+      <PageHead
+        title="Mail templates"
+        sub="Reply mail sent back to visitors after they contact you, plus the notification that lands in your inbox."
+      />
       <div className="adm-card adm-notice">
         <p>
           Mail status:{" "}
@@ -66,9 +69,9 @@ export default function MailSettings() {
       </div>
       <form className="adm-grid2 adm-grid2--wide" onSubmit={save}>
         <section className="adm-card">
-          <h2 className="adm-h2">Auto-reply to the visitor</h2>
+          <h2 className="adm-h2">Reply mail (visitor auto-reply)</h2>
           <label className="adm-check">
-            <input type="checkbox" checked={!!form.autoReply.enabled} onChange={(e) => setReply("enabled", e.target.checked)} /> Send an automatic thank-you email
+            <input type="checkbox" checked={!!form.autoReply.enabled} onChange={(e) => setReply("enabled", e.target.checked)} /> Send an automatic reply when someone submits the contact form
           </label>
           <label className="adm-field">
             <span className="adm-label">Subject</span>

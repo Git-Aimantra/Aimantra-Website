@@ -236,7 +236,7 @@ function Module({ s }) {
               <i />
               <span />
             </div>
-            <img src={s.image} alt={s.imageAlt || ""} loading="lazy" decoding="async" />
+            <img src={asset(s.image)} alt={s.imageAlt || ""} loading="lazy" decoding="async" />
             <span className="dk__gloss" aria-hidden="true" />
           </figure>
           {s.caption && (

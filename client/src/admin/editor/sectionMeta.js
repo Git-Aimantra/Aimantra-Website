@@ -415,6 +415,7 @@ const META = {
     description: "Headings and labels on /projects, and the industries index at the bottom.",
     notes: "The project cards themselves come from Projects (your products).",
     fields: {
+      "labels.workflow": { type: "text", label: "Workflow section heading", hint: "Heading above the workflow diagram on a project page." },
       hero: { label: "Hero" },
       "hero.stripHint": { label: "Line under the screenshot strip" },
       work: { label: "Featured work heading" },

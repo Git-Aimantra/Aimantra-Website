@@ -126,6 +126,8 @@ MAIL_TRANSPORT = env("MAIL_TRANSPORT", "gmail").lower()
 GMAIL_USER = env("GMAIL_USER")
 GMAIL_APP_PASSWORD = re.sub(r"\s+", "", env("GMAIL_APP_PASSWORD"))
 ADMIN_NOTIFY_EMAIL = env("ADMIN_NOTIFY_EMAIL")
+# Optional absolute https URL for the logo in HTML emails (defaults to S3 site/logo-horizontal.png).
+MAIL_LOGO_URL = env("MAIL_LOGO_URL")
 # SES only sends from a verified address or domain; Gmail sends from GMAIL_USER.
 # EMAIL_BACKEND and DEFAULT_FROM_EMAIL can be set directly in the environment; they win over the values derived below.
 MAIL_FROM_EMAIL = env("MAIL_FROM_EMAIL") or env("DEFAULT_FROM_EMAIL") or GMAIL_USER

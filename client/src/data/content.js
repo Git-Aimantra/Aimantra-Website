@@ -8,7 +8,10 @@ import { useSyncExternalStore } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../axios";
 import { mapAssets } from "../ui/asset";
-import { DEFAULT_SECTIONS } from "./defaults";
+import { DEFAULT_SECTIONS as RAW_DEFAULTS } from "./defaults";
+
+// Media paths rewritten to AWS when REACT_APP_ASSET_BASE_URL is set (relative paths stay for seed/export).
+export const DEFAULT_SECTIONS = mapAssets(RAW_DEFAULTS);
 
 // Bump the suffix whenever the content is rewritten wholesale, so browsers drop their old copy.
 const CACHE_KEY = "am_content_v2";
@@ -93,5 +96,3 @@ export function useSection(key) {
   const { sections } = useContent();
   return sections[key] || DEFAULT_SECTIONS[key] || {};
 }
-
-export { DEFAULT_SECTIONS };
