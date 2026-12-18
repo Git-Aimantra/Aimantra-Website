@@ -1,4 +1,4 @@
-"""The superadmin account (existing table; Django never alters it)."""
+"""The superadmin account."""
 from django.db import models
 
 
@@ -11,5 +11,4 @@ class Admin(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        managed = False
         db_table = "admins"

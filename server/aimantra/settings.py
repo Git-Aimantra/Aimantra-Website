@@ -6,8 +6,6 @@ See .env.example for every variable.
 """
 import re
 from pathlib import Path
-from urllib.parse import parse_qsl, unquote, urlsplit
-
 import certifi
 from decouple import config
 from django.core.exceptions import ImproperlyConfigured
@@ -60,7 +58,7 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "aimantra.urls"
 WSGI_APPLICATION = "aimantra.wsgi.application"
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 APPEND_SLASH = False
 USE_TZ = True
 USE_I18N = False
@@ -79,34 +77,24 @@ CORS_URLS_REGEX = r"^/api/"
 CORS_PREFLIGHT_MAX_AGE = 600
 
 # --- Database (PostgreSQL) ---------------------------------------------------
-# DATABASE_SSL: "" (verify remote hosts, none for localhost), "require", "no-verify" or "disable".
-LIBPQ_OPTIONS = {"channel_binding", "options", "application_name", "connect_timeout", "target_session_attrs", "gssencmode"}
-
-
+# DB_SSLMODE is a libpq sslmode: disable, require, verify-ca or verify-full.
+# Empty = "disable" for localhost, "require" for any other host.
 def database_settings():
-    url = env("DATABASE_URL")
-    if not url:
-        raise ImproperlyConfigured("DATABASE_URL is not set (see .env.example)")
-    parts = urlsplit(url)
-    options = {key: value for key, value in parse_qsl(parts.query) if key in LIBPQ_OPTIONS}
-    ssl = env("DATABASE_SSL").lower()
-    if ssl == "disable":
-        options["sslmode"] = "disable"
-    elif ssl == "no-verify":
-        options["sslmode"] = "require"
-    elif ssl == "require" or parts.hostname not in ("localhost", "127.0.0.1"):
-        options.update(sslmode="verify-full", sslrootcert=certifi.where())
-    else:
-        options["sslmode"] = "disable"
-    options.setdefault("connect_timeout", "10")
+    name, user, host = env("DB_NAME"), env("DB_USER"), env("DB_HOST", "localhost")
+    if not (name and user):
+        raise ImproperlyConfigured("DB_NAME and DB_USER are not set (see .env.example)")
+    sslmode = env("DB_SSLMODE").lower() or ("disable" if host in ("localhost", "127.0.0.1") else "require")
+    options = {"sslmode": sslmode, "connect_timeout": env("DB_CONNECT_TIMEOUT", "10")}
+    if sslmode in ("verify-ca", "verify-full"):
+        options["sslrootcert"] = env("DB_SSLROOTCERT") or certifi.where()
     return {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": unquote(parts.path.lstrip("/")) or "postgres",
-        "USER": unquote(parts.username or ""),
-        "PASSWORD": unquote(parts.password or ""),
-        "HOST": parts.hostname or "localhost",
-        "PORT": str(parts.port or 5432),
-        "CONN_MAX_AGE": 0 if ON_VERCEL else 60,
+        "NAME": name,
+        "USER": user,
+        "PASSWORD": env("DB_PASSWORD"),
+        "HOST": host,
+        "PORT": env("DB_PORT", "5432"),
+        "CONN_MAX_AGE": int(env("DB_CONN_MAX_AGE", "0" if ON_VERCEL else "60")),
         "CONN_HEALTH_CHECKS": True,
         "OPTIONS": options,
     }
@@ -139,8 +127,9 @@ GMAIL_USER = env("GMAIL_USER")
 GMAIL_APP_PASSWORD = re.sub(r"\s+", "", env("GMAIL_APP_PASSWORD"))
 ADMIN_NOTIFY_EMAIL = env("ADMIN_NOTIFY_EMAIL")
 # SES only sends from a verified address or domain; Gmail sends from GMAIL_USER.
-MAIL_FROM_EMAIL = env("MAIL_FROM_EMAIL") or GMAIL_USER
-EMAIL_BACKEND = {
+# EMAIL_BACKEND and DEFAULT_FROM_EMAIL can be set directly in the environment; they win over the values derived below.
+MAIL_FROM_EMAIL = env("MAIL_FROM_EMAIL") or env("DEFAULT_FROM_EMAIL") or GMAIL_USER
+EMAIL_BACKEND = env("EMAIL_BACKEND") or {
     "console": "django.core.mail.backends.console.EmailBackend",
     "ses": "django_ses.SESBackend",
 }.get(MAIL_TRANSPORT, "django.core.mail.backends.smtp.EmailBackend")
@@ -150,7 +139,7 @@ EMAIL_USE_SSL = True
 EMAIL_HOST_USER = GMAIL_USER
 EMAIL_HOST_PASSWORD = GMAIL_APP_PASSWORD
 EMAIL_TIMEOUT = int(env("MAIL_TIMEOUT_MS", "10000")) / 1000
-DEFAULT_FROM_EMAIL = f"{env('MAIL_FROM_NAME', 'AiMantra')} <{MAIL_FROM_EMAIL or 'no-reply@localhost'}>"
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL") or f"{env('MAIL_FROM_NAME', 'AiMantra')} <{MAIL_FROM_EMAIL or 'no-reply@localhost'}>"
 # django-ses signs in with AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY (the S3 keys below).
 AWS_SES_REGION_NAME = env("AWS_SES_REGION_NAME", "ap-south-1")
 AWS_SES_REGION_ENDPOINT = f"email.{AWS_SES_REGION_NAME}.amazonaws.com"

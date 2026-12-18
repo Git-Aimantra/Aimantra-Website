@@ -1,4 +1,4 @@
-"""CMS sections and their version history (existing tables; Django never alters them)."""
+"""CMS sections and their version history."""
 from django.db import models
 
 
@@ -11,7 +11,6 @@ class ContentSection(models.Model):
     updated_by = models.IntegerField(null=True)
 
     class Meta:
-        managed = False
         db_table = "content_sections"
 
 
@@ -24,5 +23,5 @@ class ContentRevision(models.Model):
     created_by = models.IntegerField(null=True)
 
     class Meta:
-        managed = False
         db_table = "content_revisions"
+        indexes = [models.Index(fields=["key", "created_at"], name="content_revisions_key_idx")]

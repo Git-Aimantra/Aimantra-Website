@@ -11,7 +11,7 @@ python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env            # macOS/Linux: cp .env.example .env, then fill in the values
-python manage.py db_migrate       # create the tables
+python manage.py migrate          # create the tables
 python manage.py db_seed          # site content, mail templates, superadmin
 python manage.py runserver   # API on http://localhost:8000/api (health: /api/health)
 ```
@@ -20,13 +20,14 @@ python manage.py runserver   # API on http://localhost:8000/api (health: /api/he
 
 | Command | What it does |
 |---------|--------------|
-| `python manage.py db_migrate` | Apply the pending SQL files in `sql/` (recorded in `drizzle.__drizzle_migrations`, one row per file) |
+| `python manage.py migrate` | Apply the pending Django migrations (each app's `migrations/` folder) |
+| `python manage.py makemigrations` | Create a migration after you change a model |
 | `python manage.py db_seed` | Add missing content sections, the default mail templates and the superadmin; never overwrites edits |
 | `python manage.py db_seed --reset` | Overwrite every section with the bundled content |
 | `python manage.py create_superadmin` | Create the superadmin, or reset its password, from `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` |
 | `python manage.py content_export` | Rebuild `seed/content.json` from `client/src/data/defaults.js` (needs Node.js) |
 
-A new database change is a new `NNNN_name.sql` file in `sql/`; `db_migrate` applies it.
+A database change is a model change: edit the app's `models.py`, run `makemigrations`, then `migrate`.
 
 ## Layout
 
@@ -41,6 +42,6 @@ A new database change is a new `NNNN_name.sql` file in `sql/`; `db_migrate` appl
 | `media_library/` | Image uploads and storage (AWS S3, local disk or Supabase) |
 | `site_settings/` | Mail templates and their preview |
 | `dashboard/` | Dashboard counts |
-| `sql/`, `seed/` | SQL migrations and the bundled site content |
+| `seed/` | The bundled site content |
 
-Each app's `models.py` maps an existing table with `managed = False`, so Django never creates or alters tables; the schema belongs to the SQL files in `sql/`. Environment variables are listed in [.env.example](.env.example).
+Each app owns its tables: the models are in `models.py` and the schema changes are in the app's `migrations/` folder. Environment variables are listed in [.env.example](.env.example).

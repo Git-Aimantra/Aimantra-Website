@@ -1,4 +1,4 @@
-"""Every file uploaded through the admin (existing table; Django never alters it)."""
+"""Every file uploaded through the admin."""
 from django.db import models
 
 
@@ -11,5 +11,4 @@ class Media(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        managed = False
         db_table = "media"

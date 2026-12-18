@@ -1,4 +1,4 @@
-"""Career applications (existing table; Django never alters it)."""
+"""Career applications."""
 from django.db import models
 
 
@@ -18,5 +18,5 @@ class JobApplication(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        managed = False
         db_table = "job_applications"
+        indexes = [models.Index(fields=["created_at"], name="job_applications_created_idx")]

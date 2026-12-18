@@ -1,4 +1,4 @@
-"""Contact form submissions (existing table; Django never alters it)."""
+"""Contact form submissions."""
 from django.db import models
 
 
@@ -18,5 +18,4 @@ class Enquiry(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        managed = False
         db_table = "enquiries"
