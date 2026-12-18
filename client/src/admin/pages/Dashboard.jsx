@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  BarChart3,
   Briefcase,
   ExternalLink,
   Film,
@@ -16,6 +17,7 @@ import { adminApi, errorMessage, formatDate } from "../adminApi";
 import { Badge, ErrorNote, MailBadge, PageHead, Spinner } from "../ui";
 
 const QUICK_ACTIONS = [
+  { to: "/admin/analytics", title: "Analytics", desc: "Visitors, traffic sources, devices, and conversion events.", Icon: BarChart3 },
   { to: "/admin/content/hero", title: "Hero & background video", desc: "Change the homepage headline, buttons, and video poster.", Icon: Film },
   { to: "/admin/content/homepage", title: "Homepage layout", desc: "Edit homepage section headings and show/hide blocks.", Icon: Home },
   { to: "/admin/content/projects", title: "Projects & case studies", desc: "Update project screenshots, descriptions, and reels.", Icon: FolderKanban },

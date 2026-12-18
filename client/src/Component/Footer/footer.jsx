@@ -53,13 +53,13 @@ export default function Footer() {
             <p className="footer__studio-line">{studioLine}</p>
             <div className="footer__contact">
               {site.email && (
-                <a className="footer__chip" href={`mailto:${site.email}`}>
+                <a className="footer__chip" href={`mailto:${site.email}`} data-track-loc="footer">
                   <Mail size={14} aria-hidden="true" />
                   <span>{site.email}</span>
                 </a>
               )}
               {site.phone && (
-                <a className="footer__chip" href={`tel:${site.phoneHref || site.phone}`}>
+                <a className="footer__chip" href={`tel:${site.phoneHref || site.phone}`} data-track-loc="footer">
                   <Phone size={14} aria-hidden="true" />
                   <span>{site.phone}</span>
                 </a>

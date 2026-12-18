@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "../../navigation";
 import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import { trackCta } from "../../analytics/tracker";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
@@ -96,7 +97,9 @@ function Hero({ cases }) {
             {h.lead}
           </p>
           <div className="pjx-hero__ctas">
-            <ButtonLink to={h.ctaTo || "/contact"}>{h.ctaLabel}</ButtonLink>
+            <ButtonLink to={h.ctaTo || "/contact"} onClick={() => trackCta(h.ctaLabel || "Projects CTA", "projects_hero")}>
+              {h.ctaLabel}
+            </ButtonLink>
             <a className="btn btn--ghost" href="#work">
               {h.secondaryLabel}
               <span className="pjx-down" aria-hidden="true">

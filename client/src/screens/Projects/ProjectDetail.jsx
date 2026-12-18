@@ -9,6 +9,7 @@ import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import NotFound from "../NotFound";
 import { useCases, useGrace } from "./projectContent";
 import { Chips, Img, useLightbox, useScrollVar } from "./parts";
+import { trackCta, trackProjectView } from "../../analytics/tracker";
 import "../Home/home.css";
 import "./projects.css";
 import "./projectDetail.css";
@@ -55,6 +56,9 @@ function ProjectPage({ p, cases }) {
   usePageMeta(p.name, `${p.name} by AiMantra: ${p.tagline ? `${p.tagline} ` : ""}${p.overview}`.slice(0, 300));
   const heroRef = useRef(null);
   useScrollVar(heroRef, { name: "--p", mode: "leave" });
+  useEffect(() => {
+    trackProjectView(p.id, p.name);
+  }, [p.id, p.name]);
 
   const at = Math.max(
     0,
@@ -113,7 +117,7 @@ function ProjectPage({ p, cases }) {
               )}
               <div className="pjd-hero__ctas enter" style={{ "--e": 2 }}>
                 {p.url && <ButtonLink href={p.url}>Visit live site</ButtonLink>}
-                <ButtonLink to="/contact" variant="ghost">
+                <ButtonLink to="/contact" variant="ghost" onClick={() => trackCta("Start your project", "project_hero")}>
                   Start your project
                 </ButtonLink>
               </div>
@@ -348,7 +352,9 @@ function ProjectPage({ p, cases }) {
               Have something like <em>{p.short || p.name}</em> in mind?
             </Reveal>
             <Reveal delay={2} className="pjd-final__ctas">
-              <ButtonLink to="/contact">Start your project</ButtonLink>
+              <ButtonLink to="/contact" onClick={() => trackCta("Start your project", "project_footer")}>
+                Start your project
+              </ButtonLink>
               <ButtonLink to="/projects" variant="ghost">
                 All projects
               </ButtonLink>

@@ -2575,3 +2575,132 @@ html.adm-root:not([data-theme="dark"]) .adm-progress {
 html.adm-root:not([data-theme="dark"]) .adm-quick__card:hover {
   border-color: rgba(2, 132, 199, 0.4);
 }
+
+/* ---------- Analytics dashboard ---------- */
+.anx-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+.anx-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.anx-custom label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--adm-muted, #64748b);
+}
+.anx-custom input[type="date"] {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+}
+.anx-range {
+  margin: 0 0 1rem;
+}
+.anx-setup {
+  margin-bottom: 1.25rem;
+}
+.anx-setup code {
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.15);
+}
+.anx-stats {
+  margin-bottom: 1rem;
+}
+.anx-stat__top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+}
+.anx-delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.anx-delta em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.anx-delta.is-up {
+  color: #059669;
+}
+.anx-delta.is-down {
+  color: #dc2626;
+}
+.anx-delta.is-flat {
+  color: var(--adm-muted, #64748b);
+}
+.anx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+@media (max-width: 960px) {
+  .anx-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.anx-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.anx-bars__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+.anx-bars__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anx-bars__track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.anx-bars__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0284c7;
+}
+.anx-spark {
+  width: 100%;
+  height: auto;
+  color: #0284c7;
+  display: block;
+}
+html.adm-root[data-theme="dark"] .anx-bars__track > span {
+  background: #38bdf8;
+}
+html.adm-root[data-theme="dark"] .anx-spark {
+  color: #38bdf8;
+}

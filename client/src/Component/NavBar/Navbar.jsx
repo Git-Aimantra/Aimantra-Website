@@ -6,6 +6,7 @@ import ThemeToggle from "../../theme/ThemeToggle";
 import { useTheme } from "../../theme/ThemeContext";
 import { useCmsSite, useSection } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
+import { trackCta, trackNav } from "../../analytics/tracker";
 import "./navbar.css";
 
 /* Fallback only: the live links come from Admin -> Content -> Navigation. */
@@ -195,8 +196,10 @@ export function Navbar() {
     };
   }, [open]);
 
-  const onNav = (to) => (event) => {
+  const onNav = (to, label, kind = "nav") => (event) => {
     setOpen(false);
+    if (kind === "cta") trackCta(label || "Request a demo", "navbar");
+    else trackNav(label || to, to);
     if (to === pathname) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -221,7 +224,7 @@ export function Navbar() {
       <header ref={headerRef} className={`nav ${state}`} data-nav-tone={tone}>
         <div className="nav__surface" aria-hidden="true" />
         <div className="nav__inner wrap">
-          <Link className="nav__brand" to="/" aria-label="AiMantra, home" onClick={onNav("/")}>
+          <Link className="nav__brand" to="/" aria-label="AiMantra, home" onClick={onNav("/", "Home")}>
             <Logo />
           </Link>
 
@@ -235,7 +238,7 @@ export function Navbar() {
                   to={item.to}
                   className={active ? "is-active" : undefined}
                   aria-current={active ? "page" : undefined}
-                  onClick={onNav(item.to)}
+                  onClick={onNav(item.to, item.label)}
                   onMouseEnter={(e) => place(e.currentTarget)}
                   onFocus={(e) => place(e.currentTarget)}
                   onBlur={rest}
@@ -248,7 +251,7 @@ export function Navbar() {
 
           <div className="nav__end">
             <ThemeToggle className="nav__theme" />
-            <Link className="nav__cta" to={ctaTo} onClick={onNav(ctaTo)}>
+            <Link className="nav__cta" to={ctaTo} onClick={onNav(ctaTo, ctaLabel, "cta")}>
               <span className="nav__cta-label">{ctaLabel}</span>
               <span className="nav__cta-icon" aria-hidden="true">
                 <Arrow size={14} />
@@ -298,7 +301,7 @@ export function Navbar() {
                     to={item.to}
                     className={active ? "is-active" : undefined}
                     aria-current={active ? "page" : undefined}
-                    onClick={onNav(item.to)}
+                    onClick={onNav(item.to, item.label)}
                     tabIndex={open ? 0 : -1}
                   >
                     <span className="sheet__num">{String(i + 1).padStart(2, "0")}</span>
@@ -311,7 +314,7 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="sheet__foot wrap" style={{ "--i": NAV.length }}>
-          <Link className="sheet__cta" to={ctaTo} onClick={onNav(ctaTo)} tabIndex={open ? 0 : -1}>
+          <Link className="sheet__cta" to={ctaTo} onClick={onNav(ctaTo, ctaLabel, "cta")} tabIndex={open ? 0 : -1}>
             {ctaLabel} <Arrow size={16} />
           </Link>
           <div className="sheet__meta">

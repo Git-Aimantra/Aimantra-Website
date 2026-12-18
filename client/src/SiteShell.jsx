@@ -7,6 +7,7 @@ import { Routes, Route, Navigate, useLocation as useRRLocation } from "react-rou
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
+import AnalyticsProvider from "./analytics/AnalyticsProvider";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
@@ -101,7 +102,9 @@ function Shell() {
 export function Providers({ children }) {
   return (
     <ThemeProvider>
-      <Shell />
+      <AnalyticsProvider>
+        <Shell />
+      </AnalyticsProvider>
     </ThemeProvider>
   );
 }

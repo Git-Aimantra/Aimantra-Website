@@ -6,6 +6,7 @@ See .env.example for every variable.
 """
 import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import certifi
 from decouple import config
 from django.core.exceptions import ImproperlyConfigured
@@ -43,6 +44,7 @@ INSTALLED_APPS = [
     "accounts",
     "content",
     "dashboard",
+    "analytics",
     "enquiries",
     "careers",
     "media_library",
@@ -164,3 +166,13 @@ SUPABASE_URL = env("SUPABASE_URL").rstrip("/")
 SUPABASE_SERVICE_ROLE_KEY = env("SUPABASE_SERVICE_ROLE_KEY")
 SUPABASE_BUCKET = env("SUPABASE_BUCKET", "site-media")
 SUPABASE_PRIVATE_BUCKET = env("SUPABASE_PRIVATE_BUCKET")
+
+# --- Website analytics (GA4 Data API is server-only; public IDs mirror the CRA build) ----
+ANALYTICS_TZ = ZoneInfo("Asia/Kolkata")
+GA4_PROPERTY_ID = env("GA4_PROPERTY_ID")
+GA4_SERVICE_ACCOUNT_JSON = env("GA4_SERVICE_ACCOUNT_JSON")
+GA4_CREDENTIALS_FILE = env("GA4_CREDENTIALS_FILE")
+# Mirrored for admin status checks (browser scripts use REACT_APP_* on the client build).
+PUBLIC_GA_MEASUREMENT_ID = env("PUBLIC_GA_MEASUREMENT_ID") or env("REACT_APP_GA_MEASUREMENT_ID")
+PUBLIC_GTM_ID = env("PUBLIC_GTM_ID") or env("REACT_APP_GTM_ID")
+CLARITY_PROJECT_ID = env("CLARITY_PROJECT_ID") or env("REACT_APP_CLARITY_PROJECT_ID")
