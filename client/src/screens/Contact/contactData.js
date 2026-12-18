@@ -27,7 +27,7 @@ export const HOURS = "9am \u2013 6pm IST";
  * business line, so the Contact page hides the phone until a real number is
  * saved in the admin (Site settings) or REACT_APP_CONTACT_PHONE.
  */
-export const PLACEHOLDER_PHONES = ["+919876543210", "919876543210", "9876543210"];
+export const PLACEHOLDER_PHONES = ["+918800242621", "918800242621", "918800242621"];
 
 export function verifiedPhone(site) {
   const href = String(site?.phoneHref || "").replace(/[^+\d]/g, "");

@@ -489,6 +489,9 @@ html:not([data-theme="dark"]) .dk__lg--dark {
 }
 
 .dk__chip--solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, var(--dk-red), #ff8a7a);
   border-color: transparent;
   color: #fff;
@@ -763,7 +766,14 @@ html:not([data-theme="dark"]) .dk__lg--dark {
 }
 
 .dk__row--parties {
+  align-items: center;
   gap: 0.8em;
+}
+
+.dk__row--parties .dk__chip--solid {
+  flex: none;
+  align-self: center;
+  padding: 0.65em 1.35em;
 }
 
 .dk__row--parties .dk__node {
@@ -831,6 +841,23 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--dk-red), transparent);
+}
+
+.dk__slide--problem .dk__list {
+  justify-items: center;
+  text-align: center;
+}
+
+.dk__slide--problem .dk__list li {
+  padding-left: 0;
+}
+
+.dk__slide--problem .dk__list li::before {
+  display: none;
+}
+
+.dk__slide--problem .dk__caption {
+  margin-top: 0;
 }
 
 .dk__silos {
@@ -1696,6 +1723,16 @@ html:not([data-theme="dark"]) .dk__lg--dark {
     box-sizing: border-box;
     font-size: 0.88em;
     border-radius: 12px;
+  }
+
+  .dk__row--parties .dk__chip--solid {
+    width: 100%;
+    height: 100%;
+    min-height: 2.6em;
+    padding: 0.5em 0.6em;
+    box-sizing: border-box;
+    border-radius: 12px;
+    font-size: 0.88em;
   }
 
   .dk__banner {
