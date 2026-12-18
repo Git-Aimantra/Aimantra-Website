@@ -4,7 +4,7 @@ import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "reac
 import { adminApi, setUnauthorizedHandler } from "./adminApi";
 import { ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
 import { useTheme } from "../theme/ThemeContext";
-import { Spinner, ToastProvider } from "./ui";
+import { AdminPageSkeleton, AdminShellSkeleton, ToastProvider } from "./ui";
 import { GROUP_ORDER, SECTION_KEYS, sectionInfo } from "./editor/sectionMeta";
 import "./admin.css";
 
@@ -161,7 +161,7 @@ function Layout({ children }) {
         </div>
       </aside>
       <main id="main" className="adm-main">
-        <Suspense fallback={<Spinner />}>{children}</Suspense>
+        <Suspense fallback={<AdminPageSkeleton />}>{children}</Suspense>
       </main>
     </div>
   );
@@ -170,7 +170,7 @@ function Layout({ children }) {
 function Protected({ children }) {
   const { status } = useAuth();
   const location = useLocation();
-  if (status === "loading") return <Spinner full label="Checking your session" />;
+  if (status === "loading") return <AdminShellSkeleton />;
   if (status !== "in") return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
   return <Layout>{children}</Layout>;
 }
@@ -217,7 +217,7 @@ export default function AdminApp() {
     <AuthContext.Provider value={{ ...auth, signIn, signOut }}>
       <ToastProvider>
         <div className="adm">
-          <Suspense fallback={<Spinner full />}>
+          <Suspense fallback={<AdminShellSkeleton />}>
             <Routes>
               <Route path="login" element={<Login />} />
               <Route index element={<Protected><Dashboard /></Protected>} />

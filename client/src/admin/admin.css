@@ -2235,3 +2235,42 @@ html.adm-root:not([data-theme="dark"]) .adm-toast--error {
   color: #640002;
   border-color: rgba(154, 0, 2, 0.45);
 }
+
+/* Skeleton loading */
+.adm-skel {
+  display: grid;
+  gap: 20px;
+}
+.adm-skel-head {
+  margin-bottom: 4px;
+}
+.adm-skel-stack {
+  display: grid;
+  gap: 12px;
+}
+.adm-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--adm-line);
+}
+.adm-skel-row:last-child {
+  border-bottom: 0;
+}
+.adm-skel-media-card {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--adm-line);
+  border-radius: 10px;
+}
+.adm-root .skel {
+  background-color: rgba(147, 163, 189, 0.16);
+  background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+}
+html.adm-root:not([data-theme="dark"]) .skel {
+  background-color: rgba(11, 31, 54, 0.08);
+  background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+}

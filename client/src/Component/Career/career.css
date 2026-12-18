@@ -975,20 +975,36 @@ html[data-theme="dark"] .crx-err {
   color: var(--subtle);
   font-size: 12.5px;
 }
-.crx-drop__clear {
-  justify-self: start;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+.crx-drop__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 2px;
 }
-.crx-drop__clear:hover {
+.crx-drop__clear {
+  --btn-sweep: color-mix(in srgb, var(--signal) 10%, transparent);
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.crx-drop__clear:hover:not(:disabled) {
+  --btn-line: var(--signal);
   color: var(--signal);
+}
+.crx-drop__clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.crx-drop__clear:disabled:hover::before,
+.crx-drop__clear:disabled:focus-visible::before {
+  transform: scaleX(0);
+}
+.crx-drop__clear:disabled:hover,
+.crx-drop__clear:disabled:focus-visible {
+  color: var(--btn-fg);
+  --btn-line: var(--line-strong);
+  box-shadow: none;
 }
 .crx-check {
   display: flex;

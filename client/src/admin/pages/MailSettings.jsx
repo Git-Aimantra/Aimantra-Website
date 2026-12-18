@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { adminApi, errorMessage, fieldErrors } from "../adminApi";
-import { Badge, ErrorNote, PageHead, Spinner, useToast } from "../ui";
+import { AdminMailSkeleton, Badge, ErrorNote, PageHead, useToast } from "../ui";
 
 const PLACEHOLDERS = ["{{name}}", "{{firstName}}", "{{email}}", "{{company}}", "{{phone}}", "{{message}}", "{{siteEmail}}", "{{sitePhone}}"];
 
@@ -51,7 +51,7 @@ export default function MailSettings() {
   }
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
-  if (!form) return <Spinner />;
+  if (!form) return <AdminMailSkeleton />;
 
   return (
     <>
