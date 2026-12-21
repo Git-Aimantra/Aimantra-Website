@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- GTM / GA4 / Clarity are loaded asynchronously from React (see src/analytics) using REACT_APP_* env IDs. -->
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/favicon-48.png" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F6F7F9" />
+    <meta name="description" content="AI Mantra, a CivilMantra product, is the operating system for infrastructure consultancies: business development, DPR and design, people, finance and site execution on one platform, from the first opportunity to the final reimbursement." />
+    <meta property="og:description" content="One system. Every stage. Total visibility. The operating system for infrastructure consultancies." />
+    <meta property="og:type" content="website" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="preconnect" href="https://aimantra-media-016620883745.s3.ap-south-1.amazonaws.com" crossorigin />
+    <link rel="dns-prefetch" href="https://aimantra-media-016620883745.s3.ap-south-1.amazonaws.com" />
+    <!-- Self-hosted OFL fonts (public/fonts): Poppins UI + Instrument Serif for statements. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="%PUBLIC_URL%/fonts/poppins.css" />
+    <link rel="stylesheet" href="%PUBLIC_URL%/fonts/instrument-serif.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("am-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+          document.documentElement.classList.add("js");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <title>AI Mantra | The Operating System for Infrastructure Consultancies</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

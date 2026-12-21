@@ -1,0 +1,7 @@
+
+> aimantrawebsitee@0.1.0 start
+> react-scripts start
+
+Something is already running on port 3000.
+
+c:\Users\rohit\OneDrive\Desktop\aimantra-website-complete\aimantra-website>

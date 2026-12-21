@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Global styles live in src/styles/:
+ *   tokens.css      colours, type scale, spacing, motion (light + dark theme)
+ *   system.css      base elements and shared components (buttons, frames, section heads, forms)
+ * Page-level styles sit next to each page.
+ */

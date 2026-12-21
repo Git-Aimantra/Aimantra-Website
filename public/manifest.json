@@ -1,9 +1,0 @@
-{
-  "short_name": "AI Mantra",
-  "name": "AI Mantra",
-  "icons": [{ "src": "favicon.png", "type": "image/png", "sizes": "512x512" }],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#0B1F4D",
-  "background_color": "#ffffff"
-}

@@ -1,0 +1,239 @@
+/* ==========================================================================
+   AiMantra design tokens: built from the official logo
+   --------------------------------------------------------------------------
+   Logo colours (sampled from public/logo-mark.png, logo-wordmark.png and
+   favicon.png, solid pixels only):
+     Mantra Blue   #0C74D3  "MANTRA" + the blue swirl stroke   -> primary
+     Ai Crimson    #9A0002  "Ai" + the red swirl strokes        -> secondary
+     Tagline Red   #922D30  "Unleashing innovation..." tagline  -> soft accent
+   Every other colour here is a tint/shade of those two hues or a neutral
+   lightly tinted toward Mantra Blue. Do not add colours outside this file.
+   Poppins @font-face rules: public/fonts/poppins.css (linked + preloaded in
+   public/index.html, self-hosted, SIL OFL).
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (logo + derived tints/shades) ---- */
+  --blue-50: #eaf3fd;
+  --blue-100: #d7e8fa;
+  --blue-200: #afd0f4;
+  --blue-300: #7db3ec;
+  --blue-400: #3e92e0;
+  --blue-500: #0c74d3; /* logo */
+  --blue-600: #0a5faf;
+  --blue-700: #0a4c8c;
+  --blue-800: #0a3a6c;
+  --blue-900: #062b52;
+
+  --crimson-50: #fcefef;
+  --crimson-100: #f8d9d9;
+  --crimson-200: #edaeaf;
+  --crimson-300: #de7779;
+  --crimson-400: #c53236;
+  --crimson-500: #9a0002; /* logo */
+  --crimson-600: #7f0002;
+  --crimson-700: #640002;
+  --tagline: #922d30; /* logo tagline */
+
+  /* Neutrals: premium off-whites and soft cool grays (light mode) */
+  --white: #ffffff;
+  --offwhite: #f7f8fa;
+  --mist: #f1f3f7; /* soft cool gray for alternate light sections */
+  --charcoal: #0b1b2e; /* ink navy */
+  --charcoal-2: #22324a;
+  --slate: #4d5b6e;
+  --slate-2: #586678;
+
+  /* Deep, desaturated blue-navy (stage bands, footer, dark-mode surfaces).
+     Refined navy, never the bright logo blue and never black. */
+  --navy-950: #081220;
+  --navy-900: #0a1626;
+  --navy-850: #0b1f36;
+  --navy-800: #0d1c30;
+  --navy-700: #0e2742;
+  --navy-600: #11243c;
+  --navy-500: #18304e;
+
+  /* Channel triplets for translucent colours: rgb(var(--x-rgb) / a) */
+  --white-rgb: 255 255 255;
+  --ink-rgb: 11 27 46;
+  --shade-rgb: 8 18 32; /* deep navy: shadows are navy-tinted, never pure black */
+  --blue-rgb: 12 116 211;
+  --blue-300-rgb: 125 179 236;
+  --crimson-rgb: 154 0 2;
+  --deep-rgb: 11 31 54;
+  --navy-rgb: 10 22 38;
+
+  /* ---- Semantic roles ---- */
+  --primary: var(--blue-500);
+  --primary-strong: var(--blue-600);
+  --secondary: var(--crimson-500);
+  --accent: var(--crimson-500);
+  --accent-soft: var(--tagline);
+
+  /* Theme-aware surfaces */
+  --page: var(--offwhite);
+  --paper: var(--offwhite);
+  --paper-2: var(--mist);
+  --surface: var(--white);
+  --raised: var(--white);
+  --ink: var(--charcoal);
+  --ink-2: var(--charcoal-2);
+  --muted: var(--slate);
+  --subtle: var(--slate-2);
+  --line: rgb(var(--deep-rgb) / 0.13);
+  --line-strong: rgb(var(--deep-rgb) / 0.28);
+  --brand: var(--blue-500);
+  --brand-ink: var(--blue-600);
+  --brand-text: var(--blue-600); /* blue used as text: 6.4:1 on white (Mantra Blue itself is 4.4:1) */
+  --brand-tint: var(--blue-50);
+  --link: var(--blue-600);
+  --signal: var(--crimson-500);
+  --num: var(--crimson-500); /* numerals + section-label indexes */
+  --danger: var(--crimson-500);
+
+  /* Stage sections (.tone-night / .tone-blue / .tone-deep / .tone-crimson).
+     Logo blue and crimson are accents only (lines, numbers, buttons, hovers).
+     Stage fills are deep desaturated navy. In light mode, most former "stage"
+     sections become light surfaces; .tone-crimson (Career note) and .tone-deep
+     (footer) stay deep navy (see system.css). */
+  --night: var(--navy-850);
+  --night-2: var(--navy-900);
+  --night-3: var(--navy-700);
+  --night-text: #f3f6fa;
+  --night-ink-2: #dde5ef;
+  --night-muted: #b9c5d6;
+  --night-subtle: #9aa9bd;
+  --night-line: rgb(var(--white-rgb) / 0.14);
+  --brand-bright: var(--blue-300);
+  --signal-bright: var(--crimson-300);
+
+  /* Gradients (use sparingly) */
+  --grad-brand: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-700) 100%);
+  --grad-signature: linear-gradient(90deg, var(--crimson-500) 0 34%, var(--blue-500) 34% 100%);
+  --grad-stage: linear-gradient(180deg, var(--navy-850), var(--navy-900));
+  --grad-crimson: linear-gradient(115deg, var(--crimson-500) 0%, var(--crimson-600) 55%, var(--crimson-700) 100%);
+
+  /* ---- Type: Poppins UI + Instrument Serif for editorial statements ---- */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* code only */
+
+  --fs-hero: clamp(2.25rem, 1.35rem + 3.1vw, 3.75rem);
+  --fs-h1: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
+  --fs-h2: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem);
+  --fs-h3: clamp(1.2rem, 1.08rem + 0.45vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.22vw, 1.18rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+  --lh-tight: 1.12;
+  --lh-snug: 1.25;
+  --lh-body: 1.7;
+  --ls-display: -0.022em;
+  --ls-heading: -0.015em;
+  --ls-label: 0.12em;
+
+  /* ---- Layout, spacing, radii ---- */
+  --max: 1280px;
+  --gutter: clamp(20px, 4.2vw, 56px);
+  /* Flush full-width bar: height equals the bar, no 12px offset. */
+  --nav-h: 68px;
+  --nav-bar: 68px;
+  --nav-logo: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-y: clamp(52px, 3.25rem + 2.6vw, 98px);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --radius-frame: var(--radius-md);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 0.18s; /* micro: colour, border */
+  --dur-2: 0.35s; /* hover: lift, arrow */
+  --dur-3: 0.7s; /* reveal */
+  --dur-4: 1.1s; /* image unmask, hero */
+  --dur: var(--dur-3);
+  --stagger: 80ms;
+  --rise: 22px;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgb(var(--deep-rgb) / 0.06);
+  --shadow-soft: 0 1px 2px rgb(var(--deep-rgb) / 0.05), 0 10px 30px -12px rgb(var(--deep-rgb) / 0.14);
+  --shadow-lift: 0 2px 4px rgb(var(--deep-rgb) / 0.05), 0 28px 56px -20px rgb(var(--deep-rgb) / 0.24);
+  --shadow-brand: 0 18px 40px -18px rgb(var(--blue-rgb) / 0.45);
+  --shadow-frame: 0 1px 0 rgb(var(--white-rgb) / 0.06) inset, 0 40px 90px -30px rgb(var(--shade-rgb) / 0.55),
+    0 14px 28px -14px rgb(var(--shade-rgb) / 0.3);
+  --shadow-modal: 0 40px 120px rgb(var(--shade-rgb) / 0.4);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 62px;
+    --nav-bar: 62px;
+    --nav-logo: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: clamp(16px, 4.8vw, 20px);
+    --section-y: clamp(40px, 9vw, 64px);
+    --fs-body: 0.9375rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 14px;
+    --section-y: clamp(36px, 8vw, 56px);
+    --fs-hero: clamp(1.62rem, 1.05rem + 3.8vw, 2.15rem);
+    --fs-h1: clamp(1.7rem, 1.15rem + 3.2vw, 2.1rem);
+    --fs-h2: clamp(1.45rem, 1.1rem + 2.2vw, 1.85rem);
+  }
+}
+
+/* ---- Dark mode: deep desaturated blue-navy surfaces (no black) ----
+   page #0A1626 · alt #0D1C30 · surface #11243C · raised #18304E.
+   Logo blue and crimson stay as accents only. */
+html[data-theme="dark"] {
+  --page: var(--navy-900);
+  --paper: var(--navy-900);
+  --paper-2: var(--navy-800);
+  --surface: var(--navy-600);
+  --raised: var(--navy-500);
+  --ink: #f1f4f9;
+  --ink-2: #d5dde8;
+  --muted: #aeb9c9;
+  --subtle: #93a1b5;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --brand: var(--blue-300);
+  --brand-ink: var(--blue-200);
+  --brand-text: var(--blue-300);
+  --brand-tint: rgb(var(--blue-rgb) / 0.2);
+  --link: var(--blue-200);
+  --signal: var(--crimson-300);
+  --danger: var(--crimson-300);
+  --num: var(--crimson-300);
+  --night: var(--navy-800);
+  --night-2: var(--navy-900);
+  --night-3: var(--navy-600);
+  --deep-950: var(--navy-950);
+  --shadow-soft: 0 1px 2px rgb(var(--shade-rgb) / 0.5), 0 10px 30px -12px rgb(var(--shade-rgb) / 0.7);
+  --shadow-lift: 0 2px 4px rgb(var(--shade-rgb) / 0.5), 0 28px 56px -20px rgb(var(--shade-rgb) / 0.8);
+}

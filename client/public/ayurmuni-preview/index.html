@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0D614E" />
+    <title>Ayurmuni — Homepage Preview</title>
+    <link rel="icon" type="image/png" href="/ayurmuni-preview/favicon.png" />
+    <link rel="preconnect" href="https://ayurmuni.s3.ap-south-1.amazonaws.com" />
+    <link rel="preload" href="/ayurmuni-preview/fonts/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/ayurmuni-preview/fonts/Gilroy-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      /* Embed-only: full public homepage, natural layout, vertical scroll. */
+      html.am-embed-preview,
+      html.am-embed-preview body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #f6f3ec;
+        -webkit-overflow-scrolling: touch;
+      }
+      html.am-embed-preview {
+        height: 100%;
+      }
+      html.am-embed-preview body {
+        height: auto;
+        min-height: 100%;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      /* Keep browsing to scroll/view only — no navigation away inside the embed. */
+      html.am-embed-preview a,
+      html.am-embed-preview button,
+      html.am-embed-preview input,
+      html.am-embed-preview textarea,
+      html.am-embed-preview select,
+      html.am-embed-preview [role="button"] {
+        pointer-events: none !important;
+        cursor: default !important;
+      }
+    </style>
+    <script type="module" crossorigin src="/ayurmuni-preview/assets/index-B-8cdGVO.js"></script>
+    <link rel="stylesheet" crossorigin href="/ayurmuni-preview/assets/index-CoVxUbYE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

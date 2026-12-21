@@ -1,6 +1,24 @@
-node_modules
-build
-.next
-.env
-.env.local
 .DS_Store
+
+# Secrets: never commit real environment files (the .env.example templates are kept)
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+
+# Frontend (client/)
+client/node_modules/
+client/build/
+client/.next/
+client/.env
+client/.env.local
+
+# Django API (server/): local Python env, caches, local uploads
+server/.venv/
+server/node_modules/
+__pycache__/
+*.pyc
+*.sqlite3
+server/uploads/
