@@ -23,10 +23,7 @@ function AuraFrame({ children }) {
     }
     let stop = () => {};
     stop = observe(el, (entry) => {
-      if (entry.isIntersecting) {
-        setOn(true);
-        stop();
-      }
+      setOn(!!entry.isIntersecting);
     });
     return () => stop();
   }, []);

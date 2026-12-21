@@ -71,11 +71,29 @@ export default function HeroFilm({ children }) {
   const [still] = useState(() => wantsStill());
   const [slot, setSlot] = useState(() => filmSlot());
   const [ready, setReady] = useState(false);
+  const [armed, setArmed] = useState(false);
   // Always start muted — browsers block unmuted autoplay until a click.
   const [wantSound, setWantSound] = useState(false);
 
   const { webm: webmSrc, mp4: mp4Src } = pickSources(FILM, slot);
   const sourceKey = `${slot}|${webmSrc}|${mp4Src}`;
+
+  // Paint the poster first, then attach the film once the main thread is free.
+  useEffect(() => {
+    if (still) return undefined;
+    let idle = 0;
+    let timer = 0;
+    const arm = () => setArmed(true);
+    if (typeof window.requestIdleCallback === "function") {
+      idle = window.requestIdleCallback(arm, { timeout: 700 });
+    } else {
+      timer = window.setTimeout(arm, 180);
+    }
+    return () => {
+      if (idle && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [still]);
 
   // Keep the active slot in sync with the viewport (debounced via rAF).
   useEffect(() => {
@@ -110,7 +128,7 @@ export default function HeroFilm({ children }) {
 
   useEffect(() => {
     const v = video.current;
-    if (still || !v) return undefined;
+    if (still || !armed || !v) return undefined;
 
     let inView = true;
     const applyMute = () => {
@@ -175,7 +193,7 @@ export default function HeroFilm({ children }) {
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [still, sourceKey, wantSound]);
+  }, [still, armed, sourceKey, wantSound]);
 
   const toggleSound = () => {
     const next = !wantSound;
@@ -218,7 +236,7 @@ export default function HeroFilm({ children }) {
               )}
             </picture>
           )}
-          {!still && (webmSrc || mp4Src) && (
+          {!still && armed && (webmSrc || mp4Src) && (
             <video
               key={sourceKey}
               ref={video}

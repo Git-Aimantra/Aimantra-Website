@@ -445,7 +445,7 @@ export default function DeckPlayer() {
 
       <div
         ref={stage}
-        className="dk"
+        className={`dk${inView ? " is-live" : ""}`}
         role="group"
         aria-roledescription="carousel"
         aria-label="AI Mantra presentation"

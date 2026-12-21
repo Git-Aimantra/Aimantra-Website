@@ -6,8 +6,10 @@
       "tagline": "The Operating System for Infrastructure Consultancies.",
       "email": "services@aimantra.co",
       "phone": "+91 88002 42621",
-      "address": "Gurugram, Haryana, India",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
+      "address": "Ocus Medley, Saptagon Office, 9th Floor",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=28.466706%2C76.969539",
+      "mapLat": 28.466706,
+      "mapLng": 76.969539,
       "hours": "9am – 6pm IST",
       "social": {
         "linkedin": "",
@@ -1179,11 +1181,11 @@
           "to": "/cookies"
         }
       ],
-      "ctaTitle": "See AI Mantra in action",
-      "ctaText": "One system. Every stage. Total visibility.",
-      "ctaButton": "Request a demo",
+      "ctaTitle": "Let’s talk",
+      "ctaText": "Start a conversation",
+      "ctaButton": "Get in touch",
       "ctaKicker": "Engage",
-      "secondaryLabel": "View work",
+      "secondaryLabel": "See work",
       "secondaryTo": "/projects",
       "copyrightName": "AiMantra",
       "studioLine": "The operating system for infrastructure consultancies."
@@ -1325,7 +1327,7 @@
         },
         "contact": {
           "title": "Contact",
-          "description": "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India."
+          "description": "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Ocus Medley, Saptagon Office, 9th Floor."
         },
         "privacy": {
           "title": "",
@@ -2117,11 +2119,11 @@
         ]
       },
       "location": {
-        "eyebrow": "Where we are",
-        "titlePrefix": "Based in",
+        "eyebrow": "Visit us",
+        "titlePrefix": "Let’s meet at",
         "mapButton": "Load Google Map",
-        "mapsLink": "Open in Google Maps",
-        "note": "The map loads from Google only when you ask for it."
+        "mapsLink": "Get directions",
+        "note": "Open the map when you are ready. We look forward to building with you."
       }
     },
     "legal": {

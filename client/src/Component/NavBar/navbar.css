@@ -53,14 +53,16 @@
   background: var(--nav-glass);
   border-bottom: 1px solid var(--nav-line);
   box-shadow: var(--nav-shadow);
-  -webkit-backdrop-filter: saturate(1.8) blur(18px);
-  backdrop-filter: saturate(1.8) blur(18px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   opacity: 0;
   transition: opacity 0.45s var(--ease-out), background-color 0.45s var(--ease-out),
     border-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 .nav.is-scrolled .nav__surface {
   opacity: 1;
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
 }
 /* Over the hero film after a short scroll: denser navy glass so the lockup
    stays crisp and body copy never shows through. */

@@ -14,7 +14,7 @@ import { DEFAULT_SECTIONS as RAW_DEFAULTS } from "./defaults";
 export const DEFAULT_SECTIONS = mapAssets(RAW_DEFAULTS);
 
 // Bump the suffix whenever the content is rewritten wholesale, so browsers drop their old copy.
-const CACHE_KEY = "am_content_v2";
+const CACHE_KEY = "am_content_v6";
 const IS_TEST = process.env.NODE_ENV === "test";
 
 function isObj(v) {
@@ -74,7 +74,15 @@ export function loadContent() {
     .then(({ data }) => {
       const sections = data && data.sections;
       if (isObj(sections) && Object.keys(sections).length) {
-        emit({ sections: merge(sections), fromApi: true, settled: true });
+        const next = merge(sections);
+        let unchanged = false;
+        try {
+          unchanged = snapshot.fromApi && JSON.stringify(next) === JSON.stringify(snapshot.sections);
+        } catch {
+          unchanged = false;
+        }
+        if (!unchanged) emit({ sections: next, fromApi: true, settled: true });
+        else if (!snapshot.settled) emit({ ...snapshot, settled: true });
         try {
           window.localStorage.setItem(CACHE_KEY, JSON.stringify(sections));
         } catch {

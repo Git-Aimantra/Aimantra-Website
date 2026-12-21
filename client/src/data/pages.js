@@ -52,7 +52,7 @@ export const SEO = {
     contact: {
       title: "Contact",
       description:
-        "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.",
+        "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Ocus Medley, Saptagon Office, 9th Floor.",
     },
     privacy: { title: "", description: "" },
     terms: { title: "", description: "" },
@@ -303,11 +303,11 @@ export const CONTACT_PAGE = {
     items: TOPICS,
   },
   location: {
-    eyebrow: "Where we are",
-    titlePrefix: "Based in",
+    eyebrow: "Visit us",
+    titlePrefix: "Let’s meet at",
     mapButton: "Load Google Map",
-    mapsLink: "Open in Google Maps",
-    note: "The map loads from Google only when you ask for it.",
+    mapsLink: "Get directions",
+    note: "Open the map when you are ready. We look forward to building with you.",
   },
 };
 

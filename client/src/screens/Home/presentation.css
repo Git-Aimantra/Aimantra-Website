@@ -193,6 +193,14 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   font-size: clamp(11px, min(1.45cqw, 2.55vh), 34px);
 }
 
+.dk:not(.is-live) .dk__glow::before,
+.dk:not(.is-live) .dk__glow::after,
+.dk:not(.is-live) .dk__rings i,
+.dk:not(.is-live) .dk__arrow i::after,
+.dk:not(.is-live) .dk__livecap span {
+  animation-play-state: paused;
+}
+
 /* slow ambient light behind every slide */
 .dk__glow {
   position: absolute;
@@ -209,7 +217,6 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   width: 56%;
   aspect-ratio: 1;
   border-radius: 50%;
-  filter: blur(70px);
   opacity: var(--dk-glow);
   animation: dk-drift 22s ease-in-out infinite alternate;
 }
@@ -306,12 +313,10 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   from {
     opacity: 0;
     transform: translateX(36px);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -319,12 +324,10 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   from {
     opacity: 0;
     transform: translateX(-36px);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
