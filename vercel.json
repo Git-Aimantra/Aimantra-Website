@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
-      "includeFiles": "server/{aimantra,common,accounts,content,dashboard,enquiries,careers,media_library,site_settings,seed}/**"
+      "includeFiles": "server/{aimantra,common,accounts,content,dashboard,analytics,enquiries,careers,media_library,site_settings,seed}/**"
     }
   },
   "rewrites": [

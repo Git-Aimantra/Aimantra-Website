@@ -130,7 +130,7 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       loop
       playsInline
       autoPlay={eager || inView}
-      preload={armed ? "auto" : "none"}
+      preload={armed ? "metadata" : "none"}
       aria-label={alt}
     >
       {armed && src && <source src={pub(src)} type="video/mp4" />}

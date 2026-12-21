@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AIMANTRA_ROOT = path.resolve(__dirname, "..");
-const AYUR_ROOT = path.resolve(AIMANTRA_ROOT, "..", "..", "web", "Ayurmuni-website");
+const AYUR_ROOT = path.resolve(AIMANTRA_ROOT, "..", "..", "..", "web", "Ayurmuni-website");
 const PREVIEW_SRC = path.join(AIMANTRA_ROOT, "ayurmuni-preview-src");
 const OUT_DIR = path.join(AIMANTRA_ROOT, "public", "ayurmuni-preview");
 const CONFIG_IN_AYUR = path.join(AYUR_ROOT, "vite.aimantra-preview.config.mjs");

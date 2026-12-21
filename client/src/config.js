@@ -6,10 +6,13 @@ export const SITE = {
   email: process.env.REACT_APP_CONTACT_EMAIL || "services@aimantra.co",
   phone: process.env.REACT_APP_CONTACT_PHONE || "+91 88002 42621",
   phoneHref: (process.env.REACT_APP_CONTACT_PHONE || "+91 88002 42621").replace(/[^+\d]/g, ""),
-  address: "Gurugram, Haryana, India",
+  address: "Ocus Medley, Saptagon Office, 9th Floor",
+  // Ocus Medley, Sector 99, Gurugram — used so the map pin lands on the building.
+  mapLat: 28.466706,
+  mapLng: 76.969539,
   mapsUrl:
     process.env.REACT_APP_MAPS_URL ||
-    "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
+    "https://www.google.com/maps/search/?api=1&query=28.466706%2C76.969539",
 };
 
 // Social links only render when a URL is configured, so there are no dead "#" icons.

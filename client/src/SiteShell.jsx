@@ -9,8 +9,8 @@ import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
 import AnalyticsProvider from "./analytics/AnalyticsProvider";
 import { PageSkeleton } from "./ui/Skeleton";
+import Landing from "./Component/Landing/Landing";
 
-const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
 const ServicesPage = lazy(() => import("./screens/Services/ServicesPage"));
 const ProjectsPage = lazy(() => import("./screens/Projects/ProjectsPage"));

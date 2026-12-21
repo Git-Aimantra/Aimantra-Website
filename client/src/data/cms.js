@@ -43,6 +43,8 @@ export function useCmsSite() {
     phoneHref: phone.replace(/[^+\d]/g, ""),
     address: site.address,
     mapsUrl: site.mapsUrl,
+    mapLat: site.mapLat,
+    mapLng: site.mapLng,
     hours: site.hours,
     tagline: site.tagline,
     social: { ...DEFAULT_SECTIONS.site.social, ...(site.social || {}) },
