@@ -13,6 +13,7 @@ import "./presentation.css";
  */
 
 const pad = (n) => String(n).padStart(2, "0");
+const slKey = (s, idx) => (s && s.id) || idx;
 
 /* The real AiMantra logo (pinwheel mark + wordmark). Both colourways are rendered and CSS shows the one that
    matches the site theme: official colours in light mode, the lightened on-dark tint in dark mode. */
@@ -304,6 +305,8 @@ export default function DeckPlayer() {
   const content = useSection("deck");
   const slides = content.slides || [];
   const [i, setI] = useState(0);
+  const [leaving, setLeaving] = useState(null);
+  const [flipSeq, setFlipSeq] = useState(0);
   // Always starts playing (a visible play / pause button is there for anyone who wants it stopped);
   // the system "reduce motion" setting only removes the slide animations, see presentation.css.
   const [playing, setPlaying] = useState(true);
@@ -313,6 +316,8 @@ export default function DeckPlayer() {
   const stage = useRef(null);
   const touch = useRef(null);
   const dir = useRef(1);
+  const prevIdx = useRef(0);
+  const flipTimer = useRef(null);
   const last = Math.max(slides.length - 1, 0);
 
   const go = useCallback(
@@ -324,6 +329,30 @@ export default function DeckPlayer() {
       }),
     [last]
   );
+
+  // Trigger a two-sided 3D flip whenever the active slide index changes after mount.
+  useEffect(() => {
+    if (prevIdx.current === i) return undefined;
+    const fromIdx = prevIdx.current;
+    const fromSlide = slides[fromIdx];
+    prevIdx.current = i;
+    if (fromSlide) {
+      setFlipSeq((seq) => {
+        const nextSeq = seq + 1;
+        setLeaving({ index: fromIdx, slide: fromSlide, dir: dir.current, seq: nextSeq });
+        return nextSeq;
+      });
+      if (flipTimer.current) window.clearTimeout(flipTimer.current);
+      flipTimer.current = window.setTimeout(() => setLeaving(null), 740);
+    }
+    return undefined;
+  }, [i, slides]);
+
+  useEffect(() => {
+    return () => {
+      if (flipTimer.current) window.clearTimeout(flipTimer.current);
+    };
+  }, []);
 
   /* Chapters: runs of slides that share a `chapter` label (set per slide in the admin). */
   const chapters = useMemo(() => {
@@ -412,8 +441,53 @@ export default function DeckPlayer() {
 
   if (!slides.length) return null;
   const s = slides[i];
-  const Body = BODY[s.kind] || Fallback;
   const pct = last ? (i / last) * 100 : 100;
+
+  const renderSlide = (sl, idx, roleClass, key, isOut = false) => {
+    const SlideBody = BODY[sl.kind] || Fallback;
+    const isFlipIn = !isOut && flipSeq > 0;
+    const dirClass = (isOut ? leaving.dir : dir.current) < 0 ? "is-back" : "is-fwd";
+    return (
+      <article
+        key={key}
+        className={`dk__slide dk__slide--${sl.kind} ${roleClass} ${dirClass}${isFlipIn ? " is-flip-in" : ""}`.trim()}
+        data-n={pad(idx + 1)}
+        role={isOut ? undefined : "group"}
+        aria-roledescription={isOut ? undefined : "slide"}
+        aria-label={isOut ? undefined : `${idx + 1} of ${slides.length}: ${sl.title}`}
+        aria-hidden={isOut ? "true" : undefined}
+        aria-live={isOut ? undefined : running ? "off" : "polite"}
+      >
+        {sl.kind !== "closing" && (() => {
+          const kicker = sl.kind === "cover" && /^\s*a civilmantra product\s*$/i.test(sl.kicker || "") ? "" : sl.kicker;
+          if (!kicker && sl.kind === "cover") return null;
+          return (
+            <header className="dk__head">
+              {(kicker || sl.num) && (
+                <span className="dk__kicker">
+                  <span className="dk__rule" aria-hidden="true" />
+                  {sl.num && <b>{pad(sl.num)}</b>}
+                  {kicker}
+                </span>
+              )}
+              {sl.kind !== "cover" && <h3 className="dk__title">{sl.title}</h3>}
+            </header>
+          );
+        })()}
+        {sl.kind === "closing" && <span className="dk__kicker dk__kicker--solo">{sl.kicker}</span>}
+        <div className="dk__body">
+          <SlideBody s={sl} />
+        </div>
+        <footer className="dk__foot" aria-hidden="true">
+          <span className="dk__foot-logo">
+            <img className="dk__lg--light" src={asset("/logo-wordmark.png")} alt="" height="14" decoding="async" />
+            <img className="dk__lg--dark" src={asset("/logo-wordmark-ondark.png")} alt="" height="14" decoding="async" />
+          </span>
+          <span>{idx + 1}</span>
+        </footer>
+      </article>
+    );
+  };
 
   return (
     <div
@@ -459,43 +533,8 @@ export default function DeckPlayer() {
         </div>
         <span className="dk__glow" aria-hidden="true" />
 
-        <article
-          key={s.id || i}
-          className={`dk__slide dk__slide--${s.kind} ${dir.current < 0 ? "is-back" : "is-fwd"}`}
-          data-n={pad(i + 1)}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`${i + 1} of ${slides.length}: ${s.title}`}
-          aria-live={running ? "off" : "polite"}
-        >
-          {s.kind !== "closing" && (() => {
-            const kicker = s.kind === "cover" && /^\s*a civilmantra product\s*$/i.test(s.kicker || "") ? "" : s.kicker;
-            if (!kicker && s.kind === "cover") return null;
-            return (
-              <header className="dk__head">
-                {(kicker || s.num) && (
-                  <span className="dk__kicker">
-                    <span className="dk__rule" aria-hidden="true" />
-                    {s.num && <b>{pad(s.num)}</b>}
-                    {kicker}
-                  </span>
-                )}
-                {s.kind !== "cover" && <h3 className="dk__title">{s.title}</h3>}
-              </header>
-            );
-          })()}
-          {s.kind === "closing" && <span className="dk__kicker dk__kicker--solo">{s.kicker}</span>}
-          <div className="dk__body">
-            <Body s={s} />
-          </div>
-          <footer className="dk__foot" aria-hidden="true">
-            <span className="dk__foot-logo">
-              <img className="dk__lg--light" src={asset("/logo-wordmark.png")} alt="" height="14" decoding="async" />
-              <img className="dk__lg--dark" src={asset("/logo-wordmark-ondark.png")} alt="" height="14" decoding="async" />
-            </span>
-            <span>{i + 1}</span>
-          </footer>
-        </article>
+        {leaving && renderSlide(leaving.slide, leaving.index, "dk__slide--out", `out-${leaving.seq}`, true)}
+        {renderSlide(s, i, "", `in-${slKey(s, i)}-${flipSeq}`, false)}
 
         <button type="button" className="dk__nav dk__nav--prev" onClick={() => go((c) => c - 1)} disabled={i === 0} aria-label={content.prevLabel || "Previous slide"}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

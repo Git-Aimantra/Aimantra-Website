@@ -17,7 +17,7 @@ const byId = mapAssets(STATIC_BY_ID);
 const c = (name) => `/work/cases/${name}`;
 
 /*
- * Detail layer for the five featured products. Core text (name, sector,
+ * Detail layer for the six featured products. Core text (name, sector,
  * type, summary, built, services, url, host, note) comes from the CMS via
  * useCmsProjectMap(), falling back to work.js, so edits made in the admin
  * show up here. Layout, media and project chapters live below.
@@ -236,6 +236,40 @@ const DEFS = [
       live: "dpr.aimantra.co sign-in page and public front-end code",
     },
   },
+  {
+    id: "pms",
+    layout: "compact",
+    aliases: ["pms-portal"],
+    industry: "Enterprise · Project management",
+    industryKey: "enterprise",
+    tagline: "Projects, contractors, letters and fleet tracking in one portal.",
+    card: "Manage every project from one register: billing, COS, EOT and letters at portfolio level, contractor-wise execution inside each project, plus dedicated letter tracking and vehicle billing.",
+    challenge:
+      "Infrastructure consultancy teams manage dozens of active projects simultaneously across contractors, letters, extensions of time, changes of scope and site vehicles. Keeping billing, correspondence, GFC drawings and fleet logs aligned requires one structured workspace instead of scattered trackers.",
+    approach:
+      "Organise everything around the project record. Start from the All Projects register showing billing, COS, EOT and letter counts side by side, then drill into Project Details by contractor view, with dedicated modules for Letter Tracking and Vehicle management.",
+    solution:
+      "Four connected views in one enterprise portal: All Projects with contractor-level billing, COS, EOT and letter summaries; Project Details with tabs for contractor details, site progress, bills, GFC drawings, milestones, EOT, COS and letters; Letter Tracking with multi-filter search, bulk documents, stats and TAT duration; and Vehicle Tracking covering logs, BOQ rates, documents, bulk upload and billing.",
+    stack: ["React"],
+    screensRatio: "1917 / 911",
+    hero: { src: c("pms-all-projects.png"), w: 1917, h: 910 },
+    screens: [
+      { src: c("pms-all-projects.png"), w: 1917, h: 910, label: "All Projects", alt: byId.pms.screens[0].alt },
+      { src: c("pms-project-details.jpg"), w: 1912, h: 905, label: "Project Details", alt: byId.pms.screens[1].alt },
+      { src: c("pms-letter-tracking.jpg"), w: 1917, h: 911, label: "Letter Tracking", alt: byId.pms.screens[2].alt },
+      { src: c("pms-vehicle-details.jpg"), w: 1917, h: 910, label: "Vehicle Tracking", alt: byId.pms.screens[3].alt },
+    ],
+    gallery: [
+      { src: c("pms-all-projects.png"), w: 1917, h: 910, label: "All Projects", alt: byId.pms.screens[0].alt },
+      { src: c("pms-project-details.jpg"), w: 1912, h: 905, label: "Project Details", alt: byId.pms.screens[1].alt },
+      { src: c("pms-letter-tracking.jpg"), w: 1917, h: 911, label: "Letter Tracking", alt: byId.pms.screens[2].alt },
+      { src: c("pms-vehicle-details.jpg"), w: 1917, h: 910, label: "Vehicle Tracking", alt: byId.pms.screens[3].alt },
+    ],
+    sources: {
+      repo: "work.js summary, built, services, screens",
+      live: "PMS Portal product screens (All Projects, Project Details, Letter Tracking, Vehicle Tracking)",
+    },
+  },
 ];
 
 export const INDUSTRIES = [
@@ -261,7 +295,7 @@ export const INDUSTRIES = [
     key: "enterprise",
     name: "Enterprise Solutions",
     line: "Portals that bring a whole portfolio of projects, budgets and letters into one view.",
-    ids: ["dpr", "bd", "hrms"],
+    ids: ["dpr", "pms", "bd", "hrms"],
   },
   {
     key: "ai",
