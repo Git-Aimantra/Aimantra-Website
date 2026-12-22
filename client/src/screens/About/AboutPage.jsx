@@ -23,13 +23,14 @@ const STORY_PHRASES = [
 const DESCRIPTION =
   "AiMantra is a software development company in Gurugram building websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HRMS portals.";
 
-/* The five live platforms, as listed in the story section below. */
+/* The six live platforms, as listed in the story section below. */
 const LIVE_PRODUCTS = [
   { id: "ayurmuni", name: "AyurMuni", to: "/projects#ayurmuni" },
   { id: "consultai", name: "Consult AI", to: "/projects#consultai" },
   { id: "hrms", name: "HRMS", to: "/projects/hrms" },
   { id: "bd", name: "BD Portal", to: "/projects#bd" },
   { id: "dpr", name: "DPR Portal", to: "/projects#dpr" },
+  { id: "pms", name: "PMS Portal", to: "/projects/pms" },
 ];
 
 /* Hero: same language as the Services and Careers heroes. One thread, drawn once,
@@ -72,7 +73,7 @@ function Hero() {
             </a>
           </div>
           <p className="ab-hero__products enter" style={{ "--e": 3 }}>
-            <span>Five products, live today</span>
+            <span>Six products, live today</span>
             {LIVE_PRODUCTS.map((p) => (
               <Link key={p.id} to={p.to}>
                 {p.name}
@@ -287,7 +288,7 @@ function WorkIndex() {
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="ab-index-title" className="t-h2">
-              Five products we built, all live today.
+              Six products we built, all live today.
             </h2>
           </Reveal>
         </header>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Maximize2 } from "lucide-react";
 import { Link } from "../../navigation";
 import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
@@ -69,11 +69,20 @@ function renderHost(host) {
 }
 
 function ProjectPage({ p, cases }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const fromFlip = Boolean(location.state?.fromFlip);
+  const [flipping, setFlipping] = useState(false);
+  const flipTimer = useRef(null);
   usePageMeta(p.name, `${p.name} by AiMantra: ${p.tagline ? `${p.tagline} ` : ""}${p.overview}`.slice(0, 300));
   const heroRef = useRef(null);
   useScrollVar(heroRef, { name: "--p", mode: "leave" });
   useEffect(() => {
     trackProjectView(p.id, p.name);
+    setFlipping(false);
+    return () => {
+      if (flipTimer.current) window.clearTimeout(flipTimer.current);
+    };
   }, [p.id, p.name]);
 
   const at = Math.max(
@@ -181,7 +190,7 @@ function ProjectPage({ p, cases }) {
           </div>
 
           <div className="pjd-hero__media enter" style={{ "--e": 3 }}>
-            <div className="pjd-hero__lift">
+            <div className={`pjd-hero__lift${fromFlip ? " is-flip-arrive" : ""}`}>
               {p.screens ? (
                 <ScreenSwitcher
                   url={p.host}
@@ -394,7 +403,19 @@ function ProjectPage({ p, cases }) {
       <section className="pjd-next" aria-label="Next project">
         <div className="wrap">
           {next && (
-            <Link className="pjd-next__card" to={`/projects/${next.id}`}>
+            <Link
+              className={`pjd-next__card${flipping ? " is-flipping" : ""}`}
+              to={`/projects/${next.id}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || flipping) return;
+                e.preventDefault();
+                setFlipping(true);
+                if (flipTimer.current) window.clearTimeout(flipTimer.current);
+                flipTimer.current = window.setTimeout(() => {
+                  navigate(`/projects/${next.id}`, { state: { fromFlip: true } });
+                }, 420);
+              }}
+            >
               <span className="pjd-next__copy">
                 <span className="pjx-mini">Next project</span>
                 <span className="pjd-next__name">{next.name}</span>
@@ -404,7 +425,16 @@ function ProjectPage({ p, cases }) {
                 </span>
               </span>
               <span className="pjd-next__img">
-                <Img src={next.hero.src} w={next.hero.w} h={next.hero.h} alt="" />
+                <span className="pjd-next__frame">
+                  <span className="pjd-next__bar" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="pjd-next__media">
+                    <Img src={next.hero.src} w={next.hero.w} h={next.hero.h} alt="" />
+                  </span>
+                </span>
               </span>
             </Link>
           )}

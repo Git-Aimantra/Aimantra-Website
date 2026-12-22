@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { asset } from "../../ui/asset";
 import { Link, useLocation } from "../../navigation";
@@ -39,6 +40,23 @@ export default function Footer() {
     (content.secondaryTo || "/projects") === "/projects"
       ? "/projects#work"
       : content.secondaryTo;
+  const markRef = useRef(null);
+
+  useEffect(() => {
+    const el = markRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      el?.classList.add("is-spin");
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        el.classList.toggle("is-spin", !!entry.isIntersecting);
+      },
+      { rootMargin: "80px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <footer className="footer tone-deep grain" data-tone="dark">
@@ -158,6 +176,7 @@ export default function Footer() {
           <picture>
             <source type="image/webp" srcSet={asset("/logo-mark.webp")} />
             <img
+              ref={markRef}
               className="footer__mark"
               src={asset("/logo-mark.png")}
               alt=""

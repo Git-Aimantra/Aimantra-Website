@@ -33,7 +33,7 @@ function useContactPage() {
 }
 
 const DESCRIPTION =
-  "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.";
+  "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Ocus Medley, Saptagon Office, 9th Floor.";
 
 export default function ContactPage() {
   usePageMeta("Contact", DESCRIPTION, "contact");
@@ -428,7 +428,12 @@ function Location({ site }) {
   const [mapLoaded, setMapLoaded] = useState(false);
   const { location: LC } = useContactPage();
   if (!site.address) return null;
-  const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
+  // Prefer exact coordinates so Google drops a pin on the office, not a vague area.
+  const pin =
+    site.mapLat != null && site.mapLng != null
+      ? `${site.mapLat},${site.mapLng}`
+      : "28.466706,76.969539";
+  const embed = `https://maps.google.com/maps?q=${encodeURIComponent(pin)}&z=17&output=embed`;
   return (
     <section className="section ctx-loc" id="location" aria-labelledby="ctx-loc-title">
       <div className="wrap ctx-loc__grid">

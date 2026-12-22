@@ -280,6 +280,10 @@ html[data-theme="dark"] .footer {
   filter: blur(0.6px) drop-shadow(0 16px 36px rgb(var(--shade-rgb) / 0.28));
   transform-origin: center center;
   animation: footer-mark-spin 18s linear infinite;
+  animation-play-state: paused;
+}
+.footer__mark.is-spin {
+  animation-play-state: running;
 }
 @keyframes footer-mark-spin {
   from { transform: rotate(0deg); }

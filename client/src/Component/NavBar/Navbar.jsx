@@ -106,18 +106,28 @@ export function Navbar() {
   /* ---------- Scroll state: hero probe, condensed bar, reading progress ---------- */
   useEffect(() => {
     let frame = 0;
+    let lastScrolled = null;
+    let lastOver = null;
+    const hero = document.querySelector('.hero[data-tone="dark"]');
     const read = () => {
       frame = 0;
       const y = window.scrollY || 0;
-      setScrolled(y > 12);
+      const nextScrolled = y > 12;
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled;
+        setScrolled(nextScrolled);
+      }
       // Only the home hero film keeps the bar transparent.
       const probe = 40;
       let over = false;
-      document.querySelectorAll('.hero[data-tone="dark"]').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= probe && r.bottom >= probe) over = true;
-      });
-      setOverHero(over);
+      if (hero) {
+        const r = hero.getBoundingClientRect();
+        over = r.top <= probe && r.bottom >= probe;
+      }
+      if (over !== lastOver) {
+        lastOver = over;
+        setOverHero(over);
+      }
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;

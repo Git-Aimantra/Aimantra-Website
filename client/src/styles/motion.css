@@ -203,7 +203,7 @@ html[data-theme="dark"] .row-fx::after {
 /* Each route fades and rises in. Ends at transform:none so fixed children
    (modals, sticky bars) behave normally after the first half-second. */
 .route-fx {
-  animation: am-page-in 0.6s var(--ease-emph) both;
+  animation: am-page-in 0.28s var(--ease-emph) both;
 }
 @keyframes am-page-in {
   from {

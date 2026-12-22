@@ -193,6 +193,60 @@ export const PROJECTS = [
     ],
     alt: "DPR Portal dashboard showing project status, budget and payments",
   },
+  {
+    id: "pms",
+    name: "PMS Portal",
+    short: "PMS Portal",
+    sector: "Project management",
+    type: "Enterprise portal · Custom software",
+    year: "Live",
+    summary:
+      "A project-management portal for infrastructure consultancy teams. Track every project with billing, COS, EOT and letter counts, open contractor-wise details covering site progress, bills, GFC drawings and milestones, manage letter tracking with TAT filters, and oversee project vehicles, logs and billing.",
+    built: [
+      "All Projects register with billing, COS, EOT and letter summaries",
+      "Project Details with contractor view, site progress and milestones",
+      "Contractor bills, billing details, GFC drawings, EOT and COS tabs",
+      "Letter tracking with multi-filter search, bulk documents and TAT duration",
+      "Vehicle tracking, logs, billing, BOQ rates and bulk upload",
+    ],
+    services: ["Custom software", "Web application"],
+    url: "",
+    host: "",
+    desktop: w("pms-all-projects.png"),
+    /* One frame for all PMS screens: tallest capture ratio, so none is cropped (contain). */
+    screensRatio: "1917 / 911",
+    screens: [
+      {
+        src: w("pms-all-projects.png"),
+        alt: "PMS Portal All Projects view: project list with filters, Add Project action, total records count, contractor-wise billing cost, COS, EOT duration and letter counts split by total, pending and closed",
+        ratio: "1917 / 910",
+        label: "All Projects",
+        tab: "All Projects",
+      },
+      {
+        src: w("pms-project-details.jpg"),
+        alt: "PMS Portal Project Details view for Sawai Madhopur: project code, status, location, client, project length, work type, contractor view and tabs for contractor details, site progress, contractor bills, billing details, GFC drawings, milestone, EOT, COS and letters",
+        ratio: "1912 / 905",
+        label: "Project Details",
+        tab: "Project Details",
+      },
+      {
+        src: w("pms-letter-tracking.jpg"),
+        alt: "PMS Portal Letter Tracking view: filters by division, project, authority engineer, contractor, coordinator, letter type, exchange type, matter and date, with bulk document upload, downloads, stats pills and customizable table headings",
+        ratio: "1917 / 911",
+        label: "Letter Tracking",
+        tab: "Letter Tracking",
+      },
+      {
+        src: w("pms-vehicle-details.jpg"),
+        alt: "PMS Portal Vehicle Tracking view: tabs for vehicle details, vehicle log detail and vehicle billing details, with project and vehicle filters, BOQ rate, document add/view, log access, Add Vehicle and Bulk Upload actions",
+        ratio: "1917 / 910",
+        label: "Vehicle Tracking",
+        tab: "Vehicle Tracking",
+      },
+    ],
+    alt: "PMS Portal All Projects view showing billing, COS, EOT and letter summaries",
+  },
 ];
 
 export const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));

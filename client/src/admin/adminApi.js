@@ -9,7 +9,36 @@ const api = axios.create({
   baseURL: API_BASE_URL + "/admin",
   withCredentials: true,
   timeout: 30000,
-  headers: { Accept: "application/json", "X-Requested-With": "aimantra-admin" },
+  headers: {
+    Accept: "application/json",
+    "X-Requested-With": "aimantra-admin",
+    ...(API_BASE_URL.includes("ngrok") ? { "ngrok-skip-browser-warning": "1" } : {}),
+  },
+});
+
+const TOKEN_KEY = "am_admin_session";
+
+function readToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function writeToken(token) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* private mode */
+  }
+}
+
+api.interceptors.request.use((config) => {
+  const token = readToken();
+  if (token) config.headers.Authorization = "Bearer " + token;
+  return config;
 });
 
 let onUnauthorized = () => {};
@@ -21,7 +50,10 @@ api.interceptors.response.use(
   (r) => r,
   (err) => {
     const url = String((err.config && err.config.url) || "");
-    if (err.response && err.response.status === 401 && !url.startsWith("/auth/")) onUnauthorized();
+    if (err.response && err.response.status === 401 && !url.startsWith("/auth/")) {
+      writeToken("");
+      onUnauthorized();
+    }
     return Promise.reject(err);
   }
 );
@@ -54,9 +86,23 @@ const data = (p) => p.then((r) => r.data);
 
 export const adminApi = {
   me: () => data(api.get("/auth/me")),
-  login: (email, password) => data(api.post("/auth/login", { email, password })),
-  logout: () => data(api.post("/auth/logout")),
-  changePassword: (currentPassword, newPassword) => data(api.post("/auth/password", { currentPassword, newPassword })),
+  login: async (email, password) => {
+    const result = await data(api.post("/auth/login", { email, password }));
+    if (result && result.token) writeToken(result.token);
+    return result;
+  },
+  logout: async () => {
+    try {
+      return await data(api.post("/auth/logout"));
+    } finally {
+      writeToken("");
+    }
+  },
+  changePassword: async (currentPassword, newPassword) => {
+    const result = await data(api.post("/auth/password", { currentPassword, newPassword }));
+    if (result && result.token) writeToken(result.token);
+    return result;
+  },
   dashboard: () => data(api.get("/dashboard")),
   sections: () => data(api.get("/content")),
   section: (key) => data(api.get("/content/" + encodeURIComponent(key))),

@@ -70,6 +70,6 @@ describe("content editor", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /save changes/i }));
     expect(save).toHaveBeenCalledWith("notFound", expect.objectContaining({ title: "Lost?" }));
-    expect(await screen.findByText(/saved\. the live site updates/i)).toBeInTheDocument();
+    expect(await screen.findByText(/saved\. the live site now has this change/i)).toBeInTheDocument();
   });
 });

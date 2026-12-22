@@ -42,6 +42,8 @@ export const DEFAULT_SECTIONS = {
     phone: SITE.phone,
     address: SITE.address,
     mapsUrl: SITE.mapsUrl,
+    mapLat: SITE.mapLat,
+    mapLng: SITE.mapLng,
     hours: HOURS,
     social: { linkedin: SOCIAL.linkedin, twitter: SOCIAL.twitter, instagram: SOCIAL.instagram, facebook: SOCIAL.facebook },
   },
