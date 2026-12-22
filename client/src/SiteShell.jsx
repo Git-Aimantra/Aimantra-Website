@@ -9,6 +9,7 @@ import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
 import AnalyticsProvider from "./analytics/AnalyticsProvider";
 import { PageSkeleton } from "./ui/Skeleton";
+import { refreshContent } from "./data/content";
 import Landing from "./Component/Landing/Landing";
 
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
@@ -173,6 +174,9 @@ function Shell() {
   const { pathname } = useRRLocation();
   const hideLayout = pathname.startsWith("/admin");
   useEffect(() => startMotion(), []);
+  useEffect(() => {
+    if (!hideLayout) refreshContent();
+  }, [hideLayout, pathname]);
   // Each page, including every project detail page, gets its own entrance.
   // The admin panel handles its own page changes, so it keeps one key.
   const routeKey = hideLayout ? "admin" : pathname;

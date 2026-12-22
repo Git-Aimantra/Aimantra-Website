@@ -10,7 +10,10 @@ class AdminCookieAuthentication(BaseAuthentication):
     """Signs the request in from the httpOnly session cookie (a JWT that carries the admin id and token version)."""
 
     def authenticate(self, request):
-        token = request.COOKIES.get(settings.ADMIN_COOKIE_NAME)
+        header = request.headers.get("Authorization") or ""
+        token = header[7:].strip() if header.lower().startswith("bearer ") else ""
+        if not token:
+            token = request.COOKIES.get(settings.ADMIN_COOKIE_NAME)
         if not token:
             raise ApiError(401, "Not signed in.")
         try:

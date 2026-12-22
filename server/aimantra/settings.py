@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import certifi
 from decouple import config
+from corsheaders.defaults import default_headers
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -57,6 +58,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.http.ConditionalGetMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "accounts.middleware.PartitionedAdminCookieMiddleware",
 ]
 ROOT_URLCONF = "aimantra.urls"
 WSGI_APPLICATION = "aimantra.wsgi.application"
@@ -71,12 +73,28 @@ SECURE_REFERRER_POLICY = "no-referrer"
 if ON_VERCEL:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-SITE_ORIGINS = env_list("SITE_ORIGIN") or ["http://localhost:3000"]
+SITE_ORIGINS = env_list("SITE_ORIGIN")
+if not SITE_ORIGINS:
+    raise ImproperlyConfigured("SITE_ORIGIN must list the website origins (see .env.example)")
 PUBLIC_SITE_URL = (env("PUBLIC_SITE_URL") or SITE_ORIGINS[0]).rstrip("/")
-CORS_ALLOWED_ORIGINS = SITE_ORIGINS
+# Credentials stay on. Allow-all is a local/dev switch only; production uses SITE_ORIGIN.
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_ALL_ORIGINS = env("CORS_ALLOW_ALL_ORIGINS", "false" if ON_VERCEL else "true").lower() == "true"
+if CORS_ALLOW_ALL_ORIGINS:
+    CORS_ALLOWED_ORIGINS = []
+    CORS_ALLOWED_ORIGIN_REGEXES = []
+else:
+    CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS") or SITE_ORIGINS
+    CORS_ALLOWED_ORIGIN_REGEXES = env_list("CORS_ALLOWED_ORIGIN_REGEXES")
+CORS_ALLOW_HEADERS = (
+    *default_headers,
+    "x-cron-secret",
+    "x-razorpay-signature",
+    "x-personal-test-secret",
+    "ngrok-skip-browser-warning",
+)
 CORS_URLS_REGEX = r"^/api/"
-CORS_PREFLIGHT_MAX_AGE = 600
+CORS_PREFLIGHT_MAX_AGE = 0 if not ON_VERCEL else 600
 
 # --- Database (PostgreSQL) ---------------------------------------------------
 # DB_SSLMODE is a libpq sslmode: disable, require, verify-ca or verify-full.
