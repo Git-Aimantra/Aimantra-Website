@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Reveal from "../../ui/Reveal";
 import { TextLink } from "../../ui/kit";
 import { DEFAULT_SECTIONS, useSection } from "../../data/content";
 
@@ -23,13 +22,13 @@ export default function Faq({ index = "08" }) {
       <div className="faqh__bg" aria-hidden="true" />
       <div className="wrap faqh__grid">
         <div className="faqh__aside">
-          <Reveal className="faqh__eyebrow">
+          <div className="faqh__eyebrow is-in">
             <span className="faqh__rule" aria-hidden="true" />
             <b>{index}</b>
             <span aria-hidden="true">/</span>
             <span>{eyebrow}</span>
-          </Reveal>
-          <Reveal delay={1} as="h2" id="faq-title" className="t-h2 faqh__title">
+          </div>
+          <h2 id="faq-title" className="t-h2 faqh__title">
             {lines.map((line, i) => (
               <span key={i}>
                 {line}
@@ -37,11 +36,11 @@ export default function Faq({ index = "08" }) {
               </span>
             ))}
             <span className="faqh__accent">{titleAccent}</span>
-          </Reveal>
-          <Reveal delay={2} className="faqh__lead">
+          </h2>
+          <div className="faqh__lead">
             <p>Straight answers on margins, tenders, billing and site visibility, the questions consultancy leaders ask before they switch.</p>
             <TextLink to="/contact">Still unsure? Talk to us</TextLink>
-          </Reveal>
+          </div>
         </div>
 
         <div className="faqh__list">
@@ -51,9 +50,8 @@ export default function Faq({ index = "08" }) {
             const panelId = `faq-a-${i + 1}`;
             const num = String(i + 1).padStart(2, "0");
             return (
-              <Reveal
+              <div
                 key={item.q}
-                delay={Math.min(i + 1, 5)}
                 className={`faqh__item${isOpen ? " is-open" : ""}`}
                 onPointerEnter={(e) => {
                   if (e.pointerType !== "touch") setOpen(i);
@@ -83,7 +81,7 @@ export default function Faq({ index = "08" }) {
                     <p className="faqh__a">{item.a}</p>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             );
           })}
         </div>

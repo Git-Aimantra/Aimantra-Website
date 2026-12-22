@@ -66,7 +66,7 @@ export const INDUSTRIES = [
     id: "infra",
     name: "Infrastructure & civil engineering",
     text: "Tender intelligence for contractors and consultants, and daily project reporting.",
-    evidence: "Consult AI · DPR Portal",
+    evidence: "Consult AI · DPR Portal · PMS Portal",
     projectId: "consultai",
     image: "/work/consultai-mobile.webp",
     position: "center 10%",

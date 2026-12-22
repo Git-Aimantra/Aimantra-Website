@@ -13,7 +13,7 @@ import "../Home/home.css";
 import "./projects.css";
 
 const DESCRIPTION =
-  "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens.";
+  "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal, the PMS Portal and Consult AI. Live products designed and built by our team, shown with real screens.";
 
 const LAYOUTS = { feature: FeatureCase, wide: WideCase, compact: CompactCase, split: SplitCase, stage: StageCase };
 /** Projects page copy from Admin -> Content -> Projects page, with the bundled copy filling any gap. */
@@ -60,7 +60,7 @@ export default function ProjectsPage() {
   );
 }
 
-/* ---------- Hero: headline + an expanding strip of the five live products ---------- */
+/* ---------- Hero: headline + an expanding strip of the six live products ---------- */
 function Hero({ cases }) {
   const ref = useRef(null);
   const [active, setActive] = useState(0);

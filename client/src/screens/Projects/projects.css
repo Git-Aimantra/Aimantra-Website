@@ -150,7 +150,7 @@ html[data-theme="dark"] .pjx-hero__title em {
   transform: translateY(3px);
 }
 
-/* Expanding strip of the five products. As the hero scrolls away the strip
+/* Expanding strip of the six products. As the hero scrolls away the strip
    widens to the viewport edges: the hand-off into the showcase. */
 .pjx-strip-wrap {
   width: 100%;
