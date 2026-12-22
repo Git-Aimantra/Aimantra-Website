@@ -7,7 +7,7 @@ Navbar → Projects showcase.
 
 Reads from the local AyurMuni website repo:
 
-`Desktop/web/Ayurmuni-website`
+`Desktop/web/Ayurmuni-website` (three levels above `client/`)
 
 ## Build
 

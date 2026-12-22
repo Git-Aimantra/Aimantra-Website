@@ -96,8 +96,9 @@ All server variables are documented in [server/.env.example](server/.env.example
 |----------|---------------------------|---------------------------------------------------|
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE`, `DB_CONN_MAX_AGE` | Your PostgreSQL details (or a local Postgres) | Your PostgreSQL details (`DB_SSLMODE=require`) |
 | `JWT_SECRET` | Any long random string | A **different** long random string |
-| `SITE_ORIGIN` | `http://localhost:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
+| `SITE_ORIGIN` | `http://localhost:3000,http://127.0.0.1:3000` | `https://yourdomain.com,https://www.yourdomain.com` (add the `*.vercel.app` URL if you use it) |
 | `PUBLIC_SITE_URL` | `http://localhost:3000` | `https://yourdomain.com` |
+| `CORS_ALLOW_ALL_ORIGINS` | `true` for local/ngrok testing | `false` or unset |
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFY_EMAIL` | Optional (or `MAIL_TRANSPORT=console` to only log emails) | Required for emails |
 | `USE_S3` and the `AWS_*` keys | `USE_S3=false` (files go to `server/uploads`) | `USE_S3=true` with the AWS keys |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | Only to create the account | Not needed |
@@ -112,7 +113,7 @@ The root `vercel.json` builds the React site from `client/` and deploys `api/ind
 2. Add the environment variables above in Vercel (Production, and Preview if you use it).
 3. Deploy. Check `https://yourdomain.com/api/health`, then sign in at `https://yourdomain.com/admin`.
 
-Content changes made in the admin panel show on the live site within about a minute (the content response is cached for 60 seconds at the edge).
+Content changes made in the admin panel show on the live site on the next page load.
 
 ## Admin panel
 

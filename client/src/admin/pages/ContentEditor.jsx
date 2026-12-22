@@ -5,6 +5,7 @@ import { adminApi, errorMessage, formatDate } from "../adminApi";
 import { AdminEditorSkeleton, AdminListSkeleton, ErrorNote, SaveStatus, useToast } from "../ui";
 import FieldEditor, { human } from "../editor/FieldEditor";
 import { sectionInfo } from "../editor/sectionMeta";
+import { notifyContentSaved } from "../../data/content";
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
@@ -175,7 +176,8 @@ export default function ContentEditor() {
       if (mode === "json") setJsonText(JSON.stringify(data, null, 2));
       setUpdatedAt(d.updatedAt);
       setJustSaved(true);
-      push(info.label + " saved. The live site updates within about a minute.");
+      notifyContentSaved();
+      push(info.label + " saved. The live site now has this change.");
     } catch (err) {
       const data = err.response && err.response.status === 400 ? err.response.data : null;
       if (data && typeof data === "object") {

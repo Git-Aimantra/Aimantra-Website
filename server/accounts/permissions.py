@@ -24,7 +24,7 @@ class AdminAPIView(APIView):
     def handle_exception(self, exc):
         response = super().handle_exception(exc)
         if response.status_code == 401 and self.authentication_classes:
-            clear_session(response)  # drop the stale cookie
+            clear_session(response, getattr(self, "request", None))  # drop the stale cookie
         return response
 
     def finalize_response(self, request, response, *args, **kwargs):

@@ -42,7 +42,7 @@ export const SEO = {
     projects: {
       title: "Projects",
       description:
-        "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal and Consult AI. Live products designed and built by our team, shown with real screens.",
+        "AiMantra's work: AyurMuni, the Business Development Portal, HRMS, the DPR Portal, the PMS Portal and Consult AI. Live products designed and built by our team, shown with real screens.",
     },
     career: {
       title: "Careers",
@@ -52,7 +52,7 @@ export const SEO = {
     contact: {
       title: "Contact",
       description:
-        "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.",
+        "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Ocus Medley, Saptagon Office, 9th Floor.",
     },
     privacy: { title: "", description: "" },
     terms: { title: "", description: "" },
@@ -123,7 +123,7 @@ export const PROJECTS_PAGE = {
     ctaLabel: "Start Your Project",
     ctaTo: "/contact",
     secondaryLabel: "See the work",
-    stripHint: "Real screens from five live products",
+    stripHint: "Real screens from six live products",
   },
   work: {
     eyebrow: "Featured work",
@@ -146,7 +146,7 @@ export const PROJECTS_PAGE = {
       { key: "healthcare", name: "Healthcare", line: "Consultations, self-assessment and care routines people can follow.", ids: ["ayurmuni"] },
       { key: "business", name: "Business Management", line: "Pipelines, registers and decisions, so a team knows what to work on next.", ids: ["bd"] },
       { key: "hr", name: "Human Resources", line: "Records, attendance, leave and payroll behind role-based access.", ids: ["hrms"] },
-      { key: "enterprise", name: "Enterprise Solutions", line: "Portals that bring a whole portfolio of projects, budgets and letters into one view.", ids: ["dpr", "bd", "hrms"] },
+      { key: "enterprise", name: "Enterprise Solutions", line: "Portals that bring a whole portfolio of projects, budgets and letters into one view.", ids: ["dpr", "pms", "bd", "hrms"] },
       { key: "ai", name: "AI-Powered Experiences", line: "AI that reads long documents, with people reviewing what it extracts.", ids: ["consultai"] },
     ],
   },
@@ -168,6 +168,7 @@ export const CAREER_PAGE = {
       { label: "HRMS", to: "/projects/hrms" },
       { label: "BD Portal", to: "/projects#bd" },
       { label: "DPR Portal", to: "/projects#dpr" },
+      { label: "PMS Portal", to: "/projects/pms" },
     ],
     nodes: ["Curiosity", "Ideas", "Craft", "Live in production"],
   },
@@ -214,8 +215,8 @@ export const CAREER_PAGE = {
     aside: "The way we work, shown through the products it has produced.",
     build: {
       kicker: "Building real-world solutions",
-      title: "Five platforms, live in production.",
-      text: "AyurMuni, Consult AI, HRMS, the BD Portal and the DPR Portal: software real teams rely on, not demos.",
+      title: "Six platforms, live in production.",
+      text: "AyurMuni, Consult AI, HRMS, the BD Portal, the DPR Portal and the PMS Portal: software real teams rely on, not demos.",
       linkLabel: "See the projects",
     },
     collab: {
@@ -303,11 +304,11 @@ export const CONTACT_PAGE = {
     items: TOPICS,
   },
   location: {
-    eyebrow: "Where we are",
-    titlePrefix: "Based in",
+    eyebrow: "Visit us",
+    titlePrefix: "Let’s meet at",
     mapButton: "Load Google Map",
-    mapsLink: "Open in Google Maps",
-    note: "The map loads from Google only when you ask for it.",
+    mapsLink: "Get directions",
+    note: "Open the map when you are ready. We look forward to building with you.",
   },
 };
 

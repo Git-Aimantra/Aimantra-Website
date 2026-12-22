@@ -4,7 +4,7 @@ import { createRequire } from "module";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AIMANTRA_ROOT = path.resolve(__dirname, "..");
-const AYUR_ROOT = path.resolve(AIMANTRA_ROOT, "..", "..", "web", "Ayurmuni-website");
+const AYUR_ROOT = path.resolve(AIMANTRA_ROOT, "..", "..", "..", "web", "Ayurmuni-website");
 
 const requireFromAyur = createRequire(path.join(AYUR_ROOT, "package.json"));
 const vitePkg = path.dirname(requireFromAyur.resolve("vite/package.json"));
