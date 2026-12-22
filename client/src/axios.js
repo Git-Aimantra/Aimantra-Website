@@ -27,6 +27,11 @@ function resolveApiBase() {
 
 export const API_BASE_URL = resolveApiBase().replace(/\/+$/, "");
 
+// Free ngrok tunnels show a browser warning page with no CORS headers unless this is set.
+if (API_BASE_URL.includes("ngrok")) {
+  axios.defaults.headers.common["ngrok-skip-browser-warning"] = "1";
+}
+
 export const ENDPOINTS = {
   health: `${API_BASE_URL}/health`,
   content: `${API_BASE_URL}/content`,

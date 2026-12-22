@@ -29,7 +29,7 @@ class Login(AdminAPIView):
             raise ApiError(401, "Invalid email or password.")
         Admin.objects.filter(pk=admin.pk).update(last_login_at=timezone.now())
         response = Response({"email": admin.email})
-        issue_session(response, admin)
+        response.data["token"] = issue_session(response, admin, request)
         return response
 
 
@@ -38,7 +38,7 @@ class Logout(AdminAPIView):
 
     def post(self, request):
         response = Response({"ok": True})
-        clear_session(response)
+        clear_session(response, request)
         return response
 
 
@@ -59,5 +59,5 @@ class Password(AdminAPIView):
         admin.token_version += 1  # signs out every other session
         admin.save()
         response = Response({"ok": True})
-        issue_session(response, admin)
+        response.data["token"] = issue_session(response, admin, request)
         return response
