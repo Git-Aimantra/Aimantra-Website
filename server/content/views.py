@@ -1,6 +1,6 @@
 """Site content: the public bundle plus the superadmin editor and version history."""
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_control
+from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -17,9 +17,9 @@ def known_key(key):
         raise ApiError(404, "Unknown section.")
 
 
-@method_decorator(cache_control(public=True, max_age=0, s_maxage=60, stale_while_revalidate=600), name="get")
+@method_decorator(never_cache, name="get")
 class Content(APIView):
-    """All site content in one response, cached at the edge for 60 s and then revalidated."""
+    """All site content in one response. Never cached, so an admin save is live on the next page load."""
 
     def get(self, request):
         rows = ContentSection.objects.all()

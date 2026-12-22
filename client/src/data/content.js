@@ -1,8 +1,9 @@
 /**
- * Site content store. One request (GET {API}/content, cached at the edge) fills
- * every section; until it answers, or if it never does, the site renders the
- * bundled defaults (data/defaults.js), so it never breaks. The last good response
- * is kept in localStorage so repeat visits paint CMS content straight away.
+ * Site content store. One request (GET {API}/content) fills every section;
+ * until it answers, or if it never does, the site renders the bundled defaults
+ * (data/defaults.js), so it never breaks. The last good response is kept in
+ * localStorage so repeat visits paint CMS content straight away, then the
+ * fresh API response replaces it.
  */
 import { useSyncExternalStore } from "react";
 import axios from "axios";
@@ -15,6 +16,7 @@ export const DEFAULT_SECTIONS = mapAssets(RAW_DEFAULTS);
 
 // Bump the suffix whenever the content is rewritten wholesale, so browsers drop their old copy.
 const CACHE_KEY = "am_content_v6";
+const BUST_KEY = "am_content_bust";
 const IS_TEST = process.env.NODE_ENV === "test";
 
 function isObj(v) {
@@ -60,39 +62,79 @@ let snapshot = {
 };
 const listeners = new Set();
 let started = false;
+let watching = false;
+let inflight = null;
 
 function emit(next) {
   snapshot = next;
   listeners.forEach((l) => l());
 }
 
+function applySections(sections) {
+  const next = merge(sections);
+  let unchanged = false;
+  try {
+    unchanged = snapshot.fromApi && JSON.stringify(next) === JSON.stringify(snapshot.sections);
+  } catch {
+    unchanged = false;
+  }
+  if (!unchanged) emit({ sections: next, fromApi: true, settled: true });
+  else if (!snapshot.settled) emit({ ...snapshot, settled: true });
+  try {
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(sections));
+  } catch {
+    /* storage full or unavailable */
+  }
+}
+
+/** Fetch the latest CMS payload. Safe to call again after an admin save. */
+export function refreshContent() {
+  if (IS_TEST || typeof window === "undefined") return Promise.resolve();
+  if (inflight) return inflight;
+  inflight = axios
+    .get(API_BASE_URL + "/content", {
+      timeout: 8000,
+      params: { _: Date.now() },
+      headers: { Accept: "application/json" },
+    })
+    .then(({ data }) => {
+      const sections = data && data.sections;
+      if (isObj(sections) && Object.keys(sections).length) applySections(sections);
+      else emit({ ...snapshot, settled: true });
+    })
+    .catch(() => emit({ ...snapshot, settled: true }))
+    .finally(() => {
+      inflight = null;
+    });
+  return inflight;
+}
+
+function watchForUpdates() {
+  if (watching || IS_TEST || typeof window === "undefined") return;
+  watching = true;
+  window.addEventListener("storage", (event) => {
+    if (event.key === BUST_KEY) refreshContent();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshContent();
+  });
+}
+
 export function loadContent() {
   if (started || IS_TEST || typeof window === "undefined") return;
   started = true;
-  axios
-    .get(API_BASE_URL + "/content", { timeout: 8000, headers: { Accept: "application/json" } })
-    .then(({ data }) => {
-      const sections = data && data.sections;
-      if (isObj(sections) && Object.keys(sections).length) {
-        const next = merge(sections);
-        let unchanged = false;
-        try {
-          unchanged = snapshot.fromApi && JSON.stringify(next) === JSON.stringify(snapshot.sections);
-        } catch {
-          unchanged = false;
-        }
-        if (!unchanged) emit({ sections: next, fromApi: true, settled: true });
-        else if (!snapshot.settled) emit({ ...snapshot, settled: true });
-        try {
-          window.localStorage.setItem(CACHE_KEY, JSON.stringify(sections));
-        } catch {
-          /* storage full or unavailable */
-        }
-      } else {
-        emit({ ...snapshot, settled: true });
-      }
-    })
-    .catch(() => emit({ ...snapshot, settled: true }));
+  watchForUpdates();
+  refreshContent();
+}
+
+/** Tell this tab and any open site tabs to reload CMS content after an admin save. */
+export function notifyContentSaved() {
+  try {
+    window.localStorage.setItem(BUST_KEY, String(Date.now()));
+  } catch {
+    /* private mode */
+  }
+  return refreshContent();
 }
 
 function subscribe(listener) {

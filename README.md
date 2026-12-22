@@ -113,7 +113,7 @@ The root `vercel.json` builds the React site from `client/` and deploys `api/ind
 2. Add the environment variables above in Vercel (Production, and Preview if you use it).
 3. Deploy. Check `https://yourdomain.com/api/health`, then sign in at `https://yourdomain.com/admin`.
 
-Content changes made in the admin panel show on the live site within about a minute (the content response is cached for 60 seconds at the edge).
+Content changes made in the admin panel show on the live site on the next page load.
 
 ## Admin panel
 
