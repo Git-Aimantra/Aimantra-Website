@@ -17,14 +17,24 @@ export default function Enquiries() {
   const [search, setSearch] = useState(q);
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    setSearch(q);
+  }, [q]);
+
+  useEffect(() => {
+    let cancelled = false;
     setData(null);
+    setError("");
     adminApi
       .enquiries({ status, page, q, pageSize: 25 })
-      .then(setData)
-      .catch((err) => setError(errorMessage(err, "Couldn't load enquiries.")));
-  }, [status, page, q]);
+      .then((result) => !cancelled && setData(result))
+      .catch((err) => !cancelled && setError(errorMessage(err, "Couldn't load enquiries.")));
+    return () => {
+      cancelled = true;
+    };
+  }, [status, page, q, reload]);
 
   const set = (patch) => {
     const next = { status, page: String(page), q, ...patch };
@@ -58,7 +68,7 @@ export default function Enquiries() {
           </button>
         </form>
       </div>
-      <ErrorNote>{error}</ErrorNote>
+      <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>
       {!data && !error && <AdminTableSkeleton rows={6} />}
       {data && (
         <div className="adm-card adm-table-wrap">

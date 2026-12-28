@@ -11,11 +11,12 @@ export default function Faq({ index = "08" }) {
   // Only one item open at a time; the first is open by default. null = all closed.
   const [open, setOpen] = useState(0);
   const content = useSection("faq");
-  // If the API is down or DB FAQ items are empty, keep the bundled questions visible.
-  const FAQS = content.items?.length ? content.items : FAQ_DEFAULTS.items || [];
-  const lines = content.titleLines?.length ? content.titleLines : FAQ_DEFAULTS.titleLines || [];
+  const FAQS = Array.isArray(content.items) ? content.items : FAQ_DEFAULTS.items || [];
+  const lines = Array.isArray(content.titleLines) ? content.titleLines : FAQ_DEFAULTS.titleLines || [];
   const eyebrow = content.eyebrow || FAQ_DEFAULTS.eyebrow;
   const titleAccent = content.titleAccent || FAQ_DEFAULTS.titleAccent;
+
+  if (!FAQS.length) return null;
 
   return (
     <section id="faq" className="section faqh" aria-labelledby="faq-title">

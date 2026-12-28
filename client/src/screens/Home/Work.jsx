@@ -5,10 +5,7 @@ import Reveal from "../../ui/Reveal";
 import { BrowserFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { observe, prefersReducedMotion } from "../../ui/observe";
-import { mapAssets } from "../../ui/asset";
-import { byId as STATIC_BY_ID } from "../../data/work";
-
-const byId = mapAssets(STATIC_BY_ID);
+import { useCmsProjects } from "../../data/cms";
 
 /** Thin crimson→blue border; spin starts when this preview enters view. */
 function AuraFrame({ children }) {
@@ -84,13 +81,17 @@ function Spread({ p, index, reverse = false }) {
         </Reveal>
         <Reveal delay={3}>
           <ul className="ticks">
-            {p.built.slice(0, 5).map((b) => (
+            {(Array.isArray(p.built) ? p.built : []).slice(0, 5).map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
         </Reveal>
         <Reveal delay={4} className="spread__links">
-          <TextLink href={p.url}>Visit {p.host}</TextLink>
+          {p.url ? (
+            <TextLink href={p.url}>Visit {p.host || p.name}</TextLink>
+          ) : (
+            <TextLink to={p.caseStudy || `/projects/${p.id}`}>Visit {p.short || p.name}</TextLink>
+          )}
           {p.note && <span className="spread__note">{p.note}</span>}
         </Reveal>
       </div>
@@ -146,7 +147,7 @@ function Portal({ p, isClone = false }) {
   );
 }
 
-const PORTAL_ROW = [byId.hrms, byId.bd, byId.dpr, byId.pms];
+const FEATURED = new Set(["ayurmuni", "consultai"]);
 const PORTAL_INTERVAL = 2800;
 const PORTAL_CLONES = 3;
 
@@ -334,6 +335,14 @@ function PortalCarousel({ items }) {
 }
 
 export default function Work() {
+  const { data } = useCmsProjects();
+  const projects = data.filter((p) => p && p.id && p.desktop);
+  const featured = projects.filter((p) => FEATURED.has(p.id));
+  const portals = projects.filter((p) => !FEATURED.has(p.id));
+  if (!projects.length) return null;
+
+  const originalPortals = portals.length === 4 && portals.every((p) => ["hrms", "bd", "dpr", "pms"].includes(p.id));
+
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="wrap work__wrap">
@@ -348,29 +357,40 @@ export default function Work() {
           </Reveal>
         </header>
 
-        <div className="work__showcase">
-          <Spread p={byId.ayurmuni} index="2.1" />
-        </div>
+        {featured.map((p, i) =>
+          p.id === "ayurmuni" ? (
+            <div className="work__showcase" key={p.id}>
+              <Spread p={p} index={`2.${i + 1}`} reverse={i % 2 === 1} />
+            </div>
+          ) : (
+            <Spread key={p.id} p={p} index={`2.${i + 1}`} reverse={i % 2 === 1 || featured.length === 1} />
+          )
+        )}
 
-        <Spread p={byId.consultai} index="2.2" reverse />
-
+        {portals.length > 0 && (
         <div className="portals">
           <header className="portals__head">
             <Reveal className="portals__meta">
               <p className="spread__meta">
-                <span>2.3</span>Enterprise portals
+                <span>{`2.${featured.length + 1}`}</span>Enterprise portals
               </p>
             </Reveal>
             <Reveal delay={1} className="portals__title">
               <h3 className="t-h3">HRMS, bidding and project reporting — live for teams every day.</h3>
             </Reveal>
             <Reveal delay={2} className="portals__aside">
-              <p>Four production portals in one view. Open any project for the full walkthrough.</p>
+              <p>
+                {originalPortals
+                  ? "Four production portals in one view."
+                  : `${portals.length} production ${portals.length === 1 ? "portal" : "portals"} in one view.`}{" "}
+                Open any project for the full walkthrough.
+              </p>
               <TextLink to="/projects">Explore projects</TextLink>
             </Reveal>
           </header>
-          <PortalCarousel items={PORTAL_ROW} />
+          <PortalCarousel key={portals.map((p) => p.id).join("|")} items={portals} />
         </div>
+        )}
       </div>
     </section>
   );

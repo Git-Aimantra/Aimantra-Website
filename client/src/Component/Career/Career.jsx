@@ -70,7 +70,7 @@ function useCareerPage() {
     life[k] = merge(D.life[k], c.life && c.life[k]);
   });
   const why = merge(D.why, c.why);
-  if (!Array.isArray(why.reasons) || !why.reasons.length) why.reasons = D.why.reasons;
+  if (!Array.isArray(why.reasons)) why.reasons = D.why.reasons;
   const apply = merge(D.apply, c.apply);
   if (!Array.isArray(apply.steps)) apply.steps = D.apply.steps;
   return { hero: merge(D.hero, c.hero), why, life, openings: merge(D.openings, c.openings), apply };
@@ -186,6 +186,7 @@ function WhySection() {
   const { why: W } = useCareerPage();
   const reasons = W.reasons.map((x) => ({ ...x, visual: VISUALS[x.id] || x.visual || VISUALS.projects }));
   const r = reasons[active] || reasons[0];
+  if (!r) return null;
   return (
     <section id="why" className="section crx-why" aria-labelledby="crx-why-title">
       <div className="wrap">

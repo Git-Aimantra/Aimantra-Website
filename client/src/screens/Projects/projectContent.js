@@ -305,7 +305,7 @@ export const INDUSTRIES = [
   },
 ];
 
-const DEF_IDS = new Set(DEFS.map((d) => d.id));
+
 /** Detail-layer media paths → AWS when REACT_APP_ASSET_BASE_URL is set. */
 const DETAIL = mapAssets(DEFS);
 const list = (v) =>
@@ -316,9 +316,70 @@ const list = (v) =>
         .map((s) => s.trim())
         .filter(Boolean);
 
+const isEmpty = (v) =>
+  v === undefined || v === null || v === "" ||
+  (Array.isArray(v) && v.length === 0) ||
+  (typeof v === "object" && v !== null && !Array.isArray(v) && Object.keys(v).length === 0);
+
+function canonical(v) {
+  if (Array.isArray(v)) return v.map(canonical);
+  if (v && typeof v === "object") {
+    return Object.keys(v).sort().reduce((out, k) => {
+      out[k] = canonical(v[k]);
+      return out;
+    }, {});
+  }
+  return v;
+}
+
+function same(a, b) {
+  if (isEmpty(a) && isEmpty(b)) return true;
+  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+}
+
+function dimensions(ratio, fallback = { w: 1600, h: 1000 }) {
+  const parts = String(ratio || "").split(/[/:]/).map((x) => Number(x.trim()));
+  return parts.length === 2 && parts[0] > 0 && parts[1] > 0 ? { w: parts[0], h: parts[1] } : fallback;
+}
+
+function media(v, p, label = "") {
+  if (!v) return null;
+  if (typeof v === "string") return { src: v, w: 1600, h: 1000, label, alt: p.alt || `${p.name || p.id} screen` };
+  if (typeof v !== "object" || !v.src) return null;
+  const size = v.w && v.h ? { w: v.w, h: v.h } : dimensions(v.ratio);
+  return { ...v, ...size, label: v.label || label, alt: v.alt || p.alt || "" };
+}
+
+/** Preserve specialized images when screens are reordered or only their text changes. */
+function mergeScreens(b, original, def) {
+  const current = Array.isArray(b.screens) ? b.screens : [];
+  const before = Array.isArray(original.screens) ? original.screens : [];
+  const details = def.screens || [];
+  const used = new Set();
+  const result = current.map((screen, i) => {
+    if (!screen || typeof screen !== "object") return media(screen, b);
+    let match = before.findIndex((o, j) => !used.has(j) && o.src === screen.src);
+    if (match < 0 && i < before.length && !used.has(i) && !current.some((x) => x && x.src === before[i].src)) match = i;
+    if (match < 0 || !details[match]) return media(screen, b);
+    used.add(match);
+    const out = { ...details[match] };
+    const prev = before[match];
+    Object.keys({ ...prev, ...screen }).forEach((k) => {
+      if (same(prev[k], screen[k])) return;
+      out[k] = screen[k];
+      if (k === "ratio") Object.assign(out, dimensions(screen.ratio));
+      if (k === "label" && out.tab !== undefined && same(prev.tab, screen.tab)) out.tab = screen.label;
+    });
+    return out.src ? out : null;
+  }).filter(Boolean);
+  return result.length ? result : null;
+}
+
 function merge(base, def) {
   const b = base || {};
-  return {
+  const original = byId[def.id] || {};
+  const changed = (field) => b[field] !== undefined && !same(b[field], original[field]);
+  const out = {
     ...b,
     ...def,
     name: b.name || def.id,
@@ -336,16 +397,86 @@ function merge(base, def) {
     mobileAlt: b.mobileAlt || "",
     screensRatio: def.screensRatio || b.screensRatio || null,
     caption: b.caption || def.caption || "",
-    /* Media comes from the detail layer only, so CMS placeholders (screens: [], extra: {}, reel: "") are ignored. */
     screens: def.screens || null,
     extra: def.extra || null,
     workflow: def.workflow || null,
     reel: def.reel || null,
   };
+
+  if (changed("summary")) {
+    out.overview = b.summary || "";
+    if (def.card) out.card = b.summary || "";
+  }
+  if (changed("sector")) out.industry = b.sector || "";
+  if (changed("screensRatio")) out.screensRatio = b.screensRatio || null;
+
+  if (changed("screens")) {
+    out.screens = mergeScreens(b, original, def);
+    if (def.gallery) {
+      const previous = new Set((def.screens || []).map((s) => s.src));
+      const remaining = def.gallery.filter((g) => !previous.has(g.src));
+      out.gallery = [...(out.screens || []), ...remaining];
+    }
+    // The projects strip uses the hero image; follow the first screen when that image was removed.
+    if (def.screens && def.screens[0]?.src === def.hero.src) {
+      const first = (out.screens || []).find((s) => s.src === def.hero.src);
+      if (!first) out.hero = out.screens ? { src: out.screens[0].src, w: out.screens[0].w, h: out.screens[0].h } : { src: b.desktop || "", w: 1600, h: 1000 };
+    }
+  }
+
+  if (changed("desktop")) {
+    const next = { src: b.desktop || "", w: 1600, h: 1000 };
+    out.hero = next;
+    const replace = (items) =>
+      items
+        .map((item) => (item.src === def.hero.src ? { ...item, ...next, alt: out.alt } : item))
+        .filter((item) => item.src);
+    if (!changed("screens") && out.screens) {
+      const screens = replace(out.screens);
+      out.screens = screens.length ? screens : null;
+    }
+    if (out.gallery) out.gallery = replace(out.gallery);
+  }
+
+  if (changed("mobile") || changed("mobileAlt")) {
+    const src = changed("mobile") ? b.mobile : def.phone?.src;
+    out.phone = src ? { ...(def.phone || {}), src, alt: b.mobileAlt || `${b.name || def.id} on a phone` } : null;
+  }
+
+  if (changed("reel") || changed("poster")) {
+    const src = changed("reel") ? b.reel : def.reel?.src;
+    out.reel = src
+      ? {
+          ...(def.reel || {}),
+          src,
+          poster: changed("poster") ? b.poster || b.desktop : def.reel?.poster || b.poster || b.desktop,
+          alt: def.reel?.alt || `Screen recording of ${b.name || def.id}`,
+        }
+      : null;
+  }
+
+  if (changed("workflow")) {
+    out.workflow = media(b.workflow, b, "Workflow");
+    if (def.workflow && out.gallery) {
+      out.gallery = out.gallery
+        .map((g) => (g.src === def.workflow.src ? (out.workflow ? { ...g, ...out.workflow, label: g.label } : null) : g))
+        .filter(Boolean);
+    }
+  }
+  if (changed("extra")) {
+    out.extra = media(b.extra, b);
+    if (def.gallery) {
+      out.gallery = out.gallery.filter((g) => !def.extra || g.src !== def.extra.src);
+      if (out.extra) out.gallery.push(out.extra);
+    }
+  }
+  return out;
 }
 
 /** A project added in the admin that has no hand-made detail layer yet. */
 function generic(p) {
+  const screens = (Array.isArray(p.screens) ? p.screens : []).map((s) => media(s, p)).filter(Boolean);
+  const extra = media(p.extra, p);
   return {
     ...p,
     aliases: [],
@@ -357,29 +488,32 @@ function generic(p) {
     built: list(p.built),
     services: list(p.services),
     stack: [],
-    hero: { src: p.desktop, w: 1600, h: 1000 },
+    hero: { src: p.desktop, ...dimensions(p.screensRatio) },
     phone: p.mobile ? { src: p.mobile, alt: p.mobileAlt || `${p.name} on a phone` } : null,
-    gallery: [],
-    screens: null,
-    extra: null,
-    workflow: null,
+    gallery: [...screens, ...(extra ? [extra] : [])],
+    screens: screens.length ? screens : null,
+    extra,
+    workflow: media(p.workflow, p, "Workflow"),
     reel: p.reel ? { src: p.reel, poster: p.poster || p.desktop, alt: p.alt || `${p.name} screen recording` } : null,
     alt: p.alt || `${p.name} screen`,
   };
 }
 
-/** Featured projects: CMS text + detail layer. Extra CMS projects are appended. */
+/** Projects in CMS order, with the built-in detail layout attached by ID. */
 export function useCases() {
-  const { projects, byId: cms, fromApi } = useCmsProjectMap();
-  const known = DETAIL.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));
-  const extras = fromApi ? projects.filter((p) => p && p.id && !DEF_IDS.has(p.id) && p.desktop).map(generic) : [];
-  const cases = [...known, ...extras];
+  const { projects, fromApi } = useCmsProjectMap();
+  const defs = Object.fromEntries(DETAIL.map((d) => [d.id, d]));
+  const cases = projects
+    .filter((p) => p && p.id && (defs[p.id] || p.desktop))
+    .map((p) => (defs[p.id] ? merge(p, defs[p.id]) : generic(p)));
   const caseById = {};
   cases.forEach((x) => {
-    caseById[x.id] = x;
     (x.aliases || []).forEach((a) => {
       caseById[a] = x;
     });
+  });
+  cases.forEach((x) => {
+    caseById[x.id] = x;
   });
   return { cases, caseById, fromApi };
 }

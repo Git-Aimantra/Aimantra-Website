@@ -16,10 +16,25 @@ const ROUTES = { privacy: "/privacy", terms: "/terms", cookies: "/cookies" };
 export default function Legal({ kind = "privacy" }) {
   const content = useSection("legal");
   const site = useCmsSite();
-  const pages = (Array.isArray(content.pages) && content.pages.length ? content.pages : LEGAL.pages).filter((p) => p && p.key);
-  const page = pages.find((p) => p.key === kind) || LEGAL.pages.find((p) => p.key === kind) || pages[0];
-  const sections = (page.sections || []).filter((s) => s && s.heading);
-  usePageMeta(page.title, `${page.title} for the AiMantra website.`, kind);
+  const pages = (Array.isArray(content.pages) ? content.pages : LEGAL.pages).filter((p) => p && p.key);
+  const page = pages.find((p) => p.key === kind);
+  const sections = ((page && page.sections) || []).filter((s) => s && s.heading);
+  const title = page ? page.title : "Page unavailable";
+  usePageMeta(title, page ? `${page.title} for the AiMantra website.` : "This page is currently unavailable.", kind);
+  if (!page) {
+    return (
+      <main id="main" className="legal page-top">
+        <div className="wrap">
+          <article className="legal__doc">
+            <header className="legal__head">
+              <h1 className="t-h1">Page unavailable</h1>
+            </header>
+            <Link to="/">Back to home</Link>
+          </article>
+        </div>
+      </main>
+    );
+  }
   return (
     <main id="main" className="legal page-top">
       <div className="wrap legal__grid">

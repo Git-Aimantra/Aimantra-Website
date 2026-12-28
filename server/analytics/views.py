@@ -48,6 +48,8 @@ class AnalyticsOverview(AdminAPIView):
         preset = request.query_params.get("preset") or "last_30_days"
         start = request.query_params.get("start")
         end = request.query_params.get("end")
+        if preset.lower() not in ("today", "last_7_days", "last_30_days", "last_90_days", "custom"):
+            return Response({"detail": "Unknown analytics date range."}, status=400)
         start_d, end_d, prev_start, prev_end = resolve_range(preset, start, end)
         payload = fetch_overview(preset, start, end)
         leads = _lead_stats(start_d, end_d, prev_start, prev_end)

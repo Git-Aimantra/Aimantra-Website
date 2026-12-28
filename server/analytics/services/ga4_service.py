@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -264,21 +265,37 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
 
     try:
         client = _client()
-        totals = _totals(client, start_d, end_d)
-        prev_totals = _totals(client, prev_start, prev_end)
-        events = _event_counts(client, start_d, end_d)
-        prev_events = _event_counts(client, prev_start, prev_end)
+        days = (end_d - start_d).days + 1
+        jobs = {
+            "totals": lambda: _totals(client, start_d, end_d),
+            "prev_totals": lambda: _totals(client, prev_start, prev_end),
+            "events": lambda: _event_counts(client, start_d, end_d),
+            "prev_events": lambda: _event_counts(client, prev_start, prev_end),
+            "sources": lambda: _run_report(client, start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12),
+            "countries": lambda: _run_report(client, start_d, end_d, ["country"], ["totalUsers"], limit=12),
+            "cities": lambda: _run_report(client, start_d, end_d, ["city"], ["totalUsers"], limit=12),
+            "devices": lambda: _run_report(client, start_d, end_d, ["deviceCategory"], ["sessions"], limit=6),
+            "pages": lambda: _run_report(client, start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15),
+            "daily": lambda: _run_report(client, start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=days),
+        }
+        # GA4 limits concurrent requests per property.
+        pool = ThreadPoolExecutor(max_workers=5)
+        try:
+            futures = {name: pool.submit(job) for name, job in jobs.items()}
+            results = {name: future.result() for name, future in futures.items()}
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
 
-        sources = _run_report(
-            client, start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12
-        )
-        countries = _run_report(client, start_d, end_d, ["country"], ["totalUsers"], limit=12)
-        cities = _run_report(client, start_d, end_d, ["city"], ["totalUsers"], limit=12)
-        devices = _run_report(client, start_d, end_d, ["deviceCategory"], ["sessions"], limit=6)
-        pages = _run_report(
-            client, start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15
-        )
-        daily = _run_report(client, start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=120)
+        totals = results["totals"]
+        prev_totals = results["prev_totals"]
+        events = results["events"]
+        prev_events = results["prev_events"]
+        sources = results["sources"]
+        countries = results["countries"]
+        cities = results["cities"]
+        devices = results["devices"]
+        pages = results["pages"]
+        daily = results["daily"]
 
         top_pages = []
         for row in pages.rows or []:

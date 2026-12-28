@@ -4,7 +4,7 @@ import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
-import { byId } from "../../data/work";
+import { useCmsProjectMap } from "../../data/cms";
 import { SERVICE_DETAILS } from "./serviceContent";
 import { useSection } from "../../data/content";
 import { SERVICES_PAGE } from "../../data/pages";
@@ -16,7 +16,15 @@ import "./services.css";
 const DESCRIPTION =
   "The AI Mantra platform in four layers: Business Development & Design, People Management, Finance Management, and Site Execution & Tracking, from the first opportunity to the final reimbursement.";
 
-const listOr = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback);
+const listOr = (v, fallback) => (Array.isArray(v) ? v : fallback);
+const LAYOUT_KEYS = ["web", "apps", "mobile", "software"];
+
+function resolveService(s, i) {
+  const original = SERVICE_DETAILS.find((d) => d.id === s.id);
+  const merged = { ...(original || {}), ...s };
+  const layout = LAYOUT_KEYS.includes(merged.key) ? merged.key : original?.key || "web";
+  return { ...merged, id: merged.id || `service-${i + 1}`, layout };
+}
 
 /** Services page copy from Admin -> Content -> Services page, with the bundled copy filling any gap. */
 function useServicesPage() {
@@ -26,8 +34,7 @@ function useServicesPage() {
   return {
     hero: { ...D.hero, ...(c.hero || {}) },
     labels: { ...D.labels, ...(c.labels || {}) },
-    // The four deep-dive layouts are fixed; each one reads its service by position.
-    details: SERVICE_DETAILS.map((d, i) => ({ ...d, ...(details[i] || {}) })),
+    details: details.filter((s) => s && typeof s === "object").map(resolveService),
     process: { ...D.process, ...(c.process || {}), steps: listOr(c.process && c.process.steps, D.process.steps) },
     why: { ...D.why, ...(c.why || {}), pillars: listOr(c.why && c.why.pillars, D.why.pillars) },
     tech: { ...D.tech, ...(c.tech || {}), groups: listOr(c.tech && c.tech.groups, D.tech.groups) },
@@ -37,7 +44,7 @@ function useServicesPage() {
 export default function ServicesPage() {
   usePageMeta("Platform", DESCRIPTION, "services");
   const { details } = useServicesPage();
-  const [WEB, APPS, MOBILE, SOFTWARE] = details;
+  const layouts = { web: WebDive, apps: AppsDive, mobile: MobileDive, software: SoftwareDive };
   const trackedKey = details.map((s) => `${s?.id || s?.key || ""}:${s?.title || s?.name || ""}`).join("|");
   useEffect(() => {
     if (!trackedKey) return;
@@ -49,10 +56,10 @@ export default function ServicesPage() {
   return (
     <main id="main" className="svx">
       <Hero />
-      <WebDive s={WEB} />
-      <AppsDive s={APPS} />
-      <MobileDive s={MOBILE} />
-      <SoftwareDive s={SOFTWARE} />
+      {details.map((s, i) => {
+        const Layout = layouts[s.layout];
+        return <Layout key={s.id} s={s} index={String(i + 2).padStart(2, "0")} />;
+      })}
       <ProcessSection />
       <WhySection />
       <TechSection />
@@ -198,39 +205,62 @@ function OfferList({ items = [], cols = 2 }) {
   );
 }
 
+function useProofProject(proof) {
+  const { byId } = useCmsProjectMap();
+  return proof && proof.id && Object.prototype.hasOwnProperty.call(byId, proof.id) ? byId[proof.id] : null;
+}
+
 function Proof({ proof, to }) {
   const L = useServicesPage().labels;
-  if (!proof) return null;
-  const p = byId[proof.id];
+  const p = useProofProject(proof);
+  if (!proof || (!proof.label && !proof.text && !proof.id)) return null;
+  const target = to || (p ? p.caseStudy || `/projects#${proof.id}` : null);
   return (
     <p className="svx-proof">
       <span className="chip chip--live">Live</span>
       <span>
         <b>{proof.label}.</b> {proof.text}
       </span>
-      <TextLink to={to || (p?.caseStudy ?? `/projects#${proof.id}`)}>{L.seeProject}</TextLink>
+      {target && <TextLink to={target}>{L.seeProject}</TextLink>}
     </p>
   );
 }
 
+function ProjectScreens({ p, className }) {
+  if (!p || (!p.desktop && !p.screens?.length)) return null;
+  return (
+    <Reveal mask className={className}>
+      {p.screens?.length ? (
+        <ScreenSwitcher url={p.host} screens={p.screens} ratio={p.screensRatio} label={`${p.name} screens`} />
+      ) : (
+        <BrowserFrame url={p.host} src={p.desktop} alt={p.alt || p.name} light />
+      )}
+    </Reveal>
+  );
+}
+
+const problemText = (p) => (p && typeof p === "object" ? p.after || p.before || "" : p);
+
 /* 01: Website: text left, live reel right, then before → after rows. */
-function WebDive({ s }) {
+function WebDive({ s, index }) {
   const L = useServicesPage().labels;
-  const p = byId[s.proof.id];
+  const p = useProofProject(s.proof);
   return (
     <section id={s.id} className="section svx-dive svx-web" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-web__grid">
           <div className="svx-web__copy">
-            <DiveHead s={s} index="02" />
+            <DiveHead s={s} index={index} />
             <Reveal delay={2}>
               <h3 className="svx-mini">{L.offer}</h3>
               <OfferList items={s.offer} />
             </Reveal>
           </div>
-          <Reveal mask delay={1} className="svx-web__visual zoom">
-            <BrowserFrame url={p.host} src={p.desktop} video={p.reel} poster={p.poster} alt={p.alt || "AyurMuni home page"} light />
-          </Reveal>
+          {p && (p.desktop || p.reel) && (
+            <Reveal mask delay={1} className="svx-web__visual zoom">
+              <BrowserFrame url={p.host} src={p.desktop} video={p.reel} poster={p.poster} alt={p.alt || "AyurMuni home page"} light />
+            </Reveal>
+          )}
         </div>
 
         <div className="svx-shift">
@@ -245,8 +275,10 @@ function WebDive({ s }) {
               <span className="svx-shift__leg svx-shift__leg--after">{L.after}</span>
             </Reveal>
             <ul className="svx-shift__body">
-              {(s.problems || []).map((r, i) => (
-                <Reveal as="li" key={r.before} delay={i} className="svx-shift__row row-fx" role="row">
+              {(s.problems || []).map((problem, i) => {
+                const r = problem && typeof problem === "object" ? problem : { before: problem, after: "" };
+                return (
+                <Reveal as="li" key={(r.before || "") + i} delay={i} className="svx-shift__row row-fx" role="row">
                   <span className="svx-shift__idx" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -257,7 +289,8 @@ function WebDive({ s }) {
                     {r.after}
                   </p>
                 </Reveal>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -278,19 +311,17 @@ function WebDive({ s }) {
 }
 
 /* 02: Web apps: screens left (one switchable frame), copy right, value strip and a flow. */
-function AppsDive({ s }) {
+function AppsDive({ s, index }) {
   const L = useServicesPage().labels;
-  const live = byId[s.proof.id];
+  const live = useProofProject(s.proof);
   const also = s.related || [];
   return (
     <section id={s.id} className="section svx-dive svx-apps" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-apps__grid">
-          <Reveal mask className="svx-apps__visual">
-            <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
-          </Reveal>
+          <ProjectScreens p={live} className="svx-apps__visual" />
           <div className="svx-apps__copy">
-            <DiveHead s={s} index="03" />
+            <DiveHead s={s} index={index} />
             <Reveal delay={2}>
               <OfferList items={s.offer} />
               {also.length > 0 && (
@@ -342,7 +373,7 @@ function AppsDive({ s }) {
 }
 
 /* 03: Mobile: dark stage, three phones centred between offer and problems. */
-function MobileDive({ s }) {
+function MobileDive({ s, index }) {
   const L = useServicesPage().labels;
   return (
     <section
@@ -354,7 +385,7 @@ function MobileDive({ s }) {
     >
       <div className="svx-mobile__glow" aria-hidden="true" />
       <div className="wrap">
-        <DiveHead s={s} index="04" align="center" />
+        <DiveHead s={s} index={index} align="center" />
 
         <div className="svx-mobile__stage">
           <Reveal className="svx-mobile__col">
@@ -374,8 +405,8 @@ function MobileDive({ s }) {
           <Reveal delay={2} className="svx-mobile__col svx-mobile__col--right">
             <h3 className="svx-mini">{L.problems}</h3>
             <ul className="svx-plist">
-              {(s.problems || []).map((p) => (
-                <li key={p}>{p}</li>
+              {(s.problems || []).map((p, i) => (
+                <li key={i}>{problemText(p)}</li>
               ))}
             </ul>
           </Reveal>
@@ -400,14 +431,14 @@ function MobileDive({ s }) {
 }
 
 /* 04: Custom software: a bento of screen, problems, value and approach. */
-function SoftwareDive({ s }) {
+function SoftwareDive({ s, index }) {
   const L = useServicesPage().labels;
-  const live = byId[s.proof.id];
+  const live = useProofProject(s.proof);
   return (
     <section id={s.id} className="section svx-dive svx-soft" data-k={s.key} aria-labelledby={`${s.id}-title`}>
       <div className="wrap">
         <div className="svx-soft__head">
-          <DiveHead s={s} index="05" />
+          <DiveHead s={s} index={index} />
           <Reveal delay={2} className="svx-soft__offer">
             <h3 className="svx-mini">{L.offer}</h3>
             <OfferList items={s.offer} cols={1} />
@@ -416,9 +447,7 @@ function SoftwareDive({ s }) {
 
         <div className="svx-bento">
           <div className="svx-bento__left">
-            <Reveal mask className="svx-bento__screen">
-              <ScreenSwitcher url={live.host} screens={live.screens} ratio={live.screensRatio} label={`${live.name} screens`} />
-            </Reveal>
+            <ProjectScreens p={live} className="svx-bento__screen" />
             <Reveal className="svx-soft__proofs">
               <Proof proof={s.proof} />
               <ul className="svx-related" aria-label="More live portals on the platform">
@@ -438,8 +467,8 @@ function SoftwareDive({ s }) {
             <Reveal delay={1} className="svx-bento__tile svx-bento__problems">
               <h3 className="svx-mini">{L.problems}</h3>
               <ul className="svx-plist">
-                {(s.problems || []).map((p) => (
-                  <li key={p}>{p}</li>
+                {(s.problems || []).map((p, i) => (
+                  <li key={i}>{problemText(p)}</li>
                 ))}
               </ul>
             </Reveal>
@@ -469,10 +498,11 @@ function SoftwareDive({ s }) {
 function ProcessSection() {
   const { process: P } = useServicesPage();
   const STEPS = P.steps;
-  const [active, setActive] = useState(0);
+  const [storedActive, setActive] = useState(0);
   const tabs = useRef([]);
   const uid = useId();
-  const step = STEPS[active] || STEPS[0];
+  const active = STEPS[storedActive] ? storedActive : 0;
+  const step = STEPS[active];
 
   const onKey = (e) => {
     const last = STEPS.length - 1;
@@ -488,6 +518,7 @@ function ProcessSection() {
     }
   };
 
+  if (!step) return null;
   return (
     <section id="svx-process" className="section svx-process tone-crimson grain" data-tone="dark" aria-labelledby="svx-pr-title">
       <div className="wrap">
@@ -563,6 +594,7 @@ function ProcessSection() {
 /* ---------- E. Why AiMantra ---------- */
 function WhySection() {
   const { why: Y, labels: L } = useServicesPage();
+  if (!Y.pillars.length) return null;
   return (
     <section id="svx-why" className="section svx-why" aria-labelledby="svx-why-title">
       <div className="wrap svx-why__grid">
@@ -607,6 +639,7 @@ function WhySection() {
 /* ---------- F. Technology ---------- */
 function TechSection() {
   const { tech: TG } = useServicesPage();
+  if (!TG.groups.length) return null;
   return (
     <section id="svx-tech" className="section svx-tech" aria-labelledby="svx-tech-title">
       <div className="wrap">

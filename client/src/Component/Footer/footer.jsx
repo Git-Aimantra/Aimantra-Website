@@ -13,18 +13,12 @@ import "./footer.css";
 /* Link groups, legal links and CTA: Admin -> Content -> Footer (defaults in data/sections.js). */
 
 
-function resolveGroups(groups) {
-  const list = Array.isArray(groups) ? groups : [];
-  const hasServices = list.some((g) => String(g?.label || "").toLowerCase() === "services");
-  return hasServices && list.length >= 3 ? list : FOOTER_DEFAULT.groups;
-}
-
 export default function Footer() {
   const { pathname } = useLocation();
   const site = useCmsSite();
   const content = useSection("footer");
-  const GROUPS = resolveGroups(content.groups);
-  const LEGAL = content.legal?.length ? content.legal : FOOTER_DEFAULT.legal;
+  const GROUPS = Array.isArray(content.groups) ? content.groups : FOOTER_DEFAULT.groups;
+  const LEGAL = Array.isArray(content.legal) ? content.legal : FOOTER_DEFAULT.legal;
   const SOCIAL = site.social || {};
   const SOCIALS = [
     { Icon: Linkedin, href: SOCIAL.linkedin, label: "LinkedIn" },

@@ -4,6 +4,7 @@ File storage for uploads, chosen by STORAGE_DRIVER (USE_S3=true forces s3):
   s3        AWS S3 (production): public files at the bucket/CloudFront address, private files (CVs) under private/ with signed links
   supabase  Supabase Storage (production)
 """
+import logging
 import re
 import secrets
 from datetime import datetime, timezone
@@ -12,7 +13,7 @@ from pathlib import PurePosixPath
 import requests
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
-from django.http import FileResponse, HttpResponseRedirect
+from django.http import FileResponse, HttpResponseRedirect, JsonResponse
 from django.utils.text import slugify
 
 from common.exceptions import ApiError
@@ -92,16 +93,43 @@ def put_file(file, visibility, folder):
     return key, (f"/api/uploads/{key}" if visibility == "public" else None)
 
 
-def download_private_file(key, filename):
+def download_private_file(key, filename, as_json=False):
     """The response that gives the admin a private file (a CV): a short-lived signed link or the file itself."""
+    def cloud_response(url):
+        if as_json:
+            return JsonResponse({"url": url})
+        return HttpResponseRedirect(url)
+
+
     if settings.STORAGE_DRIVER == "s3":
         disposition = f'attachment; filename="{(filename or "cv").replace(chr(34), "")}"'
-        return HttpResponseRedirect(s3_storage("private").url(key, parameters={"ResponseContentDisposition": disposition}))
+        return cloud_response(s3_storage("private").url(key, parameters={"ResponseContentDisposition": disposition}))
     if settings.STORAGE_DRIVER == "supabase":
         bucket, key = supabase_location("private", key)
         signed = supabase_request("POST", f"object/sign/{bucket}/{key}", json={"expiresIn": 300}).json()
-        return HttpResponseRedirect(f"{settings.SUPABASE_URL}/storage/v1{signed.get('signedURL') or signed.get('signedUrl')}")
+        return cloud_response(f"{settings.SUPABASE_URL}/storage/v1{signed.get('signedURL') or signed.get('signedUrl')}")
     storage = local_storage("private")
     if not storage.exists(key):
         raise ApiError(404, "CV file is missing from storage.")
     return FileResponse(storage.open(key), as_attachment=True, filename=filename or "cv")
+
+
+def delete_file(key, visibility):
+    """Delete a stored file. Raise an API error if storage fails so the database record is kept."""
+    if not key:
+        return
+    try:
+        if settings.STORAGE_DRIVER == "s3":
+            s3_storage(visibility).delete(key)
+        elif settings.STORAGE_DRIVER == "supabase":
+            bucket, object_key = supabase_location(visibility, key)
+            if visibility == "private" and not settings.SUPABASE_PRIVATE_BUCKET and key.startswith("private/"):
+                object_key = key
+            supabase_request("DELETE", f"object/{bucket}", json={"prefixes": [object_key]})
+        else:
+            if settings.ON_VERCEL:
+                raise RuntimeError("Vercel's disk is read-only.")
+            local_storage(visibility).delete(key)
+    except Exception as exc:
+        logging.getLogger("aimantra").exception("Storage deletion failed")
+        raise ApiError(502, "Couldn't delete the file from storage. The record was kept; please try again.") from exc

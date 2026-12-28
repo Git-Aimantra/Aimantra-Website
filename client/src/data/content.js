@@ -30,14 +30,8 @@ function merge(api) {
     Object.keys(DEFAULT_SECTIONS).forEach((k) => {
       if (!isObj(api[k])) return;
       const base = DEFAULT_SECTIONS[k];
-      const merged = { ...base, ...api[k] };
-      // Empty arrays from the API/DB must not wipe hardcoded list defaults (e.g. FAQ items).
-      Object.keys(base).forEach((field) => {
-        if (Array.isArray(base[field]) && Array.isArray(merged[field]) && merged[field].length === 0) {
-          merged[field] = base[field];
-        }
-      });
-      out[k] = merged;
+      // Saved empty arrays stay empty; only missing fields use the defaults.
+      out[k] = { ...base, ...api[k] };
     });
   }
   // Media paths in the content (/work/..., /media/...) point at AWS S3 when REACT_APP_ASSET_BASE_URL is set.
@@ -64,6 +58,7 @@ const listeners = new Set();
 let started = false;
 let watching = false;
 let inflight = null;
+let queuedRefresh = null;
 
 function emit(next) {
   snapshot = next;
@@ -113,7 +108,7 @@ function watchForUpdates() {
   if (watching || IS_TEST || typeof window === "undefined") return;
   watching = true;
   window.addEventListener("storage", (event) => {
-    if (event.key === BUST_KEY) refreshContent();
+    if (event.key === BUST_KEY) refreshAfterSave();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") refreshContent();
@@ -127,6 +122,18 @@ export function loadContent() {
   refreshContent();
 }
 
+/** Fetch again after any older request, which may have started before the latest save. */
+function refreshAfterSave() {
+  if (!inflight) return refreshContent();
+  if (!queuedRefresh) {
+    queuedRefresh = inflight.then(() => {
+      queuedRefresh = null;
+      return refreshContent();
+    });
+  }
+  return queuedRefresh;
+}
+
 /** Tell this tab and any open site tabs to reload CMS content after an admin save. */
 export function notifyContentSaved() {
   try {
@@ -134,7 +141,7 @@ export function notifyContentSaved() {
   } catch {
     /* private mode */
   }
-  return refreshContent();
+  return refreshAfterSave();
 }
 
 function subscribe(listener) {

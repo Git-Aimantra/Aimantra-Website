@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
-import { SITE } from "../../config";
+import { useCmsSite } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
 import { EXPERIENCE_OPTIONS as DEFAULT_EXPERIENCE, POSITION_OPTIONS as DEFAULT_POSITIONS } from "../../data/careers";
 import { useSection } from "../../data/content";
@@ -93,8 +93,6 @@ function formatSize(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-const mailto = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
-
 /**
  * General application ("Don't see your role?"). Exposes setPosition() so job
  * cards can pre-fill the role. Never reports success unless the server says 201.
@@ -114,6 +112,8 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
   const successRef = useRef(null);
 
   const careers = useSection("careers");
+  const { email } = useCmsSite();
+  const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   const POSITION_OPTIONS = careers.positionOptions || DEFAULT_POSITIONS;
   const EXPERIENCE_OPTIONS = careers.experienceOptions || DEFAULT_EXPERIENCE;
   const allPositions = [...positions.filter((p) => !POSITION_OPTIONS.includes(p)), ...POSITION_OPTIONS];
@@ -265,9 +265,9 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
       {serverError && (
         <div className="crx-alert" role="alert" tabIndex={-1} ref={alertRef}>
           <p>{serverError.message}</p>
-          {serverError.kind !== "invalid" && (
+          {serverError.kind !== "invalid" && email && (
             <p>
-              <a href={mailto("Careers application")}>Email {SITE.email}</a>
+              <a href={mailto("Careers application")}>Email {email}</a>
             </p>
           )}
         </div>
@@ -550,9 +550,11 @@ const ApplicationForm = forwardRef(function ApplicationForm({ positions = [] }, 
             </>
           )}
         </button>
+        {email && (
         <p className="crx-form__alt">
-          Prefer email? <a href={mailto("Careers application")}>{SITE.email}</a>
+          Prefer email? <a href={mailto("Careers application")}>{email}</a>
         </p>
+        )}
       </div>
       <p className="sr-only" aria-live="polite">
         {sending ? "Sending your application." : ""}
