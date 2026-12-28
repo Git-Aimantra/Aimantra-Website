@@ -268,7 +268,7 @@ html:not([data-theme="dark"]) .dk__lg--dark {
   width: 100%;
   aspect-ratio: 16 / 9;
   padding: 3.2em 4.2em 2.3em;
-  font-size: clamp(11px, 1.45cqw, 20px);
+  font-size: clamp(11px, 1.45cqw, 28px);
   line-height: 1.5;
 }
 

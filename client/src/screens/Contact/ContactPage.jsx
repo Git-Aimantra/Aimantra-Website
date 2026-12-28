@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { useLocation } from "../../navigation";
 import { useCmsSite } from "../../data/cms";
@@ -319,12 +319,43 @@ const ring = (n) =>
     return { x: 160 + Math.cos(a) * 118, y: 160 + Math.sin(a) * 118 };
   });
 
+const TOPIC_INTERVAL = 3000;
+
 function Topics({ onDiscuss }) {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const stageRef = useRef(null);
   const { topics: TP, start: S } = useContactPage();
   const TOPICS = TP.items.map((x, i) => ({ ...x, key: x.key || "topic-" + i }));
-  const RING = ring(TOPICS.length);
+  const count = TOPICS.length;
+  const RING = ring(count);
   const t = TOPICS[active] || TOPICS[0];
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVis = () => setHidden(document.hidden);
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  const running = count > 1 && !paused && inView && !hidden;
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const timer = window.setTimeout(() => setActive((cur) => (cur + 1) % count), TOPIC_INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [running, active, count]);
+
   const onKey = (e) => {
     const n = TOPICS.length;
     let next = null;
@@ -348,7 +379,18 @@ function Topics({ onDiscuss }) {
             {TP.titleLead} <em>{TP.titleAccent}</em>
           </Reveal>
         </div>
-        <Reveal className="ctx-topics__stage">
+        <div
+          ref={stageRef}
+          className="ctx-topics__stage"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={(e) => {
+            if (e.target.matches?.(":focus-visible")) setPaused(true);
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+          }}
+        >
           <div className="ctx-topics__list" role="tablist" aria-label="Discussion topics" aria-orientation="vertical" onKeyDown={onKey}>
             {TOPICS.map((x, i) => (
               <button
@@ -377,7 +419,13 @@ function Topics({ onDiscuss }) {
               {RING.map((p, i) => (
                 <g key={TOPICS[i].key} className={i === active ? "is-on" : ""}>
                   <line className="ctx-orbit__spoke" x1="160" y1="160" x2={p.x} y2={p.y} />
-                  <circle className="ctx-orbit__node" cx={p.x} cy={p.y} r={i === active ? 11 : 6} />
+                  <circle
+                    className="ctx-orbit__node"
+                    cx={p.x}
+                    cy={p.y}
+                    r={i === active ? 11 : 6}
+                    onClick={() => setActive(i)}
+                  />
                 </g>
               ))}
               <circle className="ctx-orbit__core" cx="160" cy="160" r="30" />
@@ -416,7 +464,7 @@ function Topics({ onDiscuss }) {
               })}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
