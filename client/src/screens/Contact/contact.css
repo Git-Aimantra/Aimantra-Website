@@ -821,7 +821,8 @@ html[data-theme="dark"] .ctx-fail strong {
   fill: var(--surface);
   stroke: var(--line-strong);
   stroke-width: 1.5;
-  transition: r 0.5s var(--ease-emph), fill var(--dur-2), stroke var(--dur-2);
+  cursor: pointer;
+  transition: r 0.45s var(--ease-emph), fill var(--dur-2), stroke var(--dur-2), stroke-width var(--dur-2);
 }
 .is-on .ctx-orbit__spoke {
   stroke: var(--blue-500);
@@ -831,6 +832,16 @@ html[data-theme="dark"] .ctx-fail strong {
   fill: var(--blue-500);
   stroke: rgb(var(--blue-rgb) / 0.3);
   stroke-width: 6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctx-orbit__spoke,
+  .ctx-orbit__node,
+  .ctx-topics__copy,
+  .ctx-topic,
+  .ctx-topic::before,
+  .ctx-topic__title {
+    transition-duration: 0.35s !important;
+  }
 }
 .ctx-orbit__core {
   fill: var(--ink);

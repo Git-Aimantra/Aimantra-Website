@@ -493,7 +493,7 @@ html[data-theme="dark"] .pjd-card {
   z-index: 1;
 }
 .pjd-motion__frame {
-  max-width: 1180px;
+  max-width: min(100%, 1600px);
   margin-inline: auto;
 }
 .pjd-motion__frame .frame {
@@ -511,7 +511,7 @@ html[data-theme="dark"] .pjd-card {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  max-width: 1180px;
+  max-width: min(100%, 1600px);
   margin: 22px auto 0;
   font-size: var(--fs-small);
   color: var(--night-muted);
@@ -942,7 +942,7 @@ html[data-theme="dark"] .pjd-card {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: clamp(320px, 30vw, 520px);
   object-fit: contain;
   transition: transform 0.7s var(--ease-emph);
 }
