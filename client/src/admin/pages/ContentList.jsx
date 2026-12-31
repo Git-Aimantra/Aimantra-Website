@@ -5,6 +5,7 @@ import { adminApi, errorMessage, formatDate } from "../adminApi";
 import { AdminContentListSkeleton, Badge, ErrorNote, PageHead } from "../ui";
 import { GROUP_INFO, GROUP_ORDER, orderedKeys, sectionInfo } from "../editor/sectionMeta";
 import { SectionIcon } from "../icons";
+import { isShown } from "../../data/visibility";
 
 export default function ContentList() {
   const [rows, setRows] = useState(null);
@@ -95,14 +96,18 @@ export default function ContentList() {
               const info = sectionInfo(k);
               const r = byKey[k];
               const edited = Boolean(r && r.edited);
+              const hidden = Boolean(r && r.data && !isShown(r.data.visible));
               return (
-                <li key={k} className="adm-card adm-tile">
+                <li key={k} className={"adm-card adm-tile" + (hidden ? " is-hidden" : "")}>
                   <Link to={"/admin/content/" + k} className="adm-tile__main">
                     <span className="adm-tile__top">
                       <span className="adm-tile__icon" aria-hidden="true">
                         <SectionIcon name={info.icon} />
                       </span>
-                      <Badge kind={edited ? "ok" : "muted"}>{edited ? "Customized" : "Default"}</Badge>
+                      <span className="adm-row">
+                        {hidden && <Badge kind="warn">Hidden</Badge>}
+                        <Badge kind={edited ? "ok" : "muted"}>{edited ? "Customized" : "Default"}</Badge>
+                      </span>
                     </span>
                     <span className="adm-tile__title">{info.label}</span>
                     <span className="adm-tile__text">{info.description}</span>

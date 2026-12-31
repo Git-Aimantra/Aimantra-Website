@@ -4,7 +4,8 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Link, useLocation } from "../../navigation";
 import ThemeToggle from "../../theme/ThemeToggle";
 import { useTheme } from "../../theme/ThemeContext";
-import { useCmsSite, useSection } from "../../data/cms";
+import { useCmsProjectMap, useCmsSite, useContent, useSection } from "../../data/cms";
+import { pathVisible } from "../../data/visibility";
 import { Arrow } from "../../ui/kit";
 import { trackCta, trackNav } from "../../analytics/tracker";
 import { goToForm } from "../../screens/Contact/contactData";
@@ -53,10 +54,15 @@ function Logo() {
 export function Navbar() {
   const navContent = useSection("navbar");
   const site = useCmsSite();
-  const NAV = (Array.isArray(navContent.links) ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
+  const { sections } = useContent();
+  const { byId: visibleProjects } = useCmsProjectMap();
+  const NAV = (Array.isArray(navContent.links) ? navContent.links : NAV_DEFAULT).filter(
+    (l) => l && l.label && l.to && pathVisible(l.to, sections, visibleProjects)
+  );
   const ctaLabel = navContent.ctaLabel || "Request a demo";
   const ctaTo = navContent.ctaTo || "/contact";
   const ctaTarget = ctaTo === "/contact" ? "/contact#inquiry" : ctaTo;
+  const ctaShown = pathVisible(ctaTarget, sections, visibleProjects);
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -284,12 +290,14 @@ export function Navbar() {
 
           <div className="nav__end">
             <ThemeToggle className="nav__theme" />
+            {ctaShown && (
             <Link className="nav__cta" to={ctaTarget} onClick={onNav(ctaTarget, ctaLabel, "cta")}>
               <span className="nav__cta-label">{ctaLabel}</span>
               <span className="nav__cta-icon" aria-hidden="true">
                 <Arrow size={14} />
               </span>
             </Link>
+            )}
             <button
               ref={menuBtn}
               type="button"
@@ -347,9 +355,11 @@ export function Navbar() {
           </ul>
         </nav>
         <div className="sheet__foot wrap" style={{ "--i": NAV.length }}>
+          {ctaShown && (
           <Link className="sheet__cta" to={ctaTarget} onClick={onNav(ctaTarget, ctaLabel, "cta")} tabIndex={open ? 0 : -1}>
             {ctaLabel} <Arrow size={16} />
           </Link>
+          )}
           <div className="sheet__meta">
             {site.email && (
               <a className="sheet__mail" href={`mailto:${site.email}`} tabIndex={open ? 0 : -1}>

@@ -7,6 +7,7 @@ import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { useCmsProjectMap } from "../../data/cms";
 import { SERVICE_DETAILS } from "./serviceContent";
 import { useSection } from "../../data/content";
+import { shownItems } from "../../data/visibility";
 import { SERVICES_PAGE } from "../../data/pages";
 import { LineIcon } from "./ServiceArt";
 import { trackCta, trackServiceView } from "../../analytics/tracker";
@@ -34,7 +35,7 @@ function useServicesPage() {
   return {
     hero: { ...D.hero, ...(c.hero || {}) },
     labels: { ...D.labels, ...(c.labels || {}) },
-    details: details.filter((s) => s && typeof s === "object").map(resolveService),
+    details: shownItems(details.filter((s) => s && typeof s === "object")).map(resolveService),
     process: { ...D.process, ...(c.process || {}), steps: listOr(c.process && c.process.steps, D.process.steps) },
     why: { ...D.why, ...(c.why || {}), pillars: listOr(c.why && c.why.pillars, D.why.pillars) },
     tech: { ...D.tech, ...(c.tech || {}), groups: listOr(c.tech && c.tech.groups, D.tech.groups) },

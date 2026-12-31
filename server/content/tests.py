@@ -8,7 +8,7 @@ from django.test import TestCase
 from accounts.models import Admin
 from accounts.services.session_service import issue_session
 from content.models import ContentRevision, ContentSection
-from content.services.content_service import DEFAULTS, check_content
+from content.services.content_service import DEFAULTS, check_content, with_defaults
 from django.http import HttpResponse
 
 
@@ -103,6 +103,20 @@ class ContentApiTests(TestCase):
             self.assertEqual(response.status_code, 500)
         self.assertEqual(ContentSection.objects.get(key="notFound").data, first)
         self.assertEqual(ContentRevision.objects.count(), 0)
+
+    def test_hidden_section_and_project_can_be_saved(self):
+        faq = copy.deepcopy(DEFAULTS["faq"])
+        faq["visible"] = False
+        self.assertEqual(self.put("faq", faq).status_code, 200)
+        public = self.client.get("/api/content").json()
+        self.assertFalse(public["sections"]["faq"]["visible"])
+
+        projects = copy.deepcopy(DEFAULTS["projects"])
+        projects["items"][0]["visible"] = False
+        self.assertEqual(self.put("projects", projects).status_code, 200)
+        public = self.client.get("/api/content").json()
+        self.assertFalse(public["sections"]["projects"]["items"][0]["visible"])
+        self.assertTrue(with_defaults("projects")["items"][0]["visible"])
 
     def test_save_requires_admin(self):
         response = self.client.put(
