@@ -10,9 +10,11 @@ export default function EnquiryDetail() {
   const [e, setE] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    setError("");
     adminApi
       .enquiry(id)
       .then(async (row) => {
@@ -27,11 +29,11 @@ export default function EnquiryDetail() {
           }
         }
       })
-      .catch((err) => setError(errorMessage(err, "Couldn't load this enquiry.")));
+      .catch((err) => !cancelled && setError(errorMessage(err, "Couldn't load this enquiry.")));
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, reload]);
 
   async function toggle() {
     setBusy(true);
@@ -58,7 +60,7 @@ export default function EnquiryDetail() {
     }
   }
 
-  if (error) return <ErrorNote>{error}</ErrorNote>;
+  if (error) return <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>;
   if (!e) return <AdminDetailSkeleton />;
   const meta = e.meta || {};
 
@@ -104,7 +106,11 @@ export default function EnquiryDetail() {
             <dt>Emails</dt>
             <dd>
               <MailBadge label="Admin notification" status={e.adminMailStatus} /> <MailBadge label="Auto-reply" status={e.replyMailStatus} />
-              {e.mailError && <span className="adm-error adm-error--inline">{e.mailError}</span>}
+              {e.mailError && (
+                <span className={"adm-error--inline " + (e.adminMailStatus === "failed" || e.replyMailStatus === "failed" ? "adm-error" : "adm-muted")}>
+                  {e.mailError}
+                </span>
+              )}
             </dd>
             {meta.referer && (
               <>

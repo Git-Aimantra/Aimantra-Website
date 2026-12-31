@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { useLocation } from "../../navigation";
 import { useCmsSite } from "../../data/cms";
@@ -21,7 +21,7 @@ function useContactPage() {
   const c = useSection("contactPage");
   const D = CONTACT_PAGE;
   const topics = mergeIn(D.topics, c.topics);
-  if (!Array.isArray(topics.items) || !topics.items.length) topics.items = TOPICS;
+  if (!Array.isArray(topics.items)) topics.items = TOPICS;
   return {
     hero: mergeIn(D.hero, c.hero),
     rail: mergeIn(D.rail, c.rail),
@@ -202,11 +202,13 @@ function ContactRail({ site, phone }) {
             </span>
           </li>
         )}
+        {(site.hours ?? HOURS) && (
         <li>
           <Clock size={18} aria-hidden="true" />
           <span className="ctx-rail__label">{R.hours}</span>
-          <span className="ctx-rail__value">{site.hours || HOURS}</span>
+          <span className="ctx-rail__value">{site.hours ?? HOURS}</span>
         </li>
+        )}
         {socials.length > 0 && (
           <li>
             <span className="ctx-rail__icon-txt" aria-hidden="true">
@@ -276,6 +278,7 @@ function Inquiry({ site, prefill }) {
 function StartAnywhere() {
   const { START_POINTS } = useContactContent();
   const { start: S } = useContactPage();
+  if (!START_POINTS.length) return null;
   return (
     <section className="section ctx-start" aria-labelledby="ctx-start-title">
       <div className="wrap ctx-start__grid">
@@ -319,17 +322,50 @@ const ring = (n) =>
     return { x: 160 + Math.cos(a) * 118, y: 160 + Math.sin(a) * 118 };
   });
 
+const TOPIC_INTERVAL = 3000;
+
 function Topics({ onDiscuss }) {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const stageRef = useRef(null);
   const { topics: TP, start: S } = useContactPage();
   const TOPICS = TP.items.map((x, i) => ({ ...x, key: x.key || "topic-" + i }));
-  const RING = ring(TOPICS.length);
-  const t = TOPICS[active] || TOPICS[0];
+  const count = TOPICS.length;
+  const RING = ring(count);
+  const selected = TOPICS[active] ? active : 0;
+  const t = TOPICS[selected];
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [count > 0]);
+
+  useEffect(() => {
+    const onVis = () => setHidden(document.hidden);
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  const running = count > 1 && !paused && inView && !hidden;
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const timer = window.setTimeout(() => setActive((cur) => (cur + 1) % count), TOPIC_INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [running, active, count]);
+
   const onKey = (e) => {
     const n = TOPICS.length;
+    if (!n) return;
     let next = null;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (active + 1) % n;
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (active - 1 + n) % n;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (selected + 1) % n;
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (selected - 1 + n) % n;
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = n - 1;
     if (next === null) return;
@@ -337,6 +373,7 @@ function Topics({ onDiscuss }) {
     setActive(next);
     document.getElementById(`ctx-topic-${TOPICS[next].key}`)?.focus();
   };
+  if (!count) return null;
   return (
     <section className="section ctx-topics" aria-labelledby="ctx-topics-title">
       <div className="wrap">
@@ -348,7 +385,18 @@ function Topics({ onDiscuss }) {
             {TP.titleLead} <em>{TP.titleAccent}</em>
           </Reveal>
         </div>
-        <Reveal className="ctx-topics__stage">
+        <div
+          ref={stageRef}
+          className="ctx-topics__stage"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={(e) => {
+            if (e.target.matches?.(":focus-visible")) setPaused(true);
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+          }}
+        >
           <div className="ctx-topics__list" role="tablist" aria-label="Discussion topics" aria-orientation="vertical" onKeyDown={onKey}>
             {TOPICS.map((x, i) => (
               <button
@@ -356,10 +404,10 @@ function Topics({ onDiscuss }) {
                 id={`ctx-topic-${x.key}`}
                 type="button"
                 role="tab"
-                aria-selected={i === active}
+                aria-selected={i === selected}
                 aria-controls="ctx-topic-panel"
-                tabIndex={i === active ? 0 : -1}
-                className={`ctx-topic${i === active ? " is-active" : ""}`}
+                tabIndex={i === selected ? 0 : -1}
+                className={`ctx-topic${i === selected ? " is-active" : ""}`}
                 onClick={() => setActive(i)}
                 onPointerEnter={(e) => {
                   if (e.pointerType !== "touch") setActive(i);
@@ -375,9 +423,15 @@ function Topics({ onDiscuss }) {
               <circle className="ctx-orbit__ring" cx="160" cy="160" r="118" />
               <circle className="ctx-orbit__ring ctx-orbit__ring--in" cx="160" cy="160" r="64" />
               {RING.map((p, i) => (
-                <g key={TOPICS[i].key} className={i === active ? "is-on" : ""}>
+                <g key={TOPICS[i].key} className={i === selected ? "is-on" : ""}>
                   <line className="ctx-orbit__spoke" x1="160" y1="160" x2={p.x} y2={p.y} />
-                  <circle className="ctx-orbit__node" cx={p.x} cy={p.y} r={i === active ? 11 : 6} />
+                  <circle
+                    className="ctx-orbit__node"
+                    cx={p.x}
+                    cy={p.y}
+                    r={i === selected ? 11 : 6}
+                    onClick={() => setActive(i)}
+                  />
                 </g>
               ))}
               <circle className="ctx-orbit__core" cx="160" cy="160" r="30" />
@@ -387,7 +441,7 @@ function Topics({ onDiscuss }) {
             </svg>
             <div className="ctx-topics__stack">
               {TOPICS.map((item, idx) => {
-                const on = idx === active;
+                const on = idx === selected;
                 return (
                   <div
                     key={item.key}
@@ -416,7 +470,7 @@ function Topics({ onDiscuss }) {
               })}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -489,9 +543,11 @@ function Location({ site }) {
           <Reveal delay={2} as="address" className="ctx-loc__addr">
             {site.address}
           </Reveal>
+          {(site.hours ?? HOURS) && (
           <Reveal delay={2} as="p" className="ctx-loc__hours">
-            <Clock size={16} aria-hidden="true" /> {site.hours || HOURS}
+            <Clock size={16} aria-hidden="true" /> {site.hours ?? HOURS}
           </Reveal>
+          )}
           <Reveal delay={3} className="ctx-loc__links">
             {site.mapsUrl && <TextLink href={site.mapsUrl}>{LC.mapsLink}</TextLink>}
             {LC.note && <p className="ctx-loc__note">{LC.note}</p>}

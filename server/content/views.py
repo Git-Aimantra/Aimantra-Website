@@ -1,4 +1,7 @@
 """Site content: the public bundle plus the superadmin editor and version history."""
+from django.db import transaction
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import ValidationError
@@ -9,7 +12,7 @@ from accounts.permissions import AdminAPIView
 from common.exceptions import ApiError
 from common.utils import body
 from content.models import ContentRevision, ContentSection
-from content.services.content_service import DEFAULTS, SECTION_KEYS, check_shape, save_revision, with_defaults
+from content.services.content_service import DEFAULTS, SECTION_KEYS, check_content, save_revision, with_defaults
 
 
 def known_key(key):
@@ -59,16 +62,47 @@ class ContentDetail(AdminAPIView):
 
     def put(self, request, key):
         known_key(key)
-        data = body(request).get("data")
+        payload = body(request)
+        data = payload.get("data")
         if not isinstance(data, (dict, list)):
             raise ApiError(400, "Send the section as { data: {...} }.")
-        problems = check_shape(DEFAULTS[key], data)
+        problems = check_content(key, data)
         if problems:
             raise ValidationError({"data": problems})
-        previous = ContentSection.objects.filter(key=key).first()
-        if previous and previous.data != data:
-            save_revision(key, previous.data, request.user.id)
-        row, _ = ContentSection.objects.update_or_create(key=key, defaults={"data": data, "updated_by": request.user.id})
+
+        expected = None
+        check_version = "updatedAt" in payload
+        if check_version and payload["updatedAt"] is not None:
+            try:
+                expected = parse_datetime(payload["updatedAt"]) if isinstance(payload["updatedAt"], str) else None
+            except ValueError:
+                expected = None
+            if expected is None:
+                raise ApiError(400, "Send a valid updatedAt value.")
+            if timezone.is_naive(expected):
+                raise ApiError(400, "Send a valid updatedAt value.")
+
+        with transaction.atomic():
+            previous = ContentSection.objects.select_for_update().filter(key=key).first()
+            if previous is None:
+                # Create the row inside the transaction so concurrent first saves also serialize.
+                created, was_created = ContentSection.objects.get_or_create(
+                    key=key, defaults={"data": data, "updated_by": request.user.id}
+                )
+                if was_created:
+                    if check_version and expected is not None:
+                        raise ApiError(409, "This section was changed by someone else. Your edits are still in the form.")
+                    return Response({"key": key, "data": created.data, "updatedAt": created.updated_at})
+                previous = ContentSection.objects.select_for_update().get(key=key)
+
+            if check_version and expected != previous.updated_at:
+                raise ApiError(409, "This section was changed by someone else. Your edits are still in the form. Copy them or reload the section before saving again.")
+            if previous.data != data:
+                save_revision(key, previous.data, request.user.id)
+            previous.data = data
+            previous.updated_by = request.user.id
+            previous.save(update_fields=["data", "updated_by", "updated_at"])
+            row = previous
         return Response({"key": key, "data": row.data, "updatedAt": row.updated_at})
 
 

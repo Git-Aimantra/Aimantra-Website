@@ -8,6 +8,7 @@ import { useCmsSite, useSection } from "../../data/cms";
 import { Arrow } from "../../ui/kit";
 import { trackCta, trackNav } from "../../analytics/tracker";
 import { goToForm } from "../../screens/Contact/contactData";
+import { scrollToElement } from "../../ui/observe";
 import "./navbar.css";
 
 /* Fallback only: the live links come from Admin -> Content -> Navigation. */
@@ -52,7 +53,7 @@ function Logo() {
 export function Navbar() {
   const navContent = useSection("navbar");
   const site = useCmsSite();
-  const NAV = (Array.isArray(navContent.links) && navContent.links.length ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
+  const NAV = (Array.isArray(navContent.links) ? navContent.links : NAV_DEFAULT).filter((l) => l && l.label && l.to);
   const ctaLabel = navContent.ctaLabel || "Request a demo";
   const ctaTo = navContent.ctaTo || "/contact";
   const ctaTarget = ctaTo === "/contact" ? "/contact#inquiry" : ctaTo;
@@ -213,12 +214,27 @@ export function Navbar() {
     if (kind === "cta") trackCta(label || "Request a demo", "navbar");
     else trackNav(label || to, to);
     const [toPath, toHash] = String(to || "/").split("#");
-    if ((toPath || "/") === pathname) {
+    const path = toPath || (String(to || "").startsWith("#") ? pathname : "/");
+    if (path === pathname) {
       if (toHash === "inquiry") {
         goToForm(event);
         return;
       }
       event.preventDefault();
+      if (toHash) {
+        let id = toHash;
+        try {
+          id = decodeURIComponent(toHash);
+        } catch {
+          /* use the literal anchor */
+        }
+        const el = document.getElementById(id) || (pathname === "/projects" ? document.getElementById("case-" + id) : null);
+        if (el) {
+          // Let the mobile menu release its scroll lock first.
+          window.setTimeout(() => scrollToElement(el, true), 0);
+        }
+        return;
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };

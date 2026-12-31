@@ -1,10 +1,10 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useState } from "react";
 import { asset } from "../ui/asset";
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { adminApi, setUnauthorizedHandler } from "./adminApi";
+import { adminApi, errorMessage, setUnauthorizedHandler } from "./adminApi";
 import { BarChart3, ChevronDown, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut, Mail, Menu, Moon, Sun, UserRoundCheck, X } from "lucide-react";
 import { useTheme } from "../theme/ThemeContext";
-import { AdminPageSkeleton, AdminShellSkeleton, ToastProvider } from "./ui";
+import { AdminPageSkeleton, AdminShellSkeleton, ErrorNote, ToastProvider, useToast } from "./ui";
 import { GROUP_ORDER, SECTION_KEYS, sectionInfo } from "./editor/sectionMeta";
 import "./admin.css";
 
@@ -108,6 +108,8 @@ function ContentGroup({ g, keys, pathname }) {
 
 function Layout({ children }) {
   const { email, signOut } = useAuth();
+  const { push } = useToast();
+  const [signingOut, setSigningOut] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
@@ -156,7 +158,23 @@ function Layout({ children }) {
             <span className="adm-side__who" title={email}>
               {email}
             </span>
-            <button type="button" className="adm-icon-btn" onClick={signOut} aria-label="Log out" title="Log out">
+            <button
+              type="button"
+              className="adm-icon-btn"
+              disabled={signingOut}
+              onClick={async () => {
+                setSigningOut(true);
+                try {
+                  await signOut();
+                } catch (err) {
+                  push(`Couldn't log out. ${errorMessage(err, "Please try again.")}`, "error");
+                } finally {
+                  setSigningOut(false);
+                }
+              }}
+              aria-label="Log out"
+              title="Log out"
+            >
               <LogOut size={15} />
             </button>
           </div>
@@ -170,15 +188,25 @@ function Layout({ children }) {
 }
 
 function Protected({ children }) {
-  const { status } = useAuth();
+  const { status, error, retryAuth } = useAuth();
   const location = useLocation();
   if (status === "loading") return <AdminShellSkeleton />;
-  if (status !== "in") return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  if (status === "error") {
+    return (
+      <div className="adm-login">
+        <div className="adm-card adm-login__card">
+          <ErrorNote onRetry={retryAuth}>{error}</ErrorNote>
+        </div>
+      </div>
+    );
+  }
+  if (status !== "in") return <Navigate to="/admin/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
   return <Layout>{children}</Layout>;
 }
 
 export default function AdminApp() {
   const [auth, setAuth] = useState({ status: "loading", email: "" });
+  const [authAttempt, setAuthAttempt] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -196,27 +224,35 @@ export default function AdminApp() {
     adminApi
       .me()
       .then((me) => !cancelled && setAuth({ status: "in", email: me.email }))
-      .catch(() => !cancelled && setAuth({ status: "out", email: "" }));
+      .catch((err) => {
+        if (cancelled) return;
+        const code = err && err.response && err.response.status;
+        if (code === 401 || code === 403) {
+          setAuth({ status: "out", email: "" });
+        } else {
+          setAuth({ status: "error", email: "", error: errorMessage(err, "Couldn't check your session.") });
+        }
+      });
     setUnauthorizedHandler(() => setAuth({ status: "out", email: "" }));
     return () => {
       cancelled = true;
       setUnauthorizedHandler(null);
     };
-  }, []);
+  }, [authAttempt]);
 
+  const retryAuth = useCallback(() => {
+    setAuth({ status: "loading", email: "" });
+    setAuthAttempt((n) => n + 1);
+  }, []);
   const signIn = useCallback((email) => setAuth({ status: "in", email }), []);
   const signOut = useCallback(async () => {
-    try {
-      await adminApi.logout();
-    } catch {
-      /* the cookie is cleared server-side when possible */
-    }
+    await adminApi.logout();
     setAuth({ status: "out", email: "" });
     navigate("/admin/login", { replace: true });
   }, [navigate]);
 
   return (
-    <AuthContext.Provider value={{ ...auth, signIn, signOut }}>
+    <AuthContext.Provider value={{ ...auth, signIn, signOut, retryAuth }}>
       <ToastProvider>
         <div className="adm">
           <Suspense fallback={<AdminShellSkeleton />}>
