@@ -304,7 +304,7 @@ const dwell = (s) => (Number(s.seconds) > 0 ? Number(s.seconds) : DWELL[s.kind] 
 export default function DeckPlayer() {
   const content = useSection("deck");
   const slides = content.slides || [];
-  const [i, setI] = useState(0);
+  const [storedIndex, setI] = useState(0);
   const [leaving, setLeaving] = useState(null);
   const [flipSeq, setFlipSeq] = useState(0);
   // Always starts playing (a visible play / pause button is there for anyone who wants it stopped);
@@ -319,6 +319,7 @@ export default function DeckPlayer() {
   const prevIdx = useRef(0);
   const flipTimer = useRef(null);
   const last = Math.max(slides.length - 1, 0);
+  const i = Math.min(Math.max(storedIndex, 0), last);
 
   const go = useCallback(
     (n) =>
@@ -367,8 +368,8 @@ export default function DeckPlayer() {
   }, [slides]);
 
   useEffect(() => {
-    if (i > last) setI(last);
-  }, [i, last]);
+    if (storedIndex > last) setI(last);
+  }, [storedIndex, last]);
 
   /* Play only while the player is on screen, the tab is visible and nobody is interacting with it. */
   useEffect(() => {

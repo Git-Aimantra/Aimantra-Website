@@ -11,7 +11,8 @@ export default function HomeHero() {
   const heroContent = useSection("hero");
   const layout = useSection("homepage");
   // Missing (older saved content) counts as on, like the other homepage switches.
-  const showShowreel = layout.showShowreel !== false;
+  const deck = useSection("deck");
+  const showShowreel = layout.showShowreel !== false && (!Array.isArray(deck.slides) || deck.slides.length > 0);
 
   return (
     <>

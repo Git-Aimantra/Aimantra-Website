@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Eyebrow, TextLink } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { observe, prefersReducedMotion } from "../../ui/observe";
-import { mapAssets } from "../../ui/asset";
-import { byId as STATIC_BY_ID } from "../../data/work";
-
-const byId = mapAssets(STATIC_BY_ID);
+import { useCmsProjects } from "../../data/cms";
 
 /** Thin crimson→blue border; spin starts when this preview enters view. */
 function AuraFrame({ children }) {
@@ -84,13 +81,17 @@ function Spread({ p, index, reverse = false }) {
         </Reveal>
         <Reveal delay={3}>
           <ul className="ticks">
-            {p.built.slice(0, 5).map((b) => (
+            {(Array.isArray(p.built) ? p.built : []).slice(0, 5).map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
         </Reveal>
         <Reveal delay={4} className="spread__links">
-          <TextLink href={p.url}>Visit {p.host}</TextLink>
+          {p.url ? (
+            <TextLink href={p.url}>Visit {p.host || p.name}</TextLink>
+          ) : (
+            <TextLink to={p.caseStudy || `/projects/${p.id}`}>Visit {p.short || p.name}</TextLink>
+          )}
           {p.note && <span className="spread__note">{p.note}</span>}
         </Reveal>
       </div>
@@ -146,8 +147,8 @@ function Portal({ p, isClone = false }) {
   );
 }
 
-const PORTAL_ROW = [byId.hrms, byId.bd, byId.dpr, byId.pms];
-const PORTAL_INTERVAL = 3500;
+const FEATURED = new Set(["ayurmuni", "consultai"]);
+const PORTAL_INTERVAL = 2800;
 const PORTAL_CLONES = 3;
 
 function PortalCarousel({ items }) {
@@ -155,131 +156,163 @@ function PortalCarousel({ items }) {
   const trackItems = count > PORTAL_CLONES ? [...items, ...items.slice(0, PORTAL_CLONES)] : items;
   const [pos, setPos] = useState(0);
   const [instant, setInstant] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(true);
-  const [hidden, setHidden] = useState(false);
-  const rootRef = useRef(null);
-  const jumpRef = useRef(null);
+  const [tick, setTick] = useState(0);
+  const posRef = useRef(0);
+  const resetTimerRef = useRef(null);
+  const rafRef = useRef(null);
 
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onVis = () => setHidden(document.hidden);
-    onVis();
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
+  posRef.current = pos;
 
   useEffect(() => {
     return () => {
-      if (jumpRef.current) cancelAnimationFrame(jumpRef.current);
+      if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
-  const resetToMod = useCallback(
-    (target) => {
-      setInstant(true);
-      setPos(target);
-      if (jumpRef.current) cancelAnimationFrame(jumpRef.current);
-      jumpRef.current = requestAnimationFrame(() => {
-        jumpRef.current = requestAnimationFrame(() => setInstant(false));
+  const snapTo = useCallback((target) => {
+    setInstant(true);
+    setPos(target);
+    posRef.current = target;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = requestAnimationFrame(() => {
+        setInstant(false);
       });
-    },
-    []
-  );
+    });
+  }, []);
 
-  // Fallback in case transitionend is skipped (e.g. background tab or reduced-motion override).
-  useEffect(() => {
-    if (pos < count) return undefined;
-    const t = window.setTimeout(() => resetToMod(pos % count), 850);
-    return () => window.clearTimeout(t);
-  }, [pos, count, resetToMod]);
-
-  const next = useCallback(() => {
+  const advance = useCallback(() => {
+    if (count <= PORTAL_CLONES) return;
+    if (resetTimerRef.current) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    const cur = posRef.current;
+    if (cur >= count) {
+      // Safety unwrap if a previous reset was missed, then step to 1 on the next frame.
+      setInstant(true);
+      setPos(0);
+      posRef.current = 0;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = requestAnimationFrame(() => {
+          setInstant(false);
+          setPos(1);
+          posRef.current = 1;
+        });
+      });
+      return;
+    }
+    const nextPos = cur + 1;
     setInstant(false);
-    setPos((p) => (p >= count ? count : p + 1));
-  }, [count]);
+    setPos(nextPos);
+    posRef.current = nextPos;
+    if (nextPos >= count) {
+      resetTimerRef.current = window.setTimeout(() => {
+        resetTimerRef.current = null;
+        snapTo(nextPos % count);
+      }, 760);
+    }
+  }, [count, snapTo]);
 
   const prev = useCallback(() => {
-    if (pos <= 0) {
+    if (count <= PORTAL_CLONES) return;
+    if (resetTimerRef.current) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    setTick((t) => t + 1);
+    const cur = posRef.current;
+    if (cur <= 0) {
       setInstant(true);
       setPos(count);
-      if (jumpRef.current) cancelAnimationFrame(jumpRef.current);
-      jumpRef.current = requestAnimationFrame(() => {
-        jumpRef.current = requestAnimationFrame(() => {
+      posRef.current = count;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = requestAnimationFrame(() => {
           setInstant(false);
           setPos(count - 1);
+          posRef.current = count - 1;
         });
       });
     } else {
       setInstant(false);
-      setPos((p) => p - 1);
+      setPos(cur - 1);
+      posRef.current = cur - 1;
     }
-  }, [pos, count]);
+  }, [count]);
+
+  const next = useCallback(() => {
+    setTick((t) => t + 1);
+    advance();
+  }, [advance]);
 
   const goTo = useCallback((idx) => {
+    if (resetTimerRef.current) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    setTick((t) => t + 1);
     setInstant(false);
     setPos(idx);
+    posRef.current = idx;
   }, []);
 
-  const onTransitionEnd = useCallback(
-    (e) => {
-      if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
-      if (pos >= count) {
-        resetToMod(pos % count);
-      }
-    },
-    [pos, count, resetToMod]
-  );
-
-  const running = count > 3 && playing && !paused && inView && !hidden;
-
+  // Always auto-advance the slideshow smoothly (reset timer on manual click).
   useEffect(() => {
-    if (!running) return undefined;
-    const t = window.setTimeout(next, PORTAL_INTERVAL);
-    return () => window.clearTimeout(t);
-  }, [running, pos, next]);
+    if (count <= PORTAL_CLONES) return undefined;
+    const id = window.setInterval(advance, PORTAL_INTERVAL);
+    return () => window.clearInterval(id);
+  }, [count, tick, advance]);
 
   const active = ((pos % count) + count) % count;
 
   return (
     <div
-      ref={rootRef}
       className="portals__carousel"
       role="region"
       aria-roledescription="carousel"
       aria-label="Enterprise portals"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={(e) => {
-        if (e.target.matches?.(":focus-visible")) setPaused(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-      }}
     >
-      <div className="portals__viewport">
-        <div
-          className={`portals__track${instant ? " is-instant" : ""}`}
-          style={{ "--pos": pos }}
-          onTransitionEnd={onTransitionEnd}
-        >
-          {trackItems.map((p, idx) => (
-            <div className="portals__slide" key={idx >= count ? `${p.id}-clone-${idx}` : p.id}>
-              <Portal p={p} isClone={idx >= count} />
-            </div>
-          ))}
+      <div className="portals__stage">
+        {count > PORTAL_CLONES && (
+          <button
+            type="button"
+            className="portals__arrow portals__arrow--prev"
+            onClick={prev}
+            aria-label="Previous portal"
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+        )}
+
+        <div className="portals__viewport">
+          <div
+            className={`portals__track${instant ? " is-instant" : ""}`}
+            style={{ "--pos": pos }}
+          >
+            {trackItems.map((p, idx) => (
+              <div className="portals__slide" key={idx >= count ? `${p.id}-clone-${idx}` : p.id}>
+                <Portal p={p} isClone={idx >= count} />
+              </div>
+            ))}
+          </div>
         </div>
+
+        {count > PORTAL_CLONES && (
+          <button
+            type="button"
+            className="portals__arrow portals__arrow--next"
+            onClick={next}
+            aria-label="Next portal"
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
-      {count > 3 && (
+      {count > PORTAL_CLONES && (
         <div className="portals__controls">
           <div className="portals__dots" role="tablist" aria-label="Choose first portal">
             {items.map((p, idx) => (
@@ -295,24 +328,6 @@ function PortalCarousel({ items }) {
               />
             ))}
           </div>
-          <div className="portals__arrows">
-            <button
-              type="button"
-              className="portals__arrow"
-              onClick={() => setPlaying((v) => !v)}
-              aria-pressed={!playing}
-              aria-label={playing ? "Pause auto-scroll" : "Resume auto-scroll"}
-              title={playing ? "Pause" : "Play"}
-            >
-              {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-            </button>
-            <button type="button" className="portals__arrow" onClick={prev} aria-label="Previous portal">
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
-            <button type="button" className="portals__arrow" onClick={next} aria-label="Next portal">
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          </div>
         </div>
       )}
     </div>
@@ -320,6 +335,14 @@ function PortalCarousel({ items }) {
 }
 
 export default function Work() {
+  const { data } = useCmsProjects();
+  const projects = data.filter((p) => p && p.id && p.desktop);
+  const featured = projects.filter((p) => FEATURED.has(p.id));
+  const portals = projects.filter((p) => !FEATURED.has(p.id));
+  if (!projects.length) return null;
+
+  const originalPortals = portals.length === 4 && portals.every((p) => ["hrms", "bd", "dpr", "pms"].includes(p.id));
+
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
       <div className="wrap work__wrap">
@@ -334,29 +357,40 @@ export default function Work() {
           </Reveal>
         </header>
 
-        <div className="work__showcase">
-          <Spread p={byId.ayurmuni} index="2.1" />
-        </div>
+        {featured.map((p, i) =>
+          p.id === "ayurmuni" ? (
+            <div className="work__showcase" key={p.id}>
+              <Spread p={p} index={`2.${i + 1}`} reverse={i % 2 === 1} />
+            </div>
+          ) : (
+            <Spread key={p.id} p={p} index={`2.${i + 1}`} reverse={i % 2 === 1 || featured.length === 1} />
+          )
+        )}
 
-        <Spread p={byId.consultai} index="2.2" reverse />
-
+        {portals.length > 0 && (
         <div className="portals">
           <header className="portals__head">
             <Reveal className="portals__meta">
               <p className="spread__meta">
-                <span>2.3</span>Enterprise portals
+                <span>{`2.${featured.length + 1}`}</span>Enterprise portals
               </p>
             </Reveal>
             <Reveal delay={1} className="portals__title">
               <h3 className="t-h3">HRMS, bidding and project reporting — live for teams every day.</h3>
             </Reveal>
             <Reveal delay={2} className="portals__aside">
-              <p>Four production portals in one view. Open any project for the full walkthrough.</p>
+              <p>
+                {originalPortals
+                  ? "Four production portals in one view."
+                  : `${portals.length} production ${portals.length === 1 ? "portal" : "portals"} in one view.`}{" "}
+                Open any project for the full walkthrough.
+              </p>
               <TextLink to="/projects">Explore projects</TextLink>
             </Reveal>
           </header>
-          <PortalCarousel items={PORTAL_ROW} />
+          <PortalCarousel key={portals.map((p) => p.id).join("|")} items={portals} />
         </div>
+        )}
       </div>
     </section>
   );

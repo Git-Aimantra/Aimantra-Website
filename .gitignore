@@ -4,6 +4,8 @@
 .env
 .env.*
 !.env.example
+# Public production frontend IDs only. Backend production secrets stay in server/.env.production.
+!client/.env.production
 
 # Node
 node_modules/

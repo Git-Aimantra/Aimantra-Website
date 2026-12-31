@@ -11,15 +11,21 @@ export default function ContentList() {
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    setError("");
     adminApi
       .sections()
-      .then(setRows)
-      .catch((err) => setError(errorMessage(err, "Couldn't load the sections.")));
-  }, []);
+      .then((d) => !cancelled && setRows(d))
+      .catch((err) => !cancelled && setError(errorMessage(err, "Couldn't load the sections.")));
+    return () => {
+      cancelled = true;
+    };
+  }, [reload]);
 
-  if (error) return <ErrorNote>{error}</ErrorNote>;
+  if (error) return <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>;
   if (!rows) return <AdminContentListSkeleton />;
 
   const byKey = Object.fromEntries(rows.map((r) => [r.key, r]));

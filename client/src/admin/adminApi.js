@@ -84,6 +84,16 @@ export function fieldErrors(err) {
 
 const data = (p) => p.then((r) => r.data);
 
+function readBlobText(blob) {
+  if (typeof blob.text === "function") return blob.text();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(blob);
+  });
+}
+
 export const adminApi = {
   me: () => data(api.get("/auth/me")),
   login: async (email, password) => {
@@ -92,11 +102,9 @@ export const adminApi = {
     return result;
   },
   logout: async () => {
-    try {
-      return await data(api.post("/auth/logout"));
-    } finally {
-      writeToken("");
-    }
+    const result = await data(api.post("/auth/logout"));
+    writeToken("");
+    return result;
   },
   changePassword: async (currentPassword, newPassword) => {
     const result = await data(api.post("/auth/password", { currentPassword, newPassword }));
@@ -106,10 +114,12 @@ export const adminApi = {
   dashboard: () => data(api.get("/dashboard")),
   sections: () => data(api.get("/content")),
   section: (key) => data(api.get("/content/" + encodeURIComponent(key))),
-  saveSection: (key, value) => data(api.put("/content/" + encodeURIComponent(key), { data: value })),
+  saveSection: (key, value, updatedAt) =>
+    data(api.put("/content/" + encodeURIComponent(key), updatedAt === undefined ? { data: value } : { data: value, updatedAt })),
   revisions: (key) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions")),
   revision: (key, id) => data(api.get("/content/" + encodeURIComponent(key) + "/revisions/" + id)),
-  media: () => data(api.get("/media")),
+  media: (params) => data(api.get("/media", params ? { params } : undefined)),
+  deleteMedia: (id) => data(api.delete("/media/" + encodeURIComponent(id))),
   upload(file, onProgress, dir) {
     const form = new FormData();
     form.append("file", file);
@@ -126,15 +136,39 @@ export const adminApi = {
   enquiry: (id) => data(api.get("/enquiries/" + id)),
   setEnquiryStatus: (id, status) => data(api.patch("/enquiries/" + id, { status })),
   deleteEnquiry: (id) => data(api.delete("/enquiries/" + id)),
-  applications: () => data(api.get("/applications")),
+  applications: (params) => data(api.get("/applications", params ? { params } : undefined)),
   setApplicationStatus: (id, status) => data(api.patch("/applications/" + id, { status })),
   deleteApplication: (id) => data(api.delete("/applications/" + id)),
   resumeUrl: (id) => API_BASE_URL + "/admin/applications/" + id + "/resume",
+  async downloadResume(id) {
+    try {
+      const response = await api.get("/applications/" + encodeURIComponent(id) + "/resume", {
+        params: { delivery: "json" },
+        responseType: "blob",
+      });
+      const type = String(response.headers?.["content-type"] || "");
+      if (type.includes("application/json")) {
+        const payload = JSON.parse(await readBlobText(response.data));
+        if (!payload.url || !/^https?:\/\//i.test(payload.url)) throw new Error("Invalid download URL.");
+        return { url: payload.url };
+      }
+      return { blob: response.data };
+    } catch (err) {
+      const body = err.response && err.response.data;
+      if (typeof Blob !== "undefined" && body instanceof Blob) {
+        try {
+          err.response.data = JSON.parse(await readBlobText(body));
+        } catch {
+          /* keep the original error */
+        }
+      }
+      throw err;
+    }
+  },
   mailSettings: () => data(api.get("/settings/mail")),
   saveMailSettings: (templates) => data(api.put("/settings/mail", { templates })),
   previewMail: (templates) => data(api.post("/settings/mail/preview", { templates })),
-  analyticsOverview: (params) => data(api.get("/analytics/overview", { params })),
-  analyticsStatus: () => data(api.get("/analytics/status")),
+  analyticsOverview: (params, signal) => data(api.get("/analytics/overview", signal ? { params, signal } : { params })),
 };
 
 export function formatDate(value) {

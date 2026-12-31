@@ -203,9 +203,11 @@ function FeatureCase({ p, n, reverse = false }) {
               <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
             </MediaLink>
           </Reveal>
-          <Reveal delay={2} className="pjx-feature__phone">
-            <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
-          </Reveal>
+          {p.phone?.src && (
+            <Reveal delay={2} className="pjx-feature__phone">
+              <PhoneFrame src={p.phone.src} alt={p.phone.alt} />
+            </Reveal>
+          )}
           <ul className="pjx-peeks" aria-label={`More ${p.name} screens`}>
             {p.peeks.map((k, i) => (
               <Reveal as="li" key={k.src} delay={i + 1}>
@@ -246,12 +248,16 @@ function WideCase({ p, n }) {
           </Reveal>
         </div>
         <Reveal mask className="pjx-wide__media">
-          <ScreenSwitcher
-            url={p.host}
-            screens={p.screens}
-            ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
-            label={`${p.name} screens`}
-          />
+          {p.screens?.length ? (
+            <ScreenSwitcher
+              url={p.host}
+              screens={p.screens}
+              ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
+              label={`${p.name} screens`}
+            />
+          ) : (
+            <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
+          )}
         </Reveal>
         <Reveal className="pjx-wide__foot">
           <div className="pjx-case__contrib">
@@ -311,12 +317,18 @@ function SplitCase({ p, n, reverse = false }) {
     <article id={`case-${p.id}`} className={`pjx-case pjx-case--split${reverse ? " pjx-case--rev" : ""}`} aria-labelledby={titleId}>
       <div className="wrap pjx-split">
         <Reveal mask className="pjx-split__media">
-          <ScreenSwitcher
-            url={p.host}
-            screens={p.screens}
-            ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
-            label={`${p.name} screens`}
-          />
+          {p.screens?.length ? (
+            <ScreenSwitcher
+              url={p.host}
+              screens={p.screens}
+              ratio={p.screensRatio || `${p.screens[0].w} / ${p.screens[0].h}`}
+              label={`${p.name} screens`}
+            />
+          ) : (
+            <MediaLink p={p} className="zoom">
+              <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
+            </MediaLink>
+          )}
         </Reveal>
         <Reveal delay={1} className="pjx-split__text">
           <CaseText p={p} n={n} titleId={titleId} />
@@ -339,7 +351,11 @@ function StageCase({ p, n, reverse = false }) {
         <div className="pjx-stage__media">
           <div className="pjx-stage__visual">
             <Reveal mask className="pjx-stage__desk">
-              <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} light />
+              {p.reel?.src ? (
+                <BrowserFrame url={p.host} video={p.reel.src} poster={p.reel.poster} src={p.reel.poster} alt={p.reel.alt} light />
+              ) : (
+                <BrowserFrame url={p.host} src={p.hero.src} alt={p.alt} light />
+              )}
             </Reveal>
             {p.phone && (
               <Reveal delay={2} className="pjx-stage__phone">

@@ -97,6 +97,18 @@ function ScrollManager() {
         } catch (e) {
           el = null;
         }
+        if (!el) {
+          let id = hash.slice(1);
+          try {
+            id = decodeURIComponent(id);
+          } catch (e) {
+            /* use the literal anchor */
+          }
+          el = document.getElementById(id);
+          if (!el && pathname.replace(/\/+$/, "") === "/projects") {
+            el = document.getElementById("case-" + id);
+          }
+        }
         if (el) {
           undo = scrollToElement(el, samePage);
         } else if (tries++ < 25) {

@@ -18,10 +18,10 @@ import { AdminDashboardSkeleton, Badge, ErrorNote, MailBadge, PageHead } from ".
 
 const QUICK_ACTIONS = [
   { to: "/admin/analytics", title: "Analytics", desc: "Visitors, traffic sources, devices, and conversion events.", Icon: BarChart3 },
-  { to: "/admin/content/hero", title: "Hero & background video", desc: "Change the homepage headline, buttons, and video poster.", Icon: Film },
-  { to: "/admin/content/homepage", title: "Homepage layout", desc: "Edit homepage section headings and show/hide blocks.", Icon: Home },
+  { to: "/admin/content/hero", title: "Hero & background video", desc: "Change the homepage background video and the label above the product links.", Icon: Film },
+  { to: "/admin/content/homepage", title: "Homepage layout", desc: "Show or hide homepage sections.", Icon: Home },
   { to: "/admin/content/projects", title: "Projects & case studies", desc: "Update project screenshots, descriptions, and reels.", Icon: FolderKanban },
-  { to: "/admin/content/services", title: "Services", desc: "Edit service cards, descriptions, and preview images.", Icon: Layers },
+  { to: "/admin/content/servicesOverview", title: "Services", desc: "Edit the homepage service cards and their descriptions.", Icon: Layers },
   { to: "/admin/content/founder", title: "Founder & leadership", desc: "Update founder photo, bio, and quote.", Icon: UserRound },
   { to: "/admin/enquiries", title: "Contact enquiries", desc: "Read messages sent through the Contact form.", Icon: Inbox },
   { to: "/admin/applications", title: "Job applications", desc: "Review CVs and career submissions.", Icon: UserRoundCheck },
@@ -47,15 +47,21 @@ function Stat({ label, value, to, tone }) {
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    setError("");
     adminApi
       .dashboard()
-      .then(setData)
-      .catch((err) => setError(errorMessage(err, "Couldn't load the dashboard.")));
-  }, []);
+      .then((d) => !cancelled && setData(d))
+      .catch((err) => !cancelled && setError(errorMessage(err, "Couldn't load the dashboard.")));
+    return () => {
+      cancelled = true;
+    };
+  }, [reload]);
 
-  if (error) return <ErrorNote>{error}</ErrorNote>;
+  if (error) return <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>;
   if (!data) return <AdminDashboardSkeleton />;
   const { enquiries, applications, recent, mail, content, storage } = data;
 
@@ -105,8 +111,11 @@ export default function Dashboard() {
         <div className="adm-card adm-notice">
           {!mail.configured && (
             <p>
-              <b>Mail is not configured.</b> Enquiries are saved, but no notification or auto-reply is sent. Set GMAIL_USER,
-              GMAIL_APP_PASSWORD and ADMIN_NOTIFY_EMAIL on the server.
+              <b>Mail is not configured.</b> Enquiries are saved, but no notification or auto-reply is sent.{" "}
+              {mail.configurationHelp ||
+                (mail.transport === "ses"
+                  ? "Set MAIL_FROM_EMAIL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and ADMIN_NOTIFY_EMAIL on the server."
+                  : "Set GMAIL_USER, GMAIL_APP_PASSWORD and ADMIN_NOTIFY_EMAIL on the server.")}
             </p>
           )}
           {enquiries.mailFailed > 0 && (
@@ -172,7 +181,7 @@ export default function Dashboard() {
           <dl className="adm-dl">
             <dt>Content sections</dt>
             <dd>
-              {content.sections} active{content.lastUpdated ? ", last updated " + formatDate(content.lastUpdated) : ""}
+              {content.sections} stored sections{content.lastUpdated ? ", last updated " + formatDate(content.lastUpdated) : ""}
             </dd>
             <dt>Email delivery</dt>
             <dd>

@@ -127,7 +127,7 @@ const META = {
     notes: "Email, phone and address in the footer come from Contact details & social links.",
     fields: {
       studioLine: { label: "Line under the logo", type: "textarea", hint: "One sentence about the studio, e.g. Software studio in Gurugram…" },
-      groups: { label: "Link columns", hint: "Each column has a heading and a list of links. Keep a column called “Services”." },
+      groups: { label: "Link columns", hint: "Each column has a heading and a list of links." },
       "groups[].label": { label: "Column heading" },
       "groups[].links[].label": { label: "Link text" },
       "groups[].links[].to": { label: "Goes to", hint: "A page such as /about or a section such as /services#sv-web." },
@@ -183,7 +183,7 @@ const META = {
       showWork: { label: "Show “Our work” (02)" },
       showServices: { label: "Show “What we do” service cards" },
       showIndustries: { label: "Show “Industries we serve”" },
-      showFounder: { label: "Show the founder section" },
+      showFounder: { label: "Show the founder section", hint: "Shows the founder section on the homepage. Edit its content in Founder." },
       showDifference: { label: "Show “Why choose AiMantra”" },
       showFaq: { label: "Show the FAQ" },
     },
@@ -196,7 +196,7 @@ const META = {
     description: "The background film and the ‘Live in production’ label at the top of the homepage.",
     notes: "Videos are too large to upload here. Put them in client/public/media (or on a CDN) and paste the path or URL. The product links under the hero come from Projects.",
     fields: {
-      liveLabel: { label: "Label above the product links", hint: "e.g. “Live in production”." },
+      liveLabel: { label: "Label above the product links", hint: "e.g. “Live in production”. Leave empty to use the original label." },
       film: { label: "Background film" },
       "film.*": { type: "media", hint: "Path such as /media/hero.mp4 or a full https:// link. Leave empty if you don't have this size." },
       "film.mp4": { type: "media", label: "Desktop video (MP4)", hint: ">1024px. Landscape cover framing." },
@@ -235,7 +235,7 @@ const META = {
     icon: "grid",
     description: "Heading and the four service cards on the homepage.",
     fields: {
-      cards: { label: "Service cards", hint: "Four cards, each linking to its part of the Services page." },
+      cards: { label: "Service cards", hint: "Homepage cards, each linking to its part of the Services page. Edit the Services page and contact form options separately." },
       "cards[].key": { label: "Illustration", type: "select", options: [["web", "Website"], ["apps", "Web application"], ["mobile", "Mobile app"], ["software", "Custom software"]] },
       "cards[].card": { label: "Card text", type: "textarea" },
       "cards[].num": { label: "Number", hint: "e.g. 01" },
@@ -282,7 +282,7 @@ const META = {
     group: "Homepage",
     viewPath: "/",
     icon: "user",
-    description: "Founder photo, name, role, quote and text (homepage and Career page).",
+    description: "Founder photo, name, role, quote and text for the homepage. Show or hide this section in Homepage layout.",
     notes: "The bundled founder text lives in your own file src/data/company.js, which the admin never changes. What you save here is shown instead of it.",
     fields: {
       image: { type: "image", label: "Photo", hint: "A square-ish portrait works best (about 950×960)." },
@@ -312,8 +312,10 @@ const META = {
     icon: "help",
     description: "Heading and the questions and answers at the bottom of the homepage.",
     fields: {
+      eyebrow: { hint: "Small uppercase label above the heading. Leave empty to use the original label." },
       titleLines: { label: "Title lines (white)" },
-      titleAccent: { label: "Last title line (blue)" },
+      titleAccent: { label: "Last title line (blue)", hint: "Leave empty to use the original highlighted text." },
+      items: { hint: "Remove all questions to hide the FAQ section." },
       "items[].q": { label: "Question" },
       "items[].a": { label: "Answer", type: "textarea" },
     },
@@ -324,14 +326,15 @@ const META = {
     group: "Services page",
     viewPath: "/services",
     icon: "layers",
-    description: "Hero, the four service deep-dives, the 7-step process, ‘Why AiMantra’ and the technology grid.",
-    notes: "The page has four fixed layouts, one per service, in this order: Website, Web application, Mobile app, Custom software. You can change all the text; adding a fifth service needs a developer.",
+    description: "Hero, service deep-dives, the process, ‘Why AiMantra’ and the technology grid.",
+    notes: "Services appear in this order. Each service keeps the layout selected by its illustration. To add a service, duplicate an existing one of the same kind.",
     fields: {
       hero: { label: "Hero" },
       "hero.tags": { label: "Floating tags on the picture", hint: "Up to three short tags." },
       "hero.caption": { label: "Caption under the picture" },
       labels: { label: "Small headings used across the page" },
-      details: { label: "Services (deep dives)", hint: "One per service, in page order." },
+      details: { label: "Services (deep dives)", hint: "One per service, in page order. Homepage service cards and contact form options are separate lists; update them too when renaming a service." },
+      "details[].key": { label: "Layout and illustration", type: "select", options: [["web", "Website"], ["apps", "Web application"], ["mobile", "Mobile app"], ["software", "Custom software"]] },
       "details[].short": { label: "Short name", hint: "Used in the quick index under the hero." },
       "details[].headline": { label: "Big heading" },
       "details[].offer": { label: "What we offer (list)" },
@@ -367,7 +370,7 @@ const META = {
     label: "Services explorer (older block)",
     group: "Not shown on the site right now",
     viewPath: "/",
-    description: "The ‘Four ways we move a business forward’ list. Not on the homepage at the moment.",
+    description: "Legacy service list. Not shown on the public website; edit the homepage cards in What we do (service cards).",
     fields: {
       "items[].previewImage": { label: "Preview image", type: "image" },
       "items[].previewAlt": { label: "Preview image description (alt text)" },
@@ -377,10 +380,9 @@ const META = {
     },
   },
   process: {
-    label: "Process (About page)",
+    label: "Process (older block)",
     group: "Not shown on the site right now",
-    viewPath: "/about",
-    description: "Heading and the five process steps. Used on the About page, which is not in the menu at the moment.",
+    description: "Legacy process heading and steps. Not shown on the public website; the Services page has its own process.",
     fields: { "steps[].verb": { label: "Short line" } },
   },
   projects: {
@@ -389,7 +391,7 @@ const META = {
     viewPath: "/projects",
     icon: "briefcase",
     description: "Every live product: name, text, links and screenshots. Used by the hero links, Services, Projects and each project page.",
-    notes: "The ‘Our work’ section on the homepage still reads the bundled list in Work.jsx (your own file, left unchanged), so edits here show on the other pages. A project you add here gets a simple project page automatically.",
+    notes: "Projects appear in this order on the homepage and the Projects page. Every project needs a unique ID, a name and a desktop screenshot. A project you add here gets a simple project page automatically.",
     fields: {
       "items[].id": { label: "ID", hint: "Used in links, e.g. /projects/ayurmuni. Lowercase, no spaces." },
       "items[].name": { label: "Name" },
@@ -400,11 +402,21 @@ const META = {
       "items[].reel": { type: "media", label: "Reel video (path or URL)" },
       "items[].url": { type: "url", label: "Live site URL" },
       "items[].host": { label: "Address shown in the browser frame", hint: "e.g. ayurmuni.com" },
-      "items[].caseStudy": { label: "Project page path (optional)", hint: "e.g. /projects/hrms. Leave empty to use /projects#id." },
+      "items[].caseStudy": { label: "Project page path (optional)", hint: "e.g. /projects/hrms. Leave empty to link to this project on the Projects page." },
       "items[].reelRate": { type: "number", label: "Reel playback speed", hint: "1 = normal speed." },
       "items[].desktop": { type: "image", label: "Desktop screenshot" },
       "items[].mobile": { type: "image", label: "Phone screenshot" },
+      "items[].year": { label: "Year", hint: "Not shown on the public website at the moment." },
       "concepts[].image": { type: "image" },
+      concepts: { hint: "Not shown on the public website at the moment." },
+    },
+    templates: {
+      items: {
+        id: "", name: "", short: "", sector: "", type: "", year: "", url: "", host: "",
+        summary: "", built: [], services: [], desktop: "", mobile: "", screens: [],
+        reel: "", poster: "", alt: "", mobileAlt: "", caseStudy: "",
+      },
+      "items[].screens": { src: "", alt: "", ratio: "", label: "" },
     },
   },
   projectsPage: {
@@ -534,17 +546,17 @@ const META = {
   principles: {
     label: "Principles",
     group: "Not shown on the site right now",
-    description: "Four principles (the About page section that used them is switched off).",
+    description: "Legacy principles. Not shown on the public website.",
   },
   strengths: {
     label: "Strengths",
     group: "Not shown on the site right now",
-    description: "Strengths with proof points (not shown at the moment).",
+    description: "Legacy strengths with proof points. Not shown on the public website.",
   },
   industryEvidence: {
     label: "Industries (older version)",
     group: "Not shown on the site right now",
-    description: "The earlier industry list with product evidence, kept from company.js.",
+    description: "Legacy industry list with product evidence. Not shown on the public website.",
   },
 };
 

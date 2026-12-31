@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -128,16 +128,78 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(null);
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef(null);
   const { push } = useToast();
+  const pageSize = 24;
 
   useEffect(() => {
+    if (query.trim() === search) return undefined;
+    const t = window.setTimeout(() => {
+      setSearch(query.trim());
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [query, search]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError("");
     adminApi
-      .media()
-      .then((rows) => setItems(rows.filter((r) => /^image\//.test(r.mime || ""))))
-      .catch((err) => setError(errorMessage(err, "Couldn't load your uploaded images.")));
-  }, []);
+      .media({ q: search, page, pageSize })
+      .then((result) => {
+        if (cancelled) return;
+        const rows = Array.isArray(result) ? result : result.items || [];
+        const count = Array.isArray(result) ? rows.length : result.total || 0;
+        const last = Math.max(1, Math.ceil(count / pageSize));
+        if (page > last) {
+          setPage(last);
+          return;
+        }
+        setItems(rows.filter((r) => /^image\//.test(r.mime || "")));
+        setTotal(count);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setItems(null);
+          setError(errorMessage(err, "Couldn't load your uploaded images."));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [search, page, reload]);
+
+  async function removeImage(m) {
+    if (deleting !== null) return;
+    if (currentUrl && (currentUrl === m.url || currentUrl === preview(m.url))) {
+      setError("This image is selected in the field you're editing. Choose another image before deleting it.");
+      return;
+    }
+    if (!window.confirm(`Delete "${m.filename || "this image"}" permanently?`)) return;
+    setDeleting(m.id);
+    setError("");
+    try {
+      await adminApi.deleteMedia(m.id);
+      setItems((prev) => (prev || []).filter((item) => item.id !== m.id));
+      push("Image deleted.");
+      setReload((n) => n + 1);
+    } catch (err) {
+      setError(errorMessage(err, "Couldn't delete this image."));
+    } finally {
+      setDeleting(null);
+    }
+  }
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -174,12 +236,8 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
     if (fileRef.current) fileRef.current.value = "";
   }
 
-  const filtered = useMemo(() => {
-    if (!items) return [];
-    const needle = query.trim().toLowerCase();
-    if (!needle) return items;
-    return items.filter((m) => (m.filename || "").toLowerCase().includes(needle) || (m.url || "").toLowerCase().includes(needle));
-  }, [items, query]);
+  const filtered = items || [];
+  const pages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div className="adm-modal" role="dialog" aria-modal="true" aria-label="Media library" onClick={onClose}>
@@ -223,17 +281,29 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
           />
         </div>
 
-        {error && <p className="adm-error" role="alert">{error}</p>}
+        {error && (
+          <p className="adm-error" role="alert">
+            {error}
+            {!items && (
+              <>
+                {" "}
+                <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setReload((n) => n + 1)}>
+                  Retry
+                </button>
+              </>
+            )}
+          </p>
+        )}
         {!items && !error && <p className="adm-muted">Loading your uploads…</p>}
-        {items && !items.length && (
+        {items && !items.length && !loading && !search && (
           <div className="adm-lib-empty">
             <ImagePlus size={26} aria-hidden="true" />
             <p>No images uploaded yet.</p>
             <p className="adm-hint">Click “Upload new” above to upload your first image (JPG, PNG, WebP, AVIF, or GIF up to {MAX_UPLOAD_MB} MB).</p>
           </div>
         )}
-        {items && items.length > 0 && filtered.length === 0 && (
-          <p className="adm-muted">No uploaded image matches “{query}”.</p>
+        {items && filtered.length === 0 && !loading && search && (
+          <p className="adm-muted">No uploaded image matches “{search}”.</p>
         )}
         {filtered.length > 0 && (
           <ul className="adm-library">
@@ -244,6 +314,7 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
                   <button
                     type="button"
                     className={selected ? "is-selected" : ""}
+                    disabled={deleting !== null}
                     onClick={() => onPick(m.url)}
                     title={m.filename}
                   >
@@ -253,10 +324,30 @@ function MediaLibrary({ currentUrl, uploadDir, onPick, onClose }) {
                       {[formatBytes(m.size), m.createdAt ? formatDate(m.createdAt).replace(/,.*$/, "") : ""].filter(Boolean).join(" · ")}
                     </span>
                   </button>
+                  <button
+                    type="button"
+                    className="adm-library__delete"
+                    onClick={() => removeImage(m)}
+                    disabled={deleting !== null || loading}
+                    aria-label={`Delete ${m.filename || "image"}`}
+                  >
+                    <Trash2 size={13} aria-hidden="true" /> {deleting === m.id ? "Deleting…" : "Delete"}
+                  </button>
                 </li>
               );
             })}
           </ul>
+        )}
+        {pages > 1 && (
+          <div className="adm-pager">
+            <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={page <= 1 || loading || deleting !== null} onClick={() => setPage((p) => p - 1)}>
+              Previous
+            </button>
+            <span className="adm-muted">Page {page} of {pages} · {total} total</span>
+            <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={page >= pages || loading || deleting !== null} onClick={() => setPage((p) => p + 1)}>
+              Next
+            </button>
+          </div>
         )}
       </div>
     </div>
@@ -648,9 +739,40 @@ const itemTitle = (item, i) => {
   return "Item " + (i + 1);
 };
 
+const DefaultsContext = createContext(null);
+
+/** Find an original item for a list, so an emptied list can still add the right kind of item. */
+function defaultListItem(defaults, pattern) {
+  const tokens = pattern.match(/[^.[\]]+|\[\]/g) || [];
+  let nodes = [defaults];
+  tokens.forEach((token) => {
+    const next = [];
+    nodes.forEach((node) => {
+      if (token === "[]") {
+        if (Array.isArray(node)) next.push(...node);
+      } else if (node && typeof node === "object" && !Array.isArray(node) && node[token] !== undefined) {
+        next.push(node[token]);
+      }
+    });
+    nodes = next;
+  });
+  for (const node of nodes) {
+    if (Array.isArray(node) && node.length) return node[0];
+  }
+  return undefined;
+}
+
 function ListField({ name, value, onChange, pattern, meta, label, topId, sectionKey }) {
   const m = fieldMeta(meta, pattern);
-  const template = (meta.templates || {})[pattern];
+  const defaults = useContext(DefaultsContext);
+  const explicitTemplate = (meta.templates || {})[pattern];
+  const original = defaultListItem(defaults, pattern);
+  // Keep the current item's structure for nested lists, whose parent items can differ.
+  const template = explicitTemplate !== undefined
+    ? explicitTemplate
+    : original && typeof original === "object" && !Array.isArray(original)
+    ? blankLike(original)
+    : undefined;
   const isStrings = value.length ? value.every((v) => typeof v === "string") : template === undefined || typeof template === "string";
   const text = label || m.label || human(name);
   const hint = m.hint || FIELD_HINTS[name] || (isStrings ? "One entry per line. Use the arrows to change the order." : "Click any item below to expand and edit it. Use the arrows to reorder.");
@@ -666,14 +788,32 @@ function ListField({ name, value, onChange, pattern, meta, label, topId, section
   const onDuplicate = (i) => {
     const copy = JSON.parse(JSON.stringify(value[i]));
     if (copy && typeof copy === "object") {
-      if (typeof copy.id === "string") copy.id = copy.id + "-copy";
-      if (typeof copy.key === "string") copy.key = copy.key + "-copy";
+      const selectors = {
+        "servicesOverview:cards": ["key"],
+        "servicesPage:details": ["key"],
+        "servicesPage:why.pillars": ["id"],
+        "careerPage:why.reasons": ["id"],
+      }[sectionKey + ":" + pattern] || [];
+      ["id", "key"].forEach((field) => {
+        if (typeof copy[field] !== "string" || selectors.includes(field)) return;
+        const base = copy[field] + "-copy";
+        let candidate = base;
+        let n = 2;
+        while (value.some((item) => item && typeof item === "object" && item[field] === candidate)) {
+          candidate = base + "-" + n;
+          n += 1;
+        }
+        copy[field] = candidate;
+      });
     }
     setFresh(copy);
     onChange([...value.slice(0, i + 1), copy, ...value.slice(i + 1)]);
   };
   const add = () => {
-    const item = template !== undefined ? JSON.parse(JSON.stringify(template)) : isStrings ? "" : blankLike(value[0] || {});
+    let item;
+    if (explicitTemplate !== undefined) item = JSON.parse(JSON.stringify(explicitTemplate));
+    else if (value.length) item = isStrings ? "" : blankLike(value[0] || {});
+    else item = template !== undefined ? JSON.parse(JSON.stringify(template)) : isStrings ? "" : blankLike({});
     if (item && typeof item === "object" && "id" in item && !item.id) item.id = "new-" + Date.now().toString(36);
     setFresh(item);
     onChange([...value, item]);
@@ -782,6 +922,10 @@ function Node({ value, onChange, pattern, meta, name, sectionKey }) {
   return <Primitive name={name} value={value} onChange={onChange} pattern={pattern} meta={meta} sectionKey={sectionKey} />;
 }
 
-export default function FieldEditor({ value, onChange, meta, sectionKey }) {
-  return <ObjectField value={value || {}} onChange={onChange} pattern="" meta={meta} top sectionKey={sectionKey} />;
+export default function FieldEditor({ value, onChange, meta, sectionKey, defaults }) {
+  return (
+    <DefaultsContext.Provider value={defaults || null}>
+      <ObjectField value={value || {}} onChange={onChange} pattern="" meta={meta} top sectionKey={sectionKey} />
+    </DefaultsContext.Provider>
+  );
 }

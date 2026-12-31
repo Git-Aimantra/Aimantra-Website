@@ -1,3 +1,5 @@
+import zipfile
+
 from django.conf import settings
 from rest_framework import serializers
 
@@ -46,6 +48,26 @@ class ApplySerializer(serializers.Serializer):
             raise serializers.ValidationError("Please upload a PDF, DOC or DOCX file.")
         if file.size > min(settings.MAX_UPLOAD_BYTES, MAX_CV_BYTES):
             raise serializers.ValidationError("File is too large.")
+        detected = None
+        try:
+            file.seek(0)
+            head = file.read(8)
+            file.seek(0)
+            if head.startswith(b"%PDF-"):
+                detected = "pdf"
+            elif head == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+                detected = "doc"
+            elif head.startswith(b"PK\x03\x04"):
+                with zipfile.ZipFile(file) as archive:
+                    names = set(archive.namelist())
+                    if "[Content_Types].xml" in names and "word/document.xml" in names:
+                        detected = "docx"
+        except (zipfile.BadZipFile, OSError, ValueError):
+            detected = None
+        finally:
+            file.seek(0)
+        if not detected or (extension in CV_EXTENSIONS and extension != detected):
+            raise serializers.ValidationError("The file content doesn't match a PDF, DOC or DOCX file.")
         return file
 
 
