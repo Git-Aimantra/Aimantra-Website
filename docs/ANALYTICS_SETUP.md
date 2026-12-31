@@ -95,7 +95,7 @@ Traffic charts need a **service account** with access to the property:
 1. In Google Cloud Console, enable **Google Analytics Data API**.
 2. Create a service account → download JSON key.
 3. In GA4 **Admin → Property access management**, add the service account email as **Viewer**.
-4. Set on the **Vercel production API** — never in the React bundle, and not in local `.env`:
+4. Set on the **production API** (`production.aimantra.co`) — never in the React bundle, and not in local `.env`:
 
    ```
    GA4_PROPERTY_ID=123456789

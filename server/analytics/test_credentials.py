@@ -24,10 +24,21 @@ class CredentialLoadingTests(SimpleTestCase):
         GA4_CLIENT_EMAIL="analytics@example.iam.gserviceaccount.com",
         GA4_PRIVATE_KEY=PEM,
         ON_VERCEL=False,
+        PUBLIC_SITE_URL="http://localhost:3000",
     )
     def test_ga4_stays_off_outside_production(self):
         self.assertTrue(credentials_available())
         self.assertFalse(ga4_configured())
+
+    @override_settings(
+        GA4_PROPERTY_ID="570912896",
+        GA4_CLIENT_EMAIL="analytics@example.iam.gserviceaccount.com",
+        GA4_PRIVATE_KEY=PEM,
+        ON_VERCEL=False,
+        PUBLIC_SITE_URL="https://aimantra.co",
+    )
+    def test_ga4_runs_on_the_production_api_host(self):
+        self.assertTrue(ga4_configured())
 
     @override_settings(
         GA4_PROPERTY_ID="570912896",
