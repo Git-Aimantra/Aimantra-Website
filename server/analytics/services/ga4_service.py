@@ -7,15 +7,20 @@ from __future__ import annotations
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from contextvars import copy_context
 from datetime import date, datetime, timedelta
 from typing import Any
 
 from django.conf import settings
+from django.core.cache import cache
 
 from analytics.services.credentials import SCOPES, ga4_configured, service_account_info
 
 logger = logging.getLogger(__name__)
+
+CACHE_TTL_SECONDS = 90
+BATCH_SIZE = 5
+_CLIENT = None
+_CLIENT_KEY = None
 
 # Custom event names we send from the public site (must match client/src/analytics/events.js).
 CUSTOM_EVENT_KEYS = (
@@ -36,14 +41,21 @@ CUSTOM_EVENT_KEYS = (
 
 
 def _client():
+    """Reuse one GA4 client so each dashboard load does not redo auth."""
+    global _CLIENT, _CLIENT_KEY
     from google.analytics.data_v1beta import BetaAnalyticsDataClient
     from google.oauth2 import service_account
 
     info = service_account_info()
     if not info:
         raise RuntimeError("Google Analytics credentials are not configured.")
+    key = (info["client_email"], info["private_key"], _property())
+    if _CLIENT is not None and _CLIENT_KEY == key:
+        return _CLIENT
     creds = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
-    return BetaAnalyticsDataClient(credentials=creds)
+    _CLIENT = BetaAnalyticsDataClient(credentials=creds)
+    _CLIENT_KEY = key
+    return _CLIENT
 
 
 def _property() -> str:
@@ -109,73 +121,99 @@ def _num(v) -> float | int:
         return 0
 
 
-def _run_report(client, start: date, end: date, dimensions, metrics, dimension_filter=None, limit=25):
-    from google.analytics.data_v1beta.types import (
-        DateRange,
-        Dimension,
-        Filter,
-        FilterExpression,
-        Metric,
-        RunReportRequest,
-    )
+def _date_ranges(start: date, end: date, prev_start: date | None = None, prev_end: date | None = None):
+    from google.analytics.data_v1beta.types import DateRange
+
+    ranges = [DateRange(start_date=start.isoformat(), end_date=end.isoformat(), name="current")]
+    if prev_start and prev_end:
+        ranges.append(DateRange(start_date=prev_start.isoformat(), end_date=prev_end.isoformat(), name="previous"))
+    return ranges
+
+
+def _report_request(start: date, end: date, dimensions, metrics, dimension_filter=None, limit=25, prev_start=None, prev_end=None):
+    from google.analytics.data_v1beta.types import Dimension, Metric, RunReportRequest
 
     req = RunReportRequest(
-        property=_property(),
         dimensions=[Dimension(name=d) for d in dimensions],
         metrics=[Metric(name=m) for m in metrics],
-        date_ranges=[DateRange(start_date=start.isoformat(), end_date=end.isoformat())],
+        date_ranges=_date_ranges(start, end, prev_start, prev_end),
         limit=limit,
     )
     if dimension_filter is not None:
         req.dimension_filter = dimension_filter
-    return client.run_report(req)
+    return req
 
 
-def _totals(client, start: date, end: date) -> dict[str, Any]:
-    from google.analytics.data_v1beta.types import DateRange, Metric, RunReportRequest
+def _header_index(report, name: str, fallback: int | None = None) -> int | None:
+    headers = [getattr(header, "name", "") for header in (getattr(report, "dimension_headers", None) or [])]
+    if name in headers:
+        return headers.index(name)
+    return fallback
 
-    report = client.run_report(
-        RunReportRequest(
-            property=_property(),
-            metrics=[
-                Metric(name="totalUsers"),
-                Metric(name="sessions"),
-                Metric(name="screenPageViews"),
-                Metric(name="newUsers"),
-                Metric(name="averageSessionDuration"),
-                Metric(name="engagedSessions"),
-                Metric(name="bounceRate"),
-                Metric(name="activeUsers"),
-            ],
-            date_ranges=[DateRange(start_date=start.isoformat(), end_date=end.isoformat())],
-        )
-    )
-    vals = [m.value for m in (report.rows[0].metric_values if report.rows else [])]
-    keys = [
-        "totalUsers",
-        "sessions",
-        "pageViews",
-        "newUsers",
-        "avgSessionDuration",
-        "engagedSessions",
-        "bounceRate",
-        "activeUsers",
-    ]
-    data = {k: _num(vals[i] if i < len(vals) else 0) for i, k in enumerate(keys)}
-    returning = max(0, int(data["totalUsers"]) - int(data["newUsers"]))
-    data["returningUsers"] = returning
+
+def _range_bucket(report, row) -> str:
+    index = _header_index(report, "dateRange")
+    if index is None or index >= len(row.dimension_values):
+        return "current"
+    label = row.dimension_values[index].value
+    if label in ("previous", "date_range_1"):
+        return "previous"
+    return "current"
+
+
+TOTAL_METRICS = (
+    "totalUsers",
+    "sessions",
+    "screenPageViews",
+    "newUsers",
+    "averageSessionDuration",
+    "engagedSessions",
+    "bounceRate",
+    "activeUsers",
+)
+TOTAL_KEYS = (
+    "totalUsers",
+    "sessions",
+    "pageViews",
+    "newUsers",
+    "avgSessionDuration",
+    "engagedSessions",
+    "bounceRate",
+    "activeUsers",
+)
+
+
+def _empty_totals() -> dict[str, Any]:
+    data = {key: 0 for key in TOTAL_KEYS}
+    data["returningUsers"] = 0
     return data
 
 
-def _event_counts(client, start: date, end: date) -> dict[str, int]:
-    from google.analytics.data_v1beta.types import (
-        Filter,
-        FilterExpression,
-        FilterExpressionList,
-    )
+def _totals_from_row(row) -> dict[str, Any]:
+    vals = [m.value for m in (row.metric_values if row else [])]
+    data = {key: _num(vals[i] if i < len(vals) else 0) for i, key in enumerate(TOTAL_KEYS)}
+    data["returningUsers"] = max(0, int(data["totalUsers"]) - int(data["newUsers"]))
+    return data
 
-    wanted = set(CUSTOM_EVENT_KEYS)
-    expr = FilterExpression(
+
+def _parse_totals(report) -> tuple[dict[str, Any], dict[str, Any]]:
+    current = _empty_totals()
+    previous = _empty_totals()
+    for row in report.rows or []:
+        parsed = _totals_from_row(row)
+        if _range_bucket(report, row) == "previous":
+            previous = parsed
+        else:
+            current = parsed
+    if not (report.rows or []) and getattr(report, "rows", None) is None:
+        return current, previous
+    return current, previous
+
+
+def _event_filter():
+    from google.analytics.data_v1beta.types import Filter, FilterExpression, FilterExpressionList
+
+    return FilterExpression(
         or_group=FilterExpressionList(
             expressions=[
                 FilterExpression(
@@ -187,29 +225,59 @@ def _event_counts(client, start: date, end: date) -> dict[str, int]:
                         ),
                     )
                 )
-                for name in sorted(wanted)
+                for name in sorted(CUSTOM_EVENT_KEYS)
             ]
         )
     )
-    report = _run_report(
-        client,
-        start,
-        end,
-        dimensions=["eventName"],
-        metrics=["eventCount"],
-        dimension_filter=expr,
-        limit=50,
-    )
-    out = {name: 0 for name in CUSTOM_EVENT_KEYS}
+
+
+def _parse_events(report) -> tuple[dict[str, int], dict[str, int]]:
+    current = {name: 0 for name in CUSTOM_EVENT_KEYS}
+    previous = {name: 0 for name in CUSTOM_EVENT_KEYS}
+    event_index = _header_index(report, "eventName", 0) or 0
     for row in report.rows or []:
-        name = row.dimension_values[0].value
+        name = row.dimension_values[event_index].value
         count = int(_num(row.metric_values[0].value))
-        if name in out:
-            out[name] = count
-    return out
+        bucket = previous if _range_bucket(report, row) == "previous" else current
+        if name in bucket:
+            bucket[name] = count
+    return current, previous
 
 
-def fetch_overview(preset: str | None, start: str | None, end: str | None) -> dict[str, Any]:
+def _batch_reports(client, requests):
+    from google.analytics.data_v1beta.types import BatchRunReportsRequest
+
+    chunks = [requests[i : i + BATCH_SIZE] for i in range(0, len(requests), BATCH_SIZE)]
+
+    def run_chunk(chunk):
+        response = client.batch_run_reports(
+            BatchRunReportsRequest(property=_property(), requests=chunk)
+        )
+        return list(response.reports or [])
+
+    if len(chunks) == 1:
+        return run_chunk(chunks[0])
+
+    reports = []
+    with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
+        for chunk_reports in pool.map(run_chunk, chunks):
+            reports.extend(chunk_reports)
+    return reports
+
+
+def _cache_key(preset: str | None, start: str | None, end: str | None) -> str:
+    today = datetime.now(settings.ANALYTICS_TZ).date() if getattr(settings, "ANALYTICS_TZ", None) else date.today()
+    return "ga4-overview:{}:{}:{}:{}:{}:{}".format(
+        "1" if ga4_configured() else "0",
+        str(getattr(settings, "GA4_PROPERTY_ID", "")),
+        preset or "last_30_days",
+        start or "",
+        end or "",
+        today.isoformat(),
+    )
+
+
+def fetch_overview(preset: str | None, start: str | None, end: str | None, fresh: bool = False) -> dict[str, Any]:
     start_d, end_d, prev_start, prev_end = resolve_range(preset, start, end)
     base = {
         "configured": ga4_configured(),
@@ -221,72 +289,77 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
             "preset": preset or "last_30_days",
         },
     }
+    empty = {
+        **base,
+        "error": None,
+        "message": (
+            "Google Analytics is available in production only. Set GA4_PROPERTY_ID, GA4_CLIENT_EMAIL and GA4_PRIVATE_KEY on the production API."
+        ),
+        "totals": None,
+        "previousTotals": None,
+        "trafficSources": [],
+        "countries": [],
+        "cities": [],
+        "devices": [],
+        "topPages": [],
+        "events": {k: 0 for k in CUSTOM_EVENT_KEYS},
+        "previousEvents": {k: 0 for k in CUSTOM_EVENT_KEYS},
+        "daily": [],
+    }
     if not ga4_configured():
-        return {
-            **base,
-            "error": None,
-            "message": (
-                "Google Analytics is available in production only. Set GA4_PROPERTY_ID, GA4_CLIENT_EMAIL and GA4_PRIVATE_KEY on the production API."
-            ),
-            "totals": None,
-            "previousTotals": None,
-            "trafficSources": [],
-            "countries": [],
-            "cities": [],
-            "devices": [],
-            "topPages": [],
-            "events": {k: 0 for k in CUSTOM_EVENT_KEYS},
-            "previousEvents": {k: 0 for k in CUSTOM_EVENT_KEYS},
-            "daily": [],
-        }
+        return empty
+
+    cache_key = _cache_key(preset, start, end)
+    if not fresh:
+        cached = cache.get(cache_key)
+        if cached is not None:
+            return cached
 
     try:
         client = _client()
         days = (end_d - start_d).days + 1
-        jobs = {
-            "totals": lambda: _totals(client, start_d, end_d),
-            "prev_totals": lambda: _totals(client, prev_start, prev_end),
-            "events": lambda: _event_counts(client, start_d, end_d),
-            "prev_events": lambda: _event_counts(client, prev_start, prev_end),
-            "sources": lambda: _run_report(client, start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12),
-            "countries": lambda: _run_report(client, start_d, end_d, ["country"], ["totalUsers"], limit=12),
-            "cities": lambda: _run_report(client, start_d, end_d, ["city"], ["totalUsers"], limit=12),
-            "devices": lambda: _run_report(client, start_d, end_d, ["deviceCategory"], ["sessions"], limit=6),
-            "pages": lambda: _run_report(client, start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15),
-            "daily": lambda: _run_report(client, start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=days),
-        }
-        # GA4 limits concurrent requests per property.
-        pool = ThreadPoolExecutor(max_workers=5)
-        try:
-            futures = {name: pool.submit(copy_context().run, job) for name, job in jobs.items()}
-            results = {name: future.result() for name, future in futures.items()}
-        finally:
-            pool.shutdown(wait=True, cancel_futures=True)
+        requests = [
+            _report_request(start_d, end_d, [], list(TOTAL_METRICS), prev_start=prev_start, prev_end=prev_end),
+            _report_request(
+                start_d,
+                end_d,
+                ["eventName"],
+                ["eventCount"],
+                dimension_filter=_event_filter(),
+                limit=50,
+                prev_start=prev_start,
+                prev_end=prev_end,
+            ),
+            _report_request(start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12),
+            _report_request(start_d, end_d, ["country"], ["totalUsers"], limit=12),
+            _report_request(start_d, end_d, ["city"], ["totalUsers"], limit=12),
+            _report_request(start_d, end_d, ["deviceCategory"], ["sessions"], limit=6),
+            _report_request(start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15),
+            _report_request(start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=days),
+        ]
+        reports = _batch_reports(client, requests)
+        if len(reports) != len(requests):
+            raise RuntimeError("Google Analytics returned an incomplete batch.")
 
-        totals = results["totals"]
-        prev_totals = results["prev_totals"]
-        events = results["events"]
-        prev_events = results["prev_events"]
-        sources = results["sources"]
-        countries = results["countries"]
-        cities = results["cities"]
-        devices = results["devices"]
-        pages = results["pages"]
-        daily = results["daily"]
+        totals, prev_totals = _parse_totals(reports[0])
+        events, prev_events = _parse_events(reports[1])
+        sources, countries, cities, devices, pages, daily = reports[2:]
 
         top_pages = []
+        page_index = _header_index(pages, "pagePath", 0) or 0
         for row in pages.rows or []:
             top_pages.append(
                 {
-                    "path": row.dimension_values[0].value,
+                    "path": row.dimension_values[page_index].value,
                     "views": _num(row.metric_values[0].value),
                     "avgEngagement": _num(row.metric_values[1].value) if len(row.metric_values) > 1 else 0,
                 }
             )
 
         daily_rows = []
+        date_index = _header_index(daily, "date", 0) or 0
         for row in daily.rows or []:
-            raw = row.dimension_values[0].value  # YYYYMMDD
+            raw = row.dimension_values[date_index].value  # YYYYMMDD
             iso = f"{raw[0:4]}-{raw[4:6]}-{raw[6:8]}" if len(raw) == 8 else raw
             daily_rows.append(
                 {
@@ -298,7 +371,7 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
             )
         daily_rows.sort(key=lambda r: r["date"])
 
-        return {
+        payload = {
             **base,
             "error": None,
             "message": None,
@@ -313,20 +386,12 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
             "previousEvents": prev_events,
             "daily": daily_rows,
         }
+        cache.set(cache_key, payload, CACHE_TTL_SECONDS)
+        return payload
     except Exception as exc:  # noqa: BLE001 — surface a clean API error to the admin UI
         logger.exception("GA4 Data API failed")
         return {
-            **base,
+            **empty,
             "error": str(exc),
             "message": "Could not load Google Analytics data. Check the service account and property access.",
-            "totals": None,
-            "previousTotals": None,
-            "trafficSources": [],
-            "countries": [],
-            "cities": [],
-            "devices": [],
-            "topPages": [],
-            "events": {k: 0 for k in CUSTOM_EVENT_KEYS},
-            "previousEvents": {k: 0 for k in CUSTOM_EVENT_KEYS},
-            "daily": [],
         }
