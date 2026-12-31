@@ -20,7 +20,8 @@ class AnalyticsOverview(AdminAPIView):
         if preset.lower() not in ("today", "last_7_days", "last_30_days", "last_90_days", "custom"):
             return Response({"detail": "Unknown analytics date range."}, status=400)
         start_d, end_d, prev_start, prev_end = resolve_range(preset, start, end)
-        payload = fetch_overview(preset, start, end)
+        fresh = str(request.query_params.get("fresh") or "").lower() in ("1", "true", "yes")
+        payload = fetch_overview(preset, start, end, fresh=fresh)
         leads = lead_stats(start_d, end_d, prev_start, prev_end)
 
         totals = payload.get("totals") or {}
