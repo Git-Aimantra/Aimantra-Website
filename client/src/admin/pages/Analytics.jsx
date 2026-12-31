@@ -124,11 +124,12 @@ export default function Analytics() {
     }
   }, []);
 
-  const load = useCallback(() => {
+  const load = useCallback((fresh = false) => {
     cancelRequest();
     setLoading(true);
     setError("");
     const params = { preset };
+    if (fresh === true) params.fresh = 1;
     if (preset === "custom") {
       if (!customStart || !customEnd) {
         setLoading(false);
@@ -199,7 +200,7 @@ export default function Analytics() {
         title="Analytics"
         sub="Live traffic from Google Analytics 4, plus CRM leads from your contact and career forms. Session recordings live in Microsoft Clarity."
       >
-        <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={load} disabled={loading}>
+        <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => load(true)} disabled={loading}>
           <RefreshCw size={14} aria-hidden="true" /> Refresh
         </button>
         {data?.clarity?.dashboardUrl ? (
