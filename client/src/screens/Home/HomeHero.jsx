@@ -3,6 +3,7 @@ import { TextLink } from "../../ui/kit";
 import { useCmsProjectMap, useSection } from "../../data/cms";
 import { sectionShown } from "../../data/visibility";
 import HeroFilm from "./HeroFilm";
+import NewYearCountdown from "./NewYearCountdown";
 import { Link } from "../../navigation";
 
 const DeckPlayer = lazy(() => import("./DeckPlayer"));
@@ -14,6 +15,8 @@ export default function HomeHero() {
   // Missing (older saved content) counts as on, like the other homepage switches.
   const deck = useSection("deck");
   const showHero = sectionShown(heroContent);
+  // New Year countdown: on unless Admin -> Content -> Hero switches it off.
+  const newYear = heroContent.newYear && typeof heroContent.newYear === "object" ? heroContent.newYear : {};
   const servicesPage = useSection("servicesPage");
   const showShowreel = sectionShown(deck) && layout.showShowreel !== false && (!Array.isArray(deck.slides) || deck.slides.length > 0);
 
@@ -33,6 +36,7 @@ export default function HomeHero() {
             ))}
           </ul>
         </HeroFilm>
+        <NewYearCountdown enabled={newYear.enabled !== false} label={newYear.label} />
       </section>
       )}
 

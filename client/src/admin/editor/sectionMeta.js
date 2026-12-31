@@ -198,6 +198,9 @@ const META = {
     notes: "Videos are too large to upload here. Put them in client/public/media (or on a CDN) and paste the path or URL. The product links under the hero come from Projects.",
     fields: {
       liveLabel: { label: "Label above the product links", hint: "e.g. “Live in production”. Leave empty to use the original label." },
+      newYear: { label: "New Year countdown", hint: "A festive countdown to 2027 on the homepage hero. It turns into “Happy New Year 2027” at midnight and hides itself after 7 January 2027." },
+      "newYear.enabled": { label: "New Year countdown — show on homepage hero", hint: "Switch off to remove the countdown from the homepage hero straight away." },
+      "newYear.label": { label: "Countdown label", hint: "Small text above the timer, e.g. “Countdown to 2027”. Leave empty to use the default." },
       film: { label: "Background film" },
       "film.*": { type: "media", hint: "Path such as /media/hero.mp4 or a full https:// link. Leave empty if you don't have this size." },
       "film.mp4": { type: "media", label: "Desktop video (MP4)", hint: ">1024px. Landscape cover framing." },
