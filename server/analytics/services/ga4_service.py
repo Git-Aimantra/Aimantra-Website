@@ -1,20 +1,19 @@
 """
 GA4 Data API client for the admin analytics dashboard.
 
-Credentials stay on the server only:
-  GA4_PROPERTY_ID          — numeric property id (not G-XXXXXXXX)
-  GA4_SERVICE_ACCOUNT_JSON — full service-account JSON as a single-line string, or
-  GA4_CREDENTIALS_FILE     — absolute/relative path to the JSON key file
+Credentials stay on the server only. See analytics.services.credentials.
 """
 from __future__ import annotations
 
-import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from datetime import date, datetime, timedelta
-from pathlib import Path
 from typing import Any
 
 from django.conf import settings
+
+from analytics.services.credentials import SCOPES, ga4_configured, service_account_info
 
 logger = logging.getLogger(__name__)
 
@@ -36,34 +35,14 @@ CUSTOM_EVENT_KEYS = (
 )
 
 
-def ga4_configured() -> bool:
-    return bool(getattr(settings, "GA4_PROPERTY_ID", "") and _credentials_available())
-
-
-def _credentials_available() -> bool:
-    raw = (getattr(settings, "GA4_SERVICE_ACCOUNT_JSON", "") or "").strip()
-    if raw:
-        return True
-    path = (getattr(settings, "GA4_CREDENTIALS_FILE", "") or "").strip()
-    return bool(path and Path(path).is_file())
-
-
 def _client():
     from google.analytics.data_v1beta import BetaAnalyticsDataClient
     from google.oauth2 import service_account
 
-    raw = (settings.GA4_SERVICE_ACCOUNT_JSON or "").strip()
-    if raw:
-        info = json.loads(raw)
-        creds = service_account.Credentials.from_service_account_info(
-            info, scopes=["https://www.googleapis.com/auth/analytics.readonly"]
-        )
-        return BetaAnalyticsDataClient(credentials=creds)
-
-    path = (settings.GA4_CREDENTIALS_FILE or "").strip()
-    creds = service_account.Credentials.from_service_account_file(
-        path, scopes=["https://www.googleapis.com/auth/analytics.readonly"]
-    )
+    info = service_account_info()
+    if not info:
+        raise RuntimeError("Google Analytics credentials are not configured.")
+    creds = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
     return BetaAnalyticsDataClient(credentials=creds)
 
 
@@ -247,8 +226,7 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
             **base,
             "error": None,
             "message": (
-                "GA4 Data API is not configured. Set GA4_PROPERTY_ID and "
-                "GA4_SERVICE_ACCOUNT_JSON (or GA4_CREDENTIALS_FILE) on the API server."
+                "Google Analytics is available in production only. Set GA4_PROPERTY_ID, GA4_CLIENT_EMAIL and GA4_PRIVATE_KEY on the production API."
             ),
             "totals": None,
             "previousTotals": None,
@@ -264,21 +242,37 @@ def fetch_overview(preset: str | None, start: str | None, end: str | None) -> di
 
     try:
         client = _client()
-        totals = _totals(client, start_d, end_d)
-        prev_totals = _totals(client, prev_start, prev_end)
-        events = _event_counts(client, start_d, end_d)
-        prev_events = _event_counts(client, prev_start, prev_end)
+        days = (end_d - start_d).days + 1
+        jobs = {
+            "totals": lambda: _totals(client, start_d, end_d),
+            "prev_totals": lambda: _totals(client, prev_start, prev_end),
+            "events": lambda: _event_counts(client, start_d, end_d),
+            "prev_events": lambda: _event_counts(client, prev_start, prev_end),
+            "sources": lambda: _run_report(client, start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12),
+            "countries": lambda: _run_report(client, start_d, end_d, ["country"], ["totalUsers"], limit=12),
+            "cities": lambda: _run_report(client, start_d, end_d, ["city"], ["totalUsers"], limit=12),
+            "devices": lambda: _run_report(client, start_d, end_d, ["deviceCategory"], ["sessions"], limit=6),
+            "pages": lambda: _run_report(client, start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15),
+            "daily": lambda: _run_report(client, start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=days),
+        }
+        # GA4 limits concurrent requests per property.
+        pool = ThreadPoolExecutor(max_workers=5)
+        try:
+            futures = {name: pool.submit(copy_context().run, job) for name, job in jobs.items()}
+            results = {name: future.result() for name, future in futures.items()}
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
 
-        sources = _run_report(
-            client, start_d, end_d, ["sessionDefaultChannelGroup"], ["sessions"], limit=12
-        )
-        countries = _run_report(client, start_d, end_d, ["country"], ["totalUsers"], limit=12)
-        cities = _run_report(client, start_d, end_d, ["city"], ["totalUsers"], limit=12)
-        devices = _run_report(client, start_d, end_d, ["deviceCategory"], ["sessions"], limit=6)
-        pages = _run_report(
-            client, start_d, end_d, ["pagePath"], ["screenPageViews", "averageSessionDuration"], limit=15
-        )
-        daily = _run_report(client, start_d, end_d, ["date"], ["sessions", "totalUsers", "screenPageViews"], limit=120)
+        totals = results["totals"]
+        prev_totals = results["prev_totals"]
+        events = results["events"]
+        prev_events = results["prev_events"]
+        sources = results["sources"]
+        countries = results["countries"]
+        cities = results["cities"]
+        devices = results["devices"]
+        pages = results["pages"]
+        daily = results["daily"]
 
         top_pages = []
         for row in pages.rows or []:

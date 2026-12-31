@@ -1648,6 +1648,13 @@ details[open] > summary > .adm-item__chev {
 .adm-library button:hover {
   border-color: var(--adm-blue);
 }
+.adm-library .adm-library__delete {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 6px 8px;
+}
 .adm-library img {
   width: 100%;
   aspect-ratio: 4 / 3;

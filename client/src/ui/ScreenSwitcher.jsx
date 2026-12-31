@@ -10,8 +10,12 @@ const INTERVAL = 3000;
  * hovers or keyboard-focuses the frame, or it is off-screen.
  * All screens share one frame ratio and use object-fit: contain (no cropping).
  */
-export default function ScreenSwitcher({ url, screens, ratio, light = true, label, className = "" }) {
-  const [active, setActive] = useState(0);
+const NO_SCREENS = [];
+
+export default function ScreenSwitcher({ url, screens: items, ratio, light = true, label, className = "" }) {
+  const screens = Array.isArray(items) ? items : NO_SCREENS;
+  const [storedActive, setActive] = useState(0);
+  const active = storedActive < screens.length ? storedActive : 0;
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
   const rootRef = useRef(null);
@@ -27,7 +31,7 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
     const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [count > 0]);
 
   const auto = count > 1 && !paused && inView;
 
@@ -43,12 +47,14 @@ export default function ScreenSwitcher({ url, screens, ratio, light = true, labe
   };
 
   const onKeyDown = (e) => {
+    if (!count) return;
     const keys = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: count - 1 };
     if (!(e.key in keys)) return;
     e.preventDefault();
     pick(keys[e.key], true);
   };
 
+  if (!count) return null;
   return (
     <figure
       ref={rootRef}

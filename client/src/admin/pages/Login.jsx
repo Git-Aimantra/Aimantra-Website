@@ -14,7 +14,15 @@ export default function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (status === "in") return <Navigate to="/admin" replace />;
+  const from = location.state && location.state.from;
+  const destination =
+    typeof from === "string" &&
+    /^\/admin(?:[/?#]|$)/.test(from) &&
+    !/^\/admin\/login(?:[/?#]|$)/.test(from)
+      ? from
+      : "/admin";
+
+  if (status === "in") return <Navigate to={destination} replace />;
 
   async function submit(e) {
     e.preventDefault();
@@ -27,8 +35,7 @@ export default function Login() {
     try {
       const me = await adminApi.login(email.trim(), password);
       signIn(me.email);
-      const to = location.state && location.state.from && location.state.from !== "/admin/login" ? location.state.from : "/admin";
-      navigate(to, { replace: true });
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(errorMessage(err, "Invalid email or password."));
       setBusy(false);

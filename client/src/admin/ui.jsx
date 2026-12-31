@@ -78,11 +78,19 @@ export function Spinner({ label = "Loading", full = false }) {
   );
 }
 
-export function ErrorNote({ children }) {
+export function ErrorNote({ children, onRetry }) {
   if (!children) return null;
   return (
     <p className="adm-error" role="alert">
       {children}
+      {onRetry && (
+        <>
+          {" "}
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={onRetry}>
+            Retry
+          </button>
+        </>
+      )}
     </p>
   );
 }

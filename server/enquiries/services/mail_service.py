@@ -19,11 +19,20 @@ def mail_configured():
     return bool(settings.GMAIL_USER and settings.GMAIL_APP_PASSWORD)
 
 
+def mail_configuration_help():
+    if not settings.MAIL_ENABLED:
+        return "Email delivery is disabled. Set MAIL_ENABLED to true on the server."
+    if settings.MAIL_TRANSPORT == "ses":
+        return "Set MAIL_FROM_EMAIL, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and ADMIN_NOTIFY_EMAIL on the server."
+    return "Set GMAIL_USER, GMAIL_APP_PASSWORD and ADMIN_NOTIFY_EMAIL on the server."
+
+
 def mail_status():
     return {
         "enabled": settings.MAIL_ENABLED,
         "transport": settings.MAIL_TRANSPORT,
         "configured": mail_configured(),
+        "configurationHelp": mail_configuration_help(),
         "from": settings.MAIL_FROM_EMAIL or None,
         "adminTo": settings.ADMIN_NOTIFY_EMAIL or None,
     }
@@ -175,6 +184,12 @@ def send_enquiry_mails(enquiry, templates, site):
 
     result = {"admin_mail_status": "skipped", "reply_mail_status": "skipped"}
     errors = [] if settings.ADMIN_NOTIFY_EMAIL else ["admin: ADMIN_NOTIFY_EMAIL not set"]
+    if not templates["autoReply"]["enabled"]:
+        errors.append("reply: automatic reply is disabled")
+    if messages and not mail_configured():
+        reason = "email delivery is disabled" if not settings.MAIL_ENABLED else f"{settings.MAIL_TRANSPORT} mail is not configured"
+        for field in messages:
+            errors.append(f"{field.split('_')[0]}: skipped because {reason}")
     if messages and mail_configured():
         try:
             with get_connection() as connection:

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   BarChart3,
@@ -115,31 +115,61 @@ export default function Analytics() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const requestRef = useRef(null);
+
+  const cancelRequest = useCallback(() => {
+    if (requestRef.current) {
+      requestRef.current.abort();
+      requestRef.current = null;
+    }
+  }, []);
 
   const load = useCallback(() => {
+    cancelRequest();
     setLoading(true);
     setError("");
     const params = { preset };
     if (preset === "custom") {
       if (!customStart || !customEnd) {
         setLoading(false);
+        setData(null);
         setError("Choose a start and end date for the custom range.");
         return;
       }
       params.start = customStart;
       params.end = customEnd;
     }
+    const controller = new AbortController();
+    requestRef.current = controller;
+    const current = () => requestRef.current === controller;
     adminApi
-      .analyticsOverview(params)
-      .then(setData)
-      .catch((err) => setError(errorMessage(err, "Couldn't load analytics.")))
-      .finally(() => setLoading(false));
-  }, [preset, customStart, customEnd]);
+      .analyticsOverview(params, controller.signal)
+      .then((result) => {
+        if (current()) setData(result);
+      })
+      .catch((err) => {
+        if (!current()) return;
+        setData(null);
+        setError(errorMessage(err, "Couldn't load analytics."));
+      })
+      .finally(() => {
+        if (current()) {
+          requestRef.current = null;
+          setLoading(false);
+        }
+      });
+  }, [preset, customStart, customEnd, cancelRequest]);
 
   useEffect(() => {
-    if (preset === "custom" && (!customStart || !customEnd)) return;
+    if (preset === "custom" && (!customStart || !customEnd)) {
+      setLoading(false);
+      setData(null);
+      setError("");
+      return undefined;
+    }
     load();
-  }, [load, preset, customStart, customEnd]);
+    return cancelRequest;
+  }, [load, preset, customStart, customEnd, cancelRequest]);
 
   const totals = data?.totals;
   const prev = data?.previousTotals;
@@ -204,7 +234,9 @@ export default function Analytics() {
         )}
       </div>
 
-      {error && <ErrorNote>{error}</ErrorNote>}
+      {error && (
+        <ErrorNote onRetry={preset === "custom" && (!customStart || !customEnd) ? undefined : load}>{error}</ErrorNote>
+      )}
       {loading && !data && <Spinner label="Loading analytics" />}
 
       {data && (
@@ -214,19 +246,23 @@ export default function Analytics() {
               <h2 className="adm-h2">Connect Google Analytics to unlock traffic charts</h2>
               <p>
                 Lead counts below already come from your database. To show visitors, sessions, sources, devices and GA4
-                events, add <code>GA4_PROPERTY_ID</code> and a service-account JSON (
-                <code>GA4_SERVICE_ACCOUNT_JSON</code> or <code>GA4_CREDENTIALS_FILE</code>) on the API server, and grant
-                that account Viewer access on the GA4 property. Public site tracking still needs{" "}
-                <code>REACT_APP_GA_MEASUREMENT_ID</code> (and optionally GTM / Clarity) on the client build.
+                events, set <code>GA4_PROPERTY_ID</code>, <code>GA4_CLIENT_EMAIL</code> and{" "}
+                <code>GA4_PRIVATE_KEY</code> on the production API, and <code>REACT_APP_GA_MEASUREMENT_ID</code> on the
+                production website.
               </p>
               {data.message && <p className="adm-muted">{data.message}</p>}
             </div>
           )}
 
           {data.error && (
-            <ErrorNote>
-              GA4 API error: {data.error}
-            </ErrorNote>
+            <>
+              <ErrorNote onRetry={load}>
+                GA4 API error: {data.error}
+              </ErrorNote>
+              <p className="adm-muted">
+                Check <code>GA4_PROPERTY_ID</code>, the service-account key, Data API access, and Viewer permission on the property.
+              </p>
+            </>
           )}
 
           {data.range && (

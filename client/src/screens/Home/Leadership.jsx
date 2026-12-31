@@ -4,7 +4,7 @@ import Reveal from "../../ui/Reveal";
 import { pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 import { Link } from "../../navigation";
-import { useCmsProjectMap, useCmsServices, useCmsSite, useSection } from "../../data/cms";
+import { useCmsProjectMap, useCmsSite, useSection } from "../../data/cms";
 import { ArrowRight } from "lucide-react";
 
 /** Phrase set in italic Mantra Blue inside the quote (Admin -> Content -> Founder; skipped if the quote doesn't contain it). */
@@ -32,7 +32,8 @@ export default function Leadership({ index = "06", link = true }) {
   const CEO = site.ceo;
   const founder = useSection("founder");
   const { projects } = useCmsProjectMap();
-  const { data: SERVICES } = useCmsServices();
+  const servicesPage = useSection("servicesPage");
+  const SERVICES = Array.isArray(servicesPage.details) ? servicesPage.details : [];
   const FACTS = [
     { n: String(projects.length).padStart(2, "0"), l: "Live products" },
     { n: String(SERVICES.length).padStart(2, "0"), l: "Platform layers" },

@@ -106,7 +106,7 @@ function ProjectPage({ p, cases }) {
     [p.overview, p.challenge, p.approach, p.solution],
   );
   const active = useActiveChapter(chapters.map((c) => c.id));
-  const phoneInGallery = Boolean(p.screens && p.phone);
+  const phoneInGallery = Boolean(p.screens?.length && p.phone);
   const index = String(at + 1).padStart(2, "0");
 
   return (
@@ -191,7 +191,7 @@ function ProjectPage({ p, cases }) {
 
           <div className="pjd-hero__media enter" style={{ "--e": 3 }}>
             <div className={`pjd-hero__lift${fromFlip ? " is-flip-arrive" : ""}`}>
-              {p.screens ? (
+              {p.screens?.length ? (
                 <ScreenSwitcher
                   url={p.host}
                   screens={p.screens}

@@ -135,8 +135,8 @@
   --ls-label: 0.12em;
 
   /* ---- Layout, spacing, radii ---- */
-  --max: 1280px;
-  --gutter: clamp(20px, 4.2vw, 56px);
+  --max: clamp(1280px, 84vw, 2240px);
+  --gutter: clamp(20px, 4.2vw, 72px);
   /* Flush full-width bar: height equals the bar, no 12px offset. */
   --nav-h: 68px;
   --nav-bar: 68px;
@@ -179,6 +179,20 @@
   --shadow-frame: 0 1px 0 rgb(var(--white-rgb) / 0.06) inset, 0 40px 90px -30px rgb(var(--shade-rgb) / 0.55),
     0 14px 28px -14px rgb(var(--shade-rgb) / 0.3);
   --shadow-modal: 0 40px 120px rgb(var(--shade-rgb) / 0.4);
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --fs-hero: clamp(3.5rem, 2.2rem + 1.4vw, 4.75rem);
+    --fs-h1: clamp(3rem, 1.9rem + 1.15vw, 4.1rem);
+    --fs-h2: clamp(2.4rem, 1.65rem + 0.85vw, 3.35rem);
+    --fs-h3: clamp(1.45rem, 1.15rem + 0.35vw, 1.9rem);
+    --fs-lead: clamp(1.14rem, 1rem + 0.18vw, 1.38rem);
+    --nav-h: 76px;
+    --nav-bar: 76px;
+    --nav-logo: 36px;
+    --section-y: clamp(84px, 4.5vw, 132px);
+  }
 }
 
 @media (max-width: 640px) {

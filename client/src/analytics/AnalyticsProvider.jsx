@@ -1,16 +1,16 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { analyticsEnabled, GSC_VERIFICATION } from "./config";
+import { analyticsEnabled, GSC_VERIFICATION, isProductionAnalytics } from "./config";
 import { Events } from "./events";
 import { loadAllAnalytics } from "./loaders";
 import { bindOutboundContactClicks, trackEvent, trackPageView } from "./tracker";
 
 function ensureGscMeta() {
-  if (!GSC_VERIFICATION || typeof document === "undefined") return;
+  if (!isProductionAnalytics() || !GSC_VERIFICATION || typeof document === "undefined") return;
   let el = document.querySelector('meta[name="google-site-verification"]');
   if (!el) {
     el = document.createElement("meta");
-    el.setAttribute("name", "google-site-verification");
+    el.setAttribute("content", GSC_VERIFICATION);
     document.head.appendChild(el);
   }
   el.setAttribute("content", GSC_VERIFICATION);
@@ -26,9 +26,9 @@ export default function AnalyticsProvider({ children }) {
 
   useEffect(() => {
     ensureGscMeta();
-    if (!analyticsEnabled()) return undefined;
     // Never inject trackers on the admin panel.
     if (location.pathname.startsWith("/admin")) return undefined;
+    if (!analyticsEnabled()) return undefined;
 
     const boot = () => {
       if (booted.current) return;

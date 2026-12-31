@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { adminApi, errorMessage, fieldErrors } from "../adminApi";
 import { AdminMailSkeleton, Badge, ErrorNote, PageHead, useToast } from "../ui";
 
@@ -13,44 +13,94 @@ export default function MailSettings() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(null);
   const [tab, setTab] = useState("autoReply");
+  const [previewSource, setPreviewSource] = useState(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState("");
+  const [previewEnabled, setPreviewEnabled] = useState(false);
+  const previewRequest = useRef(0);
+  const saving = useRef(false);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+    setError("");
     adminApi
       .mailSettings()
       .then((d) => {
+        if (cancelled) return;
         setForm(d.templates);
         setStatus(d.status);
       })
-      .catch((err) => setError(errorMessage(err, "Couldn't load the mail settings.")));
-  }, []);
+      .catch((err) => !cancelled && setError(errorMessage(err, "Couldn't load the mail settings.")));
+    return () => {
+      cancelled = true;
+    };
+  }, [reload]);
 
   const setReply = (k, v) => setForm((f) => ({ ...f, autoReply: { ...f.autoReply, [k]: v } }));
   const setNotify = (k, v) => setForm((f) => ({ ...f, adminNotify: { ...f.adminNotify, [k]: v } }));
 
   async function save(e) {
     e.preventDefault();
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setErrors({});
+    const submitted = form;
     try {
-      const d = await adminApi.saveMailSettings(form);
-      setForm(d.templates);
+      const d = await adminApi.saveMailSettings(submitted);
+      setForm((current) => (current === submitted ? d.templates : current));
       push("Mail templates saved.");
     } catch (err) {
       setErrors(fieldErrors(err));
       push(errorMessage(err, "Couldn't save."), "error");
+    } finally {
+      saving.current = false;
+      setBusy(false);
     }
-    setBusy(false);
   }
 
-  async function showPreview() {
+  async function renderPreview(source) {
+    const request = ++previewRequest.current;
+    setPreviewLoading(true);
+    setPreviewError("");
     try {
-      setPreview(await adminApi.previewMail(form));
+      const result = await adminApi.previewMail(source);
+      if (request !== previewRequest.current) return;
+      setPreview(result);
+      setPreviewSource(JSON.stringify(source));
     } catch (err) {
-      push(errorMessage(err, "Couldn't render the preview."), "error");
+      if (request === previewRequest.current) {
+        setPreviewError(errorMessage(err, "Couldn't render the preview."));
+      }
+    } finally {
+      if (request === previewRequest.current) setPreviewLoading(false);
     }
   }
 
-  if (error) return <ErrorNote>{error}</ErrorNote>;
+  function showPreview() {
+    setPreviewEnabled(true);
+    renderPreview(form);
+  }
+
+  const previewState = useRef({});
+  previewState.current = { previewEnabled, previewSource, renderPreview };
+
+  useEffect(() => {
+    const state = previewState.current;
+    if (!state.previewEnabled || !form) return undefined;
+    // Ignore any preview that was requested for an earlier version of the form.
+    previewRequest.current += 1;
+    if (JSON.stringify(form) === state.previewSource) {
+      setPreviewLoading(false);
+      setPreviewError("");
+      return undefined;
+    }
+    const timer = window.setTimeout(() => previewState.current.renderPreview(form), 400);
+    return () => window.clearTimeout(timer);
+  }, [form]);
+
+  if (error) return <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>;
   if (!form) return <AdminMailSkeleton />;
 
   return (
@@ -69,6 +119,7 @@ export default function MailSettings() {
       </div>
       <form className="adm-grid2 adm-grid2--wide" onSubmit={save}>
         <section className="adm-card">
+          <fieldset disabled={busy} aria-busy={busy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
           <h2 className="adm-h2">Reply mail (visitor auto-reply)</h2>
           <label className="adm-check">
             <input type="checkbox" checked={!!form.autoReply.enabled} onChange={(e) => setReply("enabled", e.target.checked)} /> Send an automatic reply when someone submits the contact form
@@ -103,10 +154,11 @@ export default function MailSettings() {
             <button className="adm-btn adm-btn--primary" type="submit" disabled={busy}>
               {busy ? "Saving…" : "Save templates"}
             </button>
-            <button className="adm-btn adm-btn--ghost" type="button" onClick={showPreview}>
-              Preview
+            <button className="adm-btn adm-btn--ghost" type="button" onClick={showPreview} disabled={previewLoading}>
+              {previewLoading ? "Rendering…" : "Preview"}
             </button>
           </div>
+          </fieldset>
         </section>
         <section className="adm-card">
           <div className="adm-card__head">
@@ -122,6 +174,11 @@ export default function MailSettings() {
               </div>
             )}
           </div>
+          {previewLoading && <p className="adm-muted" role="status">Rendering preview…</p>}
+          {previewError && <p className="adm-error" role="alert">{previewError}</p>}
+          {preview && previewSource !== JSON.stringify(form) && (
+            <p className="adm-hint" role="status">This preview is out of date. The template has changed.</p>
+          )}
           {preview ? (
             <>
               <p className="adm-muted">Subject: {preview[tab].subject}</p>

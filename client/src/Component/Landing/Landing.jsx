@@ -3,7 +3,7 @@ import Statement from "../../screens/Home/Statement";
 import Work from "../../screens/Home/Work";
 import ServicesOverview from "../../screens/Services/ServicesOverview";
 import Industries from "../../screens/Home/Industries";
-// import Leadership from "../../screens/Home/Leadership"; // Founder & CMD section — temporarily off
+import Leadership from "../../screens/Home/Leadership";
 import Capabilities from "../../screens/Home/Capabilities";
 import Faq from "../../screens/Home/Faq";
 import { usePageMeta } from "../../ui/kit";
@@ -17,7 +17,7 @@ const DESCRIPTION =
 const BLOCKS = [
   { flag: "showServices", C: ServicesOverview },
   { flag: "showIndustries", C: Industries },
-  // { flag: "showFounder", C: Leadership }, // Founder & CMD section — temporarily off
+  { flag: "showFounder", C: Leadership },
   { flag: "showDifference", C: Capabilities },
   { flag: "showFaq", C: Faq },
 ];
@@ -25,7 +25,7 @@ const BLOCKS = [
 export default function Landing() {
   usePageMeta(null, DESCRIPTION, "home");
   const layout = useSection("homepage");
-  const on = (flag) => layout[flag] !== false;
+  const on = (flag) => (flag === "showFounder" ? layout[flag] === true : layout[flag] !== false);
   // Statement and Our work carry their own fixed numbers (01, 02); the rest follow on from 03.
   let n = 2;
   return (

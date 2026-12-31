@@ -93,30 +93,46 @@ export default function ContentEditor() {
   const [defaults, setDefaults] = useState(null);
   const [updatedAt, setUpdatedAt] = useState(null);
   const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [mode, setMode] = useState("form");
   const [jsonText, setJsonText] = useState("");
   const [jsonError, setJsonError] = useState("");
   const [problems, setProblems] = useState([]);
+  const version = useRef(undefined);
+  const saving = useRef(false);
+  const activeKey = useRef(key);
+  activeKey.current = key;
 
   useEffect(() => {
+    let cancelled = false;
     setSaved(null);
     setDraft(null);
     setError("");
     setMode("form");
     setProblems([]);
+    setJsonError("");
+    setJustSaved(false);
+    version.current = undefined;
     adminApi
       .section(key)
       .then((d) => {
+        if (cancelled) return;
         const data = orderLike(d.data, d.defaults);
         setSaved(data);
         setDraft(clone(data));
         setDefaults(d.defaults);
         setUpdatedAt(d.edited ? d.updatedAt : null);
+        version.current = d.updatedAt || null;
       })
-      .catch((err) => setError(errorMessage(err, "Couldn't load this section.")));
-  }, [key]);
+      .catch((err) => {
+        if (!cancelled) setError(errorMessage(err, "Couldn't load this section."));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [key, reload]);
 
   const dirty = useMemo(() => {
     if (!saved) return false;
@@ -131,8 +147,24 @@ export default function ContentEditor() {
       e.preventDefault();
       e.returnValue = "";
     };
+    const confirmLeave = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest && e.target.closest("a[href]");
+      if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      if (!window.confirm("Leave this section and discard your unsaved changes?")) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
+    document.addEventListener("click", confirmLeave, true);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      document.removeEventListener("click", confirmLeave, true);
+    };
   }, [dirty]);
 
   const current = useCallback(() => {
@@ -159,6 +191,7 @@ export default function ContentEditor() {
   }
 
   const save = useCallback(async () => {
+    if (saving.current) return;
     let value;
     try {
       value = current();
@@ -166,25 +199,31 @@ export default function ContentEditor() {
       setJsonError("Invalid JSON: " + e.message);
       return;
     }
+    saving.current = true;
     setBusy(true);
     setProblems([]);
     try {
-      const d = await adminApi.saveSection(key, value);
-      const data = orderLike(d.data, defaults || value);
-      setSaved(data);
-      setDraft(clone(data));
-      if (mode === "json") setJsonText(JSON.stringify(data, null, 2));
-      setUpdatedAt(d.updatedAt);
-      setJustSaved(true);
+      const d = await adminApi.saveSection(key, value, version.current);
       notifyContentSaved();
+      if (activeKey.current === key) {
+        const data = orderLike(d.data, defaults || value);
+        setSaved(data);
+        setDraft(clone(data));
+        if (mode === "json") setJsonText(JSON.stringify(data, null, 2));
+        setUpdatedAt(d.updatedAt);
+        version.current = d.updatedAt || null;
+        setJustSaved(true);
+      }
       push(info.label + " saved. The live site now has this change.");
     } catch (err) {
-      const data = err.response && err.response.status === 400 ? err.response.data : null;
-      if (data && typeof data === "object") {
+      const status = err.response && err.response.status;
+      const data = status === 400 || status === 409 ? err.response.data : null;
+      if (activeKey.current === key && data && typeof data === "object") {
         setProblems(Object.entries(data).flatMap(([k, v]) => (Array.isArray(v) ? v : [v]).map((x) => String(x))));
       }
       push(errorMessage(err, "Couldn't save."), "error");
     }
+    saving.current = false;
     setBusy(false);
   }, [current, key, mode, push, info.label, defaults]);
 
@@ -217,9 +256,11 @@ export default function ContentEditor() {
   }
 
   async function loadRevision(r) {
+    if (busy) return;
     if (dirty && !window.confirm("Replace your unsaved changes with the version from " + formatDate(r.createdAt) + "?")) return;
     try {
       const d = await adminApi.revision(key, r.id);
+      if (activeKey.current !== key || saving.current) return;
       const data = orderLike(d.data, defaults);
       setDraft(clone(data));
       setJsonText(JSON.stringify(data, null, 2));
@@ -230,7 +271,7 @@ export default function ContentEditor() {
     }
   }
 
-  if (error) return <ErrorNote>{error}</ErrorNote>;
+  if (error) return <ErrorNote onRetry={() => setReload((n) => n + 1)}>{error}</ErrorNote>;
   if (!draft) return <AdminEditorSkeleton />;
 
   const status = busy ? "saving" : dirty ? "dirty" : justSaved ? "saved" : "clean";
@@ -264,10 +305,10 @@ export default function ContentEditor() {
             <ExternalLink size={14} aria-hidden="true" /> View on site
           </a>
           <HistoryMenu sectionKey={key} onLoad={loadRevision} />
-          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={restoreDefaults} disabled={!defaults}>
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={restoreDefaults} disabled={!defaults || busy}>
             <RotateCcw size={14} aria-hidden="true" /> Reset to original
           </button>
-          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={switchMode} title="For advanced users">
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={switchMode} disabled={busy} title="For advanced users">
             <Braces size={14} aria-hidden="true" /> {mode === "form" ? "Advanced (JSON)" : "Back to form"}
           </button>
         </div>
@@ -307,8 +348,9 @@ export default function ContentEditor() {
       )}
 
       <div className="adm-card adm-editor">
+        <fieldset disabled={busy} aria-busy={busy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {mode === "form" ? (
-          <FieldEditor value={draft} onChange={setDraft} meta={info} sectionKey={key} />
+          <FieldEditor value={draft} onChange={setDraft} meta={info} sectionKey={key} defaults={defaults} />
         ) : (
           <>
             <p className="adm-hint adm-hint--block">Advanced: the raw content of this section. Keep the same structure; the server refuses changes that would break the site.</p>
@@ -316,6 +358,7 @@ export default function ContentEditor() {
             <ErrorNote>{jsonError}</ErrorNote>
           </>
         )}
+        </fieldset>
       </div>
 
       <div className={"adm-savebar is-" + status} role="region" aria-label="Save changes">

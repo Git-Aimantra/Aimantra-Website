@@ -3,6 +3,8 @@
 Production site: `https://aimantra-website-coral.vercel.app/`  
 Admin analytics: `https://aimantra-website-coral.vercel.app/admin/analytics`
 
+Google Analytics is configured only through environment variables, and it runs only in production.
+
 ## What is already in the codebase
 
 - Lazy-loaded **GA4**, **Google Tag Manager**, and **Microsoft Clarity** (env-driven, non-blocking).
@@ -15,9 +17,9 @@ Admin analytics: `https://aimantra-website-coral.vercel.app/admin/analytics`
 ## 1. Google Analytics 4 (collection)
 
 1. Create a GA4 property at [analytics.google.com](https://analytics.google.com/).
-2. Add a **Web** data stream for `https://aimantra-website-coral.vercel.app`.
+2. Add a **Web** data stream for the live site.
 3. Copy the **Measurement ID** (`G-XXXXXXXX`).
-4. Set on the **client** build (and Vercel):
+4. Set on the **Vercel production** client build:
 
    ```
    REACT_APP_GA_MEASUREMENT_ID=G-XXXXXXXX
@@ -93,14 +95,13 @@ Traffic charts need a **service account** with access to the property:
 1. In Google Cloud Console, enable **Google Analytics Data API**.
 2. Create a service account → download JSON key.
 3. In GA4 **Admin → Property access management**, add the service account email as **Viewer**.
-4. Set on the **API** (server / Vercel backend env) — never in the React bundle:
+4. Set on the **Vercel production API** — never in the React bundle, and not in local `.env`:
 
    ```
    GA4_PROPERTY_ID=123456789
-   GA4_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
+   GA4_CLIENT_EMAIL=analytics@your-gcp-project.iam.gserviceaccount.com
+   GA4_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
    ```
-
-   Or use `GA4_CREDENTIALS_FILE=/path/to/key.json` on a machine with a file.
 
 5. Redeploy the API. Open `/admin/analytics` while signed in as superadmin.
 
