@@ -43,7 +43,15 @@ def credentials_available() -> bool:
     return service_account_info() is not None
 
 
+def analytics_allowed() -> bool:
+    """GA4 Data API runs on the live API only: Vercel, or the production HTTPS host."""
+    if getattr(settings, "ON_VERCEL", False):
+        return True
+    public = _clean(str(getattr(settings, "PUBLIC_SITE_URL", ""))).lower()
+    return public.startswith("https://") and "localhost" not in public and "127.0.0.1" not in public
+
+
 def ga4_configured() -> bool:
-    if not getattr(settings, "ON_VERCEL", False):
+    if not analytics_allowed():
         return False
     return bool(_clean(getattr(settings, "GA4_PROPERTY_ID", "")) and credentials_available())
