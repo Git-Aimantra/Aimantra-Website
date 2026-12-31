@@ -5,6 +5,7 @@
 import { mapAssets } from "../ui/asset";
 import { DEFAULT_SECTIONS, useContent, useSection } from "./content";
 import { byId as STATIC_BY_ID } from "./work";
+import { sectionShown, shownItems } from "./visibility";
 
 const list = (v, fallback = []) => (Array.isArray(v) ? v : fallback);
 // Static work catalogue paths → AWS when REACT_APP_ASSET_BASE_URL is set.
@@ -12,7 +13,8 @@ const STATIC_BY_ID_ASSETS = mapAssets(STATIC_BY_ID);
 
 export function useCmsProjects() {
   const { sections, fromApi } = useContent();
-  return { data: list(sections.projects?.items, DEFAULT_SECTIONS.projects.items), fromApi };
+  if (!sectionShown(sections.projects)) return { data: [], fromApi };
+  return { data: shownItems(list(sections.projects?.items, DEFAULT_SECTIONS.projects.items)), fromApi };
 }
 
 export function useCmsProjectMap() {
@@ -23,31 +25,34 @@ export function useCmsProjectMap() {
 
 export function useCmsServices() {
   const { sections, fromApi } = useContent();
-  return { data: list(sections.services?.items, DEFAULT_SECTIONS.services.items), fromApi };
+  if (!sectionShown(sections.services)) return { data: [], fromApi };
+  return { data: shownItems(list(sections.services?.items, DEFAULT_SECTIONS.services.items)), fromApi };
 }
 
 /** Open roles for the public /career page (Admin -> Content -> Careers). */
 export function useCmsCareers() {
   const { sections, fromApi, settled } = useContent();
-  return { data: list(sections.careers?.openings), fromApi, loading: !settled };
+  if (!sectionShown(sections.careers)) return { data: [], fromApi, loading: !settled };
+  return { data: shownItems(list(sections.careers?.openings)), fromApi, loading: !settled };
 }
 
 export function useCmsSite() {
   const site = useSection("site");
   const founder = useSection("founder");
-  const phone = site.phone || "";
+  const shown = sectionShown(site);
+  const phone = shown ? site.phone || "" : "";
   return {
-    name: site.name,
-    email: site.email,
+    name: shown ? site.name : "",
+    email: shown ? site.email : "",
     phone,
     phoneHref: phone.replace(/[^+\d]/g, ""),
-    address: site.address,
-    mapsUrl: site.mapsUrl,
-    mapLat: site.mapLat,
-    mapLng: site.mapLng,
-    hours: site.hours,
-    tagline: site.tagline,
-    social: { ...DEFAULT_SECTIONS.site.social, ...(site.social || {}) },
+    address: shown ? site.address : "",
+    mapsUrl: shown ? site.mapsUrl : "",
+    mapLat: shown ? site.mapLat : "",
+    mapLng: shown ? site.mapLng : "",
+    hours: shown ? site.hours : "",
+    tagline: shown ? site.tagline : "",
+    social: shown ? { ...DEFAULT_SECTIONS.site.social, ...(site.social || {}) } : {},
     ceo: {
       name: founder.name,
       role: founder.role,
@@ -71,7 +76,8 @@ export function useCmsBlock(key) {
   const { sections, fromApi } = useContent();
   const [section, field] = BLOCKS[key] || [key, "items"];
   const fallback = DEFAULT_SECTIONS[section]?.[field] || [];
-  return { data: list(sections[section]?.[field], fallback), fromApi };
+  if (!sectionShown(sections[section])) return { data: [], fromApi };
+  return { data: shownItems(list(sections[section]?.[field], fallback)), fromApi };
 }
 
-export { useSection };
+export { useContent, useSection };

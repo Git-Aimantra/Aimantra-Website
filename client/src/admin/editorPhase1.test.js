@@ -62,6 +62,19 @@ test("a save conflict keeps the draft and sends the loaded version", async () =>
   expect(screen.getByLabelText(/^title$/i)).toHaveValue("My unsaved title");
 });
 
+test("every section editor has a Show switch that can hide the section", async () => {
+  const data = { ...DEFAULT_SECTIONS.notFound };
+  jest.spyOn(adminApi, "section").mockResolvedValue({ key: "notFound", data, defaults: data, updatedAt: null });
+  const save = jest.spyOn(adminApi, "saveSection").mockResolvedValue({ key: "notFound", data: { ...data, visible: false }, updatedAt: "2026-01-01T00:00:00Z" });
+  renderEditor();
+  const show = await screen.findByRole("switch", { name: /show this section/i });
+  expect(show).toBeChecked();
+  fireEvent.click(show);
+  expect(show).not.toBeChecked();
+  fireEvent.click(screen.getByRole("button", { name: /save changes/i }));
+  await waitFor(() => expect(save).toHaveBeenCalledWith("notFound", expect.objectContaining({ visible: false }), null));
+});
+
 test("leaving with unsaved changes asks for confirmation", async () => {
   const data = { ...DEFAULT_SECTIONS.notFound };
   jest.spyOn(adminApi, "section").mockImplementation(async (key) => ({

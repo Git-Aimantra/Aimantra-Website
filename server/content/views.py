@@ -28,7 +28,7 @@ class Content(APIView):
         rows = ContentSection.objects.all()
         return Response({
             "updatedAt": max((row.updated_at for row in rows), default=None),
-            "sections": {row.key: row.data for row in rows},
+            "sections": {row.key: with_defaults(row.key, row.data) for row in rows},
         })
 
 

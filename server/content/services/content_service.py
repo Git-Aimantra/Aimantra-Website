@@ -179,10 +179,21 @@ def with_defaults(key, stored=None):
     """The stored section plus any top-level fields added to the site since it was saved."""
     default = DEFAULTS[key]
     if stored is None:
-        return default
-    if isinstance(default, dict):
-        return {**default, **stored} if isinstance(stored, dict) else default
-    return stored
+        data = default
+    elif isinstance(default, dict):
+        data = {**default, **stored} if isinstance(stored, dict) else default
+    else:
+        data = stored
+    if not isinstance(data, dict):
+        return data
+    data = {**data, "visible": data["visible"] if isinstance(data.get("visible"), bool) else True}
+    if key == "projects" and isinstance(data.get("items"), list):
+        data["items"] = [
+            {**item, "visible": item["visible"] if isinstance(item.get("visible"), bool) else True}
+            if isinstance(item, dict) else item
+            for item in data["items"]
+        ]
+    return data
 
 
 def get_site():

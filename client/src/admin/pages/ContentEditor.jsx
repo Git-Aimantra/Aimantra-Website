@@ -6,6 +6,9 @@ import { AdminEditorSkeleton, AdminListSkeleton, ErrorNote, SaveStatus, useToast
 import FieldEditor, { human } from "../editor/FieldEditor";
 import { sectionInfo } from "../editor/sectionMeta";
 import { notifyContentSaved } from "../../data/content";
+import { ensureVisible } from "../../data/visibility";
+
+const prepare = (value, sectionKey) => ensureVisible(value, sectionKey);
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
@@ -119,10 +122,10 @@ export default function ContentEditor() {
       .section(key)
       .then((d) => {
         if (cancelled) return;
-        const data = orderLike(d.data, d.defaults);
+        const data = prepare(orderLike(d.data, d.defaults), key);
         setSaved(data);
         setDraft(clone(data));
-        setDefaults(d.defaults);
+        setDefaults(prepare(d.defaults, key));
         setUpdatedAt(d.edited ? d.updatedAt : null);
         version.current = d.updatedAt || null;
       })
@@ -206,7 +209,7 @@ export default function ContentEditor() {
       const d = await adminApi.saveSection(key, value, version.current);
       notifyContentSaved();
       if (activeKey.current === key) {
-        const data = orderLike(d.data, defaults || value);
+        const data = prepare(orderLike(d.data, defaults || value), key);
         setSaved(data);
         setDraft(clone(data));
         if (mode === "json") setJsonText(JSON.stringify(data, null, 2));
@@ -249,8 +252,9 @@ export default function ContentEditor() {
 
   function restoreDefaults() {
     if (!window.confirm("Load the original website content into the form? Nothing changes on the site until you press Save.")) return;
-    setDraft(clone(defaults));
-    setJsonText(JSON.stringify(defaults, null, 2));
+    const original = prepare(clone(defaults), key);
+    setDraft(original);
+    setJsonText(JSON.stringify(original, null, 2));
     setMode("form");
     push("Original content loaded into the form. Press “Save changes” to publish it, or Discard to cancel.");
   }
@@ -261,7 +265,7 @@ export default function ContentEditor() {
     try {
       const d = await adminApi.revision(key, r.id);
       if (activeKey.current !== key || saving.current) return;
-      const data = orderLike(d.data, defaults);
+      const data = prepare(orderLike(d.data, defaults), key);
       setDraft(clone(data));
       setJsonText(JSON.stringify(data, null, 2));
       setMode("form");
@@ -275,7 +279,24 @@ export default function ContentEditor() {
   if (!draft) return <AdminEditorSkeleton />;
 
   const status = busy ? "saving" : dirty ? "dirty" : justSaved ? "saved" : "clean";
-  const topKeys = draft && typeof draft === "object" ? Object.keys(draft) : [];
+  const topKeys = draft && typeof draft === "object" ? Object.keys(draft).filter((k) => k !== "visible") : [];
+  const shown = draft.visible !== false;
+
+  function setShown(next) {
+    const apply = (value) => prepare({ ...value, visible: next }, key);
+    if (mode === "json") {
+      try {
+        const parsed = apply(current());
+        setDraft(parsed);
+        setJsonText(JSON.stringify(parsed, null, 2));
+        setJsonError("");
+      } catch (e) {
+        setJsonError("Fix the JSON first: " + e.message);
+      }
+      return;
+    }
+    setDraft((prev) => apply(prev));
+  }
 
   return (
     <div className="adm-editor-page">
@@ -299,6 +320,18 @@ export default function ContentEditor() {
               <span className="adm-pill">Page: {info.viewPath}</span>
             )}
           </p>
+          <div className={"adm-showbar" + (shown ? "" : " is-hidden")}>
+            <label className="adm-switch">
+              <input type="checkbox" role="switch" checked={shown} onChange={(e) => setShown(e.target.checked)} disabled={busy} />
+              <span className="adm-switch__track" aria-hidden="true" />
+              <span className="adm-switch__label">Show this section</span>
+            </label>
+            <p className="adm-hint">
+              {shown
+                ? "Turn this off and save to hide the section on the website. The content stays saved in the admin."
+                : "This section is hidden on the website. Turn Show on and save to publish it again."}
+            </p>
+          </div>
         </div>
         <div className="adm-head__actions">
           <a className="adm-btn adm-btn--ghost adm-btn--sm" href={siteUrl(info.viewPath)} target="_blank" rel="noopener noreferrer">
