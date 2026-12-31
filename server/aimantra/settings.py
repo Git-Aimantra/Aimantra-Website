@@ -185,7 +185,7 @@ SUPABASE_SERVICE_ROLE_KEY = env("SUPABASE_SERVICE_ROLE_KEY")
 SUPABASE_BUCKET = env("SUPABASE_BUCKET", "site-media")
 SUPABASE_PRIVATE_BUCKET = env("SUPABASE_PRIVATE_BUCKET")
 
-# --- Website analytics (GA4 Data API is server-only and production-only) ----
+# --- Website analytics (GA4 Data API is server-only and live-production-only) ----
 ANALYTICS_TZ = ZoneInfo("Asia/Kolkata")
 GA4_PROPERTY_ID = env("GA4_PROPERTY_ID")
 GA4_CLIENT_EMAIL = env("GA4_CLIENT_EMAIL")
