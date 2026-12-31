@@ -25,6 +25,12 @@ export const HERO = {
     posterSmall: "/media/spark-hero-poster-960.webp",
     posterSmallJpg: "/media/spark-hero-poster-960.jpg",
   },
+  /* Festive countdown on the homepage hero: counts down to local midnight on
+     1 Jan 2027, wishes Happy New Year until 7 Jan, then hides itself. */
+  newYear: {
+    enabled: true,
+    label: "Countdown to 2027",
+  },
 };
 
 /**
