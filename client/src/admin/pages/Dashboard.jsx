@@ -12,11 +12,13 @@ import {
   Mail,
   UserRound,
   UserRoundCheck,
+  CircleHelp,
 } from "lucide-react";
 import { adminApi, errorMessage, formatDate } from "../adminApi";
 import { AdminDashboardSkeleton, Badge, ErrorNote, MailBadge, PageHead } from "../ui";
 
 const QUICK_ACTIONS = [
+  { to: "/admin/help", title: "Help", desc: "Ask where to edit a section and jump straight there.", Icon: CircleHelp },
   { to: "/admin/analytics", title: "Analytics", desc: "Visitors, traffic sources, devices, and conversion events.", Icon: BarChart3 },
   { to: "/admin/content/hero", title: "Hero & background video", desc: "Change the homepage background video and the label above the product links.", Icon: Film },
   { to: "/admin/content/homepage", title: "Homepage layout", desc: "Show or hide homepage sections.", Icon: Home },

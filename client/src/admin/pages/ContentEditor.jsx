@@ -8,7 +8,14 @@ import { sectionInfo } from "../editor/sectionMeta";
 import { notifyContentSaved } from "../../data/content";
 import { ensureVisible } from "../../data/visibility";
 
-const prepare = (value, sectionKey) => ensureVisible(value, sectionKey);
+const prepare = (value, sectionKey) => {
+  const next = ensureVisible(value, sectionKey);
+  // Older saved hero content has no New Year settings; show the defaults in the editor.
+  if (sectionKey === "hero" && next && typeof next === "object" && !Array.isArray(next) && (next.newYear === undefined || next.newYear === null)) {
+    return { ...next, newYear: { enabled: true, label: "Countdown to 2027" } };
+  }
+  return next;
+};
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
