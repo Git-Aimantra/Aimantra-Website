@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { TextLink } from "../../ui/kit";
 import { useCmsProjectMap, useSection } from "../../data/cms";
+import { sectionShown } from "../../data/visibility";
 import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
@@ -12,10 +13,13 @@ export default function HomeHero() {
   const layout = useSection("homepage");
   // Missing (older saved content) counts as on, like the other homepage switches.
   const deck = useSection("deck");
-  const showShowreel = layout.showShowreel !== false && (!Array.isArray(deck.slides) || deck.slides.length > 0);
+  const showHero = sectionShown(heroContent);
+  const servicesPage = useSection("servicesPage");
+  const showShowreel = sectionShown(deck) && layout.showShowreel !== false && (!Array.isArray(deck.slides) || deck.slides.length > 0);
 
   return (
     <>
+      {showHero && (
       <section className="hero tone-night" data-tone="dark" aria-label="AiMantra hero">
         <HeroFilm>
           <p className="hero__foot-label">
@@ -30,6 +34,7 @@ export default function HomeHero() {
           </ul>
         </HeroFilm>
       </section>
+      )}
 
       {showShowreel && (
       <section id="showreel" className="reelsec" aria-label="The AI Mantra presentation">
@@ -37,7 +42,7 @@ export default function HomeHero() {
           <p className="reelsec__label">
             <span>Presentation</span> The AI Mantra story, from first lead to final reimbursement.
           </p>
-          <TextLink to="/services">The platform</TextLink>
+          {sectionShown(servicesPage) && <TextLink to="/services">The platform</TextLink>}
         </div>
         <div className="wrap hero__stagewrap">
           <div className="hero__stage">

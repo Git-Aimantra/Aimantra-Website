@@ -69,7 +69,7 @@ export function blankLike(v) {
   if (v && typeof v === "object") {
     const o = {};
     Object.keys(v).forEach((k) => {
-      o[k] = k === "id" || k === "key" ? "new-" + Date.now().toString(36) : blankLike(v[k]);
+      o[k] = k === "id" || k === "key" ? "new-" + Date.now().toString(36) : k === "visible" ? true : blankLike(v[k]);
     });
     return o;
   }
@@ -886,6 +886,7 @@ function ObjectField({ value, onChange, pattern, meta, top, sectionKey }) {
   return (
     <div className="adm-fields">
       {Object.keys(value).map((k) => {
+        if (top && k === "visible") return null;
         const childPattern = pattern ? pattern + "." + k : k;
         const v = value[k];
         const set = (nv) => onChange({ ...value, [k]: nv });

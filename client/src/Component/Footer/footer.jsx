@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { asset } from "../../ui/asset";
 import { Link, useLocation } from "../../navigation";
-import { useCmsSite, useSection } from "../../data/cms";
+import { useCmsProjectMap, useCmsSite, useContent, useSection } from "../../data/cms";
 import { FOOTER as FOOTER_DEFAULT } from "../../data/sections";
+import { pathVisible, projectIdFromPath } from "../../data/visibility";
 import { Arrow } from "../../ui/kit";
 import { goToForm } from "../../screens/Contact/contactData";
 import { scrollToElement } from "../../ui/observe";
@@ -17,8 +18,17 @@ export default function Footer() {
   const { pathname } = useLocation();
   const site = useCmsSite();
   const content = useSection("footer");
-  const GROUPS = Array.isArray(content.groups) ? content.groups : FOOTER_DEFAULT.groups;
-  const LEGAL = Array.isArray(content.legal) ? content.legal : FOOTER_DEFAULT.legal;
+  const { sections } = useContent();
+  const { byId: visibleProjects } = useCmsProjectMap();
+  const GROUPS = (Array.isArray(content.groups) ? content.groups : FOOTER_DEFAULT.groups).map((group) => ({
+    ...group,
+    links: (group.links || []).filter((l) => {
+      if (!l || !pathVisible(l.to, sections, visibleProjects)) return false;
+      const id = projectIdFromPath(l.to);
+      return !id || Boolean(visibleProjects[id]);
+    }),
+  }));
+  const LEGAL = (Array.isArray(content.legal) ? content.legal : FOOTER_DEFAULT.legal).filter((l) => pathVisible(l && l.to, sections));
   const SOCIAL = site.social || {};
   const SOCIALS = [
     { Icon: Linkedin, href: SOCIAL.linkedin, label: "LinkedIn" },
@@ -134,6 +144,7 @@ export default function Footer() {
             <h2 className="footer__cta-title">{content.ctaTitle}</h2>
             <p className="footer__cta-text">{content.ctaText}</p>
             <div className="footer__cta-actions">
+              {pathVisible("/contact", sections) && (
               <Link
                 className="btn btn--sm"
                 to="/contact#inquiry"
@@ -144,7 +155,8 @@ export default function Footer() {
               >
                 {content.ctaButton} <Arrow size={15} />
               </Link>
-              {content.secondaryLabel && (
+              )}
+              {content.secondaryLabel && pathVisible(secondaryTarget, sections, visibleProjects) && (
                 <Link
                   className="footer__ghost"
                   to={secondaryTarget}
