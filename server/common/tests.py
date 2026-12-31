@@ -12,7 +12,7 @@ from accounts.models import Admin
 from accounts.services.session_service import hash_password, issue_session
 from careers.models import JobApplication
 from content.models import ContentSection
-from content.services.content_service import DEFAULTS
+from content.services.content_service import DEFAULTS, with_defaults
 from enquiries.models import Enquiry
 from media_library.models import Media
 from site_settings.models import Setting
@@ -267,7 +267,7 @@ class AdminIntegrationTests(TestCase):
         projects["items"][0]["desktop"] = media["url"]
         created = self.call("put", "/admin/content/projects", {"data": projects, "updatedAt": None})
         self.assertEqual(created.status_code, 200, created.content)
-        self.assertEqual(self.call("get", "/content", token="").json()["sections"]["projects"], projects)
+        self.assertEqual(self.call("get", "/content", token="").json()["sections"]["projects"], with_defaults("projects", projects))
         self.assertEqual(self.call("delete", media_path).status_code, 409)
 
         version = self.call("get", "/admin/content/projects").json()["updatedAt"]
@@ -281,7 +281,7 @@ class AdminIntegrationTests(TestCase):
         revisions = revisions if isinstance(revisions, list) else revisions.get("items", revisions.get("revisions", []))
         self.assertEqual(len(revisions), 1)
         revision = self.call("get", f"/admin/content/projects/revisions/{revisions[0]['id']}").json()
-        self.assertEqual(revision["data"], projects)
+        self.assertEqual(revision["data"], with_defaults("projects", projects))
         self.assertEqual(self.call("delete", media_path).status_code, 409)
 
         # Only the isolated test database is changed here.

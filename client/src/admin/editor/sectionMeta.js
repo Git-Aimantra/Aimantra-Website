@@ -60,6 +60,7 @@ export const FIELD_HINTS = {
   q: "The question, as a visitor would ask it.",
   a: "The answer. Keep it short and plain.",
   proof: "A real, checkable example that backs this up.",
+  visible: "Turn off to hide this item on the website without deleting it.",
   bring: "What the visitor should have ready.",
   line: "One sentence.",
   tags: "Short keywords shown as chips.",
@@ -282,7 +283,7 @@ const META = {
     group: "Homepage",
     viewPath: "/",
     icon: "user",
-    description: "Founder photo, name, role, quote and text for the homepage. Show or hide this section in Homepage layout.",
+    description: "Founder photo, name, role, quote and text for the homepage. Use Show this section at the top to hide it, or Homepage layout.",
     notes: "The bundled founder text lives in your own file src/data/company.js, which the admin never changes. What you save here is shown instead of it.",
     fields: {
       image: { type: "image", label: "Photo", hint: "A square-ish portrait works best (about 950×960)." },
@@ -391,8 +392,9 @@ const META = {
     viewPath: "/projects",
     icon: "briefcase",
     description: "Every live product: name, text, links and screenshots. Used by the hero links, Services, Projects and each project page.",
-    notes: "Projects appear in this order on the homepage and the Projects page. Every project needs a unique ID, a name and a desktop screenshot. A project you add here gets a simple project page automatically.",
+    notes: "Projects appear in this order on the homepage and the Projects page. Every project needs a unique ID, a name and a desktop screenshot. Turn Show off on a project to hide it without deleting it. A project you add here gets a simple project page automatically.",
     fields: {
+      "items[].visible": { label: "Show this project", hint: "Turn off to hide this project on the website without deleting it." },
       "items[].id": { label: "ID", hint: "Used in links, e.g. /projects/ayurmuni. Lowercase, no spaces." },
       "items[].name": { label: "Name" },
       "items[].short": { label: "Short name", hint: "Used where space is tight, e.g. the hero links." },
@@ -412,7 +414,7 @@ const META = {
     },
     templates: {
       items: {
-        id: "", name: "", short: "", sector: "", type: "", year: "", url: "", host: "",
+        visible: true, id: "", name: "", short: "", sector: "", type: "", year: "", url: "", host: "",
         summary: "", built: [], services: [], desktop: "", mobile: "", screens: [],
         reel: "", poster: "", alt: "", mobileAlt: "", caseStudy: "",
       },

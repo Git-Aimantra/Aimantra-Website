@@ -34,7 +34,7 @@ import {
 } from "./sections";
 import { CAREER_PAGE, CONTACT_PAGE, HOMEPAGE, LEGAL, NAVBAR, NOT_FOUND, PROJECTS_PAGE, SEO, SERVICES_PAGE } from "./pages";
 
-export const DEFAULT_SECTIONS = {
+const RAW_SECTIONS = {
   site: {
     name: SITE.name,
     tagline: TAGLINE,
@@ -90,3 +90,22 @@ export const DEFAULT_SECTIONS = {
   legal: LEGAL,
   notFound: NOT_FOUND,
 };
+
+function withVisibility(sections) {
+  const out = {};
+  Object.keys(sections).forEach((key) => {
+    const value = sections[key];
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      out[key] = value;
+      return;
+    }
+    const next = { visible: true, ...value };
+    if (key === "projects" && Array.isArray(next.items)) {
+      next.items = next.items.map((item) => (item && typeof item === "object" ? { visible: true, ...item } : item));
+    }
+    out[key] = next;
+  });
+  return out;
+}
+
+export const DEFAULT_SECTIONS = withVisibility(RAW_SECTIONS);

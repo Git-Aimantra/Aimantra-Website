@@ -2322,6 +2322,27 @@ html.adm-root:not([data-theme="dark"]) .adm-toast--error {
   opacity: 0.74;
 }
 
+.adm-editor-page {
+  padding-bottom: 88px;
+}
+.adm-showbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.adm-showbar .adm-hint {
+  margin: 0;
+  padding-left: 52px;
+}
+.adm-showbar.is-hidden {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+.adm-tile.is-hidden {
+  opacity: 0.82;
+}
+
 .adm-tile__top {
   display: flex;
   align-items: center;

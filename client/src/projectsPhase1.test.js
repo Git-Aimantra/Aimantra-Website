@@ -106,6 +106,18 @@ test("cleared media does not restore old media or crash the pages", () => {
   detail.unmount();
 });
 
+test("a hidden project stays in the CMS but leaves the listing and detail pages", () => {
+  const items = clone(projects).map((p) => (p.id === "bd" ? { ...p, visible: false } : p));
+  setProjects(items);
+  const { result } = renderHook(() => useCases());
+  expect(result.current.cases.map((p) => p.id)).not.toContain("bd");
+  const listing = view(<ProjectsPage />);
+  expect(listing.container.querySelector("#case-bd")).toBeNull();
+  listing.unmount();
+  const detail = view(<ProjectDetail />, "/projects/bd");
+  expect(detail.container.textContent).toMatch(/page not found|couldn't find|not found/i);
+});
+
 test("new projects follow CMS order and display their screens", () => {
   const added = {
     id: "new-project",

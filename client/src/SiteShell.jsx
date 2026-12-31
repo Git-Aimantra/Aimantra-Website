@@ -9,7 +9,8 @@ import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
 import AnalyticsProvider from "./analytics/AnalyticsProvider";
 import { PageSkeleton } from "./ui/Skeleton";
-import { refreshContent } from "./data/content";
+import { refreshContent, useContent } from "./data/content";
+import { sectionShown } from "./data/visibility";
 import Landing from "./Component/Landing/Landing";
 
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
@@ -185,6 +186,7 @@ function ScrollManager() {
 function Shell() {
   const { pathname } = useRRLocation();
   const hideLayout = pathname.startsWith("/admin");
+  const { sections } = useContent();
   useEffect(() => startMotion(), []);
   useEffect(() => {
     if (!hideLayout) refreshContent();
@@ -200,28 +202,28 @@ function Shell() {
       </a>
       <div className="site">
         <ScrollManager />
-        {!hideLayout && <Navbar />}
+        {!hideLayout && sectionShown(sections.navbar) && <Navbar />}
         <Suspense fallback={<PageSkeleton />}>
           <div className="route-fx" key={routeKey}>
           <Routes>
             <Route path="/"             element={<Landing />} />
             <Route path="/about"        element={<AboutPage />} />
-            <Route path="/services"     element={<ServicesPage />} />
-            <Route path="/projects"     element={<ProjectsPage />} />
-            <Route path="/projects/hrms" element={<ProjectDetail id="hrms" />} />
-            <Route path="/projects/:id" element={<ProjectDetail />} />
-            <Route path="/career"       element={<Career />} />
-            <Route path="/contact"      element={<Contact />} />
-            <Route path="/privacy"      element={<Legal kind="privacy" />} />
-            <Route path="/terms"        element={<Legal kind="terms" />} />
-            <Route path="/cookies"      element={<Legal kind="cookies" />} />
+            <Route path="/services"     element={sectionShown(sections.servicesPage) ? <ServicesPage /> : <NotFound />} />
+            <Route path="/projects"     element={sectionShown(sections.projectsPage) && sectionShown(sections.projects) ? <ProjectsPage /> : <NotFound />} />
+            <Route path="/projects/hrms" element={sectionShown(sections.projects) ? <ProjectDetail id="hrms" /> : <NotFound />} />
+            <Route path="/projects/:id" element={sectionShown(sections.projects) ? <ProjectDetail /> : <NotFound />} />
+            <Route path="/career"       element={sectionShown(sections.careerPage) ? <Career /> : <NotFound />} />
+            <Route path="/contact"      element={sectionShown(sections.contactPage) ? <Contact /> : <NotFound />} />
+            <Route path="/privacy"      element={sectionShown(sections.legal) ? <Legal kind="privacy" /> : <NotFound />} />
+            <Route path="/terms"        element={sectionShown(sections.legal) ? <Legal kind="terms" /> : <NotFound />} />
+            <Route path="/cookies"      element={sectionShown(sections.legal) ? <Legal kind="cookies" /> : <NotFound />} />
             <Route path="/admin-login"       element={<Navigate to="/admin/login" replace />} />
             <Route path="/admin/*"           element={<AdminApp />} />
             <Route path="*"                  element={<NotFound />} />
           </Routes>
           </div>
         </Suspense>
-        {!hideLayout && <Footer />}
+        {!hideLayout && sectionShown(sections.footer) && <Footer />}
       </div>
     </>
   );
