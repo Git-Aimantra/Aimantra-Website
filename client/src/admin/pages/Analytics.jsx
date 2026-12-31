@@ -246,19 +246,23 @@ export default function Analytics() {
               <h2 className="adm-h2">Connect Google Analytics to unlock traffic charts</h2>
               <p>
                 Lead counts below already come from your database. To show visitors, sessions, sources, devices and GA4
-                events, add <code>GA4_PROPERTY_ID</code> and a service-account JSON (
-                <code>GA4_SERVICE_ACCOUNT_JSON</code> or <code>GA4_CREDENTIALS_FILE</code>) on the API server, and grant
-                that account Viewer access on the GA4 property. Public site tracking still needs{" "}
-                <code>REACT_APP_GA_MEASUREMENT_ID</code> (and optionally GTM / Clarity) on the client build.
+                events, set <code>GA4_PROPERTY_ID</code>, <code>GA4_CLIENT_EMAIL</code> and{" "}
+                <code>GA4_PRIVATE_KEY</code> on the production API, and <code>REACT_APP_GA_MEASUREMENT_ID</code> on the
+                production website.
               </p>
               {data.message && <p className="adm-muted">{data.message}</p>}
             </div>
           )}
 
           {data.error && (
-            <ErrorNote onRetry={load}>
-              GA4 API error: {data.error}
-            </ErrorNote>
+            <>
+              <ErrorNote onRetry={load}>
+                GA4 API error: {data.error}
+              </ErrorNote>
+              <p className="adm-muted">
+                Check <code>GA4_PROPERTY_ID</code>, the service-account key, Data API access, and Viewer permission on the property.
+              </p>
+            </>
           )}
 
           {data.range && (

@@ -87,7 +87,7 @@ test("analytics cancels outdated requests and hides data after an error", async 
     .mockReturnValueOnce(second.promise)
     .mockRejectedValueOnce(failure(500))
     .mockResolvedValueOnce(analytics("2026-12-28"));
-  render(<Analytics />);
+  render(<MemoryRouter><Analytics /></MemoryRouter>);
 
   fireEvent.click(screen.getByRole("button", { name: "Today" }));
   expect(api.mock.calls[0][1].aborted).toBe(true);
@@ -108,7 +108,7 @@ test("analytics cancels outdated requests and hides data after an error", async 
 test("switching analytics to an incomplete custom range discards the pending request", async () => {
   const first = deferred();
   const api = jest.spyOn(adminApi, "analyticsOverview").mockReturnValue(first.promise);
-  render(<Analytics />);
+  render(<MemoryRouter><Analytics /></MemoryRouter>);
   fireEvent.click(screen.getByRole("button", { name: "Custom" }));
   expect(api.mock.calls[0][1].aborted).toBe(true);
   await act(async () => first.resolve(analytics("2026-11-01")));

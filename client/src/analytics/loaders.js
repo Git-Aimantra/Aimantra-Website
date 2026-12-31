@@ -51,17 +51,22 @@ export function loadGtm() {
  * or when both are set (gtag still useful for DebugView / dual send).
  */
 export function loadGa4() {
-  if (gaLoaded || !hasGa() || typeof window === "undefined") return;
-  gaLoaded = true;
+  if (typeof window === "undefined") return;
+  const id = hasGa() ? GA_MEASUREMENT_ID : "";
+  if (gaLoaded === id) return;
+  if (gaLoaded) window[`ga-disable-${gaLoaded}`] = true;
+  gaLoaded = id;
+  if (!id) return;
+  window[`ga-disable-${id}`] = false;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
     window.gtag = function gtag() {
       window.dataLayer.push(arguments);
     };
   }
-  injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`);
+  injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
   window.gtag("js", new Date());
-  window.gtag("config", GA_MEASUREMENT_ID, {
+  window.gtag("config", id, {
     send_page_view: false,
     anonymize_ip: true,
   });

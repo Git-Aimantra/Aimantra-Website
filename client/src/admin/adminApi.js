@@ -169,7 +169,6 @@ export const adminApi = {
   saveMailSettings: (templates) => data(api.put("/settings/mail", { templates })),
   previewMail: (templates) => data(api.post("/settings/mail/preview", { templates })),
   analyticsOverview: (params, signal) => data(api.get("/analytics/overview", signal ? { params, signal } : { params })),
-  analyticsStatus: () => data(api.get("/analytics/status")),
 };
 
 export function formatDate(value) {

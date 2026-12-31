@@ -54,7 +54,6 @@ class AdminIntegrationTests(TestCase):
             ("get", "/admin/auth/me"),
             ("get", "/admin/dashboard"),
             ("get", "/admin/analytics/overview"),
-            ("get", "/admin/analytics/status"),
             ("get", "/admin/content"),
             ("get", "/admin/content/hero"),
             ("put", "/admin/content/hero"),
